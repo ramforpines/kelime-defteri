@@ -130,11 +130,11 @@ for f in sorted(glob.glob(os.path.join(HERE,'src','*.py')),key=lambda x:ORDER.in
         # 4 yakın anlam: aynı gruptan başka bir kalıp
         sib=[q for q in by[p['cat']] if q['en']!=p['en']];sib.sort(key=lambda q:(isopen(q)!=isopen(p),abs(LV.index(q['lv'])-li),rng.random()))
         if G['id'] in NOSYN:   # sözlük tarzı gruplarda aynı kategori ≠ yakın anlam (rapor: give up ≈ pick up): yalnız Türkçe karşılığı ortak olan kalıp yakın sayılır
-            def stems(q):return {w[:5] for w in re.findall(r'[a-zçğıöşü]{5,}',q['tr'].lower())}
+            def stems(q):return {w[:6] for w in re.findall(r'[a-zçğıöşü]{6,}',q['tr'].lower())}
             sib=[q for q in sib if stems(q)&stems(p)]
         if sib:
             right=sib[0]['en'];o=opts(rng,right,[q['en'] for q in cand if q['cat']!=p['cat']])
-            add(4,'Which phrase is closest in meaning to “%s”?'%p['en'],o,right,'Both “%s” and “%s” are used for %s.'%(p['en'],right,FUNC_EN[p['cat']]))
+            add(4,('Which phrase is closest in meaning to “%s”?' if G['id'] in NOSYN else 'Which phrase is used for the same purpose as “%s”?')%p['en'],o,right,'Both “%s” and “%s” are used for %s.'%(p['en'],right,FUNC_EN[p['cat']]))
         # 5 üslup
         if p['reg']:
             other=[q for q in by[p['cat']]+cand if q['reg']!=p['reg'] and q['en']!=p['en']]
