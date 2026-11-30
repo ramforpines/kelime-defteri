@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.0';
+const APP_VERSION = '4.182.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4896,7 +4896,7 @@ function vMe(){
   if(CLOUD.admin){const t=nM+nR+nU;seg.push(['admin','🛡 Yönetici'+(t?' ('+t+')':'')])}
   let body='';
   if(UI.me==='learned')UI.me='stats';else if(UI.me==='fb')UI.me='set';
-  if(UI.me==='stats')body=vStats()+'<h2 style="margin:10px 2px 0">Öğrenilenler</h2>'+vLearned();else if(UI.me==='help')body=vHelp();else if(UI.me==='prof')body=vProfile();else if(UI.me==='msg'&&CLOUD.admin)body=vMsgs();else if(UI.me==='live'&&CLOUD.admin)body=vLive();else if(UI.me==='fla'&&CLOUD.admin)body=vFlags();else if(UI.me==='rep'&&CLOUD.admin)body=vReports();else if(UI.me==='grd'&&CLOUD.admin)body=vGuard();else if(UI.me==='cban'&&CLOUD.admin)body=vChatBans();else if(UI.me==='adm'&&CLOUD.admin)body=vAdmin();else body=vSettings()+vFeedback();
+  if(UI.me==='stats')body=vStats()+vPlProg()+'<h2 style="margin:10px 2px 0">Öğrenilenler</h2>'+vLearned();else if(UI.me==='help')body=vHelp();else if(UI.me==='prof')body=vProfile();else if(UI.me==='msg'&&CLOUD.admin)body=vMsgs();else if(UI.me==='live'&&CLOUD.admin)body=vLive();else if(UI.me==='fla'&&CLOUD.admin)body=vFlags();else if(UI.me==='rep'&&CLOUD.admin)body=vReports();else if(UI.me==='grd'&&CLOUD.admin)body=vGuard();else if(UI.me==='cban'&&CLOUD.admin)body=vChatBans();else if(UI.me==='adm'&&CLOUD.admin)body=vAdmin();else body=vSettings()+vFeedback();
   return`<div class="top"><h1>Ben</h1></div><div class="stack"><div class="seg">${seg.map(([k,l])=>`<button class="chip" aria-pressed="${k==='admin'?inAdm:UI.me===k}" data-me="${k}">${l}</button>`).join('')}</div>${inAdm?`<div class="seg">${subs.map(([k,l])=>`<button class="chip" aria-pressed="${UI.me===k}" data-me="${k}">${l}</button>`).join('')}</div>`:''}${body}</div>`;
 }
 const STG=[['Anlam',[0,1,13,22,23,24,25]],['Eş / zıt anlam',[4,5,26,27]],['Cümlede kullanım',[3,12,8,11,7,9]],['Dilbilgisi',[2,6,10,28,29,32]],['Karıştırılanlar',[30,31]],['Kalıplar',[100,101,102,103,104,105]],['Gramer',['g']]];
@@ -4930,6 +4930,29 @@ function vStatsMore(){
   <div class="card"><h2 style="margin-bottom:4px">Soru türlerine göre başarı</h2><div class="small muted" style="margin-bottom:4px">Gruba dokununca alt türler açılır. Renk: yeşil %80+, sarı %60–79, kırmızı %60 altı.</div>${groups||'<div class="small muted">Henüz yeterli cevap yok.</div>'}</div>
   ${pos?`<div class="card"><h2 style="margin-bottom:4px">Kelime türlerine göre başarı</h2><div class="small muted" style="margin-bottom:4px">En zayıftan güçlüye.</div>${pos}</div>`:''}`;
 }
+/* Ben → İstatistik: seviye tespiti gelişimi (grafik + tablo) */
+function vPlProg(){
+  if(!PL_ON())return'';const R=plRecs().filter(r=>!r.part&&r.v===2).sort((a,b)=>(a.u||0)-(b.u||0));
+  const head='<div class="card stack"><h2 style="margin:0">🧭 Seviye tespiti gelişimin</h2>';
+  if(!R.length)return head+'<div class="small muted">Henüz tamamlanmış seviye tespiti sınavın yok. Sınavlar → Seviye tespiti\'nden çözebilirsin; her sınavdan sonra gelişimin burada görünür.</div><button class="btn block" data-act="pl-home">Seviye tespitine git</button></div>';
+  const W=340,H=170,pl=30,pr=30,pt=14,pb=22,sc=R.map(r=>plScore(r.t));
+  const lo=Math.max(0,Math.floor((Math.min(...sc)-12)/20)*20+10),hi=Math.min(130,Math.ceil((Math.max(...sc)+12)/20)*20+10);
+  const X=i=>R.length<2?(pl+W-pr)/2:pl+i*(W-pl-pr)/(R.length-1),Y=v=>pt+(hi-v)*(H-pt-pb)/Math.max(1,hi-lo);
+  let g='';for(let v=lo;v<=hi;v+=20){const L=PL_LV[Math.round((v-10)/20)];g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-4}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}</text>`;
+    if(L&&v+20<=hi)g+=`<text x="${W-4}" y="${Y(v+10)+3}" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)" opacity=".55">${L}</text>`}
+  const pts=R.map((r,i)=>[X(i),Y(sc[i])]);
+  const line=R.length>1?`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+  const dots=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--accent)"><title>${fmt(R[i].d)}: ${sc[i]}/130 · ${plBand(R[i].t).name}</title></circle><text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${sc[i]}</text><text x="${p[0]}" y="${H-6}" text-anchor="middle" font-size="9" fill="var(--muted)">${esc(fmt(R[i].d).replace(/ \d{4}$/,''))}</text>`).join('');
+  const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Seviye tespiti puanlarının zaman içindeki değişimi">${g}${line}${dots}</svg>`;
+  const last=R[R.length-1],prev=R[R.length-2],dv=prev?sc[sc.length-1]-sc[sc.length-2]:null;
+  const ar=d=>d==null?'':d>0?`<span style="color:var(--ok)">▲ ${d}</span>`:d<0?`<span style="color:var(--bad)">▼ ${-d}</span>`:'<span class="muted">= 0</span>';
+  const rows=R.slice().reverse().map((r,i,A)=>{const p=A[i+1],d=p?plScore(r.t)-plScore(p.t):null;return`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 4px">${esc(fmt(r.d))}</td><td><b>${esc(plBand(r.t).name)}</b></td><td class="mono" style="text-align:right">${plScore(r.t)}</td><td style="text-align:right">${ar(d)}</td><td style="text-align:right"><button class="btn" style="padding:2px 10px" data-act="pl-open" data-v="${esc(r.id)}">Aç</button></td></tr>`}).join('');
+  const secs=prev?PL_SEC.filter(x=>last.sec[x.k]&&prev.sec[x.k]&&last.sec[x.k].t!=null&&prev.sec[x.k].t!=null).map(x=>{const d=plScore(last.sec[x.k].t)-plScore(prev.sec[x.k].t);return`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:5px 0"><span>${x.ic} ${esc(x.n)}</span><span class="small">${esc(plBand(prev.sec[x.k].t).name)} → <b>${esc(plBand(last.sec[x.k].t).name)}</b> ${ar(d)}</span></div>`}).join(''):'';
+  return head+`<div class="row" style="justify-content:space-between;align-items:baseline"><div><div class="small muted">Son sonuç</div><div style="font-size:1.4rem;font-weight:800">${esc(plBand(last.t).name)}</div></div><div style="text-align:right"><div class="mono" style="font-size:1.2rem;font-weight:700">${sc[sc.length-1]}/130</div><div class="small">${prev?ar(dv)+' önceki sınava göre':'İlk sınavın'}</div></div></div>
+   ${R.length>1?svg:'<div class="small muted">Grafik ikinci sınavdan sonra çizilir.</div>'}
+   <table class="small" style="width:100%;border-collapse:collapse"><thead><tr class="muted"><th style="text-align:left;padding:4px">Tarih</th><th style="text-align:left">Seviye</th><th style="text-align:right">Puan</th><th style="text-align:right">Fark</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+   ${secs?`<details><summary style="cursor:pointer" class="small"><b>Bölüm bölüm değişim</b> (son iki sınav)</summary><div class="small" style="margin-top:4px">${secs}</div></details>`:''}
+   <div class="small muted">${plWait()?`Sonraki seviye tespitin ${plWait()} gün sonra açılacak.`:'Yeni bir seviye tespiti çözebilirsin.'}</div></div>`}
 function vStats(){
   const tot={},lrn={},sk=UI.stk||'w';
   W.forEach(w=>{if(kindOK(sk,w))tot[w.level]=(tot[w.level]||0)+1});
@@ -6483,6 +6506,8 @@ document.addEventListener('click',async e=>{
     case'pl-copy':plCopy();break;
     case'pl-res':UI.plr=g('data-v');UI.sxm='t';render();window.scrollTo(0,0);break;
     case'pl-close':UI.plr=null;UI.sxm='t';render();break;
+    case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
+    case'pl-home':UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
     case'sx-l':UI.sxl=g('data-v');render();break;
     case'sx-k':UI.sxk=g('data-v');render();break;
