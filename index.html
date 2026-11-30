@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.1';
+const APP_VERSION = '4.182.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1659,7 +1659,7 @@ async function sendRep(){
   try{
     const r=await sb.rpc('report_question',{p_word:it.w.word,p_feat:String(it.f),p_question:it.question,p_options:it.options,p_correct:it.correct,p_picked:it.chosen!==null&&it.options[it.chosen]!=null?it.options[it.chosen]:null,p_reason:R.reason,p_note:(R.note||'').trim().slice(0,300)||null});
     if(r.error)throw r.error;
-    it.rp=1;if(UI.rep===R)UI.rep=null;toast('Raporun yöneticiye iletildi, teşekkürler.');
+    it.rp=1;if(it.pl&&S.plc){S.plc.rp=S.plc.rp||{};S.plc.rp[R.k]=1;save()}if(UI.rep===R)UI.rep=null;toast('Raporun yöneticiye iletildi, teşekkürler.');
   }catch(e){
     const m=String((e&&(e.message||e.code))||'');
     toast(/limit/i.test(m)?'Günlük rapor sınırına ulaştın, yarın tekrar dene.':/PGRST202|42883|schema cache|does not exist/i.test(m)?'Raporlama özelliği henüz kurulmadı.':'Rapor gönderilemedi, tekrar dene.');
@@ -1785,7 +1785,7 @@ function vReports(){
   ${A.err==='setup'?'<div class="small" style="color:var(--bad)">Raporlar için supabase-reports.sql henüz çalıştırılmamış.</div>':A.err?'<div class="small" style="color:var(--bad)">Raporlar alınamadı.</div>':''}</div>
   ${!A.loaded&&!A.err?'<div class="empty">Yükleniyor…</div>':list.length?list.map(x=>{
     const opts=Array.isArray(x.options)?x.options:[],rs=x.reasons||{},notes=Array.isArray(x.notes)?x.notes:[];
-    return`<div class="entry"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(x.word)}</b> <span class="badge">${esc(FEAT[x.feat]||x.feat||'')}</span></div><span class="badge ${x.status==='open'?'bad':'ok'}">${x.cnt} rapor${x.status==='fixed'?' · düzeltildi':x.status==='dismissed'?' · reddedildi':''}</span></div>
+    return`<div class="entry"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(x.word)}</b> <span class="badge">${esc(FEAT[x.feat]||(/^pl-/.test(x.feat||'')?'Seviye tespiti':x.feat)||'')}</span></div><span class="badge ${x.status==='open'?'bad':'ok'}">${x.cnt} rapor${x.status==='fixed'?' · düzeltildi':x.status==='dismissed'?' · reddedildi':''}</span></div>
     <div style="margin-top:8px;overflow-wrap:anywhere;white-space:pre-wrap">${esc(x.question)}</div>
     <div class="small" style="margin-top:6px">${opts.map(o=>o===x.correct?`<b style="color:var(--ok)">✓ ${esc(o)}</b>`:esc(o)).join(' · ')}</div>
     <div class="small muted" style="margin-top:6px">${Object.keys(rs).map(k=>(RPR[k]||k)+': '+rs[k]).join(' · ')}</div>
@@ -1800,10 +1800,10 @@ function vReports(){
     <div class="row" style="margin-top:8px;flex-wrap:wrap">${x.status==='open'?`<button class="btn primary" data-act="arp-set" data-k="${esc(x.qkey)}" data-v="fixed">Düzeltildi</button><button class="btn" data-act="arp-set" data-k="${esc(x.qkey)}" data-v="dismissed">Sorun yok</button>`:`<button class="btn" data-act="arp-set" data-k="${esc(x.qkey)}" data-v="open">Yeniden aç</button>`}
     ${A.del===x.qkey?`<button class="btn danger" data-act="arp-del-yes" data-k="${esc(x.qkey)}">Evet, sil</button><button class="btn" data-act="arp-del-no">Vazgeç</button>`:`<button class="btn danger" data-act="arp-del" data-k="${esc(x.qkey)}">Sil</button>`}</div></div>`}).join(''):'<div class="empty card">Bu listede rapor yok.</div>'}`;
 }
-function repForm(it){
+function repForm(it,ks){
   const R=UI.rep;if(!R||R.it!==it)return'';
   return`<div class="card stack" style="margin-top:12px"><b>Bu soruda ne sorun var?</b>
-  <div class="seg" style="flex-wrap:wrap">${Object.keys(RPR).map(k=>`<button class="chip" aria-pressed="${R.reason===k}" data-act="rep-reason" data-v="${k}">${RPR[k]}</button>`).join('')}</div>
+  <div class="seg" style="flex-wrap:wrap">${(ks||Object.keys(RPR)).map(k=>`<button class="chip" aria-pressed="${R.reason===k}" data-act="rep-reason" data-v="${k}">${RPR[k]}</button>`).join('')}</div>
   <input id="repn" class="nameinp" maxlength="300" placeholder="İstersen kısa not ekle (örn. hangi şık da uygun)" value="${esc(R.note||'')}" autocomplete="off">
   <div class="row"><button class="btn primary" data-act="rep-send" ${R.busy?'disabled':''}>${R.busy?'Gönderiliyor…':'Raporu gönder'}</button><button class="btn" data-act="rep-close">Vazgeç</button></div></div>`;
 }
@@ -4465,7 +4465,7 @@ function plStart(){
   PLZ=null;const c={id:Date.now().toString(36),v:2,d:today(),sec:0,si:-1,rs:[],el:0,last:Date.now(),u:Date.now()};
   S.plc=c;UI.pl=1;UI.plr=null;save();render();window.scrollTo(0,0)}
 function plGo(){const c=S.plc;if(!c)return;if(!plReady(plGo))return;c.last=Date.now();UI.pl=1;UI.plp=0;render();window.scrollTo(0,0)}
-function plPush(c,r){c.rs.push(r);c.q=null;plNext(c);c.u=Date.now()}
+function plPush(c,r){if(UI.rep&&UI.rep.it&&UI.rep.it.pl)UI.rep=null;c.rs.push(r);c.q=null;plNext(c);c.u=Date.now()}
 function plAns(v){
   const c=S.plc,q=c&&c.q;if(!q)return;
   if(q.s==='v'){plTick(c);const r={s:'v',k:q.k,y:v>0?1:0};if(q.nw)r.nw=1;else{r.b=q.b;r.lv=q.lv}plPush(c,r);save();render();return}
@@ -4554,7 +4554,22 @@ function vPlHome(seg){
   <div class="small muted" style="padding:0 4px">Beta: soru zorlukları şimdilik tahmini; sınavlar çözüldükçe gerçek cevaplarla ayarlanıp keskinleşecek.</div></div>`}
 function plDlg(q){   // "A: ... B: ..." konuşmasını satırlara böl
   const p=String(q).split(/\s(?=B:\s)/);return p.length>1&&/^A:\s/.test(p[0])?p.map(x=>`<div style="margin:2px 0"><b>${esc(x.slice(0,2))}</b>${esc(x.slice(2))}</div>`).join(''):esc(q)}
-function vPl(){
+/* seviye tespiti: soru bildirme (cevap gösterilmez; doğru cevap yalnız yöneticiye gider) */
+function plRepItem(c){
+  const q=c.q,sec=PL_SEC[c.sec]||{n:''};let t='',o=[],a='';
+  if(q.s==='v'){t='Kelime taraması: '+q.w;o=['Biliyorum','Bilmiyorum'];a=q.nw?'(uydurma kelime)':'(gerçek kelime)'}
+  else if(q.s==='d'||q.s==='t'||q.s==='y'){const X=plTItem(q)||{};t=q.s==='d'?'Dikte':q.s==='t'?(X.q||'')+' ('+(X.w||'')+')':(X.s||'')+' → '+(X.q||'')+' [anahtar: '+(X.k||'')+']';a=q.s==='d'?(X.s||''):(X.a||[]).join(' | ')}
+  else if(q.s==='c'){const T=(window.PLB.ct||[]).find(x=>x.id===q.id)||{};t='Metin tamamlama: '+(T.t||'')+' — '+(T.f||'')}
+  else if(q.s==='w'){const T=plWT(q)||{};t='Yazma: '+(T.t||'')}
+  else{const x=(q.s==='r'||q.s==='l')?plTextOf(q):null;t=(x?'('+(x.pt||x.t||'')+') ':'')+String(q.q||'');o=q.o||[];a=o[q.a]!=null?o[q.a]:''}
+  return{rd:1,pl:1,w:{word:'Seviye tespiti · '+sec.n},f:'pl-'+q.s,question:('['+q.k+'] '+t).slice(0,590),options:o,correct:a,chosen:null}}
+function plRepHtml(c){
+  const R=UI.rep;
+  if(R&&R.it&&R.it.pl&&R.k===c.q.k)return repForm(R.it,['multi','typo','other']);
+  if(c.rp&&c.rp[c.q.k])return'<div class="small muted" style="text-align:center;margin-top:10px">⚑ Bu soruyu bildirdin, teşekkürler.</div>';
+  return'<div style="text-align:center;margin-top:10px"><button class="btn" style="font-size:.8rem;padding:4px 12px;opacity:.8" data-act="pl-rep">⚑ Soruda sorun mu var? Bildir</button></div>'}
+function vPl(){const h=vPl0(),c=S.plc;return c&&c.q&&!c.ss&&c.si===c.sec?h+plRepHtml(c):h}
+function vPl0(){
   const c=S.plc;if(!c){UI.pl=0;return''}
   if(!c.dn){c.dn={};PL_SEC.slice(0,c.sec).forEach(s=>c.dn[s.k]=1)}   // eski sürümden kalan yarım sınav
   if(!c.ss&&PL_SEC[c.sec]&&c.dn[PL_SEC[c.sec].k]){const i=plNextSec(c);if(i>=0){c.sec=i;c.q=null;c.qq=[]}else c.sec=PL_NSEC}
@@ -6567,6 +6582,7 @@ document.addEventListener('click',async e=>{
     case'fb-kind':{const el2=document.getElementById('fbq');if(el2)UI.fb.draft=el2.value;UI.fb.kind=g('data-v');render();break}
     case'fb-send':sendFb();break;
     case'flag-set':setFlag(g('data-u'),g('data-fl'));break;
+    case'pl-rep':{const c=S.plc;if(c&&c.q){UI.rep={it:plRepItem(c),k:c.q.k,reason:'typo',note:'',busy:false};render()}break}
     case'rep-open':{const q2=UI.quiz;if(q2){UI.rep={it:q2.items[q2.i],reason:'multi',note:'',busy:false};render()}break}
     case'rep-close':UI.rep=null;render();break;
     case'rep-reason':if(UI.rep){const e2=document.getElementById('repn');if(e2)UI.rep.note=e2.value;UI.rep.reason=g('data-v');render()}break;
