@@ -185,7 +185,13 @@ def typed(fn, pre):   # yazarak cevaplanan sorular: kelime türetme (wf) ve anah
 
 RD = texts('rd*.txt'); LS = texts('ls*.txt', listen=True); DK = dictation('dk*.txt'); audio(LS + DK)
 WF = typed('wf*.txt', 'f'); KT = typed('kt*.txt', 't')
+# gramer konusu etiketleri (sonuç ekranındaki çalışma planı için): tools/pl/gr_tags.json — soru kimliği → grammar.js konu kimliği
+TAGS = json.load(open(os.path.join(D, 'gr_tags.json'), encoding='utf-8'))
 B = {'v': 1, 'gr': mc('gr*.txt', 'g'), 'mn': mc('mn*.txt', 'm'), 'kv': mc('kv*.txt', 'k', typed=True), 'ct': ctest('ct*.txt'), 'nw': nonwords('nw.txt'), 'wt': wtasks('wt.txt'), 'rd': RD, 'ls': [{k: v for k, v in x.items() if k != 'sc'} | {'n': len(x['sc'])} for x in LS], 'dk': [{k: v for k, v in x.items() if k not in ('sc', 't')} for x in DK], 'wf': WF, 'kt': KT, 'alt': ALT}
+for _k in ('gr', 'kt'):
+    for _it in B[_k]:
+        if _it['id'] in TAGS: _it['tg'] = TAGS[_it['id']]
+print('gramer etiketi:', sum(1 for k in ('gr','kt') for it in B[k] if 'tg' in it), '/', len(B['gr']) + len(B['kt']))
 open(os.path.join(ROOT, 'pl-bank.js'), 'w', encoding='utf-8').write(
     '/* Seviye tespiti soru bankası — tools/pl/build.py üretir, elle düzenleme */\nwindow.PLB=' + json.dumps(B, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('pl-bank.js yazıldı', os.path.getsize(os.path.join(ROOT, 'pl-bank.js')), 'bayt')
