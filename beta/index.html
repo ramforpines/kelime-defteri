@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.2';
+const APP_VERSION = '4.182.3';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4483,7 +4483,8 @@ function plCDone(){   // C-test metnini değerlendir: her boşluk ayrı bir madd
     if(!ok)r.x={q:g.p+'_'.repeat(g.a.length),a:full,u:u?g.p+u:null};c.rs.push(r);gi++});
   c.q=null;c.cv={};plNext(c);c.u=Date.now();save();render();window.scrollTo(0,0)}
 async function plWSend(skip){
-  const c=S.plc;if(!c||!c.q||c.q.s!=='w'||UI.plBusy)return;plTick(c);
+  const c=S.plc;if(!c||!c.q||c.q.s!=='w'||UI.plBusy)return;if(c.w&&c.w.res){plSecEnd(c,'w');save();render();return}   // puan kilitli: bir kez değerlendirilen yazı yeniden puanlanmaz
+  plTick(c);
   const txt=String(c.wt||'').trim(),wc=sxWc(txt);
   if(wc<20){UI.plErr='short';render();return}
   const lv=c.q.lv,T=plWT(c.q);UI.plBusy=true;UI.plErr=null;render();let res=null,err=null;
@@ -4493,10 +4494,10 @@ async function plWSend(skip){
   catch(e){err='net'}
   UI.plBusy=false;
   if(err){UI.plErr=err;render();return}
-  c.w={res,lv,wc,txt:String(txt).slice(0,2500),pid:c.wpid||''};plSecEnd(c,'w');c.u=Date.now();save();render();window.scrollTo(0,0)}
+  c.w={res,lv,wc,txt:String(txt).slice(0,2500),pid:c.wpid||'',t:Math.round(plWTheta(res,lv)*100)/100,lk:1};plSecEnd(c,'w');c.u=Date.now();save();render();window.scrollTo(0,0)}
 function plSecEst(c,k){const R=plRs(c.rs.filter(r=>r.s===k),c.rs);return R.length?plEst(R):null}
 function plBuild(c){   // şu ana kadarki cevaplardan sonuç kaydı (tamamlanmamışsa part:1)
-  const w=c.w,ex=[];let tw=null;if(w&&w.res){tw=plWTheta(w.res,w.lv);ex.push([tw,0.45])}
+  const w=c.w,ex=[];let tw=null;if(w&&w.res){if(w.t==null){w.t=Math.round(plWTheta(w.res,w.lv)*100)/100;w.lk=1}tw=w.t;ex.push([tw,0.45])}   // w.t: değerlendirme anında kilitlenen puan
   const all=plEst(plRs(c.rs),ex),sec={};
   PL_SEC.forEach(s=>{if(s.k==='w'){if(tw!=null)sec.w={t:Math.round(tw*100)/100};return}const e=plSecEst(c,s.k);if(!e)return;const R=plSecRs(c,s.k).filter(r=>!r.nw);
     sec[s.k]={t:Math.round(e.t*100)/100,se:Math.round(e.se*100)/100,n:R.length,c:R.filter(r=>s.k==='v'?r.y:r.ok).length};
@@ -4505,7 +4506,7 @@ function plBuild(c){   // şu ana kadarki cevaplardan sonuç kaydı (tamamlanmam
   const rec={id:c.id,v:2,v3:1,d:today(),t:Math.round(all.t*100)/100,se:Math.round(all.se*100)/100,sc:plScore(all.t),b:plBand(all.t).code,sec,dn,dur:Math.round((c.el||0)/1000),exp:PL_MIN*60,
     rs:c.rs.map(r=>r.s==='v'?[r.k,r.nw?'nw':r.b,r.y?1:0]:[r.k,r.b,r.c,r.dk?2:r.ok]),x:c.rs.filter(r=>r.x).map(r=>Object.assign({s:r.s},r.x)).slice(0,80),u:Date.now()};
   if(dn.length<PL_NSEC)rec.part=1;
-  if(w&&w.res)rec.w={lv:w.lv,res:w.res,wc:w.wc,txt:w.txt,pid:w.pid||'',t:Math.round(tw*100)/100};
+  if(w&&w.res)rec.w={lv:w.lv,res:w.res,wc:w.wc,txt:w.txt,pid:w.pid||'',t:Math.round(tw*100)/100,lk:1};
   return rec}
 function plFinish(){
   const c=S.plc;if(!c)return;plTick(c);const rec=plBuild(c);
