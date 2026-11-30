@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.3';
+const APP_VERSION = '4.182.4';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4324,18 +4324,31 @@ const PL_LV=['A1','A2','B1','B2','C1','C2'],PL_LO={A1:-3.6,A2:-2.4,B1:-1.2,B2:0,
 function plBand(t){t=Math.max(-3.599,Math.min(3.599,t));const L=PL_LV[Math.floor((t+3.6)/1.2)],s=Math.max(0,Math.min(2,Math.floor((t-PL_LO[L])/0.4+1e-9)));return{L,s,name:L+' '+PL_SUB[s],code:L+'.'+(s+1)}}
 const plScore=t=>Math.round(Math.max(0,Math.min(130,10+(t+3.6)/1.2*20)));   // 0–130: her seviye 20 puan (A1 10–30 … C2 110–130), 10 altı A1 öncesi
 const PL_SEC=[
- {k:'v',n:'Kelime taraması',ic:'⚡',N:40,m:2,u:'40 kelime',ins:'Ekrana gelen kelimeyi tanıyor musun? Bazıları uydurma kelimedir. Anlamını bildiğin gerçek bir kelimeyse “Biliyorum”, emin değilsen ya da uydurmaysa “Bilmiyorum” de. Hızlı ilerle, düşünmeye gerek yok.'},
- {k:'c',n:'Metin tamamlama',ic:'🧩',N:2,m:7,u:'2 metin',ins:'Metinde bazı kelimelerin ikinci yarısı silinmiş. Eksik harfleri yaz; kutudaki çizgi sayısı eksik harf sayısını gösterir. Bitince “Metni bitir”e bas.'},
- {k:'g',n:'Gramer',ic:'📐',N:20,m:6,u:'20 soru',ins:'Cümleyi ya da konuşmayı dilbilgisi açısından doğru tamamlayan seçeneği bul.'},
- {k:'y',n:'Cümle dönüştürme',ic:'🔁',N:6,m:4,u:'6 soru',ins:'İkinci cümleyi, ilk cümleyle aynı anlama gelecek şekilde tamamla. Kalın yazılan kelimeyi mutlaka kullan ve değiştirme; boşluğa 2–5 kelime yaz.'},
- {k:'m',n:'Anlam ve ima',ic:'💬',N:8,m:3,u:'8 soru',ins:'Kısa konuşmaları oku: B aslında ne demek istiyor?'},
- {k:'k',n:'Kelime kullanımı',ic:'🔤',N:20,m:5,u:'20 soru',ins:'Eş anlamlı, tanım, cümlede kullanım ve birlikte kullanılan kelimeler.'},
- {k:'t',n:'Kelime türetme',ic:'🧬',N:10,m:3,u:'10 soru',ins:'Cümlenin sonundaki büyük harfli kelimeden, boşluğa uyan yeni bir kelime türet ve yaz (ör. DECIDE → decision).'},
- {k:'a',n:'Kelime anlamı',ic:'📘',N:16,m:4,u:'16 soru',ins:'Uygulamadaki testler gibi: kelimenin Türkçe karşılığını ya da İngilizce tanımını seç.'},
- {k:'r',n:'Okuma',ic:'📖',N:2,m:8,u:'2 metin',ins:'Metni oku ve soruları cevapla; metin her soruda açık kalır.'},
- {k:'l',n:'Dinleme',ic:'🎧',N:2,m:6,u:'2 kayıt',ins:'Kaydı dinle ve soruları cevapla; istediğin kadar tekrar dinleyebilirsin.'},
- {k:'d',n:'Dikte',ic:'📝',N:8,m:4,u:'8 cümle',ins:'Kısa bir cümle duyacaksın; duyduğun cümleyi aynen yaz. Cümleyi en fazla üç kez dinle. Büyük harf ve noktalama önemli değil.'},
+ {k:'v',n:'Kelime taraması',ic:'⚡',N:40,m:3,u:'40 kelime',ins:'Ekrana gelen kelimeyi tanıyor musun? Bazıları uydurma kelimedir. Anlamını bildiğin gerçek bir kelimeyse “Biliyorum”, emin değilsen ya da uydurmaysa “Bilmiyorum” de. Hızlı ilerle, düşünmeye gerek yok.'},
+ {k:'c',n:'Metin tamamlama',ic:'🧩',N:2,m:9,u:'2 metin',ins:'Metinde bazı kelimelerin ikinci yarısı silinmiş. Eksik harfleri yaz; kutudaki çizgi sayısı eksik harf sayısını gösterir. Bitince “Metni bitir”e bas.'},
+ {k:'g',n:'Gramer',ic:'📐',N:20,m:8,u:'20 soru',ins:'Cümleyi ya da konuşmayı dilbilgisi açısından doğru tamamlayan seçeneği bul.'},
+ {k:'y',n:'Cümle dönüştürme',ic:'🔁',N:6,m:5,u:'6 soru',ins:'İkinci cümleyi, ilk cümleyle aynı anlama gelecek şekilde tamamla. Kalın yazılan kelimeyi mutlaka kullan ve değiştirme; boşluğa 2–5 kelime yaz.'},
+ {k:'m',n:'Anlam ve ima',ic:'💬',N:8,m:4,u:'8 soru',ins:'Kısa konuşmaları oku: B aslında ne demek istiyor?'},
+ {k:'k',n:'Kelime kullanımı',ic:'🔤',N:20,m:6,u:'20 soru',ins:'Eş anlamlı, tanım, cümlede kullanım ve birlikte kullanılan kelimeler.'},
+ {k:'t',n:'Kelime türetme',ic:'🧬',N:10,m:4,u:'10 soru',ins:'Cümlenin sonundaki büyük harfli kelimeden, boşluğa uyan yeni bir kelime türet ve yaz (ör. DECIDE → decision).'},
+ {k:'a',n:'Kelime anlamı',ic:'📘',N:16,m:5,u:'16 soru',ins:'Uygulamadaki testler gibi: kelimenin Türkçe karşılığını ya da İngilizce tanımını seç.'},
+ {k:'r',n:'Okuma',ic:'📖',N:2,m:10,u:'2 metin',ins:'Metni oku ve soruları cevapla; metin her soruda açık kalır.'},
+ {k:'l',n:'Dinleme',ic:'🎧',N:2,m:8,u:'2 kayıt',ins:'Kaydı dinle ve soruları cevapla; istediğin kadar tekrar dinleyebilirsin.'},
+ {k:'d',n:'Dikte',ic:'📝',N:8,m:5,u:'8 cümle',ins:'Kısa bir cümle duyacaksın; duyduğun cümleyi aynen yaz. Cümleyi en fazla üç kez dinle. Büyük harf ve noktalama önemli değil.'},
  {k:'w',n:'Yazma',ic:'✍️',N:1,m:8,u:'70–100 kelime',ins:'Verilen konuda 70–100 kelimelik bir metin yaz. Yapay zekâ Cambridge ölçütleriyle değerlendirir.'}];
+/* bölüm öncesi örnekler: kullanıcı ne yapacağını görsün */
+const PL_EX={v:'<b lang="en">table</b> gerçek bir kelime; anlamını biliyorsan <b>✓ Biliyorum</b>. <b lang="en">flombert</b> uydurma; <b>✗ Bilmiyorum</b> de. Uydurma kelimeye “biliyorum” demek puanı düşürür.',
+ c:'<span lang="en">We went to the beach and sw<u>&nbsp;_&nbsp;_&nbsp;</u> in the sea.</span> → kutuya <b>am</b> yaz (<i lang="en">swam</i>).',
+ g:'<span lang="en">She ___ to work every day.</span> → <b lang="en">goes</b>. Emin değilsen <b>🤷 Bilmiyorum</b>\'u seç; rastgele işaretlemek sonucu bozar.',
+ y:'<span lang="en">I started working here two years ago.</span> (<b>FOR</b>) → <span lang="en">I have ___ two years.</span> → boşluğa <b lang="en">worked here for</b> yaz.',
+ m:'<span lang="en">A: Shall we go out tonight? B: I\'m really tired.</span> → B aslında <b>dışarı çıkmak istemiyor</b>.',
+ k:'Dört tür soru gelir: eş anlamlı, tanım, cümlede kullanım ve birlikte kullanılan kelime (ör. <i lang="en">make</i> a decision).',
+ t:'<span lang="en">I can\'t make a ___ .</span> (<b>DECIDE</b>) → <b lang="en">decision</b> yaz.',
+ a:'<b lang="en">borrow</b> → <b>ödünç almak</b>. Bazı sorularda İngilizce tanım verilir; tanıma uyan kelimeyi seçersin.',
+ r:'Metin üstte açık kalır; soruları cevaplarken metne dönüp bakabilirsin. Önce soruyu okumak işini hızlandırır.',
+ l:'Önce soruları oku, sonra kaydı dinle. Kaydı istediğin kadar tekrar dinleyebilirsin.',
+ d:'Duyduğun <span lang="en">“I have a small dog.”</span> cümlesini aynen yaz. Büyük harf ve noktalama önemli değil.',
+ w:'Konuyu ve maddeleri oku; her maddeye değinen 70–100 kelimelik bir metin yaz. Yazın bir kez değerlendirilir, puanı sonradan değişmez.'};
 const PL_MIN=PL_SEC.reduce((a,s)=>a+s.m,0),PL_TQ=5,PL_NSEC=PL_SEC.length;
 const PL_GRID=[];for(let i=0;i<=180;i++)PL_GRID.push(-4.5+i*0.05);
 function plEst(rs,extra){   // rs: [{b,c,ok,dk}] → {t,se}; önsel N(0, 2²); extra: [[ortalama, sapma]] (yazma)
@@ -4581,7 +4594,7 @@ function vPl0(){
   const nIn=sec.k==='v'?`${plSecRs(c,'v').length+1}/${(c.vq||[]).length||sec.N}`:sec.k==='r'||sec.k==='l'||sec.k==='c'?`${sec.k==='l'?'kayıt':'metin'} ${Math.max(1,plTxtIds(c,sec.k).size)}/${sec.N}`:sec.k==='w'?'':`${plSecRs(c,sec.k).length+1}/${sec.N}`;
   const head=`<div class="qtop"><button class="btn" data-act="pl-quit">Ara ver</button><div class="bar" role="progressbar" aria-valuenow="${plSecDone(c)}" aria-valuemin="0" aria-valuemax="${PL_NSEC}"><i style="width:${Math.round(plSecDone(c)/PL_NSEC*100)}%"></i></div>${tm}</div>
    <div class="row small" style="justify-content:space-between;margin:2px 2px 8px"><span><b>${sec.ic} ${esc(sec.n)}</b> · bölüm ${c.sec+1}/${PL_NSEC}</span><span class="muted">${nIn}</span></div>`;
-  if(c.si!==c.sec)return head+`<div class="card stack"><h2 style="margin:0">${sec.ic} ${esc(sec.n)}</h2><div>${esc(sec.ins)}</div><div class="small muted">Tahmini süre: ${sec.m} dk</div><button class="btn primary block" data-act="pl-sec">Bölüme başla</button></div>`;
+  if(c.si!==c.sec)return head+`<div class="card stack"><h2 style="margin:0">${sec.ic} ${esc(sec.n)}</h2><div>${esc(sec.ins)}</div>${PL_EX[sec.k]?`<div class="small" style="padding:8px 10px;border-radius:8px;border-left:3px solid var(--accent);background:var(--accent-soft)"><b>Örnek:</b> ${PL_EX[sec.k]}</div>`:''}<div class="small muted">${esc(sec.u)} · tahmini süre ${sec.m} dk</div><button class="btn primary block" data-act="pl-sec">Bölüme başla</button></div>`;
   const q=c.q;if(!q)return head+'<div class="card muted">Soru hazırlanamadı.</div>';
   if(q.s==='v')return head+`<div class="card stack" style="text-align:center;padding:28px 16px"><div class="small muted">Bu kelimeyi biliyor musun?</div><div lang="en" style="font-size:2.2rem;font-weight:800;letter-spacing:.01em;margin:10px 0 18px">${esc(q.w)}</div>
    <div class="row" style="gap:10px"><button class="btn block" style="flex:1" data-act="pl-ans" data-v="0">✗ Bilmiyorum</button><button class="btn primary block" style="flex:1" data-act="pl-ans" data-v="1">✓ Biliyorum</button></div></div>`;
