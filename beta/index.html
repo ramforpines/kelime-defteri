@@ -496,7 +496,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-0d28738d9a.js", "sinav.js": "d/sinav-7820b1f81c.js", "grammar.js": "d/grammar-24c5272e6a.js", "pl-bank.js": "d/pl-bank-d2244d67a8.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-fea706eb91.js", "sinav.js": "d/sinav-7820b1f81c.js", "grammar.js": "d/grammar-d6ef8f20cb.js", "pl-bank.js": "d/pl-bank-d2244d67a8.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.181.2';
+const APP_VERSION = '4.181.3';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -2546,7 +2546,7 @@ function uncQ(t){   // sayılamaz isim: tek doğru kullanım
   if(!labU(t))return null;const x=t.word;
   const pl=/(s|x|ch|sh)$/.test(x)?x+'es':/[^aeiou]y$/.test(x)?x.slice(0,-1)+'ies':x+'s';
   const an=/^[aeiou]/.test(x)?'an':'a';
-  return{question:'Hangisi doğrudur?',correct:(uncPiece(x)&&Math.random()<0.5?'a piece of ':'some ')+x,distractors:[an+' '+x,'two '+pl,'many '+x],note:'<b lang="en">'+esc(x)+'</b> sayılamaz bir isimdir: a/an almaz, çoğul olmaz.'};
+  return{question:'Hangisi doğrudur?',correct:(uncPiece(x)&&Math.random()<0.5?'a piece of ':'some ')+x,distractors:[an+' '+x,'two '+pl,'many '+x],note:'<b lang="en">'+esc(x)+'</b> sayılamaz bir isimdir; <b lang="en">some</b> (ya da <b lang="en">a piece of</b>) ile kullanılır.<br>✗ <b lang="en">'+esc(an+' '+x)+'</b>: a/an yalnız sayılabilir tekil isimlerle gelir.<br>✗ <b lang="en">many '+esc(x)+'</b>: many sayılabilir çoğul isimler içindir (many books); sayılamayanla <b lang="en">much</b> ya da <b lang="en">a lot of</b> kullanılır.<br>✗ <b lang="en">'+esc('two '+pl)+'</b>: sayılamayan isim sayıyla sayılmaz, çoğul eki almaz.'};
 }
 function famHtml(w){
   const F=famOf(w).filter(x=>x!==w.word);if(!F.length)return'';
