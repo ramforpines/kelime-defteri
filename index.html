@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.4';
+const APP_VERSION = '4.182.5';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4696,7 +4696,8 @@ function vPlRes(id,part){
 /* --- ana görünüm: Sınavlar / Çalışma --- */
 /* çalışma bölümü sonuçları: hesaba eşitlenir (S.sxp); çözülen bölüm 15 gün sonra sıfırlanabilir */
 const SXP_RESET=15;
-function sxpMig(){if(S.sxp){if(!S.sxp._pw){Object.keys(S.pw||{}).forEach(k=>{if(S.pw[k].f&&!S.sxp[k])S.sxp[k]={f:1,d:today(),u:1}});S.sxp._pw={u:1}}return}S.sxp={_pw:{u:1}};Object.keys(S.pw||{}).forEach(k=>{if(S.pw[k].f)S.sxp[k]={f:1,d:today(),u:1}});try{const B=JSON.parse(localStorage.getItem('kd-sxp')||'{}');Object.keys(B).forEach(k=>{const b=B[k];if(Array.isArray(b))S.sxp[k]={c:b[0],n:b[1],d:b[2]||today(),u:1}})}catch(e){}}
+function sxpMig(){if(S.sxp&&!S.sxp._fx1){S.sxp._fx1={u:1};const r=S.sxp.b1w1;if(r&&r.f&&r.d==='2026-11-30'){S.sxp.b1w1={x:Date.now(),u:Date.now()};if(S.pw&&S.pw.b1w1)delete S.pw.b1w1.f;setTimeout(save,0)}}   // tek seferlik: yapay zekâ denemesi için yanlışlıkla tamamlanan görev açılır
+  if(S.sxp){if(!S.sxp._pw){Object.keys(S.pw||{}).forEach(k=>{if(S.pw[k].f&&!S.sxp[k])S.sxp[k]={f:1,d:today(),u:1}});S.sxp._pw={u:1}}return}S.sxp={_pw:{u:1}};Object.keys(S.pw||{}).forEach(k=>{if(S.pw[k].f)S.sxp[k]={f:1,d:today(),u:1}});try{const B=JSON.parse(localStorage.getItem('kd-sxp')||'{}');Object.keys(B).forEach(k=>{const b=B[k];if(Array.isArray(b))S.sxp[k]={c:b[0],n:b[1],d:b[2]||today(),u:1}})}catch(e){}}
 function sxBest(id){sxpMig();const r=S.sxp[id];return r&&r.n?[r.c,r.n,r.d]:null}
 const sxResetIn=id=>{const r=sxDoneRec(id);if(!r)return null;const d=Math.round((new Date(today()+'T12:00:00')-new Date(r.d+'T12:00:00'))/864e5);return Math.max(0,SXP_RESET-d)};
 function sxMarkDone(id){sxpMig();const r=S.sxp[id];if(r&&(r.n||r.f))return;S.sxp[id]={f:1,d:today(),u:Date.now()};save()}   // yazma/konuşma: puansız tamamlama
