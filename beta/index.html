@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.181.1';
+const APP_VERSION = '4.181.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -603,12 +603,12 @@ const COLORS=['#2b4eff','#0f766e','#be123c','#7e22ce','#b45309','#0369a1','#4d7c
 /* birleştirilen yinelenen sözcükler: eski kayıt anahtarı -> kalan kayıt (ilerleme taşınır) */
 const WALIAS={"don't mention it": "don't mention it.", "compensate": "compensate (for)", "compensate for": "compensate (for)", "attribute": "attribute (to)", "comply": "comply (with)", "comply with": "comply (with)", "susceptible": "susceptible (to)", "do away with": "do away with someone", "back on your feet": "back on one's feet", "motor racing": "motor-racing", "loss-leader": "loss leader", "hard-up": "hard up", "well-known": "well known", "out-of-date": "out of date", "up-to-date": "up to date", "burn your bridges": "burn bridges", "give someone a hand": "give a hand", "face to face": "face-to-face", "worn-out": "worn out", "look forward": "look forward to", "devote something to something": "devote to", "gear something to something": "gear to", "hang on to something": "hang on to", "look forward to something": "look forward to", "object to something": "object to", "pride yourself on something": "pride yourself on", "resort to something": "resort to", "skirt around something": "skirt around", "get down to something": "get down to", "get your head round something": "get your head round"};
 function wAlias(s){if(!s)return s;['prog','learned','wrong','sav'].forEach(f=>{const o=s[f];if(!o||typeof o!=='object')return;Object.keys(WALIAS).forEach(a=>{if(!(a in o))return;const b=WALIAS[a],v=o[a];if(!(b in o))o[b]=v;else if(Array.isArray(o[b])&&Array.isArray(v))v.forEach(x=>{if(!o[b].includes(x))o[b].push(x)});delete o[a]})});return s}
-function fresh(){return{v:1,prog:{},learned:{},wrong:{},lv:{},days:{},set:{count:20,level:'Hepsi',type:'Hepsi',goal:20,notif:false,hour:19},prof:{name:'',color:0,show:true,av:0,frame:'auto'},lastNotif:'',upd:0,bd:{},bs:0,br:0,run:0,sv:2,tp:0,pc:addDays(today(),-1),wd:{d:'',m:{}},pen:[],wlog:[],rd:{},seen:{},exa:{},ex:{},exq:{},exc:{},sav:{},wq:{d:'',done:[]},rwd:{}}}
+function fresh(){return{v:1,prog:{},learned:{},wrong:{},lv:{},days:{},set:{count:20,level:'Hepsi',type:'Hepsi',goal:20,notif:false,hour:19,focus:true},prof:{name:'',color:0,show:true,av:0,frame:'auto'},lastNotif:'',upd:0,bd:{},bs:0,br:0,run:0,sv:2,tp:0,pc:addDays(today(),-1),wd:{d:'',m:{}},pen:[],wlog:[],rd:{},seen:{},exa:{},ex:{},exq:{},exc:{},sav:{},wq:{d:'',done:[]},rwd:{}}}
 function load(uid){
   let raw=null;
   try{raw=localStorage.getItem(KEY+'-'+uid)}catch(e){}
   let s=fresh();
-  if(raw){try{const p=JSON.parse(raw);s=Object.assign(s,p);s.set=Object.assign(fresh().set,p.set||{});s.prof=Object.assign(fresh().prof,p.prof||{})}catch(e){}}
+  if(raw){try{const p=JSON.parse(raw);s=Object.assign(s,p);s.set=Object.assign(fresh().set,p.set||{});if(!s.set.focusU)s.set.focus=true;s.prof=Object.assign(fresh().prof,p.prof||{})}catch(e){}}
   return wAlias(s);
 }
 let S=fresh();
@@ -1073,7 +1073,7 @@ async function pushNow(){
 const stAns=s=>{let n=0;Object.values((s&&s.lv)||{}).forEach(x=>{n+=(x[0]|0)+(x[1]|0)});return n};
 const stEmpty=s=>!s||(stAns(s)===0&&!Object.keys(s.learned||{}).length&&!Object.keys(s.wrong||{}).length&&!Object.keys(s.days||{}).length&&!((s.tp||0)>0));
 const stSig=s=>{const c=Object.assign({},s);delete c.upd;delete c.rs;return JSON.stringify(c)};
-function normState(x){const s=Object.assign(fresh(),x);s.set=Object.assign(fresh().set,x.set||{});s.prof=Object.assign(fresh().prof,x.prof||{});return wAlias(s)}
+function normState(x){const s=Object.assign(fresh(),x);s.set=Object.assign(fresh().set,x.set||{});if(!s.set.focusU)s.set.focus=true;s.prof=Object.assign(fresh().prof,x.prof||{});return wAlias(s)}
 /* aynı gün iki cihazda çözülenleri olay anahtarlarıyla birleştirir: ortak olanlar bir kez, ayrı kalanlar toplanarak işlenir */
 function evAgg(ev){const g={n:0,c:0,qs:0,dp:0,adj:0,l:{}};Object.keys(ev||{}).forEach(k=>{const e=ev[k];if(e.t==='q'){g.n++;g.c+=e.ok?1:0;g.qs+=e.pts||0;const l=g.l[e.lv]||(g.l[e.lv]=[0,0]);l[0]++;l[1]+=e.ok?1:0}else if(e.t==='p')g.dp+=e.pts||0;else if(e.t==='a')g.adj+=e.pts||0});return g}
 function mergeDay(x,y){
@@ -1130,6 +1130,7 @@ function mergeStates(a,b){
   {const q=Object.assign({},ot.exq||{});Object.keys(m.exq||{}).forEach(k=>{q[k]=(q[k]|0)|(m.exq[k]|0)});m.exq=q}
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
+  {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
   if(ot.plr||m.plr)m.plr=Object.assign({},ot.plr||{},m.plr||{});   // seviye tespiti sonuçları: birleşir
   {const x=m.plc,y=ot.plc;if(y&&(!x||(y.u||0)>(x.u||0)))m.plc=y;if(m.plc&&m.plr&&m.plr[m.plc.id])delete m.plc}   // yarım kalan seviye tespiti: en son ilerleyen kazanır
   {const sv={};[ot.sav||{},m.sav||{}].forEach(o=>Object.keys(o).forEach(k=>{if(sv[k]==null||Math.abs(o[k])>Math.abs(sv[k]))sv[k]=o[k]}));m.sav=sv}   // kaydedilenler: sayı >0 kayıtlı, <0 kaldırıldı (|değer| = zaman); yeni olan kazanır
@@ -6393,8 +6394,8 @@ document.addEventListener('click',async e=>{
     case'adm-lv':{const x=g('data-w'),v=g('data-v');if(v&&BYWORD.get(x)&&BYWORD.get(x).level===v)break;wlvSet(x,v);break}
     case'fam-go':{const x=g('data-w');UI.dict.kind=isPhr(x)?'i':'w';UI.tab='dict';UI.dict.q=x;UI.dict.open=x;UI.dict.level='Hepsi';UI.dict.pos='Hepsi';UI.dict.status='Hepsi';UI.dict.limit=40;UI.card=null;render();window.scrollTo(0,0);break}
     case'fo-w':{const w=g('data-w');if(CLOUD.admin&&sb){adminFocus(w);break}toggleFocus(w);toast(inFocus(w)?'Odak listene eklendi.':'Odak listenden çıkarıldı.');const dl=$('#dlist');if(dl&&(UI.tab==='dict'||UI.tab==='saved')){if(UI.tab==='dict'&&(UI.dict.fx==='out'?inFocus(w):focusOn()&&!inFocus(w)))UI.dict.open=null;dl.innerHTML=UI.tab==='saved'?savedList():dictList()}else render();break}
-    case'focus-tg':S.set.focus=!focusOn();save();render();toast(S.set.focus?'Odak modu açık: yeni kelimeler çekirdek listeden gelecek.':'Odak modu kapalı: tüm sözlük.');break;
-    case'focus-set':S.set.focus=g('data-v')==='1';UI.dict.fx=null;UI.dict.limit=40;save();render();break;
+    case'focus-tg':S.set.focus=!focusOn();S.set.focusU=Date.now();save();render();toast(S.set.focus?'Odak modu açık: yeni kelimeler çekirdek listeden gelecek.':'Odak modu kapalı: tüm sözlük.');break;
+    case'focus-set':S.set.focus=g('data-v')==='1';S.set.focusU=Date.now();UI.dict.fx=null;UI.dict.limit=40;save();render();break;
     case'qflt':UI.qfo=!UI.qfo;render();break;
     case'dflt':UI.dict.fo=!UI.dict.fo;render();break;
     case'dfx-out':UI.dict.fx='out';UI.dict.limit=40;UI.dict.open=null;render();break;
