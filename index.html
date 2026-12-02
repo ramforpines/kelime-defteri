@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.182.5';
+const APP_VERSION = '4.183.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1455,7 +1455,7 @@ function adShow(){
   document.body.appendChild(o);
 }
 async function onLogin(user){
-  CLOUD.uid=user.id;CLOUD.username=(user.email||'').split('@')[0];CLOUD.defName=CLOUD.username;CLOUD.ready=true;
+  CLOUD.uid=user.id;CLOUD.username=(user.email||'').split('@')[0];CLOUD.defName=CLOUD.username;CLOUD.ready=true;setTimeout(()=>{try{plSync()}catch(e){}},8000);
   S=load(user.id);
   await checkAccess();
   if(CLOUD.approved===false){render();return}
@@ -4523,10 +4523,49 @@ function plBuild(c){   // şu ana kadarki cevaplardan sonuç kaydı (tamamlanmam
   return rec}
 function plFinish(){
   const c=S.plc;if(!c)return;plTick(c);const rec=plBuild(c);
-  S.plr=S.plr||{};S.plr[c.id]=rec;delete S.plc;UI.pl=0;UI.plp=0;UI.plr=c.id;save();plUp(rec);render();window.scrollTo(0,0)}
+  S.plr=S.plr||{};S.plr[c.id]=rec;delete S.plc;UI.pl=0;UI.plp=0;UI.plr=c.id;save();plUp(rec).then(ok=>{if(ok){rec.up=rec.t;save();plbdLoad(true)}});render();window.scrollTo(0,0)}
 async function plUp(r){   // kalibrasyon için sunucuya kaydet (pl_runs); tablo yoksa sessizce geçer
   if(!sb||!CLOUD.uid)return;const d=Object.assign({},r);delete d.x;if(d.w)d.w={lv:d.w.lv,t:d.w.t,wc:d.w.wc,pid:d.w.pid,res:{level:d.w.res.level,scores:d.w.res.scores}};
-  try{await sb.from('pl_runs').upsert({user_id:CLOUD.uid,rid:r.id,data:d,updated_at:new Date().toISOString()})}catch(e){}}
+  try{const x=await sb.from('pl_runs').upsert({user_id:CLOUD.uid,rid:r.id,data:d,updated_at:new Date().toISOString()});return!x.error}catch(e){return false}}
+/* tamamlanan sınavları sunucuya eşitle: daha önce yüklenmemiş ya da yeniden hesaplanmış (θ değişmiş) olanlar */
+let PL_SYNC=0;async function plSync(){if(!sb||!CLOUD.uid||Date.now()-PL_SYNC<60000)return;PL_SYNC=Date.now();let ch=0;
+  for(const r of plRecs()){if(r.part||r.v!==2||r.up===r.t)continue;if(await plUp(r)){r.up=r.t;ch=1}}if(ch)save()}
+/* seviye sıralaması ve profil kartı: kişi başı en son geçerli sınav (supabase-pl2.sql → pl_board) */
+const PLBD={t:0,rows:null,err:'',busy:false};
+async function plbdLoad(force){if(!sb||!CLOUD.uid||PLBD.busy||(!force&&Date.now()-PLBD.t<60000))return;PLBD.busy=true;
+  try{await plSync();const r=await sb.rpc('pl_board');if(r.error)throw r.error;PLBD.rows=r.data||[];PLBD.err=''}
+  catch(e){PLBD.rows=PLBD.rows||[];PLBD.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
+  PLBD.t=Date.now();PLBD.busy=false;if((UI.tab==='rank'&&UI.rank.per==='pl')||UI.card)render()}
+function plBoardHtml(){
+  if(!PLBD.rows||Date.now()-PLBD.t>60000)plbdLoad();
+  const rows=(PLBD.rows||[]).map(x=>Object.assign({},x,{t:+x.t}));rows.forEach((r,i)=>{r.rank=i>0&&rows[i-1].t===r.t?rows[i-1].rank:i+1});
+  const wt=weekTop(),TOPN=30,top=rows.slice(0,TOPN),mine=rows.find(r=>r.user_id===CLOUD.uid);
+  const row=r=>{const L=CLOUD.lb.find(x=>x.id===r.user_id)||{},me=r.user_id===CLOUD.uid,nm=L.name||r.name||'Oyuncu',B=plBand(r.t);
+    return`<div class="rk ${me?'me':''} ${r.rank<=3?'top':''}${flCls(r.user_id)}${isKing(r.user_id)?' king kv':''}" ${lgAttr(r.user_id)} data-pc="${esc(r.user_id)}"><span class="pos">${r.rank}</span>${avatar(nm,L.color|0,false,L.av|0,frameFor(r.user_id,L.fr||''),wt[r.user_id],0,r.user_id)}<div class="nm">${esc(nm)}${me?' <span class="badge">sen</span>':''}<div class="small muted" style="font-weight:400;line-height:1.35"><div>${esc(B.name)}</div><div>${esc(fmt(r.d||''))}</div></div></div><div class="vw">${flsHtml(r.user_id)}<div class="val">${plScore(r.t)}<small>/130</small></div></div></div>`};
+  const loc=plRecs().find(r=>!r.part&&r.v===2);
+  const extra=mine&&!top.includes(mine)?`<div class="gap" aria-hidden="true">···</div>${row(mine)}`:!mine&&PLBD.rows?(loc?'<div class="small muted">Son sınavın kısa süre içinde sıralamaya eklenecek.</div>':'<div class="small muted">Sıralamaya girmek için Sınav → Seviye tespiti\'ni tamamla.</div>'):'';
+  return`${rkSeg('pl')}<div class="muted small">Herkesin <b>en son tamamladığı</b> seviye tespiti sayılır (0–130). Soruların zorlukları gerçek cevaplarla ayarlandıkça puanlar birkaç puan değişebilir. İlk ${TOPN} gösterilir${rows.length?`, ${rows.length} kişi sırada`:''}.</div>
+  ${!PLBD.rows?'<div class="empty">Tablo yükleniyor…</div>':PLBD.err==='setup'?'<div class="card"><div class="fb bad">Seviye sıralaması henüz kurulmadı. Yönetici <b>supabase-pl2.sql</b> dosyasını Supabase SQL Editor\'da çalıştırmalı.</div></div>':PLBD.err?'<div class="card small muted">Tablo şu an okunamıyor. Biraz sonra yeniden dene.</div>':top.length?top.map(row).join('')+extra:`<div class="empty card">Henüz kimse yok. İlk seviye tespitini tamamlayan sıraya girer.</div>${extra}`}`}
+/* profil kartı rozeti: en son seviye tespiti */
+function plCardHtml(id){
+  if(!PL_ON())return'';if(!PLBD.rows||Date.now()-PLBD.t>60000)plbdLoad();
+  let x=(PLBD.rows||[]).find(r=>r.user_id===id),t=x?+x.t:null;
+  if(id===CLOUD.uid){const loc=plRecs().find(r=>!r.part&&r.v===2);if(loc)t=loc.t}
+  if(t==null)return id===CLOUD.uid?'<button class="btn block" data-act="pl-home">🧭 Seviyeni ölç</button>':'';
+  const B=plBand(t);return`<${id===CLOUD.uid?'button data-act="pl-prog"':'div'} class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;text-align:left;width:100%"><span><span class="small muted">🧭 Seviye tespiti</span><br><b>${esc(B.name)}</b></span><b class="mono" style="font-size:1.15rem">${plScore(t)}<small class="muted">/130</small></b></${id===CLOUD.uid?'button':'div'}>`}
+/* yönetici: şüpheli seviye tespitleri (Hile şüphesi ekranında) */
+const PLSUS={rows:null,busy:false,err:''};
+async function plSusLoad(){if(!sb||!CLOUD.admin||PLSUS.busy)return;PLSUS.busy=true;render();
+  try{const r=await sb.rpc('admin_pl_sus');if(r.error)throw r.error;PLSUS.rows=r.data||[];PLSUS.err=''}catch(e){PLSUS.rows=[];PLSUS.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
+  PLSUS.busy=false;render()}
+function plSusCard(){
+  if(!PL_ON())return'';if(!PLSUS.rows&&!PLSUS.busy)setTimeout(plSusLoad,0);
+  const L=PLSUS.rows||[],why=x=>[x.dur<1200?'⏱ '+Math.round(x.dur/60)+' dk':'',x.nrs<100?'✎ '+x.nrs+' cevap':'',x.pt!=null&&(x.t-x.pt)*20/1.2>25?'📈 '+plScore(+x.pt)+' → '+plScore(+x.t):''].filter(Boolean).join(' · ');
+  return`<div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h2 style="margin:0">🧭 Seviye tespiti şüphelileri</h2><button class="btn" data-act="plsus-load" ${PLSUS.busy?'disabled':''}>${PLSUS.busy?'Yükleniyor…':'Yenile'}</button></div>
+  <div class="small muted">20 dakikadan kısa süren, 100'den az cevaplı ya da bir önceki sınava göre 25 puandan fazla yükselen sınavlar sıralamaya girmez. Onaylarsan girer, gizlersen hiç sayılmaz.</div>
+  ${PLSUS.err==='setup'?'<div class="small" style="color:var(--bad)">supabase-pl2.sql henüz çalıştırılmamış.</div>':PLSUS.err?'<div class="small" style="color:var(--bad)">Liste alınamadı.</div>':!PLSUS.rows?'':!L.length?'<div class="small muted">Şüpheli sınav yok.</div>':L.map(x=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.name||'Oyuncu')}</b><span class="small muted">${esc(fmt(x.d||''))}</span></div>
+   <div class="small">${esc(plBand(+x.t).name)} · <b>${plScore(+x.t)}/130</b> <span class="muted">· ${esc(why(x)||'—')}</span></div>
+   <div class="row" style="gap:6px;margin-top:6px">${x.ok===1?'<span class="badge ok">Onaylandı</span>':x.ok===-1?'<span class="badge bad">Gizlendi</span>':''}${x.ok!==1?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|1')}">Onayla</button>`:''}${x.ok!==-1?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|-1')}">Gizle</button>`:''}${x.ok!=null?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|')}">Otomatiğe al</button>`:''}</div></div>`).join('')}</div>`}
 async function plCopy(){   // yönetici: tüm sınav verisini panoya (Claude'a yapıştırmak için)
   if(!CLOUD.admin||!sb)return;const x=await sb.rpc('admin_pl_runs');if(x.error){toast('Alınamadı: '+(x.error.message||'hata')+' (supabase-pl.sql çalıştırıldı mı?)',5000);return}
   const t=JSON.stringify(x.data||[]);try{await navigator.clipboard.writeText(t);toast(nf((x.data||[]).length)+' sınav kopyalandı. Sohbete yapıştırabilirsin.',4000)}catch(e){UI.plTxt=t;render()}}
@@ -4926,7 +4965,7 @@ function vMe(){
   if(CLOUD.admin){const t=nM+nR+nU;seg.push(['admin','🛡 Yönetici'+(t?' ('+t+')':'')])}
   let body='';
   if(UI.me==='learned')UI.me='stats';else if(UI.me==='fb')UI.me='set';
-  if(UI.me==='stats')body=vStats()+vPlProg()+'<h2 style="margin:10px 2px 0">Öğrenilenler</h2>'+vLearned();else if(UI.me==='help')body=vHelp();else if(UI.me==='prof')body=vProfile();else if(UI.me==='msg'&&CLOUD.admin)body=vMsgs();else if(UI.me==='live'&&CLOUD.admin)body=vLive();else if(UI.me==='fla'&&CLOUD.admin)body=vFlags();else if(UI.me==='rep'&&CLOUD.admin)body=vReports();else if(UI.me==='grd'&&CLOUD.admin)body=vGuard();else if(UI.me==='cban'&&CLOUD.admin)body=vChatBans();else if(UI.me==='adm'&&CLOUD.admin)body=vAdmin();else body=vSettings()+vFeedback();
+  if(UI.me==='stats')body=vStats()+vPlProg()+'<h2 style="margin:10px 2px 0">Öğrenilenler</h2>'+vLearned();else if(UI.me==='help')body=vHelp();else if(UI.me==='prof')body=vProfile();else if(UI.me==='msg'&&CLOUD.admin)body=vMsgs();else if(UI.me==='live'&&CLOUD.admin)body=vLive();else if(UI.me==='fla'&&CLOUD.admin)body=vFlags();else if(UI.me==='rep'&&CLOUD.admin)body=vReports();else if(UI.me==='grd'&&CLOUD.admin)body=vGuard()+plSusCard();else if(UI.me==='cban'&&CLOUD.admin)body=vChatBans();else if(UI.me==='adm'&&CLOUD.admin)body=vAdmin();else body=vSettings()+vFeedback();
   return`<div class="top"><h1>Ben</h1></div><div class="stack"><div class="seg">${seg.map(([k,l])=>`<button class="chip" aria-pressed="${k==='admin'?inAdm:UI.me===k}" data-me="${k}">${l}</button>`).join('')}</div>${inAdm?`<div class="seg">${subs.map(([k,l])=>`<button class="chip" aria-pressed="${UI.me===k}" data-me="${k}">${l}</button>`).join('')}</div>`:''}${body}</div>`;
 }
 const STG=[['Anlam',[0,1,13,22,23,24,25]],['Eş / zıt anlam',[4,5,26,27]],['Cümlede kullanım',[3,12,8,11,7,9]],['Dilbilgisi',[2,6,10,28,29,32]],['Karıştırılanlar',[30,31]],['Kalıplar',[100,101,102,103,104,105]],['Gramer',['g']]];
@@ -5201,6 +5240,7 @@ function vCard(){
   return`<div class="ov" data-act="card-close"><div class="sheet stack${isKing(id)?' king kv':isAdm(id)?' adm':''}" ${lgAttr(id)} data-act="noop" role="dialog" aria-label="Profil kartı">${kingFlag(id)}${flagHtml(id)}
   <div class="row" style="justify-content:space-between;align-items:flex-start${isKing(id)?';padding-right:62px':flagsOf(id).length?';padding-right:'+(34+(flagsOf(id).length-1)*30)+'px':''}"><div class="row" style="gap:14px;min-width:0">${avatar(r.name,r.color,false,r.av,fk,rk,true,id)}<div style="min-width:0;overflow-wrap:anywhere"><h2 style="margin:0">${esc(r.name)}${id===CLOUD.uid?' <span class="badge">sen</span>':''}</h2>${r.un?`<div class="small" style="font-weight:600">@${esc(r.un)}</div>`:''}${isAdm(id)?'<div class="small" style="font-weight:700">🛡 Yönetici</div>':''}<div class="small muted">${mn?'Liderlik tablosunda görünmüyor':(rk?['🥇 Haftanın birincisi','🥈 Haftanın ikincisi','🥉 Haftanın üçüncüsü'][rk-1]:'Bu hafta ilk 3 dışında')+' · '+lg.n+' ligi'}</div></div></div><button class="btn" data-act="card-close" aria-label="Kapat">Kapat</button></div>
   ${(()=>{if(mn&&id==='bot')return'';const s=DSTAT[id];if(s===undefined){duelStat(id);return''}if(!s)return'';return duelBox(s)})()}
+  ${id==='bot'?'':plCardHtml(id)}
   ${leadTxt(id)?`<div class="row" style="flex-wrap:wrap;gap:6px">${leadTxt(id)}</div>`:''}
   ${id!==CLOUD.uid?`<button class="btn block" data-act="chat-open" data-v="${esc(id)}">Mesaj gönder</button>`:''}
   ${mn?'</div></div>':`<div class="kp"><div><b>${nf(Math.round((r.ap||0)*10)/10)}</b><span>toplam puan</span></div><div><b>${nf(r.lrn||0)}</b><span>öğrenilen kelime</span></div><div><b>${st?'🔥 '+st:'–'}</b><span>günlük seri</span></div><div><b>${nf(r.ans||0)}</b><span>çözülen soru</span></div><div><b>%${acc}</b><span>doğruluk</span></div><div><b>${ids.length}</b><span>rozet</span></div></div>
@@ -5270,7 +5310,8 @@ function vRank(){
   }else if(!S.prof.name&&CLOUD.write){
     body=`<div class="card stack"><h2>Önce profilini oluştur</h2>${profileForm()}</div>`;
   }else{
-    const per=R.per==='ranked'&&drkLocked()?'day':R.per==='exam'&&!GRAM_BETA?'day':R.per;
+    const per=R.per==='ranked'&&drkLocked()?'day':R.per==='exam'&&!GRAM_BETA?'day':R.per==='pl'&&!PL_ON()?'day':R.per;
+    if(per==='pl'){body=`<div class="stack">${plBoardHtml()}</div>`}else
     if(per==='exam'){sxLoad();body=`${rkSeg('exam')}<div class="stack" style="margin-top:12px">${window.SINAV?sxBoardCard():'<div class="card muted">Yükleniyor…</div>'}</div>`}else
     if(per==='ranked'&&!drkLocked()){body=rankedBoardHtml('all')}else{
     const rows=rankData().map(r=>Object.assign(r,{x:r[per]}));
@@ -5302,7 +5343,7 @@ function vRank(){
   }}
   return`<div class="top"><h1>Sıralamalar</h1></div><div class="stack">${body}</div>`;
 }
-const rkSeg=per=>`<div class="seg"><button class="chip" aria-pressed="${per==='day'}" data-rp="day">Günlük</button><button class="chip" aria-pressed="${per==='week'}" data-rp="week">Haftalık</button><button class="chip" aria-pressed="${per==='all'}" data-rp="all">Tüm zamanlar</button>${drkLocked()?'':`<button class="chip vlc" aria-pressed="${per==='ranked'}" data-rp="ranked">🏅 Dereceli düello</button>`}${GRAM_BETA?`<button class="chip" aria-pressed="${per==='exam'}" data-rp="exam">📝 Sınavlar</button>`:''}</div>`;
+const rkSeg=per=>`<div class="seg"><button class="chip" aria-pressed="${per==='day'}" data-rp="day">Günlük</button><button class="chip" aria-pressed="${per==='week'}" data-rp="week">Haftalık</button><button class="chip" aria-pressed="${per==='all'}" data-rp="all">Tüm zamanlar</button>${drkLocked()?'':`<button class="chip vlc" aria-pressed="${per==='ranked'}" data-rp="ranked">🏅 Dereceli düello</button>`}${GRAM_BETA?`<button class="chip" aria-pressed="${per==='exam'}" data-rp="exam">📝 Sınavlar</button>`:''}${PL_ON()?`<button class="chip" aria-pressed="${per==='pl'}" data-rp="pl">🧭 Seviye</button>`:''}</div>`;
 const RKB={per:{},busy:false};
 async function rkbLoad(per,force){
   if(!sb||!CLOUD.uid||RKB.busy)return;
@@ -6536,8 +6577,11 @@ document.addEventListener('click',async e=>{
     case'pl-copy':plCopy();break;
     case'pl-res':UI.plr=g('data-v');UI.sxm='t';render();window.scrollTo(0,0);break;
     case'pl-close':UI.plr=null;UI.sxm='t';render();break;
+    case'pl-prog':UI.card=null;UI.tab='me';UI.me='stats';render();setTimeout(()=>{const h=[...document.querySelectorAll('h2')].find(x=>/Seviye tespiti gelişimin/.test(x.textContent));if(h)h.scrollIntoView({block:'start'})},50);break;
+    case'plsus-load':plSusLoad();break;
+    case'plsus-mark':{const[u,rid,v]=g('data-v').split('|');(async()=>{const r=await sb.rpc('admin_pl_mark',{p_user:u,p_rid:rid,p_ok:v===''?null:+v});if(r.error){toast('Kaydedilemedi: '+(r.error.message||'hata'),4000);return}toast(v==='1'?'Onaylandı; sıralamaya girdi.':v==='-1'?'Gizlendi.':'Otomatiğe alındı.');PLSUS.rows=null;plSusLoad();plbdLoad(true)})();break}
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
-    case'pl-home':UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
+    case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
     case'sx-l':UI.sxl=g('data-v');render();break;
     case'sx-k':UI.sxk=g('data-v');render();break;
