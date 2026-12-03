@@ -1068,242 +1068,302 @@
    {
     "lv": 1,
     "t": "Yapı",
-    "q": "She ___ finished her homework.",
-    "o": [
-     "have",
+    "stem": "My parents ___ bought a new car.",
+    "right": "have",
+    "wrongs": [
      "has",
-     "is"
+     "are"
     ],
-    "a": 1,
-    "w": "she için has kullanılır."
-   },
-   {
-    "lv": 1,
-    "t": "Yapı",
-    "q": "They ___ never visited London.",
-    "o": [
-     "are",
-     "has",
-     "have"
-    ],
-    "a": 2,
-    "w": "they için have kullanılır."
+    "why": "have + V3.",
+    "nw": {
+     "has": "they (parents) → have.",
+     "are": "Present Perfect → have + V3."
+    }
    },
    {
     "lv": 1,
     "t": "V3",
-    "q": "I have ___ that film twice.",
-    "o": [
-     "seen",
-     "see",
-     "saw"
+    "stem": "Oh no! I've ___ my phone at the café.",
+    "right": "left",
+    "wrongs": [
+     "leave",
+     "leaved"
     ],
-    "a": 0,
-    "w": "see → saw → seen. have ile V3 gelir."
+    "why": "leave → left.",
+    "nw": {
+     "leave": "have + V3.",
+     "leaved": "leave → left → left."
+    }
    },
    {
     "lv": 1,
-    "t": "Yapı",
-    "q": "___ you ever eaten sushi?",
-    "o": [
-     "Have",
-     "Did",
-     "Are"
+    "t": "ever",
+    "stem": "Have you ever ___ a marathon?",
+    "right": "run",
+    "wrongs": [
+     "ran",
+     "runned"
     ],
-    "a": 0,
-    "w": "Deneyim sorusu: Have you ever + V3?"
+    "why": "Have you ever + V3?",
+    "nw": {
+     "ran": "V3: run.",
+     "runned": "run → ran → run."
+    }
    },
    {
     "lv": 1,
-    "t": "yet / already / just",
-    "q": "He ___ called me yet.",
-    "o": [
-     "isn't",
-     "hasn't",
-     "didn't"
+    "t": "just",
+    "stem": "\"Where's Elif?\" \"She's just ___ out.\"",
+    "right": "gone",
+    "wrongs": [
+     "went",
+     "go"
     ],
-    "a": 1,
-    "w": "yet ile olumsuz Present Perfect: hasn't called."
+    "why": "has just + V3.",
+    "nw": {
+     "went": "has + V3.",
+     "go": "V3 gerekir."
+    }
    },
    {
     "lv": 1,
-    "t": "V3",
-    "q": "She has ___ a letter.",
-    "o": [
-     "written",
-     "writed",
-     "wrote"
+    "t": "yet",
+    "stem": "Have you replied to the email ___?",
+    "right": "yet",
+    "wrongs": [
+     "already",
+     "still"
     ],
-    "a": 0,
-    "w": "write → wrote → written."
+    "why": "yet = soru/olumsuz sonu.",
+    "nw": {
+     "already": "Soru sonunda → yet.",
+     "still": "Soru sonu → yet."
+    }
+   },
+   {
+    "lv": 1,
+    "t": "never",
+    "stem": "I ___ eaten Indian food.",
+    "right": "have never",
+    "wrongs": [
+     "never have",
+     "am never"
+    ],
+    "why": "have never + V3.",
+    "nw": {
+     "never have": "Sıra: have never.",
+     "am never": "have + V3."
+    }
    },
    {
     "lv": 2,
-    "t": "for / since",
-    "q": "I ___ here since 2020.",
-    "o": [
-     "lived",
-     "have lived",
-     "live"
+    "t": "for/since",
+    "stem": "We have lived in this flat ___ 2021.",
+    "right": "since",
+    "wrongs": [
+     "for",
+     "from"
     ],
-    "a": 1,
-    "w": "since ile süren durum: have lived."
+    "why": "since + başlangıç.",
+    "nw": {
+     "for": "Başlangıç noktası → since.",
+     "from": "Present Perfect + since."
+    }
    },
    {
     "lv": 2,
-    "t": "Zarf yeri",
-    "q": "Hangi cümlede zarf doğru yerde?",
-    "o": [
-     "She has been never late.",
-     "She has been late never.",
-     "She has never been late."
+    "t": "for/since",
+    "stem": "He has worked at the bank ___ eight years.",
+    "right": "for",
+    "wrongs": [
+     "since",
+     "during"
     ],
-    "a": 2,
-    "w": "never, have / has ile V3 arasına girer."
+    "why": "for + süre.",
+    "nw": {
+     "since": "Süre → for.",
+     "during": "Süre → for."
+    }
    },
    {
     "lv": 2,
-    "t": "Past Simple farkı",
-    "q": "I ___ my keys yesterday, but I found them.",
-    "o": [
-     "has lost",
-     "have lost",
-     "lost"
+    "t": "PP vs Past",
+    "stem": "I ___ my grandmother last weekend.",
+    "right": "visited",
+    "wrongs": [
+     "have visited",
+     "have visit"
     ],
-    "a": 2,
-    "w": "yesterday bitmiş zaman belirtir → Past Simple."
+    "why": "Bitmiş zaman → Past Simple.",
+    "nw": {
+     "have visited": "Bitmiş zaman (last weekend) → Past Simple.",
+     "have visit": "Bozuk."
+    }
    },
    {
     "lv": 2,
-    "t": "been / gone",
-    "q": "Where is Ali? He has ___ to the shop; he isn't back yet.",
-    "o": [
+    "t": "been/gone",
+    "stem": "\"Where's Murat?\" \"He's ___ to the gym. He'll be back at six.\"",
+    "right": "gone",
+    "wrongs": [
      "been",
-     "gone",
      "went"
     ],
-    "a": 1,
-    "w": "Henüz dönmedi → has gone."
+    "why": "gone = gitti (orada).",
+    "nw": {
+     "been": "Hâlâ orada → gone.",
+     "went": "has + V3."
+    }
    },
    {
     "lv": 2,
-    "t": "yet / already / just",
-    "q": "Have you finished the report ___?",
-    "o": [
-     "ago",
+    "t": "already",
+    "stem": "Don't buy bread. I've ___ bought some.",
+    "right": "already",
+    "wrongs": [
      "yet",
-     "since"
+     "still"
     ],
-    "a": 1,
-    "w": "Soruda cümle sonunda yet kullanılır."
+    "why": "already = zaten.",
+    "nw": {
+     "yet": "Olumlu → already.",
+     "still": "Anlam: zaten."
+    }
    },
    {
     "lv": 2,
-    "t": "yet / already / just",
-    "q": "They have ___ arrived; they are still at the door.",
-    "o": [
-     "just",
-     "since",
-     "yet"
+    "t": "How long",
+    "stem": "How long ___ each other?",
+    "right": "have you known",
+    "wrongs": [
+     "do you know",
+     "did you know"
     ],
-    "a": 0,
-    "w": "Az önce → just; have ile V3 arasına girer."
+    "why": "How long have you + V3?",
+    "nw": {
+     "do you know": "Süre sorusu → Present Perfect.",
+     "did you know": "Hâlâ biliyor → PP."
+    }
    },
    {
     "lv": 3,
-    "t": "Kalıplar",
-    "q": "This is the best pizza I ___ eaten.",
-    "o": [
-     "have ever",
-     "ever have",
-     "did ever"
+    "t": "Karışık",
+    "stem": "Hangi cümle doğru?",
+    "right": "This is the third time I've lost my keys this month.",
+    "wrongs": [
+     "This is the third time I lose my keys this month.",
+     "This is the third time I lost my keys this month."
     ],
-    "a": 0,
-    "w": "En üstünlük + ever + Present Perfect: the best … I have ever eaten."
+    "why": "It's the X time + PP.",
+    "nw": {
+     "This is the third time I lose my keys this month.": "the … time → Present Perfect.",
+     "This is the third time I lost my keys this month.": "the … time → PP."
+    }
    },
    {
     "lv": 3,
-    "t": "for / since",
-    "q": "How long ___ you ___ English?",
-    "o": [
-     "did / study",
-     "do / study",
-     "have / studied"
+    "t": "Karışık",
+    "stem": "Hangi cümle doğru?",
+    "right": "She hasn't called me since she moved to Berlin.",
+    "wrongs": [
+     "She didn't call me since she moved to Berlin.",
+     "She hasn't called me since she has moved to Berlin."
     ],
-    "a": 2,
-    "w": "\"Ne kadar süredir\" → How long have you studied?"
+    "why": "PP + since + Past Simple.",
+    "nw": {
+     "She didn't call me since she moved to Berlin.": "since → PP.",
+     "She hasn't called me since she has moved to Berlin.": "since sonrası Past Simple."
+    }
    },
    {
     "lv": 3,
-    "t": "Kısaltma",
-    "q": "'She's finished the report' cümlesinde 's şu anlama gelir: ___.",
-    "o": [
-     "has",
-     "was",
-     "is"
+    "t": "Anlam",
+    "stem": "\"I've been to Rome.\" ile \"I've gone to Rome.\" farkı:",
+    "right": "Gidip döndüm / şu an orada (genelde 3. kişi).",
+    "wrongs": [
+     "İkisi de \"Roma'ya gittim, döndüm\" demektir.",
+     "İlkinde hâlâ Roma'dayım; ikincide gidip döndüm."
     ],
-    "a": 0,
-    "w": "Arkasından V3 geliyorsa 's = has."
+    "why": "been vs gone.",
+    "nw": {
+     "İkisi de \"Roma'ya gittim, döndüm\" demektir.": "been/gone farkı.",
+     "İlkinde hâlâ Roma'dayım; ikincide gidip döndüm.": "Ters."
+    }
    },
    {
     "lv": 3,
-    "t": "İlk kez kalıbı",
-    "q": "This is the first time I ___ a horse.",
-    "o": [
-     "rode",
-     "have ridden",
-     "ride"
+    "t": "Karışık",
+    "stem": "Hangi cümle doğru?",
+    "right": "It's been ages since we last spoke.",
+    "wrongs": [
+     "It's been ages since we have last spoken.",
+     "It's ages since we speak."
     ],
-    "a": 1,
-    "w": "\"This is the first time\" kalıbından sonra Present Perfect gelir."
+    "why": "It's been … since + Past.",
+    "nw": {
+     "It's been ages since we have last spoken.": "since + Past Simple.",
+     "It's ages since we speak.": "Bozuk."
+    }
    },
    {
     "lv": 3,
-    "t": "Süren zaman dilimi",
-    "q": "It's 4 pm. I ___ three coffees today.",
-    "o": [
-     "drunk",
-     "have drunk",
-     "am drinking"
+    "t": "Anlam",
+    "stem": "\"I lived in Izmir for five years.\" ile \"I've lived in Izmir for five years.\" farkı:",
+    "right": "İlkinde taşındım; ikincide hâlâ yaşıyorum.",
+    "wrongs": [
+     "İkisinde de hâlâ İzmir'de yaşıyorum.",
+     "İlkinde hâlâ yaşıyorum; ikincide taşındım."
     ],
-    "a": 1,
-    "w": "today hâlâ sürüyor → Present Perfect."
+    "why": "Past Simple vs PP.",
+    "nw": {
+     "İkisinde de hâlâ İzmir'de yaşıyorum.": "Bitmiş vs süren.",
+     "İlkinde hâlâ yaşıyorum; ikincide taşındım.": "Ters."
+    }
    },
    {
     "lv": 4,
-    "t": "Past Simple farkı",
-    "q": "Hangi cümle YANLIŞ?",
-    "o": [
-     "She has just left.",
-     "I have lived here for ten years.",
-     "When have you arrived?"
+    "t": "Karışık",
+    "stem": "Hangi cümle YANLIŞ?",
+    "right": "When have you arrived in Turkey?",
+    "wrongs": [
+     "When did you arrive in Turkey?",
+     "How long have you been in Turkey?"
     ],
-    "a": 2,
-    "w": "When ile sorulan soru bitmiş zaman ister: When did you arrive?"
+    "why": "When → Past Simple.",
+    "nw": {
+     "When did you arrive in Turkey?": "Doğru.",
+     "How long have you been in Turkey?": "Doğru."
+    }
    },
    {
     "lv": 4,
-    "t": "been / gone",
-    "q": "Hangi cümle \"Tom hâlâ yurt dışında\" anlamına gelir?",
-    "o": [
-     "Tom has been to Spain.",
-     "Tom has gone to Spain.",
-     "Tom went to Spain last year."
+    "t": "Karışık",
+    "stem": "Hangi cümle YANLIŞ?",
+    "right": "I have finished the project two days ago.",
+    "wrongs": [
+     "I finished the project two days ago.",
+     "I have just finished the project."
     ],
-    "a": 1,
-    "w": "has gone: gitti ve hâlâ orada. has been: gitti ve döndü."
+    "why": "ago → Past Simple.",
+    "nw": {
+     "I finished the project two days ago.": "Doğru.",
+     "I have just finished the project.": "Doğru."
+    }
    },
    {
     "lv": 4,
-    "t": "for / since",
-    "q": "Mia ___ here since she was a child, and she still loves it.",
-    "o": [
-     "was living",
-     "lived",
-     "has lived"
+    "t": "Karışık",
+    "stem": "\"Bu kitabı daha önce hiç okumadım.\" doğru çeviri:",
+    "right": "I have never read this book before.",
+    "wrongs": [
+     "I never read this book before.",
+     "I didn't read ever this book before."
     ],
-    "a": 2,
-    "w": "since + başlangıç, durum hâlâ sürüyor → has lived."
+    "why": "have never + V3 + before.",
+    "nw": {
+     "I never read this book before.": "Deneyim → Present Perfect.",
+     "I didn't read ever this book before.": "Bozuk."
+    }
    }
   ],
   "ord": 170

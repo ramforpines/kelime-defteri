@@ -35,7 +35,9 @@ def conv_quiz(t):
             rng=random.Random('%s|%d'%(t['id'],seed));out=[]
             for q in t['quiz']:
                 o=[q['right']]+q['wrongs'];rng.shuffle(o)
-                out.append(dict(lv=q['lv'],t=q['t'],q=q['stem'],o=o,a=o.index(q['right']),w=q['why']))
+                _d=dict(lv=q['lv'],t=q['t'],q=q['stem'],o=o,a=o.index(q['right']),w=q['why'])
+                if q.get('nw'):_d['n']=['' if x==q['right'] else q['nw'][x] for x in o]   # şık notları soruda yazılı
+                out.append(_d)
             cnt=[0,0,0,0]
             for q in out:cnt[q['a']]+=1
             nopt=len(out[0]['o']);need=len(out)//nopt-2
@@ -126,6 +128,7 @@ def applyN(P,items,E):
     for k,q in enumerate(items):
         e=NOTES.get((q['q'],q['o'][q['a']]))
         if not e:continue
+        if q.get('n'):NOTE_USED.add((q['q'],q['o'][q['a']]));continue   # soru içi şık notu öncelikli
         NOTE_USED.add((q['q'],q['o'][q['a']]))
         for w in e['wrongs']:
             if w not in q['o']:E('%s: not şıkkı bulunamadı: %s | %s'%(P,q['q'][:40],w))
