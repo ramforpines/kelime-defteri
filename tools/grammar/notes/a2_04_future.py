@@ -1,5 +1,4 @@
 NOTES=[
-N('Hangi cümle doğru?','I will call you when I arrive.','when sonrasında gelecek anlamı için Present Simple kullanılır.',{'I will call you when I will arrive.': 'when sonrasında will kullanılmaz.', 'I call you when I will arrive.': 'Ana cümlede gelecek için will; when sonrasında Present Simple.'}),
 N("It's cold in here. I ___ close the window.","'ll","Konuşma anında verilen karar: will ('ll).",{"'m": "'m going to gerekirdi ve bu anlık karardır.", "'m going to": 'Önceden verilmiş plan için kullanılır; burada anlık karar var.'}),
 N('We ___ visit our cousins in Izmir next weekend. We bought the tickets yesterday.','are going to','Önceden hazırlanmış plan: be going to.',{'will': 'will anlık karar içindir; plan önceden yapılmış.', 'are going': 'to eksik.'}),
 N('Look at those black clouds! It ___ rain.','is going to','Şu anki kanıta dayalı tahmin: be going to.',{'is going': 'to eksik.', 'will': 'Kanıt varken be going to daha doğrudur.'}),

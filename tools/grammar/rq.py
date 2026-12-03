@@ -37,7 +37,7 @@ elif cmd=='put':
         if os.path.exists(dqf):
             dqs=open(dqf,encoding='utf8').read()
             for st in re.findall(r"^\s*Q\(\d,'[^']*',(\"[^\"]*\"|'(?:[^'\\]|\\.)*')",body,re.M):
-                if st[1:-1] in dqs:print('UYARI dq ile aynı soru:',tid,st[:60])
+                if '___' in st and st[1:-1] in dqs:print('UYARI dq ile aynı soru:',tid,st[:60])
         p,s,i=find(tid);a,b=block(s,i)
         s=s[:a]+'\n'+body.rstrip(',\n')+',\n'+s[b:]
         open(p,'w',encoding='utf8').write(s);print('yazıldı',tid,os.path.basename(p))
