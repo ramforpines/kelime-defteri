@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.186.20';
+const APP_VERSION = '4.186.21';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -677,7 +677,7 @@ function ownPts(){return r1(myPoints().T.pts)}
 const rwTot=()=>{const d=typeof DSTAT!=='undefined'?DSTAT[CLOUD.uid]:null;return d&&d.r&&d.r.w!=null?d.r.w|0:null};
 function rwNote(w){   // toplam dereceli galibiyet, sayılanlardan fazlaysa nedenini söyle
   const t=rwTot();if(t===null||t<=w)return'';
-  return` Toplam <b>${t}</b> dereceli galibiyetin var; <b>${t-w}</b> tanesi rakibinin ligi seninkinden 2 lig ya da daha fazla uzak olduğu için sayılmıyor (lig, şartlar dahil gerçek ligindir).`;
+  return` Toplam <b>${t}</b> dereceli galibiyetin var; <b>${t-w}</b> tanesi rakibinin ligi seninkinden 2 ligden fazla uzak olduğu için sayılmıyor (lig, şartlar dahil gerçek ligindir).`;
 }
 const winsReq=i=>({4:20,5:50,6:100,7:200,8:200,9:200})[i]||0;   // lig için gereken dereceli düello galibiyeti
 const winsCap=w=>w>=200?9:w>=100?6:w>=50?5:w>=20?4:3;
@@ -1852,31 +1852,34 @@ function vFlags(){
 function vHelp(){
   const sec=(t,b,open)=>`<details class="card small" ${open?'open':''}><summary style="cursor:pointer;font-weight:700;font-size:1rem">${t}</summary><div class="stack" style="margin-top:10px;line-height:1.5">${b}</div></details>`;
   const li=a=>'<ul style="margin:0;padding-left:20px">'+a.map(x=>'<li style="margin-bottom:4px">'+x+'</li>').join('')+'</ul>';
+  const oc={};let on=0;try{gcoreBase().forEach(k=>{const w=BYWORD.get(k);if(w){const l=w.level==='A2'?'B1':w.level;oc[l]=(oc[l]||0)+1;on++}})}catch(e){}
+  const ocTxt=['B1','B2','C1','C2'].filter(l=>oc[l]).map(l=>l+'\'den '+nf(Math.round(oc[l]/10)*10)).join(', ');
   return`<div class="card stack"><div class="muted small">Uygulamanın tüm bölümleri ve kuralları burada. Başlıklara dokunarak aç.</div></div>
   ${sec('🧭 Menüler',li([
-    '<b>Bugün</b>: günün hedefi, "Bugünün testini başlat", günün 3 kelimesi, bu haftaki sıran, dünün ve geçen haftanın lideri. Puan kesintisi riskin varsa "Bugün bitmeden" uyarısı ve son 14 gündeki cezaların listesi de burada.',
-    '<b>Çalışma</b>: üstteki düğmelerle Sözlük, Test, Tekrar, Kaydedilenler, Gramer (Kalıplar da burada) ve Sınav arasında geçersin. Çalışma\'ya basınca en son baktığın bölüm açılır.',
+    '<b>Bugün</b>: günün hedefi, "Bugünün testini başlat" ve testin nereden geldiği, 🎯 Odak kartı, günün 3 kelimesi, seviye tespiti hatırlatması, bu haftaki sıran, dünün ve geçen haftanın lideri. Puan kesintisi riskin varsa "Bugün bitmeden" uyarısı ve son 14 gündeki cezaların listesi de burada.',
+    '<b>Çalışma</b>: üstteki düğmelerle Sözlük, Test, Tekrar, Kaydedilenler, Gramer (Kalıplar da burada) ve Sınav (Seviye tespiti de burada) arasında geçersin. Çalışma\'ya basınca en son baktığın bölüm açılır.',
     '<b>⚔ Düello</b>: alttaki menünün ortasındaki düğme. Klasik ve Dereceli düello burada.',
-    '<b>Sıralamalar</b>: günlük, haftalık, tüm zamanlar, dereceli düello ve sınav sıralamaları.',
+    '<b>Sıralamalar</b>: günlük, haftalık, tüm zamanlar, dereceli düello, sınav ve seviye tespiti sıralamaları.',
     '<b>Sohbet</b>: Bugün, Çalışma, Sıralamalar ve Ben → Profil ekranlarında sağ altta duran mesaj balonuyla açılır. Genel sohbet, özel mesajlar ve Kullanıcılar listesi (en son aktif olan üstte) vardır; okunmamış mesaj sayısı balonun üstünde görünür. Sağ üstteki "Sohbetten çık" ile kapanır.',
-    '<b>Ben</b>: Profil, İstatistik (çalışma planı, soru ve kelime türlerine göre başarı; öğrenilen kelimeler en altta), Ayarlar (geri bildirim en altta) ve bu sayfa. Yöneticilere ek olarak 🛡 Yönetici bölümü görünür.']),true)}
+    '<b>Ben</b>: Profil, İstatistik (çalışma planı, Odak ilerlemesi, soru ve kelime türlerine göre başarı, seviye tespiti gelişimi; öğrenilen kelimeler en altta), Ayarlar (geri bildirim en altta) ve bu sayfa. Yöneticilere ek olarak 🛡 Yönetici bölümü görünür.']),true)}
   ${sec('🚀 Hızlı başlangıç',li([
     'Bugün sekmesinde günün hedefini ve "Bugünün testini başlat" düğmesini görürsün. Her gün birkaç test çözmen yeter.',
     'Çalışma → <b>Test</b>: soru sayısını (10–40), seviyeyi (A1–C2, birden fazla seçilebilir) ve kelime türünü (birden fazla seçilebilir) seçip istediğin zaman test çözersin.',
     'Çalışma → <b>Sözlük</b>: '+nf(Math.floor(W.length/1000)*1000)+'\'den fazla kayıt; <b>Kelimeler</b> ve <b>İfadeler</b> (phrasal verb, deyim, kolokasyon) diye iki sekme. Kelimeye dokunarak açarsın.',
-    '<b>🎯 Odak modu</b>: 16 binden fazla kayıt yerine B1, B2, C1 ve C2\'den seçilmiş 3.500+ kelimelik listeyle çalış; listeyi kendine göre düzenleyebilirsin. Bugün sayfasındaki Odak kartından açarsın.',
+    '<b>🎯 Odak modu</b>: '+nf(Math.floor(W.length/1000)*1000)+'\'den fazla kayıt yerine en sık kullanılan '+nf(Math.floor(on/100)*100)+'+ kelime ve ifadelik listeyle çalış; listeyi kendine göre düzenleyebilirsin. Yeni hesaplarda açık başlar; Bugün sayfasındaki Odak kartından açıp kapatırsın.',
     'İlk girişte yönetici onayı gerekebilir. Onaylanınca sıralamaya girer, sohbete ve düelloya katılırsın.',
+    'Seviyeni bilmiyorsan Çalışma → Sınav → <b>Seviye tespiti</b> ile başla; sonuçta hangi konulara çalışman gerektiği de çıkar.',
     'İlerlemen hesabına kaydedilir. Başka cihazda aynı kullanıcı adı ve şifreyle girince kaldığın yerden devam edersin.']),true)}
   ${sec('🎯 Odak modu',li([
-    '<b>Ne işe yarar</b>: sözlükteki her şeyi değil, en çok işine yarayacak kelimeleri öğrenmen için seçilmiş bir liste: B1\'den 1.300, B2\'den 1.300, C1\'den 900 ve C2\'den 99 kelime. En sık kullanılan kelimelerden oluşur.',
-    '<b>Açmak / kapatmak</b>: Bugün sayfasındaki 🎯 Odak modu kartından, ya da Sözlük ve Test ekranındaki "Tüm sözlük / 🎯 Odak" seçiminden. Ayar her yerde ortaktır ve hesabına kaydedilir. Varsayılan kapalıdır.',
+    '<b>Ne işe yarar</b>: sözlükteki her şeyi değil, en çok işine yarayacak kelime ve ifadeleri öğrenmen için seçilmiş bir liste: yaklaşık '+ocTxt+'. En sık kullanılan kelimelerden ve günlük dilde çok geçen ifadelerden (phrasal verb, kalıp) oluşur; Türkçesiyle neredeyse aynı olan kelimeler listeye alınmaz.',
+    '<b>Açmak / kapatmak</b>: Bugün sayfasındaki 🎯 Odak modu kartından, ya da Sözlük ve Test ekranındaki "Tüm sözlük / 🎯 Odak" seçiminden. Ayar her yerde ortaktır ve hesabına kaydedilir. Yeni hesaplarda açık başlar.',
     '<b>Açıkken</b>: Bugünün testindeki ve Test sekmesindeki yeni kelimeler yalnız bu listeden, karışık gelir. Tekrar, Yanlış defteri ve düello değişmez; sözlükte her şey aranabilir.',
-    '<b>Listeyi sen düzenle</b>: liste senindir; istemediğin kelimeyi çıkar, öğrenmek istediğini ekle. Sözlükte kelimeyi açınca "🎯 Odağa ekle" ya da "🎯 Odakta · çıkar" düğmesi vardır. Bu değişiklik yalnız seni etkiler ve hesabına kaydedilir.',
+    '<b>Listeyi sen düzenle</b>: liste senindir; istemediğin kelimeyi çıkar, öğrenmek istediğini ekle. Sözlükte kelimeyi açınca "🎯 Odağa ekle" ya da "🎯 Odakta · çıkar" düğmesi vardır; Sözlük\'teki "➕ Odak dışı" filtresi listede olmayanları gösterir. Bu değişiklik yalnız seni etkiler ve hesabına kaydedilir.',
     '<b>İlerleme</b>: Bugün sayfasındaki Odak kartında ve Ben → İstatistik\'te seviye seviye ne kadarını öğrendiğini ve bu hızla kalanın kaç gün süreceğini görürsün.']))}
   ${sec('📗 Sözlük ve kelime kartları',li([
     '<b>Kelimeler / İfadeler</b>: Sözlük\'ün üstündeki iki sekme. İfadeler\'de phrasal verb, deyim, kolokasyon, kalıp ve atasözleri bulunur. Aradığın şey öbür sekmede de varsa listenin altında "… sonuç daha" düğmesi çıkar.',
     '<b>Sıralama</b>: liste her zaman en sık kullanılandan en az kullanılana doğrudur. Aramada önce kelimenin kendisi, sonra o harflerle başlayanlar, sonra içinde geçenler, en son Türkçesinde ya da tanımında geçenler gelir.',
-    '<b>Seviyeler</b>: A1\'den C2\'ye; Oxford ve CEFR listelerine dayanır. Yanlış gördüğün bir seviyeyi Ayarlar → Yöneticiye mesaj ile bildirebilirsin.',
+    '<b>Seviyeler</b>: A1\'den C2\'ye; Oxford ve CEFR listelerine dayanır. Yanlış gördüğün bir seviyeyi Ben → Ayarlar → Yöneticiye mesaj ile bildirebilirsin.',
     '<b>Kartta neler var</b>: Türkçe karşılık, tür, örnek cümle (Türkçesiyle), eş ve zıt anlam, çok anlamlı kelimelerde diğer anlamlar ve şunlar (olan kelimelerde):',
     '· <b>Kullanım</b>: sayılamaz isim uyarısı (some advice), resmî / gündelik etiketi, Amerikan–İngiliz farkı (🇺🇸 truck = 🇬🇧 lorry).',
     '· <b>⚠️ Dikkat</b>: sık karıştırılan kelimeler (borrow / lend, make / do, since / for) kısa kural ve örnekle; yalancı eşdeğerler (actually ≠ şu anda, sympathetic ≠ sempatik).',
@@ -1888,22 +1891,23 @@ function vHelp(){
     '<b>Konular</b>: A1\'den C2\'ye '+((window.GRAMMAR||[]).length)+' konu var (to be\'den Inversion, Subjunctive, Word formation, Error correction ve üslup inceliklerine kadar). Yeni konular eklendikçe listeye düşer.',
     '<b>Her konuda</b>: kısa anlatım, kalıp tablosu, kullanımlar ve örnek cümleler (Türkçesiyle), istisnalar, zaman ifadeleri, hazır kalıplar, diyaloglar, sık yapılan hatalar ve konuyla ilgili kelimeler. Zaman konularında zaman çizgisi de vardır.',
     '<b>Dinle</b>: örnek cümleye dokununca sesli okunur. Kelimeleri ☆ ile Kaydedilenler\'e ekleyebilirsin.',
-    '<b>Mini test</b>: her konunun sonunda kolaydan zora 20 soru (6 kolay, 6 orta, 5 zor, 3 çok zor). Her cevaptan sonra açıklama çıkar, sonunda puanın ve yanlışların görünür. Bu test <b>puan vermez</b>, sıralamayı etkilemez; istediğin kadar tekrar çözebilirsin.',
+    '<b>Kendini dene</b>: her konunun sonunda kolaydan zora 20 soru (6 kolay, 6 orta, 5 zor, 3 çok zor). Sorular anlatımdaki örneklerden farklı cümlelerle kurulur; boşluk doldurmanın yanında "Hangi cümle yanlış?", anlam farkı ve çeviri soruları da vardır. Her cevaptan sonra doğru cevabın nedeni ve yanlış şıkların neden yanlış olduğu çıkar, sonunda puanın, zorluk düzeyine göre sonucun ve yanlışların görünür. Bu test <b>puan vermez</b>, sıralamayı etkilemez; istediğin kadar tekrar çözebilirsin.',
     '<b>Kalıplar</b>: Gramer ekranının üstündeki seçimle Kalıplar\'a geçersin. Gramer konusunun altındaki "İlgili kalıplar" ve kalıp grubunun altındaki "İlgili gramer konuları" satırlarındaki mavi <b>Git →</b> düğmeleriyle ikisi arasında doğrudan gidersin.']))}
   ${sec('🗣 Kalıplar ve Sınav',li([
     '<b>Kalıplar</b> (Gramer menüsünde): günlük ve akademik ifade kalıpları, '+(window.PHRASES?window.PHRASES.length+' grup halinde':'gruplar halinde')+' (selamlaşma, fikir belirtme, öneri, rica, telefon ve e-posta, phrasal verb, deyim, kolokasyon vb.). Kalıba dokununca Türkçesi ve örnek cümlesi açılır; ▶ ile sesli duyabilir, ☆ ile kaydedebilirsin. Her grubun sonundaki sorular kalıbı diyalogda ve boşlukta kullanmanı ister. Kaydettiğin kalıplar Kaydedilenler\'de görünür; kalıp soruları Bugünün testinde de çıkar.',
     '<b>Sınav</b>: Cambridge sınavlarının formatında A2, B1, B2 ve C1 sınavları; her sınavda <b>okuma, dinleme, yazma ve konuşma</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
-    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Dört bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Yazma ve konuşma yapay zekâ ile değerlendirilir (haftada 1 hak). Resmî Cambridge sınavı değildir.',
-    '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez.',
+    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Dört bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Yazma ve konuşma, sınavı bitirince yapay zekâ ile değerlendirilir. Resmî Cambridge sınavı değildir.',
+    '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez. Yazmada kelime sayısı, maddeler ve bağlaçlar canlı kontrol edilir, bitirince öz değerlendirme ve örnek cevap açılır; konuşmada konuşman yazıya dökülür ve örnek cevapla karşılaştırırsın. Çalışmalarda yapay zekâ değerlendirmesi yoktur.',
     '<b>Çalışmada tamamlanan bölüm</b>: listenin sonuna iner, sonucu yanında yazar ("✓ 5/5" ya da "✓ Tamamlandı"). <b>15 gün sonra</b> "↺ Sıfırla" ile yeniden çözebilirsin.',
-    '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → Sınavlar sekmesinden görürsün.']))}
+    '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → 📝 Sınavlar sekmesinden görürsün.']))}
   ${sec('🧭 Seviye tespiti',li([
     '<b>Nerede</b>: Çalışma → Sınav → Seviye tespiti. İngilizcede A1–C2 arasında tam olarak nerede olduğunu ölçer.',
     '<b>Bölümler</b>: kelime taraması, metin tamamlama, gramer, cümle dönüştürme, anlam ve ima, kelime kullanımı, kelime türetme, kelime anlamı, okuma, dinleme, dikte ve yazma. Her bölümden önce kısa açıklama ve örnek gösterilir.',
-    '<b>Nasıl ölçer</b>: sorular cevaplarına göre zorlaşır ya da kolaylaşır. Emin olmadığın soruda <b>Bilmiyorum</b>\'u seç; rastgele işaretlemek sonucu bozar. Yazını yapay zekâ değerlendirir; puanı bir kez verilir, sonradan değişmez.',
+    '<b>Nasıl ölçer</b>: sorular cevaplarına göre zorlaşır ya da kolaylaşır. Emin olmadığın soruda <b>Bilmiyorum</b>\'u seç; rastgele işaretlemek sonucu bozar. Yazını yapay zekâ değerlendirir; puanı bir kez verilir, sonradan değişmez. Değerlendirme hata verirse yazma bölümünü atlayıp sınavı bitirebilirsin.',
     '<b>Süre</b>: yaklaşık 75 dakika, süre sınırı yok. İstediğin an ara ver; kaldığın yerden devam edersin. “Şu ana kadarki sonucu gör” ile yarım sonucu görüp kalan bölümleri sonra tamamlayabilirsin.',
     '<b>Sonuç</b>: 18 alt seviyeden biri (ör. “B2 ortası”), 0–130 puan, bölüm bölüm seviyeler ve hata yaptığın konulara bağlantı veren çalışma planı.',
-    '<b>Tekrar</b>: 21 günde bir yeniden ölçebilirsin; önceki sınavlardaki sorular tekrar sorulmaz. Gelişimin Ben → İstatistik\'te, herkesin son sonucu Sıralamalar → Seviye\'de, senin seviyen profil kartında görünür.',
+    '<b>Tekrar</b>: 21 günde bir yeniden ölçebilirsin; önceki sınavlardaki sorular tekrar sorulmaz. Sınav yeniden açılınca Bugün ekranında hatırlatma çıkar (hatırlatma açıksa bildirim de gelir).',
+    '<b>Nerede görünür</b>: gelişimin Ben → İstatistik\'te grafik ve tablo olarak; herkesin en son tamamladığı sınav Sıralamalar → 🧭 Seviye\'de; son sonucun profil kartında. Çok kısa sürede biten ya da olağan dışı görünen sınavlar yönetici kontrolünden sonra sıralamaya girer.',
     '<b>Hatalı soru</b>: sorunun altındaki ⚑ Bildir ile yöneticiye bildirebilirsin.']))}
   ${sec('📝 Testler ve soru türleri',li([
     '<b>Bugünün testi</b>: her zaman 30 soru; en çok 7 tekrar zamanı gelen kelime, 5 Yanlış defteri sorusu, 3 günün kelimesi, 2 kalıp, 5 gramer sorusu ve kalanı (en az 8) yeni kelimelerden karışık hazırlanır. Seviye ayarından bağımsızdır: kalıp ve gramer her seviyeden (ağırlık B1–B2), yeni kelimeler %5 A2, %35 B1, %40 B2, %15 C1, %5 C2 gelir; 🎯 Odak modu açıksa yeni kelimeler Odak listesinden gelir. Tekrar ya da defter azsa yerini yeni kelime alır. Çalışma ekranındaki soru sayısı bunu etkilemez.',
@@ -1939,7 +1943,7 @@ function vHelp(){
     '<b>Ligler</b> toplam puana göre belirlenir: '+LEAGUES.map(l=>'<b>'+l.n+'</b> ('+l.rng+')').join(', ')+'. Büyükustalık ve Şampiyonluk için sıralamadaki yer de aranır.',
     '<b>Dereceli galibiyet şartı</b>: Platin için 20, Zümrüt için 50, Elmas için 100, Ustalık ve üstü için 200 dereceli galibiyet gerekir (rakibin ligi seninkinden en çok 2 lig farklıysa sayılır). Puanın yetse bile şartı sağlamadan lige geçemezsin.',
     'Günlük hedef, zorunlu dereceli maç, yanlış cevap cezası ve izin günleri puana değil ligine göre belirlenir.',
-    '<b>Sıralamalar</b>: Günlük, Haftalık, Tüm zamanlar, Dereceli düello ve Sınavlar. Günlük puan her gece yarısı sıfırlanır. Tüm zamanlarda önce gerçek lige (şart dahil), aynı ligdekiler kendi arasında puana göre sıralanır: şartı sağlamadığı için daha düşük ligde kalan 3000 puanlı biri, Platin olan 2500 puanlının altında görünür. Günlük ve haftalık tablolar o dönemin puanına göre sıralanır.',
+    '<b>Sıralamalar</b>: Günlük, Haftalık, Tüm zamanlar, Dereceli düello, Sınavlar ve Seviye. Günlük puan her gece yarısı sıfırlanır. Tüm zamanlarda önce gerçek lige (şart dahil), aynı ligdekiler kendi arasında puana göre sıralanır: şartı sağlamadığı için daha düşük ligde kalan 3000 puanlı biri, Platin olan 2500 puanlının altında görünür. Günlük ve haftalık tablolar o dönemin puanına göre sıralanır.',
     '<b>Profil</b>: Ben → Profil\'den adını, avatarını ve çerçeveni seçersin. Çerçeve ulaştığın ligi geçemez. Başka bir kullanıcıya dokununca profil kartı (puan, seri, rozetler, düello istatistiği) açılır; ona buradan mesaj gönderebilirsin.',
     '<b>Avatarlar</b> lige göre açılır, ligin düşerse üsttekiler yeniden kilitlenir: <b>miğfer</b> (Platin ve üstü, ulaştığın ligin renginde), <b>araba</b> (Platin ve üstü: spor araba, sedan, traktör; seçersen trafik ışığında lastik yakar), <b>kılıç</b> (her ligin kendi renginde 10 kılıç, ulaştığın ligin ve altındakiler).',
     '<b>Gün Lideri / Hafta Lideri</b>: günü ya da haftayı sıralamada birinci bitiren kazanır. Profil kartında "3 x Gün Lideri" gibi sayaçlar görünür; Bugün ekranında dünün ve geçen haftanın lideri puanıyla gösterilir.',
@@ -1950,7 +1954,8 @@ function vHelp(){
     '<b>Çalışma planı önerisi</b>: en zayıf olduğun 3 soru türünü (en az 15 cevap verdiğin türlerden), tekrar bekleyen kelime sayısını ve günlük hedefinle son 14 günün ortalamasını gösterir.',
     '<b>🎯 Odak listesi</b>: listeden seviye seviye ne kadarını öğrendiğin ve son 14 günün hızıyla kalanın yaklaşık kaç gün süreceği.',
     '<b>Soru türlerine göre başarı</b>: 7 grup (Anlam, Eş/zıt anlam, Cümlede kullanım, Dilbilgisi, Karıştırılanlar, Kalıplar, Gramer); gruba dokununca alt türler açılır. Renk: yeşil %80+, sarı %60–79, kırmızı %60 altı.',
-    '<b>Kelime türlerine göre başarı</b>: isim, fiil, sıfat, phrasal verb, deyim gibi türlerde başarın, en zayıftan güçlüye.']))}
+    '<b>Kelime türlerine göre başarı</b>: isim, fiil, sıfat, phrasal verb, deyim gibi türlerde başarın, en zayıftan güçlüye.',
+    '<b>🧭 Seviye tespiti gelişimin</b>: çözdüğün seviye tespitlerinin puanı grafikte ve tabloda, bölüm bölüm.']))}
   ${sec('🏅 Rozetler',li([
     'Belirli hedefleri tamamlayınca (ör. 500 kelime öğrenmek, seri yapmak) rozet kazanırsın. Hangi rozetin nasıl kazanıldığı Ben → Profil\'de görünür; rozetler profil kartında herkese açıktır.',
     'Rozetlerle avatar açılır: 2. rozette Karanlık Şövalye, 3. rozette Plazma Kılıcı, 4. rozette Zırhlı At, 5. rozette Yangın Tüpü, 6. rozette F-16 Savaş Uçağı.']))}
@@ -1964,7 +1969,7 @@ function vHelp(){
     '<b>Genel puana etkisi</b>: Düellodaki doğru/yanlışların normal test gibi işlenir (bilinenler ve yanlışlar kelime ilerlemene gider), bu sorulardan gelen test puanı yarıya iner. Düello kazancı günlük soru puanı sınırına girmez.',
     '<b>Klasik düello</b> her zaman açıktır. Rakip arayabilir ya da salondaki kullanıcıya teklif gönderebilirsin (teklif 15 saniye geçerli). Kimse yoksa botla alıştırma yapabilirsin; bot maçı puanı etkilemez.',
     '<b>Klasik bahis</b>: Herkes '+DSTAKE+' puan koyar, sistem 5 puan ekler, toplam 45 puan dağıtılır: 25\'ini kazanan alır, kalan 20 maç puanlarına göre paylaşılır. Beraberlikte 22,5 – 22,5 bölünür.',
-    '<b>Dereceli düello saatleri</b> (Türkiye saati): Her gün <b>00.00–01.55</b> (bakım bitince, 00.10\'dan itibaren oynanabilir). Hafta içi <b>08.00–19.00 arası her saat başı 15 dakika</b> (08.00–08.15, 09.00–09.15 … 19.00–19.15), <b>20.30–21.30</b> ve <b>22.25–23.55</b>. Hafta sonu <b>14.00\'ten itibaren her saat başı 15 dakika</b> (14.00–14.15, 15.00–15.15 … 22.00–22.15) ve <b>23.00–23.55</b>. Saatler dışında dereceli arama kapalıdır: ekranda sonraki pencereye geri sayım görünür, pencere açılırken bildirim gelir. Başlamış maç pencere kapansa da biter.',
+    '<b>Dereceli düello saatleri</b> (Türkiye saati): Her gün <b>00.00–01.55</b> (bakım bitince, 00.10\'dan itibaren oynanabilir). Hafta içi <b>08.00–19.00 arası her saat başı 15 dakika</b> (08.00–08.15, 09.00–09.15 … 19.00–19.15), <b>20.30–21.30</b> ve <b>22.25–23.55</b>. Hafta sonu <b>14.00\'ten itibaren her saat başı 15 dakika</b> (14.00–14.15, 15.00–15.15 … 22.00–22.15) ve <b>23.00–23.55</b>. Saatler dışında dereceli arama kapalıdır: ekranda sonraki pencereye geri sayım görünür; pencere açılmadan 5 dakika önce ve açılınca uygulamada uyarı çıkar. Başlamış maç pencere kapansa da biter.',
     '<b>Dereceli eşleşme</b>: Arama en fazla <b>30 saniye</b> sürer, rakip çıkmazsa lobiye dönersin. Lig farkı en çok 1 olan oyuncularla eşleşirsin. Aynı anda arayanlar birlikte değerlendirilir; mümkünse daha önce oynamadığın biri öncelikli olur. Ekranda eşleşmeye uygun kaç kişinin aradığı yazar.',
     '<b>Aynı rakiple sınır</b>: Aynı kişiyle 24 saatte oynayabileceğin dereceli maç sayısı, iki oyuncudan gerçek ligi yüksek olana göre belirlenir: Altın ve altı 3, Platin ve Zümrüt 2, Elmas ve üstü 1.',
     '<b>Gizlilik</b>: Dereceli maçtan önce kimsenin adı görünmez, listelerde yalnızca "Gizli kullanıcı" ve ligi yazar. Rakibini maç başlayınca öğrenirsin.',
@@ -1992,7 +1997,7 @@ function vHelp(){
     '<b>Cihaz değiştirince</b> ilerlemen silinmez; birden fazla cihazda çözdüklerin birleştirilir. Ayarlar → Yedek bölümünden ilerlemenin kopyasını metin olarak alıp geri yükleyebilirsin.',
     '<b>Bakım</b>: sunucu bakıma alınınca uygulama bakım ekranına geçer, ilerlemen önce kaydedilir. Sayfayı açık bırak; bakım bitince uygulama kendiliğinden yenilenir. Günlük kısa bakım saatinde de aynı ekran çıkar.']))}
   ${sec('🔔 Hatırlatma ve ayarlar',li([
-    'Ayarlar\'dan günlük hedefini ve hatırlatma saatini seçersin. Hatırlatma tarayıcı izniyle çalışır ve uygulama açıkken gösterilir.',
+    'Ayarlar\'dan günlük hedefini ve hatırlatma saatini seçersin. Hatırlatma tarayıcı izniyle çalışır ve uygulama açıkken gösterilir: seçtiğin saatten sonra hedef tamamlanmadıysa bildirim gelir. Seviye tespitin yeniden açıldığında da bildirim alırsın. Dereceli düello penceresi açılmadan 5 dakika önce ve açılınca uygulamanın içinde uyarı çıkar.',
     'Şifreni Ayarlar\'dan değiştirebilirsin; unutursan yöneticiden sıfırlamasını iste.',
     'İlerlemeyi kendi başına sıfırlama seçeneği yoktur, gerekirse yöneticiden iste.']))}
   ${sec('🛡 Kurallar ve güvenlik',li([
@@ -4711,7 +4716,7 @@ const PL_ADV={v:['Kelime dağarcığı','Seviyendeki kelimeleri her gün test et
  d:['Dikte','Dinleme çalışmalarında duyduğun cümleleri yazarak tekrar et.','prac','Dinleme çalışmasına git'],
  g:['Gramer','Aşağıdaki gramer konularından başla.','',''],
  y:['Cümle dönüştürme','Aynı anlamı farklı yapılarla kurmayı çalış (edilgen, dolaylı anlatım, koşul).','',''],
- w:['Yazma','Yazma çalışmalarında metin yaz; yapay zekâ hatalarını gösterir.','prac','Yazma çalışmasına git']};
+ w:['Yazma','Yazma çalışmalarında metin yaz; canlı kontrol ve örnek cevaplarla karşılaştır.','prac','Yazma çalışmasına git']};
 function plPlan(r){
   if(!window.PLB){plbLoad(()=>render());return'<div class="card small muted">Çalışma planı hazırlanıyor…</div>'}
   const G=window.GRAMMAR||[],T=id=>G.find(t=>t.id===id),B=window.PLB,ix={};
