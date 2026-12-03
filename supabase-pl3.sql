@@ -39,15 +39,16 @@ end $$;
 
 create or replace function public.pet_eval_take(p_kind text, p_task text default null) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare uid uuid := auth.uid(); l int; nid bigint; adm boolean;
+declare uid uuid := auth.uid(); l int; nid bigint; mx int; used int;
 begin
   if uid is null or not public.is_approved() then raise exception 'not allowed'; end if;
   if p_kind not in ('w','s','x') then raise exception 'bad kind'; end if;
   perform pg_advisory_xact_lock(hashtext('pet_eval:' || uid::text));
   if p_kind = 'w' and coalesce(p_task, '') like 'pl-%' then
-    adm := exists(select 1 from public.admins where user_id = uid);
-    if (select count(*) from public.pet_evals where user_id = uid and task like 'pl-%' and created_at > now() - interval '21 days')
-       >= case when adm then 10 else 2 end then raise exception 'limit'; end if;
+    mx := 2;
+    if exists(select 1 from public.admins where user_id = uid) then mx := 10; end if;
+    select count(*) into used from public.pet_evals where user_id = uid and task like 'pl-%' and created_at > now() - interval '21 days';
+    if used >= mx then raise exception 'limit'; end if;
     l := public.pet_eval_left() + 1;
   else
     l := public.pet_eval_left();
