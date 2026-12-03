@@ -128,7 +128,7 @@ def applyN(P,items,E):
     for k,q in enumerate(items):
         e=NOTES.get((q['q'],q['o'][q['a']]))
         if not e:continue
-        if q.get('n'):E('%s: soru içi şık notu varken notes/ kaydı da var: %s'%(P,q['q'][:40]));continue
+        if q.get('n'):NOTE_USED.add((q['q'],q['o'][q['a']]));continue   # soru içi şık notu öncelikli
         NOTE_USED.add((q['q'],q['o'][q['a']]))
         for w in e['wrongs']:
             if w not in q['o']:E('%s: not şıkkı bulunamadı: %s | %s'%(P,q['q'][:40],w))
