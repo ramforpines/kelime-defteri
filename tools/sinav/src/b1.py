@@ -47,17 +47,29 @@ S_EXAM=[
   ['Do you think young people spend too much time online instead of meeting friends?',40,['I agree','I don\'t think','however','for example','these days'],"I partly agree. These days many young people chat online for hours, and that isn't the same as meeting face to face. However, online chats can also help you stay in touch with friends who live far away."]]}]
 
 X2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'));W2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'W2');S2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'S2')
-def _bal(parts):   # doğru şık hep aynı yerde olmasın: soruları sırayla farklı konumlara dağıt (içerik değişmez)
-    i=0
-    for p in parts:
-        for q in p.get('q',[]):
-            if 'o' in q and isinstance(q.get('a'),int):
-                n=len(q['o']);P={3:[1,0,2],4:[2,0,3,1]}[n];c=_bal.c.get(n,0);_bal.c[n]=c+1;t=P[c%n];r=q['o'][q['a']];w=[x for j,x in enumerate(q['o']) if j!=q['a']];w.insert(t,r);q['o']=w;q['a']=t;i+=1
-_bal.c={};_bal(X2['parts'])
+def _bal(parts,seed):   # doğru şık konumları dengeli ama sınava özgü karışık sırada (içerik değişmez)
+    import random,math
+    Q=[q for p in parts for q in p.get('q',[]) if 'o' in q and isinstance(q.get('a'),int)]
+    pos={}
+    for n in sorted({len(q['o']) for q in Q}):
+        m=sum(1 for q in Q if len(q['o'])==n);L=[i%n for i in range(m)];random.Random(seed+str(n)).shuffle(L);pos[n]=L
+    seq=[];ix={}
+    for q in Q:
+        n=len(q['o']);t=pos[n][ix.get(n,0)];ix[n]=ix.get(n,0)+1
+        r=q['o'][q['a']];w=[x for j,x in enumerate(q['o']) if j!=q['a']];w.insert(t,r);q['o']=w;q['a']=t;seq.append((n,t))
+    for n in pos:
+        c=[t for k,t in seq if k==n]
+        for t in range(n):assert c.count(t)<=math.ceil(len(c)/n)+1,('dengesiz şık dağılımı',seed,n,t)
+    _bal.seq[seed]=seq
+_bal.seq={}
+_bal(X2['parts'],'b1-2')
 PX2={p['k']:p for p in X2['parts']}
+import copy
+PB1=copy.deepcopy(PP1);_bal([PB1[k] for k in('R1','R2','R3','R4','R5','R6','L1','L2','L3','L4')],'b1-1')   # Sınav 1: PET1 verisini bozmadan kopya üzerinde dengele
+assert _bal.seq['b1-1']!=_bal.seq['b1-2'],'b1-1 ve b1-2 şık dizileri aynı'
 EXAMS=[{'id':'b1-1','t':'Sınav 1','sec':{
- 'R':{'min':45,'parts':[pet(PP1[k]) for k in('R1','R2','R3','R4','R5','R6')]},
- 'L':{'min':30,'parts':[pet(PP1[k]) for k in('L1','L2','L3','L4')]},
+ 'R':{'min':45,'parts':[pet(PB1[k]) for k in('R1','R2','R3','R4','R5','R6')]},
+ 'L':{'min':30,'parts':[pet(PB1[k]) for k in('L1','L2','L3','L4')]},
  'W':{'min':45,'tasks':W_EXAM},
  'S':{'parts':S_EXAM}}},
  {'id':'b1-2','t':'Sınav 2','sec':{
