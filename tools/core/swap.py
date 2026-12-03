@@ -75,7 +75,7 @@ rem={}
 for lv,n in(('B1',300),('B2',200)):
     L=[low[x.lower()] for x in CORE if x.lower() in low and low[x.lower()][7]==lv and ' ' not in x and not protect(x)]
     L=sorted(L,key=lambda w:-score(w)[0])
-    rem[lv]=[{'w':w[0],'tr':w[2],'s':round(score(w)[0],2),'why':'; '.join(score(w)[1])} for w in L[:n+60]]   # +60 yedek (inceleme sonrası boşluklar dolar)
+    rem[lv]=[{'w':w[0],'tr':w[2],'s':round(score(w)[0],2),'why':'; '.join(score(w)[1])} for w in L[:n+220]]   # +220 yedek (inceleme sonrası boşluklar dolar)
 # --- ifadeler
 PHAVE=[x.strip().lower() for x in open(os.path.join(H,'phave.txt'),encoding='utf8') if x.strip() and not x.startswith('#')]
 STOPP=set('a an the to of in on at by for with up down out off over about into onto away back around through be do have get go make take come put set one someone something yourself oneself sb sth it its your so as that what not like after see know time'.split())
@@ -110,6 +110,6 @@ for w in W:
     if transparent(k.lower(),'C2') or cognate(w)[0]:continue
     c2.append({'w':k,'tr':w[2],'s':round(z(k)+(0.6 if insinav(k.lower()) else 0),2),'why':'sıklık %.1f'%z(k)})
 c2.sort(key=lambda x:-x['s'])
-out={'remove':rem,'phrases':cand[:460],'c2':c2[:130]}
+out={'remove':rem,'phrases':cand[:620],'c2':c2[:260]}
 json.dump(out,open(os.path.join(H,'swap_candidates.json'),'w',encoding='utf8'),ensure_ascii=False,indent=0)
 print('B1',len(rem['B1']),'B2',len(rem['B2']),'ifade aday',len(cand),'PHaVE eşleşen',sum(1 for c in cand if c['why'].startswith('PHaVE')),'/',len(PHAVE),'C2 aday',len(c2))
