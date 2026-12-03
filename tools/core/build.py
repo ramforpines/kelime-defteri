@@ -71,12 +71,23 @@ multi=[w for w in W if ' ' in w[0].strip() and w[7] in('B1','B2') and w[3] in MT
 multi=[w for w in multi if zm(w[0])>2.0]
 multi.sort(key=lambda w:-(zm(w[0])+MT[w[3]]+(0.5 if w[7]=='B1' else 0)))
 picked+=multi[:0]   # Odak listesi yalnız kelimeler
+# Odak değişimi (swap.json): yöneticinin onayladığı çıkarmalar ve eklemeler (ifadeler + C2)
+SWF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'swap.json')
+if os.path.exists(SWF):
+    SW=json.load(open(SWF,encoding='utf8'));RM=set(SW['remove'])
+    picked=[w for w in picked if w[0] not in RM]
+    have={w[0] for w in picked}
+    for k in SW['add']:
+        w=low.get(k.lower())
+        if w and w[0] not in have and w[0] not in RM:picked.append(w);have.add(w[0])
 # sıra: B1 → B2 → C1, her seviyede tek kelimeler önce sık olan, kalıplar araya serpiştirilir
 order={'B1':0,'B2':1,'C1':2,'C2':3}
 seen=set();out=[]
+BK=lambda l:'B1' if l in('A1','A2') else l   # A2 ifadeler (PHaVE) B1 bölümüne
 for lv in('B1','B2','C1','C2'):   # her seviyede kelimeler sıklığa göre, kalıplar orantılı aralıklarla serpiştirilir
-    ws=sorted({w[0]:w for w in picked if w[7]==lv and ' ' not in w[0].strip()}.values(),key=lambda w:-z(w[0]))
-    ps=sorted({w[0]:w for w in picked if w[7]==lv and ' ' in w[0].strip()}.values(),key=lambda w:-zm(w[0]))
+    ws=sorted({w[0]:w for w in picked if BK(w[7])==lv and ' ' not in w[0].strip()}.values(),key=lambda w:-z(w[0]))
+    AO={k:i for i,k in enumerate(SW['add'])} if os.path.exists(SWF) else {}   # ifadeler onaylı sırayla (PHaVE önce)
+    ps=sorted({w[0]:w for w in picked if BK(w[7])==lv and ' ' in w[0].strip()}.values(),key=lambda w:(AO.get(w[0],9999),-zm(w[0])))
     tot=len(ws)+len(ps);i=j=0
     for k in range(tot):
         if j<len(ps) and (i>=len(ws) or (j+1)/len(ps)<=(k+1)/tot):w=ps[j];j+=1
