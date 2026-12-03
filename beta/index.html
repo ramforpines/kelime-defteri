@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.183.1';
+const APP_VERSION = '4.183.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4556,15 +4556,17 @@ function plCardHtml(id){
 /* yönetici: şüpheli seviye tespitleri (Hile şüphesi ekranında) */
 const PLSUS={rows:null,busy:false,err:''};
 async function plSusLoad(){if(!sb||!CLOUD.admin||PLSUS.busy)return;PLSUS.busy=true;render();
-  try{const r=await sb.rpc('admin_pl_sus');if(r.error)throw r.error;PLSUS.rows=r.data||[];PLSUS.err=''}catch(e){PLSUS.rows=[];PLSUS.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
+  try{const r=await sb.rpc(PLSUS.all?'admin_pl_all':'admin_pl_sus');if(r.error)throw r.error;PLSUS.rows=r.data||[];PLSUS.err=''}catch(e){PLSUS.rows=[];PLSUS.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
   PLSUS.busy=false;render()}
 function plSusCard(){
   if(!PL_ON())return'';if(!PLSUS.rows&&!PLSUS.busy)setTimeout(plSusLoad,0);
   const L=PLSUS.rows||[],why=x=>[x.dur<1200?'⏱ '+Math.round(x.dur/60)+' dk':'',x.nrs<100?'✎ '+x.nrs+' cevap':'',x.pt!=null&&(x.t-x.pt)*20/1.2>25?'📈 '+plScore(+x.pt)+' → '+plScore(+x.t):''].filter(Boolean).join(' · ');
   return`<div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h2 style="margin:0">🧭 Seviye tespiti şüphelileri</h2><button class="btn" data-act="plsus-load" ${PLSUS.busy?'disabled':''}>${PLSUS.busy?'Yükleniyor…':'Yenile'}</button></div>
+  <div class="seg"><button class="chip" aria-pressed="${!PLSUS.all}" data-act="plsus-all" data-v="">Şüpheliler</button><button class="chip" aria-pressed="${!!PLSUS.all}" data-act="plsus-all" data-v="1">Tüm sınavlar</button></div>
   <div class="small muted">20 dakikadan kısa süren, 100'den az cevaplı ya da bir önceki sınava göre 25 puandan fazla yükselen sınavlar sıralamaya girmez. Onaylarsan girer, gizlersen hiç sayılmaz.</div>
-  ${PLSUS.err==='setup'?'<div class="small" style="color:var(--bad)">supabase-pl2.sql henüz çalıştırılmamış.</div>':PLSUS.err?'<div class="small" style="color:var(--bad)">Liste alınamadı.</div>':!PLSUS.rows?'':!L.length?'<div class="small muted">Şüpheli sınav yok.</div>':L.map(x=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.name||'Oyuncu')}</b><span class="small muted">${esc(fmt(x.d||''))}</span></div>
-   <div class="small">${esc(plBand(+x.t).name)} · <b>${plScore(+x.t)}/130</b> <span class="muted">· ${esc(why(x)||'—')}</span></div>
+  ${PLSUS.err==='setup'?'<div class="small" style="color:var(--bad)">supabase-pl2.sql henüz çalıştırılmamış.</div>':PLSUS.err?'<div class="small" style="color:var(--bad)">Liste alınamadı.</div>':!PLSUS.rows?'':!L.length?`<div class="small muted">${PLSUS.all?'Sunucuda hiç sınav kaydı yok.':'Şüpheli sınav yok.'}</div>`:L.map(x=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.name||'Oyuncu')}</b><span class="small muted">${esc(fmt(x.d||''))}</span></div>
+   <div class="small">${esc(plBand(+x.t).name)} · <b>${plScore(+x.t)}/130</b> <span class="muted">· ${esc(why(x)||Math.round((x.dur||0)/60)+' dk · '+x.nrs+' cevap')}</span></div>
+   ${PLSUS.all?`<div class="small"><b>${x.shown?'✅ Sıralamada':x.part?'◐ Yarım sınav (sayılmaz)':x.ok===-1?'🚫 Gizli':x.sus&&x.ok!==1?'⚠ Şüpheli, onay bekliyor':'↺ Daha yeni sınavı sayılıyor'}</b></div>`:''}
    <div class="row" style="gap:6px;margin-top:6px">${x.ok===1?'<span class="badge ok">Onaylandı</span>':x.ok===-1?'<span class="badge bad">Gizlendi</span>':''}${x.ok!==1?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|1')}">Onayla</button>`:''}${x.ok!==-1?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|-1')}">Gizle</button>`:''}${x.ok!=null?`<button class="btn" data-act="plsus-mark" data-v="${esc(x.user_id+'|'+x.rid+'|')}">Otomatiğe al</button>`:''}</div></div>`).join('')}</div>`}
 async function plCopy(){   // yönetici: tüm sınav verisini panoya (Claude'a yapıştırmak için)
   if(!CLOUD.admin||!sb)return;const x=await sb.rpc('admin_pl_runs');if(x.error){toast('Alınamadı: '+(x.error.message||'hata')+' (supabase-pl.sql çalıştırıldı mı?)',5000);return}
@@ -6579,6 +6581,7 @@ document.addEventListener('click',async e=>{
     case'pl-close':UI.plr=null;UI.sxm='t';render();break;
     case'pl-prog':UI.card=null;UI.tab='me';UI.me='stats';render();setTimeout(()=>{const h=[...document.querySelectorAll('h2')].find(x=>/Seviye tespiti gelişimin/.test(x.textContent));if(h)h.scrollIntoView({block:'start'})},50);break;
     case'plsus-load':plSusLoad();break;
+    case'plsus-all':PLSUS.all=!!g('data-v');PLSUS.rows=null;plSusLoad();break;
     case'plsus-mark':{const[u,rid,v]=g('data-v').split('|');(async()=>{const r=await sb.rpc('admin_pl_mark',{p_user:u,p_rid:rid,p_ok:v===''?null:+v});if(r.error){toast('Kaydedilemedi: '+(r.error.message||'hata'),4000);return}toast(v==='1'?'Onaylandı; sıralamaya girdi.':v==='-1'?'Gizlendi.':'Otomatiğe alındı.');PLSUS.rows=null;plSusLoad();plbdLoad(true)})();break}
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
     case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
