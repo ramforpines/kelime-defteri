@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.184.1';
+const APP_VERSION = '4.185.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1897,6 +1897,14 @@ function vHelp(){
     '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez.',
     '<b>Çalışmada tamamlanan bölüm</b>: listenin sonuna iner, sonucu yanında yazar ("✓ 5/5" ya da "✓ Tamamlandı"). <b>15 gün sonra</b> "↺ Sıfırla" ile yeniden çözebilirsin.',
     '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → Sınavlar sekmesinden görürsün.']))}
+  ${sec('🧭 Seviye tespiti',li([
+    '<b>Nerede</b>: Çalışma → Sınav → Seviye tespiti. İngilizcede A1–C2 arasında tam olarak nerede olduğunu ölçer.',
+    '<b>Bölümler</b>: kelime taraması, metin tamamlama, gramer, cümle dönüştürme, anlam ve ima, kelime kullanımı, kelime türetme, kelime anlamı, okuma, dinleme, dikte ve yazma. Her bölümden önce kısa açıklama ve örnek gösterilir.',
+    '<b>Nasıl ölçer</b>: sorular cevaplarına göre zorlaşır ya da kolaylaşır. Emin olmadığın soruda <b>Bilmiyorum</b>\'u seç; rastgele işaretlemek sonucu bozar. Yazını yapay zekâ değerlendirir; puanı bir kez verilir, sonradan değişmez.',
+    '<b>Süre</b>: yaklaşık 75 dakika, süre sınırı yok. İstediğin an ara ver; kaldığın yerden devam edersin. “Şu ana kadarki sonucu gör” ile yarım sonucu görüp kalan bölümleri sonra tamamlayabilirsin.',
+    '<b>Sonuç</b>: 18 alt seviyeden biri (ör. “B2 ortası”), 0–130 puan, bölüm bölüm seviyeler ve hata yaptığın konulara bağlantı veren çalışma planı.',
+    '<b>Tekrar</b>: 21 günde bir yeniden ölçebilirsin; önceki sınavlardaki sorular tekrar sorulmaz. Gelişimin Ben → İstatistik\'te, herkesin son sonucu Sıralamalar → Seviye\'de, senin seviyen profil kartında görünür.',
+    '<b>Hatalı soru</b>: sorunun altındaki ⚑ Bildir ile yöneticiye bildirebilirsin.']))}
   ${sec('📝 Testler ve soru türleri',li([
     '<b>Bugünün testi</b>: her zaman 30 soru; en çok 7 tekrar zamanı gelen kelime, 5 Yanlış defteri sorusu, 3 günün kelimesi, 2 kalıp, 5 gramer sorusu ve kalanı (en az 8) yeni kelimelerden karışık hazırlanır. Seviye ayarından bağımsızdır: kalıp ve gramer her seviyeden (ağırlık B1–B2), yeni kelimeler %5 A2, %35 B1, %40 B2, %15 C1, %5 C2 gelir; 🎯 Odak modu açıksa yeni kelimeler Odak listesinden gelir. Tekrar ya da defter azsa yerini yeni kelime alır. Çalışma ekranındaki soru sayısı bunu etkilemez.',
     '<b>Yeni test</b>: seçtiğin seviye ve türden henüz öğrenmediğin kelimeler gelir. Test ekranında kelime havuzunu (Tüm sözlük / 🎯 Odak) ve "Kelime mi ifade mi?" seçimini (Hepsi / Kelimeler / İfadeler) de yaparsın.',
@@ -4325,7 +4333,7 @@ async function sxAi(id0){
    ızgara üzerinde EAP ile tahmin edilir. Ölçek: A1–C2 her seviye 1,2 birim, her seviye üç dilim (başlangıç / orta / ileri).
    Sorular seviye tespitine özel bankadan (pl-bank.js, tools/pl) gelir; okuma/dinleme Sınav çalışma metinlerinden. Zorluklar şimdilik seviye
    etiketinden; her sınav pl_runs tablosuna kaydedilir, veri biriktikçe zorluklar gerçek cevaplarla yeniden hesaplanır. */
-const PL_ON=()=>!!CLOUD.admin||/\/beta\//.test(location.pathname);
+const PL_ON=()=>true;   // seviye tespiti herkese açık (4.185.0 yayını)
 const PL_LV=['A1','A2','B1','B2','C1','C2'],PL_LO={A1:-3.6,A2:-2.4,B1:-1.2,B2:0,C1:1.2,C2:2.4},PL_SUB=['başlangıcı','ortası','ilerisi'];
 function plBand(t){t=Math.max(-3.599,Math.min(3.599,t));const L=PL_LV[Math.floor((t+3.6)/1.2)],s=Math.max(0,Math.min(2,Math.floor((t-PL_LO[L])/0.4+1e-9)));return{L,s,name:L+' '+PL_SUB[s],code:L+'.'+(s+1)}}
 const plScore=t=>Math.round(Math.max(0,Math.min(130,10+(t+3.6)/1.2*20)));   // 0–130: her seviye 20 puan (A1 10–30 … C2 110–130), 10 altı A1 öncesi
