@@ -33,6 +33,11 @@ elif cmd=='put':
         def f(mm):
             v=L[k[0]];k[0]+=1;return mm.group(1)+str(v)+','
         body=re.sub(r"(^\s*Q\()\d,",f,body,flags=re.M)
+        dqf=os.path.join(H,'dq',tid+'.py')
+        if os.path.exists(dqf):
+            dqs=open(dqf,encoding='utf8').read()
+            for st in re.findall(r"^\s*Q\(\d,'[^']*',(\"[^\"]*\"|'(?:[^'\\]|\\.)*')",body,re.M):
+                if st[1:-1] in dqs:print('UYARI dq ile aynı soru:',tid,st[:60])
         p,s,i=find(tid);a,b=block(s,i)
         s=s[:a]+'\n'+body.rstrip(',\n')+',\n'+s[b:]
         open(p,'w',encoding='utf8').write(s);print('yazıldı',tid,os.path.basename(p))
