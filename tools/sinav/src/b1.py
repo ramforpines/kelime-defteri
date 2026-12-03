@@ -46,11 +46,25 @@ S_EXAM=[
   ['Do you prefer doing activities in a big group or in a small group?',40,['I prefer','because','on the other hand','in a small group'],"I prefer small groups, because everyone can speak and you get to know people better. In a big group it's more exciting, but quiet people often don't say anything."],
   ['Do you think young people spend too much time online instead of meeting friends?',40,['I agree','I don\'t think','however','for example','these days'],"I partly agree. These days many young people chat online for hours, and that isn't the same as meeting face to face. However, online chats can also help you stay in touch with friends who live far away."]]}]
 
+X2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'));W2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'W2');S2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'S2')
+def _bal(parts):   # doğru şık hep aynı yerde olmasın: soruları sırayla farklı konumlara dağıt (içerik değişmez)
+    i=0
+    for p in parts:
+        for q in p.get('q',[]):
+            if 'o' in q and isinstance(q.get('a'),int):
+                n=len(q['o']);P={3:[1,0,2],4:[2,0,3,1]}[n];c=_bal.c.get(n,0);_bal.c[n]=c+1;t=P[c%n];r=q['o'][q['a']];w=[x for j,x in enumerate(q['o']) if j!=q['a']];w.insert(t,r);q['o']=w;q['a']=t;i+=1
+_bal.c={};_bal(X2['parts'])
+PX2={p['k']:p for p in X2['parts']}
 EXAMS=[{'id':'b1-1','t':'Sınav 1','sec':{
  'R':{'min':45,'parts':[pet(PP1[k]) for k in('R1','R2','R3','R4','R5','R6')]},
  'L':{'min':30,'parts':[pet(PP1[k]) for k in('L1','L2','L3','L4')]},
  'W':{'min':45,'tasks':W_EXAM},
- 'S':{'parts':S_EXAM}}}]
+ 'S':{'parts':S_EXAM}}},
+ {'id':'b1-2','t':'Sınav 2','sec':{
+ 'R':{'min':45,'parts':[pet(PX2[k]) for k in('R1','R2','R3','R4','R5','R6')]},
+ 'L':{'min':30,'parts':[pet(PX2[k]) for k in('L1','L2','L3','L4')]},
+ 'W':{'min':45,'tasks':W2},
+ 'S':{'parts':S2}}}]
 
 def tt(p,t,pid):p=pet(p,pid);p['t']=t;return p
 L_EXTRA={'k':'L3','id':'b1l5','t':'Not tamamlama: Yemek kursu','nm':'Dinleme 3 · Not tamamlama','ti':'Listening Part 3','ty':'open','title':'Notlar',

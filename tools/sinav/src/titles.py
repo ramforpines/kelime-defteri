@@ -26,6 +26,7 @@ T={'a2r1':'Shop and School Notices','a2r2':'New Schools','a2r3':'A Young Swimmer
 # Konuşma fotoğraflarının altında görünen basit İngilizce açıklamalar
 IMG={'b1-rain':'Two girls are walking in the rain with colourful umbrellas. A bus is passing behind them and the trees have yellow leaves.',
 'b1-market':'A man is selling fruit at a market stall while a woman puts oranges into a bag. There are other stalls and people behind them.',
+'b1-repair':'Two adults are fixing a red bicycle at an outdoor repair day while a little girl waits next to a table with a toolbox.',
 'b1-cooking':'Three young people are cooking together in a kitchen: one is making a pizza, one is preparing a salad and one is checking the oven.',
 'b2-office':'A young woman is working on a laptop in a busy open-plan office. Two colleagues are working behind her, and there is a coffee machine.',
 'b2-farm':'A farmer in a cap is standing in a green field next to a red tractor on a sunny day.',

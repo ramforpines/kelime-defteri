@@ -122,3 +122,15 @@ svg('c1-globe','<rect width="400" height="260" fill="#f3efe6"/><rect x="0" y="21
  +'<rect x="186" y="160" width="40" height="8" fill="#6f5338"/><rect x="202" y="128" width="8" height="34" fill="#6f5338"/><circle cx="206" cy="118" r="26" fill="#56a3d9"/><path d="M190 105 q10 -6 14 6 q-6 10 -14 4z M210 116 q12 -4 14 10 q-8 6 -16 -2z" fill="#6fbf73"/>'
  +person(80,150,s=.7,skin='b',hair='curly',hc='#3a2a1d',top='#4a7bd1',arms='up')+person(140,155,s=.7,skin='a',hair='long',hc='#c8862f',top='#e5649a',arms='forward')+person(330,150,s=.7,skin='d',hair='short',hc='#1f1610',top='#5fb38a',arms='forward'))
 print('tamam')
+# 14 B1: sokakta gönüllü tamir günü (bisiklet tamiri)
+def bike(x,y,c='#d9452b'):return (f'<circle cx="{x}" cy="{y}" r="26" fill="none" stroke="#333" stroke-width="5"/><circle cx="{x+90}" cy="{y}" r="26" fill="none" stroke="#333" stroke-width="5"/>'
+  f'<path d="M{x} {y} L{x+35} {y-40} L{x+75} {y-40} L{x+90} {y} M{x+35} {y-40} L{x+50} {y} L{x+75} {y-40} M{x+50} {y} L{x} {y}" stroke="{c}" stroke-width="6" fill="none" stroke-linejoin="round"/>'
+  f'<path d="M{x+30} {y-48} h14 M{x+75} {y-40} l-4 -14 h14" stroke="#333" stroke-width="5" stroke-linecap="round"/>')
+svg('b1-repair','<rect width="400" height="150" fill="#cfe6f2"/><rect x="0" y="40" width="400" height="120" fill="#e8d9c4"/>'+win(30,60,80,55,'#9fc9e0')+win(290,60,80,55,'#9fc9e0')
+ +'<rect x="130" y="52" width="140" height="26" rx="4" fill="#2e5e4e"/><text x="200" y="71" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">REPAIR DAY</text>'
+ +'<rect x="0" y="160" width="400" height="100" fill="#b9b2a8"/>'
+ +bike(120,205)
+ +person(95,120,skin='d',hair='cap',hc='#2b4f8a',top='#f2a93b',legs='#3b4a63',arms='right',s=0.85)
+ +person(255,118,skin='a',hair='bun',hc='#7a4a24',top='#5fb38a',legs='#4a3b33',arms='left',s=0.85)
+ +person(335,150,skin='b',hair='curly',hc='#1f1610',top='#e5649a',legs='#3b4a63',arms='hold',s=0.62)
+ +table(300,200,90,'#8d6e4c')+'<rect x="312" y="190" width="18" height="10" rx="2" fill="#777"/><rect x="340" y="186" width="30" height="14" rx="3" fill="#c0392b"/><path d="M360 186 v-10 h-10" stroke="#555" stroke-width="3" fill="none"/>')

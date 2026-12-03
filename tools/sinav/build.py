@@ -17,7 +17,11 @@ import os,sys,json,glob,hashlib,re,subprocess,tempfile,importlib.util
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
 sys.path.insert(0,HERE)
 TTS=os.environ.get('KD_TTS','/tmp/claude-0/tts')
-VOICE={'M':'bm_george','F':'bf_emma','M2':'bm_lewis','F2':'bf_isabella'}
+VOICE={'M':'bm_george','F':'bf_emma','M2':'bm_lewis','F2':'bf_isabella',
+ # farklı aksanlar (Sınav 2 ve sonrası): (ses, telaffuz dili)
+ 'F3':'bf_lily','M3':'bm_daniel','AF':('af_heart','en-us'),'AM':('am_michael','en-us'),
+ 'IF':'hf_alpha','IM':'hm_omega','SM':'em_alex','SF':'ef_dora','FF':'ff_siwis','IT':'im_nicola'}
+def vlang(sp):v=VOICE[sp];return (v,'en-gb') if isinstance(v,str) else v
 errs=[];warn=[]
 def E(m):errs.append(m)
 gr=open(os.path.join(ROOT,'grammar.js'),encoding='utf8').read()
@@ -203,7 +207,7 @@ if '--no-audio' not in sys.argv:
         for sp,line in sc:
             if line.startswith('#'):  # '#2' gibi: sessizlik (saniye)
                 parts.append(np.zeros(int(sr*float(line[1:])),dtype=np.float32));continue
-            s,sr=k.create(line,voice=VOICE[sp],speed=0.85 if name[:2] in('a2','b1') or name[1:3] in('a2','b1') else 0.92,lang='en-gb');parts.append(s);parts.append(np.zeros(int(sr*0.45),dtype=s.dtype))
+            _v,_l=vlang(sp);s,sr=k.create(line,voice=_v,speed=0.85 if name[:2] in('a2','b1') or name[1:3] in('a2','b1') else 0.92,lang=_l);parts.append(s);parts.append(np.zeros(int(sr*0.45),dtype=s.dtype))
         wav=tempfile.mktemp(suffix='.wav');sf.write(wav,np.concatenate(parts),sr)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-ac','1','-ar','22050','-b:a','40k',mp3],check=True);os.remove(wav)
         open(sg,'w').write(sig);print('ses:',name,flush=True)
