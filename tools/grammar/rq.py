@@ -23,6 +23,11 @@ if cmd=='show':
         print('uses:',' · '.join(u['h'] for u in t['uses']))
         print('mistakes:',' · '.join(m['bad']+' → '+m['good'] for m in t['mistakes']))
         print('eski etiketler:',', '.join(sorted({q['t'] for q in t['quiz']})))
+elif cmd=='ex':   # konu anlatımındaki İngilizce örnekler (soru yazarken tekrar etmemek için)
+    G=json.loads(subprocess.run(['node','-e',"global.window={};require(process.argv[1]+'/grammar.js');process.stdout.write(JSON.stringify(window.GRAMMAR))",os.path.dirname(os.path.dirname(H))],capture_output=True,check=True).stdout)
+    sys.path.insert(0,H);import overlap_ex
+    for t in G:
+        if t['id'] in sys.argv[2:]:print('##',t['id'],' | '.join(sorted({re.sub(r'\*','',e) for e in overlap_ex.exs(t)}))[:1800])
 elif cmd=='put':
     txt=open(sys.argv[2],encoding='utf8').read()
     for m in re.finditer(r"@@\s*(\S+)\n(.*?)(?=\n@@|\Z)",txt,re.S):
