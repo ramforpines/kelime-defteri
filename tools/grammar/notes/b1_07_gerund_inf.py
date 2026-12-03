@@ -1,5 +1,4 @@
 NOTES=[
-N('Hangi cümle doğru?','I look forward to seeing you.','look forward to kalıbında to bir edattır; ardından -ing gelir.',{'I look forward seeing you.': 'to eksik.', 'I look forward to see you.': 'to burada edattır; fiil -ing alır.'}),
 N('I enjoy ___ in the sea early in the morning.','swimming','enjoy + -ing.',{'to swim': 'enjoy to + fiil almaz.', 'swim': "enjoy'dan sonra yalın fiil gelmez."}),
 N('We decided ___ a taxi because it was late.','to take','decide + to + yalın fiil.',{'take': "decide'dan sonra to gerekir.", 'taking': 'decide -ing almaz.'}),
 N('Would you mind ___ the door, please?','closing','mind + -ing.',{'close': "mind'dan sonra yalın fiil gelmez.", 'to close': 'mind to + fiil almaz.'}),
