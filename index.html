@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.183.0';
+const APP_VERSION = '4.183.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4543,7 +4543,7 @@ function plBoardHtml(){
   const row=r=>{const L=CLOUD.lb.find(x=>x.id===r.user_id)||{},me=r.user_id===CLOUD.uid,nm=L.name||r.name||'Oyuncu',B=plBand(r.t);
     return`<div class="rk ${me?'me':''} ${r.rank<=3?'top':''}${flCls(r.user_id)}${isKing(r.user_id)?' king kv':''}" ${lgAttr(r.user_id)} data-pc="${esc(r.user_id)}"><span class="pos">${r.rank}</span>${avatar(nm,L.color|0,false,L.av|0,frameFor(r.user_id,L.fr||''),wt[r.user_id],0,r.user_id)}<div class="nm">${esc(nm)}${me?' <span class="badge">sen</span>':''}<div class="small muted" style="font-weight:400;line-height:1.35"><div>${esc(B.name)}</div><div>${esc(fmt(r.d||''))}</div></div></div><div class="vw">${flsHtml(r.user_id)}<div class="val">${plScore(r.t)}<small>/130</small></div></div></div>`};
   const loc=plRecs().find(r=>!r.part&&r.v===2);
-  const extra=mine&&!top.includes(mine)?`<div class="gap" aria-hidden="true">···</div>${row(mine)}`:!mine&&PLBD.rows?(loc?'<div class="small muted">Son sınavın kısa süre içinde sıralamaya eklenecek.</div>':'<div class="small muted">Sıralamaya girmek için Sınav → Seviye tespiti\'ni tamamla.</div>'):'';
+  const extra=mine&&!top.includes(mine)?`<div class="gap" aria-hidden="true">···</div>${row(mine)}`:!mine&&PLBD.rows?(loc?`<div class="card small">Son sınavın (${plScore(loc.t)}/130) sıralamada görünmüyor: ${loc.up!==loc.t?'henüz sunucuya yüklenmedi; uygulama açıkken birkaç dakika içinde yüklenir.':(loc.dur||0)<1200?'20 dakikadan kısa sürdüğü için yönetici onayı bekliyor.':'yönetici kontrolünde; onaylanınca eklenecek.'}</div>`:'<div class="small muted">Sıralamaya girmek için Sınav → Seviye tespiti\'ni tamamla.</div>'):'';
   return`${rkSeg('pl')}<div class="muted small">Herkesin <b>en son tamamladığı</b> seviye tespiti sayılır (0–130). Soruların zorlukları gerçek cevaplarla ayarlandıkça puanlar birkaç puan değişebilir. İlk ${TOPN} gösterilir${rows.length?`, ${rows.length} kişi sırada`:''}.</div>
   ${!PLBD.rows?'<div class="empty">Tablo yükleniyor…</div>':PLBD.err==='setup'?'<div class="card"><div class="fb bad">Seviye sıralaması henüz kurulmadı. Yönetici <b>supabase-pl2.sql</b> dosyasını Supabase SQL Editor\'da çalıştırmalı.</div></div>':PLBD.err?'<div class="card small muted">Tablo şu an okunamıyor. Biraz sonra yeniden dene.</div>':top.length?top.map(row).join('')+extra:`<div class="empty card">Henüz kimse yok. İlk seviye tespitini tamamlayan sıraya girer.</div>${extra}`}`}
 /* profil kartı rozeti: en son seviye tespiti */

@@ -1,6 +1,6 @@
 -- Dosya: supabase-pl2.sql
 -- Kelime Defteri: seviye tespiti sıralaması + profil kartı rozeti + şüpheli sınav denetimi. SQL Editor'da bir kez çalıştır (supabase-pl.sql'den sonra).
--- Her kullanıcının EN SON tamamladığı (12 bölüm), şüpheli olmayan ya da yöneticinin onayladığı sınavı sayılır.
+-- Her kullanıcının EN SON tamamladığı, şüpheli olmayan ya da yöneticinin onayladığı sınavı sayılır.
 -- Şüpheli: 20 dakikadan kısa, 100'den az cevap ya da bir önceki sınava göre 25 puandan fazla artış. Yönetici onaylarsa (ok=1) sayılır, gizlerse (ok=-1) hiç sayılmaz.
 
 alter table public.pl_runs add column if not exists ok smallint;   -- null: otomatik · 1: onaylı · -1: gizli
@@ -17,8 +17,7 @@ language sql security definer stable set search_path = public as $$
            coalesce((x.data->>'u')::bigint, (extract(epoch from x.created_at)*1000)::bigint) u,
            coalesce((x.data->>'dur')::int, 0) dur, jsonb_array_length(coalesce(x.data->'rs', '[]'::jsonb)) nrs, x.ok
     from public.pl_runs x
-    where x.data->>'t' is not null and x.data->>'part' is null
-      and jsonb_array_length(coalesce(x.data->'dn', '[]'::jsonb)) >= 12
+    where x.data->>'t' is not null and x.data->>'part' is null   -- tamamlanmış sınav (bölüm sayısı sınavın sürümüne göre değişebilir)
   ), l as (
     select r.*, lag(r.t) over (partition by r.user_id order by r.u) pt from r
   )
