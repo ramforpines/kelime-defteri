@@ -6,7 +6,7 @@
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "https://cqlcrwolgxrrrcyyluin.supabase.co";
 const SB_PUB = "sb_publishable_UXoJCOF_Su6EjPdrIcpYVA_dYntzppl"; // uygulamadaki herkese açık anahtar
 const AI_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
-const MODEL = Deno.env.get("PET_MODEL") ?? "claude-haiku-5-5";
+const MODEL = Deno.env.get("PET_MODEL") ?? "claude-sonnet-5-5";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
