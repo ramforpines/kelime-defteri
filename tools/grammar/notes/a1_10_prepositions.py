@@ -1,5 +1,4 @@
 NOTES=[
-N('The book is ___ the table.','on','Bir şeyin yüzeyinde (üstünde, temas hâlinde) on kullanılır.',{'in': 'in içinde demektir; kitap masanın içinde değil üstünde.', 'at': 'at "yanında/noktada" demektir; masanın üzerini anlatmaz.'}),
 N('The cat is sleeping ___ the sofa.','on','Yüzeyin üstünde on kullanılır: on the sofa.',{'at': 'at nokta belirtir.', 'in': 'in içinde demektir; kanepenin içinde değil üstünde.'}),
 N('The bank is ___ the post office and the café.','between','İki şeyin arasında between kullanılır.',{'among': 'among üç veya daha fazla şeyin arası içindir.', 'next': 'next tek başına edat değildir (next to gerekir).'}),
 N('There is a big tree ___ front of our house.','in','in front of kalıbı: önünde.',{'at': 'at front of diye kalıp yoktur.', 'on': 'on front of diye kalıp yoktur.'}),
