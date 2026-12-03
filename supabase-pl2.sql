@@ -73,3 +73,26 @@ begin
 end $$;
 revoke all on function public.admin_pl_mark(uuid, text, smallint) from public, anon;
 grant execute on function public.admin_pl_mark(uuid, text, smallint) to authenticated;
+
+-- yönetici: bütün seviye tespiti kayıtları ve durumları (sorun ayıklama: "neden sıralamada değil?")
+create or replace function public.admin_pl_all()
+returns table(user_id uuid, name text, rid text, t numeric, d text, dur int, nrs int, part boolean, ok smallint, sus boolean, shown boolean)
+language plpgsql security definer stable set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'not allowed'; end if;
+  return query
+    with v as (select * from public.pl_runs_eval()),
+    e as (select distinct on (v.user_id) v.user_id, v.rid from v
+          where coalesce(v.ok, 0) <> -1 and (not v.sus or v.ok = 1) order by v.user_id, v.u desc)
+    select x.user_id, s.name, x.rid, (x.data->>'t')::numeric, x.data->>'d',
+           coalesce((x.data->>'dur')::int, 0), jsonb_array_length(coalesce(x.data->'rs', '[]'::jsonb)),
+           x.data->>'part' is not null, x.ok, coalesce(v.sus, false),
+           exists(select 1 from e where e.user_id = x.user_id and e.rid = x.rid)
+    from public.pl_runs x
+    left join v on v.user_id = x.user_id and v.rid = x.rid
+    left join public.scores s on s.user_id = x.user_id
+    order by x.updated_at desc nulls last
+    limit 200;
+end $$;
+revoke all on function public.admin_pl_all() from public, anon;
+grant execute on function public.admin_pl_all() to authenticated;
