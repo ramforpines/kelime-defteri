@@ -56,7 +56,7 @@ TOPICS=[{
  Q(1,'for / since','They\'ve been living in Berlin ___ three years.','for',{'since':'Süre → for.','during':'Süre → for.'},'Süre → for.'),
  Q(1,'Soru','How long ___ you been waiting for the bus?','have',{'did':'How long + have been + -ing.','are':'Present Perfect Continuous sorusu have ile.'},'How long have you been…?'),
  Q(1,'Olumsuz','I ___ very well lately. I wake up every night.',"haven't been sleeping",{"haven't slept":'Son zamanlarda süren durum → Continuous daha doğal.',"am not sleeping since":'Kalıp bozuk.'},'lately → haven\'t been + -ing.'),
- Q(2,'Sonuç','Your hair is wet. ___ you ___ in the sea?','Have / been swimming',{'Did / cry':'Şu anki iz (ıslak saç) → yeni bitmiş süreç: Have you been swimming?','Are / crying':'Görünen sonuç sorulur; Present Perfect Continuous.'},'Görünen sonuç → have been + -ing.'),
+ Q(2,'Sonuç','Your hair is wet. ___ you ___ in the sea?','Have / been swimming',{'Did / swim':'Şu anki iz (ıslak saç) → yeni bitmiş süreç: Have you been swimming?','Are / swimming':'Görünen sonuç sorulur; Present Perfect Continuous.'},'Görünen sonuç → have been + -ing.'),
  Q(2,'Sonuç','I\'m out of breath because I ___.','\'ve been running',{'run':'Az önce süren eylemin sonucu → \'ve been running.','\'ve run':'Süreç vurgusu → Continuous.'},'Yorgunluk = süreç → Continuous.'),
  Q(2,'Süreç / sonuç','I ___ four emails since lunch.','have read',{'have been reading':'Sayı/miktar (four emails) → sonuç → Present Perfect Simple.','am reading':'Tamamlanan miktar → have read.'},'Miktar → Simple.'),
  Q(2,'Süreç / sonuç','I ___ this book all afternoon, and I still haven\'t finished it.','have been reading',{'have read':'Süreç (all afternoon), bitmemiş → Continuous.','read':'Bitmemiş süreç → have been reading.'},'Süreç → Continuous.'),
