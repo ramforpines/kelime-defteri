@@ -64,7 +64,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cümle doğru?','We often go to the cinema at the weekend.',{'We go often to the cinema at the weekend.':'often fiilden önce gelir.','We go to often the cinema at the weekend.':'often edat öbeğinin arasına girmez; fiilden önce gelir.'},'often + fiil.'),
  Q(3,'Karışık','Hangi cümle doğru?','Can you always hear the trains from your bedroom?',{'Can always you hear the trains from your bedroom?':'Soru: can + özne + zarf + fiil.','Can you hear always the trains from your bedroom?':'always ana fiilden önce gelir.'},'Can + özne + always + fiil.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','I read every night a book before bed.',{'I read a book every night before bed.':'Doğru.','Every night I read a book before bed.':'Doğru: zaman başa da gelebilir.'},'Fiil ile nesne arasına zaman ifadesi girmez.'),
- Q(4,'Karışık','Hangi cümle YANLIŞ?','She has never been to Paris before never.',{'She has never been to Paris.':'Doğru.','She has been to Paris twice.':'Doğru.'},'never iki kez kullanılmaz; yeri yardımcı fiilden sonradır.'),
+ Q(4,'Karışık','Hangi cümle YANLIŞ?','She has never been to Paris before never.',{'She has never been to Paris before today.':'Doğru.','She has visited Paris twice before this year.':'Doğru.'},'never iki kez kullanılmaz; yeri yardımcı fiilden sonradır.'),
  Q(4,'Karışık','"Sabahları hep geç kalırım." doğru çeviri:','I\'m always late in the morning.',{'I always am late in the morning.':'be\'den sonra always gelir.','I\'m late always in the morning.':'always be\'den hemen sonra gelir.'},'be + always.'),
 
 ]}]

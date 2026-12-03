@@ -59,7 +59,7 @@ TOPICS=[{
  Q(2,'force','The bad weather forced the pilot ___.','to land early',{'land early':'force + to.','landing early':'force sb to.'},'force sb to.'),
  Q(2,'edilgen see','The suspect was seen ___ a red car.','to get into',{'get into':'Edilgende algı + to.','got into':'Bozuk.'},'be seen to.'),
  Q(3,'Karışık','Hangi cümle doğru?','My parents didn\'t let me go to the concert.',{'My parents didn\'t let me to go to the concert.':'let + yalın.','My parents didn\'t allow me go to the concert.':'allow + to.'},'let sb + yalın.'),
- Q(3,'Anlam','"I saw her cross the road." ile "I saw her crossing the road." farkı:','İlkinde eylemin tamamını; ikincide bir kısmını (süreci) gördüm.',{'İkisi aynı.':'Bütün vs süreç.','İlkinde süreci gördüm.':'Ters.'},'Algı + yalın vs -ing.'),
+ Q(3,'Anlam','"I saw her cross the road." ile "I saw her crossing the road." farkı:','İlkinde tamamını; ikincide bir kısmını gördüm.',{'İkisinde de yolun tamamını gördüm.':'Bütün vs süreç.','İlkinde süreci; ikincide tamamını gördüm.':'Ters.'},'Algı + yalın vs -ing.'),
  Q(3,'Karışık','Hangi cümle doğru?','What made you change your mind?',{'What made you to change your mind?':'make + yalın.','What made you changing your mind?':'Yalın.'},'make sb + yalın.'),
  Q(3,'Karışık','Hangi cümle doğru?','I watched the sun go down behind the hills.',{'I watched the sun to go down behind the hills.':'Algı + yalın.','I watched the sun gone down behind the hills.':'Bozuk.'},'watch + yalın.'),
  Q(3,'Karışık','Hangi cümle doğru?','The guard made us open our bags.',{'The guard made us to open our bags.':'make + yalın.','The guard made us opening our bags.':'Yalın.'},'make sb + yalın.'),

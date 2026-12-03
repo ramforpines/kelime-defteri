@@ -59,7 +59,7 @@ TOPICS=[{
  Q(2,'mean -ing','Taking the job would mean ___ to another city.','moving',{'to move':'Sonuç → mean + -ing.','move':'-ing.'},'mean + -ing = anlamına gelmek.'),
  Q(2,'mean to','Sorry, I didn\'t mean ___ you.','to upset',{'upsetting':'Niyet → mean to.','upset':'to gerekir.'},'mean + to = niyet etmek.'),
  Q(3,'Karışık','Hangi cümle doğru?','The windows need cleaning.',{'The windows need clean.':'Edilgen anlam → -ing.','The windows need to clean.':'Anlam: to be cleaned.'},'need + -ing (edilgen).'),
- Q(3,'Anlam','"He stopped to talk to me." ile "He stopped talking to me." farkı:','İlkinde benimle konuşmak için durdu; ikincide benimle konuşmayı bıraktı.',{'İkisi aynı.':'Amaç vs bırakma.','İlkinde konuşmayı bıraktı.':'Ters.'},'stop to vs stop -ing.'),
+ Q(3,'Anlam','"He stopped to talk to me." ile "He stopped talking to me." farkı:','İlkinde durup konuştu; ikincide konuşmayı kesti.',{'İkisinde de benimle konuşmayı bıraktı.':'Amaç vs bırakma.','İlkinde konuşmayı bıraktı; ikincide durdu.':'Ters.'},'stop to vs stop -ing.'),
  Q(3,'Karışık','Hangi cümle doğru?','I\'ll never forget meeting the president.',{'I\'ll never forget to meet the president yesterday.':'Geçmiş anı → -ing.','I\'ll never forget meet the president.':'-ing.'},'forget + -ing.'),
  Q(3,'Anlam','"She went on talking." ne demek?','Konuşmaya devam etti.',{'Konuşmaya başladı.':'go on -ing = devam.','Sonra konuşma yaptı.':'Bu go on to.'},'go on + -ing = devam.'),
  Q(3,'Karışık','Hangi cümle doğru?','Please remember to switch off your phones.',{'Please remember switching off your phones.':'Görev → to.','Please remember switch off your phones.':'to gerekir.'},'remember to.'),

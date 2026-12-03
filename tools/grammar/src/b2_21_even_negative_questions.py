@@ -60,7 +60,7 @@ TOPICS=[{
  Q(2,'not even','I was so nervous I couldn\'t ___ remember my own phone number.','even',{'ever':'"Bile" → even.','yet':'Anlam: bile.'},'couldn\'t even.'),
  Q(3,'Karışık','Hangi cümle doğru?','Even my cat was scared of the storm.',{'Even if my cat was scared of the storm.':'even if bağlaç.','My cat even was scared of the storm.':'Doğal yer: Even my cat.'},'Even + isim.'),
  Q(3,'Karışık','Hangi cümle doğru?','Isn\'t that the actor from the film we saw?',{'Is not that the actor from the film we saw?':'Kısaltma gerekir: Isn\'t that.','Doesn\'t that the actor from the film we saw?':'be → Isn\'t.'},'Isn\'t that …?'),
- Q(3,'Anlam','"Didn\'t you lock the door?" Konuşan ne düşünüyor?','Kilitlendiğini sanıyordu ve şaşırdı.',{'Kilitlenmediğini biliyordu.':'Şaşkınlık ifadesi.','Hiçbir fikri yok.':'Olumsuz soru beklenti taşır.'},'Olumsuz soru = beklenti/şaşkınlık.'),
+ Q(3,'Anlam','"Didn\'t you lock the door?" Konuşan ne düşünüyor?','Kilitlendiğini sanıyordu ve şaşırdı.',{'Kilitlenmediğini biliyordu ve kızgın.':'Şaşkınlık ifadesi.','Hiçbir fikri yok, sadece soruyor.':'Olumsuz soru beklenti taşır.'},'Olumsuz soru = beklenti/şaşkınlık.'),
  Q(3,'Karışık','Hangi cümle doğru?','I wouldn\'t go there even if they paid me.',{'I wouldn\'t go there even they paid me.':'even if.','I wouldn\'t go there even if they would pay me.':'if tarafında would yok.'},'even if + Past.'),
  Q(3,'Karışık','"Aren\'t you coming?" "___" (gelmiyorsa)','No, I\'m not.',{'Yes, I\'m not.':'Bozuk.','No, I am.':'Bozuk.'},'No, I\'m not.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','He didn\'t even not say goodbye.',{'He didn\'t even say goodbye.':'Doğru.','He left without even saying goodbye.':'Doğru.'},'Çift olumsuz.'),

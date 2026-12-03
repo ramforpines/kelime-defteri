@@ -58,7 +58,7 @@ TOPICS=[{
  Q(2,'sıfat','This old car is very ___. It rarely breaks down. (RELY)','reliable',{'reliant':'reliant = bağımlı.','reliability':'very + sıfat.'},'rely → reliable.'),
  Q(3,'Karışık','Hangi cümle doğru?','The decision was widely criticised.',{'The decision was wide criticised.':'Fiili niteleyen → widely.','The decision was widely criticise.':'Edilgen → V3.'},'widely + V3.'),
  Q(3,'Karışık','Hangi cümle doğru?','There is no simple solution to the problem of homelessness.',{'There is no simple solve to the problem of homeless.':'İsim: solution, homelessness.','There is no simply solution to the problem of homelessness.':'İsmi niteleyen → sıfat.'},'solution, homelessness.'),
- Q(3,'Anlam','"economic" ile "economical" farkı:','economic = ekonomiyle ilgili; economical = tasarruflu.',{'İkisi aynı.':'Anlam farklı.','economic = tasarruflu.':'Ters.'},'economic vs economical.'),
+ Q(3,'Anlam','"economic" ile "economical" farkı:','economic = ekonomiyle ilgili; economical = tasarruflu.',{'İkisi de "tasarruflu" anlamına gelir.':'Anlam farklı.','economic = tasarruflu; economical = ekonomiyle ilgili.':'Ters.'},'economic vs economical.'),
  Q(3,'Karışık','Hangi cümle doğru?','The staff were extremely helpful.',{'The staff were extremely helpness.':'Bozuk.','The staff were extreme helpful.':'Sıfatı niteleyen → zarf.'},'zarf + sıfat.'),
  Q(3,'Karışık','Hangi cümle doğru?','He was found guilty of dishonesty.',{'He was found guilty of undishonest.':'İsim gerekir.','He was found guilty of dishonestly.':'Edat + isim.'},'of + isim.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','We were very boring during the lecture.',{'We were very bored during the lecture.':'Doğru.','The lecture was very boring.':'Doğru.'},'Hisseden → -ed.'),

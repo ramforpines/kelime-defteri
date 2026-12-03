@@ -59,7 +59,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cümle doğru?','Life in the 1920s was very different.',{'The life in 1920s was very different.':'Genel → Life; on yıl → the 1920s.','Life in 1920s was very different.':'the 1920s.'},'the + on yıl.'),
  Q(3,'Karışık','Hangi cümle doğru?','The rich should pay more tax.',{'Rich should pay more tax.':'Grup → the rich.','The riches should pay more tax.':'the + sıfat.'},'the rich.'),
  Q(3,'Karışık','Hangi cümle doğru?','She went to the school to talk to the teacher.',{'She went to school to talk to the teacher.':'Veli ziyareti → the school.','She went to a school to talk to teacher.':'the teacher.'},'Bina ziyareti → the.'),
- Q(3,'Anlam','"He is in prison." ile "He went to the prison." farkı:','İlkinde mahkûm; ikincide binayı ziyaret etti.',{'İkisi aynı.':'Kurum vs bina.','İlkinde ziyaretçi.':'Ters.'},'Kurum vs bina.'),
+ Q(3,'Anlam','"He is in prison." ile "He went to the prison." farkı:','İlkinde mahkûm; ikincide ziyaretçi.',{'İkisinde de cezaevinde yatıyor.':'Kurum vs bina.','İlkinde ziyaretçi; ikincide mahkûm.':'Ters.'},'Kurum vs bina.'),
  Q(3,'Karışık','Hangi cümle doğru?','What a beautiful day!',{'What beautiful day!':'Tekil sayılabilir → a.','What the beautiful day!':'Kalıp What a.'},'What a + tekil.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','The love is more important than the money.',{'Love is more important than money.':'Doğru.','The love she felt was real.':'Doğru.'},'Genel soyut → artikelsiz.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','I usually go to the bed at eleven.',{'I usually go to bed at eleven.':'Doğru.','I made the bed this morning.':'Doğru.'},'go to bed.'),

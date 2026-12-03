@@ -58,7 +58,7 @@ TOPICS=[{
  Q(2,'eşleştirme','Which pair is correct?','surprised → astonished',{'surprised → exhausted':'exhausted = tired.','surprised → boiling':'boiling = hot.'},'surprised → astonished.'),
  Q(3,'Karışık','Hangi cümle doğru?','I was absolutely terrified during the flight.',{'I was very terrified during the flight.':'Uç sıfat → absolutely.','I was fairly terrified during the flight.':'Uç sıfatla olmaz.'},'absolutely terrified.'),
  Q(3,'Karışık','Hangi cümle doğru?','The room was extremely dark.',{'The room was absolutely dark.':'dark derecelenir.','The room was utterly dim dark.':'Bozuk.'},'extremely + dark.'),
- Q(3,'Anlam','"The film was quite good." İngiliz İngilizcesinde ne demek?','Fena değildi / oldukça iyiydi (çok değil).',{'Mükemmeldi.':'quite + derecelenen = orta.','Kötüydü.':'Değil.'},'quite + derecelenen = oldukça.'),
+ Q(3,'Anlam','"The film was quite good." İngiliz İngilizcesinde ne demek?','Oldukça iyiydi (ama çok değil).',{'Mükemmeldi / kusursuzdu.':'quite + derecelenen = orta.','Kötüydü / hiç beğenmedim.':'Değil.'},'quite + derecelenen = oldukça.'),
  Q(3,'Karışık','Hangi cümle doğru?','The idea is totally impossible.',{'The idea is very impossible.':'Mutlak → totally.','The idea is a bit impossible.':'Mutlak sıfat.'},'totally + mutlak.'),
  Q(3,'Karışık','Hangi cümle doğru?','It\'s boiling in here! Open a window.',{'It\'s very boiling in here! Open a window.':'Uç sıfatla very olmaz.','It\'s a little boiling in here! Open a window.':'Uç sıfat derecelenmez.'},'boiling = çok sıcak.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','The museum was very enormous.',{'The museum was absolutely enormous.':'Doğru.','The museum was very big.':'Doğru.'},'enormous uç sıfat.'),

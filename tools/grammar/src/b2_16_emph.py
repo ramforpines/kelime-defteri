@@ -27,7 +27,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cümle doğru?','What surprised me was how calm she remained.',{'What surprised me were how calm she remained.':'What cleft + tekil.','That surprised me was how calm she remained.':'What gerekir.'},'What … was.'),
  Q(3,'Karışık','Hangi cümle doğru?','It was only when I got home that I noticed the scratch.',{'It was only when I got home when I noticed the scratch.':'It was … that.','It was only when I got home I noticed that the scratch.':'Bozuk.'},'It was only when … that.'),
  Q(3,'Karışık','Hangi cümle doğru?','I did warn you about the traffic!',{'I did warned you about the traffic!':'did + yalın.','I warned did you about the traffic!':'Bozuk.'},'did + yalın.'),
- Q(3,'Anlam','"It was Ali who called, not Mehmet." neyi vurgular?','Arayan kişinin Ali olduğunu.',{'Aramanın zamanını.':'Kişi vurgulanıyor.','Ali\'nin aranmasını.':'Ters.'},'It-cleft = odak.'),
+ Q(3,'Anlam','"It was Ali who called, not Mehmet." neyi vurgular?','Arayan kişinin Ali olduğunu.',{'Aramanın ne zaman yapıldığını.':'Kişi vurgulanıyor.','Ali\'nin aranmış olmasını.':'Ters.'},'It-cleft = odak.'),
  Q(3,'Karışık','Hangi cümle doğru?','All I want is a quiet weekend.',{'All what I want is a quiet weekend.':'All + cümle (what yok).','All I want are a quiet weekend.':'Tekil.'},'All I want is.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','It was so a beautiful sunset.',{'It was such a beautiful sunset.':'Doğru.','The sunset was so beautiful.':'Doğru.'},'such a + sıfat + isim.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','She does speaks three languages.',{'She does speak three languages.':'Doğru.','She really speaks three languages.':'Doğru.'},'does + yalın.'),

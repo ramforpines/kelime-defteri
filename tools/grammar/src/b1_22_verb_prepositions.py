@@ -62,7 +62,7 @@ TOPICS=[{
  Q(3,'Edat yok','She married ___ her childhood friend.','(boş)',{'with':'marry doğrudan nesne alır.','to':'be married to; marry + nesne.'},'marry + nesne.'),
  Q(3,'Karışık','Hangi cümle doğru?','We can\'t rely on the old printer any more.',{'We can\'t rely to the old printer any more.':'rely on.','We can\'t rely the old printer any more.':'on eksik.'},'rely on.'),
  Q(3,'Karışık','Hangi cümle doğru?','My aunt suffers from migraines.',{'My aunt suffers of migraines.':'suffer from.','My aunt suffers with migraines from.':'Bozuk.'},'suffer from.'),
- Q(3,'Anlam','"I\'ll think about it." ile "I\'ll think of something." farkı:','İlki üzerinde düşüneceğim; ikincisi bir çare bulacağım.',{'İkisi aynı.':'think of = bir fikir bulmak.','İlki bir çare bulacağım.':'Ters.'},'think about / think of.'),
+ Q(3,'Anlam','"I\'ll think about it." ile "I\'ll think of something." farkı:','İlki üzerinde düşüneceğim; ikincisi bir çare bulacağım.',{'İkisi de "bunu düşüneceğim" demektir.':'think of = bir fikir bulmak.','İlki bir çare bulacağım; ikincisi üzerinde düşüneceğim.':'Ters.'},'think about / think of.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','Can you explain me this word?',{'Can you explain this word to me?':'Doğru.','Can you explain what this word means?':'Doğru.'},'explain sth to sb.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','He entered into the room quietly.',{'He entered the room quietly.':'Doğru.','He went into the room quietly.':'Doğru.'},'enter + nesne (into yok).'),
  Q(4,'Karışık','"Kardeşim her şeyden şikâyet eder." doğru çeviri:','My brother complains about everything.',{'My brother complains for everything.':'complain about.','My brother complains everything.':'about gerekir.'},'complain about.'),

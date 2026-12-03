@@ -61,7 +61,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cümle doğru?','The singer sounded nervous at the start.',{'The singer sounded nervously at the start.':'Bağlantı fiili + sıfat.','The singer sounded like nervous at the start.':'Sıfatla like olmaz.'},'sound + sıfat.'),
  Q(3,'Karışık','Hangi cümle doğru?','She looked at the letter carefully.',{'She looked at the letter careful.':'Eylem (bakmak) → zarf.','She looked careful at the letter.':'Bozuk.'},'look at (eylem) + zarf.'),
  Q(3,'Karışık','Hangi cümle doğru?','It feels as though summer will never end.',{'It feels as though summer never ending.':'Bozuk.','It feels like as summer will never end.':'Bozuk.'},'feel as though + cümle.'),
- Q(3,'Anlam','"He tasted the sauce." ile "The sauce tasted good." farkı:','İlkinde eylem (tadına baktı); ikincisinde nitelik (tadı iyiydi).',{'İkisi aynı.':'Eylem vs bağlantı fiili.','İkisinde de eylem var.':'İkincide nitelik.'},'taste: eylem / bağlantı.'),
+ Q(3,'Anlam','"He tasted the sauce." ile "The sauce tasted good." farkı:','İlki eylem, ikincisi nitelik bildirir.',{'İkisinde de sosun tadı iyi deniyor.':'Eylem vs bağlantı fiili.','İkisinde de biri sosun tadına bakıyor.':'İkincide nitelik.'},'taste: eylem / bağlantı.'),
  Q(3,'grow','As he ___ older, he became more patient.','grew',{'grew to':'grow + sıfat.','was growing up':'Kalıp grow older.'},'grow + -er.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','The children seemed happily with their presents.',{'The children seemed happy with their presents.':'Doğru.','The children seemed to be happy with their presents.':'Doğru.'},'seem + sıfat.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','This perfume smells like very nice.',{'This perfume smells very nice.':'Doğru.','This perfume smells like roses.':'Doğru.'},'Sıfatla like olmaz.'),

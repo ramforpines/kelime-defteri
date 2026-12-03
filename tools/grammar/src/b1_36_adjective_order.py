@@ -64,7 +64,7 @@ TOPICS=[{
  Q(3,'Anlam','"One of my sisters is a nurse; the others are teachers." Kaç kız kardeş var?','En az üç.',{'İki.':'the others çoğul → en az iki diğeri.','Bir.':'Değil.'},'the others = geri kalanların hepsi.'),
  Q(3,'sıra','It was a ___ day.','cold wet windy',{'wet the cold windy':'Bozuk.','cold, wet and windy a':'Bozuk sıra.'},'Aynı türden sıfatlar sıralanabilir.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','He bought a plastic cheap red chair.',{'He bought a cheap red plastic chair.':'Doğru.','He bought a cheap plastic chair.':'Doğru.'},'görüş + renk + malzeme.'),
- Q(4,'Karışık','Hangi cümle YANLIŞ?','Let\'s meet another day next week, with another people.',{'Let\'s meet another day next week.':'Doğru.','Let\'s meet with other people.':'Doğru.'},'another + tekil; other + çoğul.'),
+ Q(4,'Karışık','Hangi cümle YANLIŞ?','Let\'s meet another day next week, with another people.',{'Let\'s meet another day next week, at the café.':'Doğru.','Let\'s meet next week with some other people.':'Doğru.'},'another + tekil; other + çoğul.'),
  Q(4,'Karışık','"Kocaman siyah bir köpekleri var." doğru çeviri:','They have a huge black dog.',{'They have a black huge dog.':'Boyut renkten önce.','They have a huge and black dog.':'İsimden önce and kullanılmaz.'},'boyut + renk.'),
 
 ]}]

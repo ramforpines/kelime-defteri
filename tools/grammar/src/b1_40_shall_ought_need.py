@@ -60,11 +60,11 @@ TOPICS=[{
  Q(2,'didn\'t need to','We ___ to take a taxi because Ali gave us a lift.','didn\'t need',{'needn\'t':'needn\'t to olmaz.','needn\'t have':'Yapılmadı → didn\'t need to.'},'didn\'t need to.'),
  Q(3,'Karışık','Hangi cümle doğru?','You ought to have called me first.',{'You ought have called me first.':'ought to.','You ought to called me first.':'have + V3.'},'ought to have + V3.'),
  Q(3,'Karışık','Hangi cümle doğru?','She doesn\'t need to work on Saturdays.',{'She needn\'t to work on Saturdays.':'needn\'t + yalın.','She doesn\'t needs to work on Saturdays.':'doesn\'t + need.'},'doesn\'t need to.'),
- Q(3,'Anlam','"I didn\'t need to buy a ticket." ile "I needn\'t have bought a ticket." farkı:','İlkinde muhtemelen almadı; ikincide aldı ama gereksizdi.',{'İkisi aynı.':'Eylemin yapılıp yapılmadığı farklı.','İlkinde aldı, ikincide almadı.':'Ters.'},'didn\'t need to vs needn\'t have.'),
+ Q(3,'Anlam','"I didn\'t need to buy a ticket." ile "I needn\'t have bought a ticket." farkı:','İlkinde muhtemelen almadı; ikincide aldı, gereksizdi.',{'İkisinde de bileti aldı ve gerekliydi.':'Eylemin yapılıp yapılmadığı farklı.','İlkinde aldı ama gereksizdi; ikincide almadı.':'Ters.'},'didn\'t need to vs needn\'t have.'),
  Q(3,'Karışık','Hangi cümle doğru?','How dare you read my diary!',{'How dare you to read my diary!':'How dare you + yalın.','How you dare read my diary!':'Sıra: How dare you.'},'How dare you!'),
  Q(3,'Karışık','Hangi cümle doğru?','I\'ll bring the drinks, shall I?',{'I\'ll bring the drinks, will I?':'Teklif etiketinde shall I.','I\'ll bring the drinks, won\'t I?':'Teklif → shall I.'},'…, shall I?'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','Shall she call you back later?',{'Shall I call you back later?':'Doğru.','Should she call you back later?':'Doğru.'},'Shall I/we (he/she ile değil).'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','He need to see a doctor.',{'He needs to see a doctor.':'Doğru.','He ought to see a doctor.':'Doğru.'},'He needs to.'),
- Q(4,'Karışık','"Acele etmene gerek yok." doğru çeviri:','There\'s no need for you to rush.',{'You mustn\'t rush.':'mustn\'t yasak bildirir.','You needn\'t to rush.':'needn\'t + yalın.'},'gerek yok → no need / needn\'t.'),
+ Q(4,'Karışık','"Acele etmene gerek yok." doğru çeviri:','There\'s no need for you to rush.',{'You mustn\'t rush at all.':'mustn\'t yasak bildirir.','You needn\'t to rush at all.':'needn\'t + yalın.'},'gerek yok → no need / needn\'t.'),
 
 ]}]

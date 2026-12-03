@@ -27,7 +27,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cevap doğru?','"I didn\'t enjoy the party." — "Nor did I."',{'"I didn\'t enjoy the party." — "Nor I did."':'Sıra: Nor did I.','"I didn\'t enjoy the party." — "So did I."':'Olumsuz → Nor/Neither.'},'Nor did I.'),
  Q(3,'Karışık','Hangi cümle doğru?','He promised to call, but he didn\'t.',{'He promised to call, but he didn\'t call it.':'Gereksiz tekrar.','He promised to call, but he didn\'t do.':'didn\'t (do yok).'},'Yardımcı ile eksiltme.'),
  Q(3,'Karışık','Hangi cümle doğru?','I didn\'t want to go, but I had to.',{'I didn\'t want to go, but I had.':'to kalmalı: had to.','I didn\'t want to go, but I had to it.':'Bozuk.'},'to ile eksiltme.'),
- Q(3,'Anlam','"I suppose so." ne ifade eder?','İsteksizce onay: herhalde öyle.',{'Kesinlikle hayır.':'Ters.','Kesin olarak evet.':'Ton isteksiz.'},'I suppose so = herhalde.'),
+ Q(3,'Anlam','"I suppose so." ne ifade eder?','İsteksizce onay: herhalde öyle.',{'Kesinlikle hayır, asla.':'Ters.','Coşkuyla ve kesin olarak evet.':'Ton isteksiz.'},'I suppose so = herhalde.'),
  Q(3,'Karışık','Hangi cevap doğru?','"I\'ve got a headache." — "Have you? So have I."',{'"I\'ve got a headache." — "Do you? So do I."':'have got → have.','"I\'ve got a headache." — "Have you? So I have."':'Sıra: So have I.'},'So have I.'),
  Q(4,'Karışık','Hangi cevap YANLIŞ?','"I can\'t stand loud music." — "Neither can\'t I."',{'"I can\'t stand loud music." — "Neither can I."':'Doğru.','"I can\'t stand loud music." — "Me neither."':'Doğru.'},'Neither + olumlu yardımcı.'),
  Q(4,'Karışık','Hangi cevap YANLIŞ?','"Is he coming?" — "I don\'t think it."',{'"Is he coming?" — "I don\'t think so."':'Doğru.','"Is he coming?" — "I doubt it."':'Doğru.'},'I don\'t think so.'),

@@ -24,7 +24,7 @@ TOPICS=[{
  Q(2,'Ayrılabilen','Please ___ this form and give it back to me.','fill in',{'fill up':'fill up (depo) doldurmak.','fill on':'Kalıp fill in (out).'},'fill in = (form) doldurmak.'),
  Q(2,'Ayrılabilen','Don\'t ___ the receipt. You might need it.','throw away',{'throw up':'throw up kusmak.','throw off':'Kalıp throw away.'},'throw away = atmak.'),
  Q(2,'Nesnesiz','We\'ve ___ milk. Can you buy some?','run out of',{'run out':'Nesne varsa run out of.','run off':'run off kaçmak.'},'run out of + isim.'),
- Q(3,'Zamir','Hangi cümle doğru?','I wrote the number on a paper, but I can\'t find it. Did you throw it away?',{'Did you throw away it?':'Zamir ortaya girer.','Did you throw it?':'Anlam eksik; throw away gerekir.'},'throw it away.'),
+ Q(3,'Zamir','"I can\'t find the old receipt." — "Sorry, I ___."','threw it away',{'threw away it':'Zamir ortaya girer.','threw it':'Kâğıt atmak (çöpe) → throw away.'},'throw it away.'),
  Q(3,'Ayrılamayan','Hangi cümle doğru?','Selin takes after her father.',{'Selin takes her father after.':'take after ayrılmaz.','Selin takes after to her father.':'to fazla.'},'take after = benzemek (ayrılmaz).'),
  Q(3,'Karışık','Hangi cümle doğru?','Switch the heater off, please.',{'Switch off it, please.':'Zamir ortaya: turn it off.','Switch the heater, please off.':'Bozuk.'},'İsimle iki sıra da olur.'),
  Q(3,'Anlam','"The meeting was put off until Friday." ne demek?','Toplantı cumaya ertelendi.',{'Toplantı cuma iptal edildi.':'iptal → call off.','Toplantı cuma başladı.':'put off ertelemek.'},'put off = ertelemek.'),

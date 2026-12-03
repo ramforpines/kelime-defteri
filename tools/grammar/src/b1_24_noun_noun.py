@@ -56,7 +56,7 @@ TOPICS=[{
  Q(2,'\'s','We\'re going to my ___ house for dinner.','sister\'s',{'sister':'Kişiye ait → \'s.','sisters house':'Kesme işareti gerekir.'},'Kişi sahipliği → \'s.'),
  Q(2,'of','My house is at ___.','the end of the road',{'the road\'s end':'Yer bildirirken doğal kalıp the end of the road.','the end road':'of eksik.'},'the end of …'),
  Q(2,'Malzeme','She bought a ___ scarf.','silk',{'silky\'s':'Malzeme isim olarak niteler: a silk scarf.','silks':'Tekil.'},'Malzeme isim.'),
- Q(2,'Anlam','"a wine glass" ile "a glass of wine" farkı:','İlki şarap kadehi (boş olabilir); ikincisi bir kadeh şarap.',{'İkisi aynı.':'İsim+isim tür bildirir; of içeriği.','İlki bir kadeh şarap.':'Ters.'},'tür vs içerik.'),
+ Q(2,'Anlam','"a wine glass" ile "a glass of wine" farkı:','İlki boş olabilir; ikincisi bir kadeh şarap.',{'İkisi de içi dolu bir kadeh şarap demek.':'İsim+isim tür bildirir; of içeriği.','İlki bir kadeh şarap; ikincisi boş kadeh.':'Ters.'},'tür vs içerik.'),
  Q(2,'Sıra','My dad is a ___.','bus company manager',{'manager bus company':'Asıl isim en sonda.','bus manager company':'Sıra karışık.'},'Asıl isim sonda.'),
  Q(3,'Karışık','Hangi cümle doğru?','We\'re staying in a three-star hotel.',{'We\'re staying in a three-stars hotel.':'Sıfat olunca tekil.','We\'re staying in a hotel three-star.':'Sıfat isimden önce.'},'three-star hotel.'),
  Q(3,'Karışık','Hangi cümle doğru?','Have you seen today\'s newspaper?',{'Have you seen the today newspaper?':'Zaman ifadesi → today\'s.','Have you seen newspaper of today?':'Doğal kalıp today\'s.'},'today\'s / yesterday\'s.'),

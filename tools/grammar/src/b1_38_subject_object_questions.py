@@ -60,7 +60,7 @@ TOPICS=[{
  Q(2,'Özne','Whose dog ___ all night?','was barking',{'did bark':'Özne sorusu.','were you barking':'Bozuk.'},'Whose + isim + V.'),
  Q(3,'Karışık','Hangi soru doğru?','Who told you about the party?',{'Who did tell you about the party?':'Özne sorusunda did yok (vurgu hariç).','Who you told about the party?':'Bozuk.'},'Who + V2.'),
  Q(3,'Karışık','Hangi soru doğru?','What did the doctor say?',{'What said the doctor?':'Nesne sorusu: did.','What the doctor said?':'Düz soru: did.'},'What did + özne + V1.'),
- Q(3,'Anlam','"Who invited Selin?" ile "Who did Selin invite?" farkı:','İlkinde Selin\'i davet eden; ikincide Selin\'in davet ettiği soruluyor.',{'İkisi aynı.':'Özne vs nesne.','İlkinde Selin davet etti.':'Ters.'},'Özne vs nesne sorusu.'),
+ Q(3,'Anlam','"Who invited Selin?" ile "Who did Selin invite?" farkı:','İlkinde davet eden, ikincide davet edilen soruluyor.',{'İkisi de Selin\'in kimi davet ettiğini sorar.':'Özne vs nesne.','İlkinde Selin\'in davet ettiği kişi soruluyor.':'Ters.'},'Özne vs nesne sorusu.'),
  Q(3,'Karışık','Hangi soru doğru?','How many of you have been to Paris?',{'How many of you have you been to Paris?':'Özne sorusu: yardımcı tekrar yok.','How many of you did been to Paris?':'Bozuk.'},'How many of you + V.'),
  Q(3,'Karışık','Hangi soru doğru?','Who does this umbrella belong to?',{'Who belongs this umbrella to?':'Nesne (edat) sorusu: does.','Whom this umbrella belongs to?':'Bozuk.'},'Who does … belong to?'),
  Q(4,'Karışık','Hangi soru YANLIŞ?','Who did break the vase?',{'Who broke the vase?':'Doğru.','Which vase did you break?':'Doğru.'},'Özne → Who broke.'),

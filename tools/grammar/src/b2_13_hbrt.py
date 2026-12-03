@@ -26,7 +26,7 @@ TOPICS=[{
  Q(2,'high time','It\'s high time you ___ responsibility for your actions.','took',{'take':'high time + Past.','would take':'Past.'},'It\'s high time + Past.'),
  Q(3,'Karışık','Hangi cümle doğru?','We\'d better leave now, or we\'ll miss the bus.',{'We\'d better to leave now, or we\'ll miss the bus.':'had better + yalın.','We\'d better leaving now, or we\'ll miss the bus.':'Yalın gerekir.'},'had better + yalın.'),
  Q(3,'Karışık','Hangi cümle doğru?','Would you rather stay in or go out?',{'Would you rather to stay in or go out?':'would rather + yalın.','Would you rather staying in or going out?':'Yalın.'},'Would you rather …?'),
- Q(3,'Anlam','"You\'d better apologise." ne ifade eder?','Özür dilesen iyi olur (yoksa sorun çıkar).',{'Özür dilemen daha iyiydi.':'Geçmiş değil, şimdi/gelecek.','Özür dilemeyi tercih edersin.':'Bu would rather.'},'had better = uyarı.'),
+ Q(3,'Anlam','"You\'d better apologise." ne ifade eder?','Özür dilesen iyi olur (yoksa sorun çıkar).',{'Özür dilemen daha iyiydi (geçmişte).':'Geçmiş değil, şimdi/gelecek.','Özür dilemeyi tercih edersin (tercih).':'Bu would rather.'},'had better = uyarı.'),
  Q(3,'Karışık','Hangi cümle doğru?','I\'d rather have tea than coffee.',{'I\'d rather have tea that coffee.':'rather … than.','I\'d rather to have tea than coffee.':'Yalın.'},'rather + yalın + than.'),
  Q(3,'Karışık','Hangi cümle doğru?','She\'d rather her son studied medicine.',{'She\'d rather her son studies medicine.':'Başka özne → Past.','She\'d rather her son to study medicine.':'Past.'},'would rather sb + Past.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','You had better to see a dentist.',{'You had better see a dentist.':'Doğru.','You should see a dentist.':'Doğru.'},'had better + yalın.'),

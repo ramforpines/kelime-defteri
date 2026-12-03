@@ -121,7 +121,7 @@ TOPICS=[{
  Q(2,'could','If our flat had a garden, we ___ grow our own vegetables.','could',{'can':'Hayali → could.','could to':'could + yalın.'},'could = yapabilirdim.'),
  Q(2,'Olumsuz','I ___ that coat if I were you. It\'s too expensive.',"wouldn't buy",{"won't buy":'Hayali tavsiye → wouldn\'t.',"didn't buy":'Sonuç kısmı would ile.'},'wouldn\'t + fiil.'),
  Q(2,'Nazik rica','I would be grateful if you ___ me the documents by Friday.','could send',{'can send':'Nazik rica → could.','will send':'Nazik rica → could/would.'},'would be grateful if you could…'),
- Q(2,'1. / 2.','"If I win the lottery…" ile "If I won the lottery…" farkı:','İkincisi daha hayali, olasılığı düşük görür.',{'İkisi aynıdır.':'Past kullanımı olasılığı düşük/hayali yapar.','Birincisi geçmiştedir.':'win Present; geçmiş değil.'},'Past = hayali.'),
+ Q(2,'1. / 2.','"If I win the lottery…" ile "If I won the lottery…" farkı:','İkincisi daha hayali, olasılığı düşük görür.',{'İkisi de aynı olasılığı ifade eder.':'Past kullanımı olasılığı düşük/hayali yapar.','Birincisi geçmişi, ikincisi geleceği anlatır.':'win Present; geçmiş değil.'},'Past = hayali.'),
  Q(2,'wish','I wish I ___ how to fix this.','knew',{'know':'Şimdiki dilek → Past.','would know':'wish + Past (know için).'},'wish + Past.'),
  Q(3,'Karışık','Hangi cümle doğru?','If I knew her number, I would call her.',{'If I would know her number, I would call her.':'if kısmında would yok.','If I knew her number, I will call her.':'Hayali → would.'},'If + Past, would.'),
  Q(3,'Karışık','Hangi cümle doğru?','What would happen if everyone stopped using cars?',{'What will happen if everyone stopped using cars?':'Past ile would.','What would happen if everyone would stop using cars?':'if kısmında would yok.'},'would + if Past.'),

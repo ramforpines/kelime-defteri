@@ -61,7 +61,7 @@ TOPICS=[{
  Q(3,'Karışık','Hangi cümle doğru?','We had a five-hour delay at the airport.',{'We had a five-hours delay at the airport.':'Tekil.','We had a five hours\' delayed at the airport.':'Bozuk.'},'five-hour delay.'),
  Q(3,'Karışık','Hangi cümle doğru?','She wore a long-sleeved shirt.',{'She wore a long-sleeve shirts.':'Bozuk.','She wore a sleeved-long shirt.':'Sıra.'},'long-sleeved.'),
  Q(3,'Karışık','Hangi cümle doğru?','It\'s a well-paid job, but the hours are long.',{'It\'s a good-paid job, but the hours are long.':'well + V3.','It\'s a well-paying job, but the hours are long.':'Kalıp well-paid.'},'well-paid.'),
- Q(3,'Anlam','"a man-made lake" ne demek?','İnsan yapımı (yapay) göl.',{'Adam yapan göl.':'Edilgen.','Adamın gölü.':'Değil.'},'isim-V3 = … tarafından yapılmış.'),
+ Q(3,'Anlam','"a man-made lake" ne demek?','İnsan yapımı (yapay) göl.',{'Adam yapan (üreten) göl.':'Edilgen.','Bir adama ait göl.':'Değil.'},'isim-V3 = … tarafından yapılmış.'),
  Q(3,'Karışık','Hangi cümle doğru?','The essay has a 2,000-word limit.',{'The essay has a 2,000-words limit.':'Tekil.','The essay has a 2,000 words-limit.':'Bozuk.'},'sayı-isim tekil.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','We rented a two-bedrooms flat.',{'We rented a two-bedroom flat.':'Doğru.','We rented a flat with two bedrooms.':'Doğru.'},'two-bedroom (tekil).'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','She has a broken-hearted after the break-up.',{'She was broken-hearted after the break-up.':'Doğru.','She had a broken heart after the break-up.':'Doğru.'},'Bileşik sıfat yüklemde be ile.'),

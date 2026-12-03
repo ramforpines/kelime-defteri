@@ -60,7 +60,7 @@ TOPICS=[{
  Q(2,'feel like','I don\'t feel ___ cooking tonight. Let\'s order something.','like',{'as':'feel like + -ing = canı istemek.','to':'feel like + -ing.'},'feel like + -ing.'),
  Q(3,'Karışık','Hangi cümle doğru?','She used her scarf as a blanket.',{'She used her scarf like a blanket.':'Bir şeyi … olarak kullanmak → as.','She used her scarf such a blanket.':'Bozuk.'},'use sth as.'),
  Q(3,'Karışık','Hangi cümle doğru?','It smells like burnt toast in here.',{'It smells as burnt toast in here.':'smell like + isim.','It smells burnt toast like in here.':'Bozuk.'},'smell like + isim.'),
- Q(3,'Anlam','"He worked like a horse." ne demek?','At gibi çalıştı (çok çalıştı).',{'At olarak çalıştı.':'like benzetmedir; as olsaydı rol olurdu.','Atlarla çalıştı.':'Anlam bu değil.'},'like = benzetme.'),
+ Q(3,'Anlam','"He worked like a horse." ne demek?','At gibi çalıştı (çok çalıştı).',{'At rolünde (at olarak) çalıştı.':'like benzetmedir; as olsaydı rol olurdu.','Atlarla birlikte bir çiftlikte çalıştı.':'Anlam bu değil.'},'like = benzetme.'),
  Q(3,'Anlam','"As I told you, the shop is closed." As burada ne demek?','Sana söylediğim gibi.',{'Sana söylediğim için.':'Burada as "… gibi".','Sana söylediğim zaman.':'Zaman değil.'},'As I said/told you.'),
  Q(3,'What … look like','"What does your brother look like?" Hangi cevap uygun?','He\'s tall with curly hair.',{'He likes football.':'Bu ne sevdiğini söyler; soru görünüş.','He\'s fine, thanks.':'Bu How is he? cevabıdır.'},'look like = görünüş.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','She works like a teacher in a primary school.',{'She works as a teacher in a primary school.':'Doğru.','She talks like a teacher.':'Doğru: benzetme.'},'Meslek → work as.'),

@@ -59,7 +59,7 @@ TOPICS=[{
  Q(2,'apparently','___, the restaurant has a new chef. That\'s what I heard.','Apparently',{'Apparent':'Zarf.','Obviously':'Duyduğuna göre → Apparently.'},'Apparently = anlaşılan/duyduğuma göre.'),
  Q(2,'admittedly','___, I made a mistake, but it wasn\'t entirely my fault.','Admittedly',{'Admitted':'Zarf.','Admitting that':'Bozuk.'},'Admittedly = kabul etmek gerekirse.'),
  Q(3,'Anlam','"Hopefully, the train will be on time." ne demek?','Umarım tren zamanında gelir.',{'Tren umutla gelecek.':'Cümle zarfı.','Tren kesin zamanında gelecek.':'Umut.'},'Hopefully = umarım.'),
- Q(3,'Anlam','"She spoke honestly." ile "Honestly, she spoke." farkı:','İlkinde konuşma tarzı; ikincide konuşanın yorumu.',{'İkisi aynı.':'Konum anlamı değiştirir.','İlkinde konuşanın yorumu.':'Ters.'},'Tarz zarfı vs yorum zarfı.'),
+ Q(3,'Anlam','"She spoke honestly." ile "Honestly, she spoke." farkı:','İlkinde tarz; ikincide konuşanın yorumu.',{'İkisi de konuşma tarzını anlatır.':'Konum anlamı değiştirir.','İlkinde konuşanın yorumu; ikincide tarz.':'Ters.'},'Tarz zarfı vs yorum zarfı.'),
  Q(3,'Karışık','Hangi cümle doğru?','The results were slightly better than last year.',{'The results were slight better than last year.':'Zarf gerekir.','The results were slightly more better than last year.':'Çift karşılaştırma.'},'slightly + -er.'),
  Q(3,'Karışık','Hangi cümle doğru?','Clearly, something has gone wrong.',{'Clear, something has gone wrong.':'Zarf.','Clearly that something has gone wrong.':'Bozuk.'},'Clearly = belli ki.'),
  Q(3,'Karışık','Hangi cümle doğru?','The theory is purely hypothetical.',{'The theory is pure hypothetically.':'zarf + sıfat.','The theory is very purely hypothetical.':'Gereksiz.'},'purely + sıfat.'),
