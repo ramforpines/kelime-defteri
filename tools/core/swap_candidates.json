@@ -1,0 +1,8192 @@
+{
+"remove": {
+"B1": [
+{
+"w": "guitarist",
+"tr": "gitarist",
+"s": 7.88,
+"why": "sonek:guitar+ist; Türkçe: gitarist; sıklık 3.6"
+},
+{
+"w": "hotline",
+"tr": "acil hat",
+"s": 5.17,
+"why": "birleşik:hot+line; sıklık 3.4"
+},
+{
+"w": "chronological",
+"tr": "kronolojik",
+"s": 5.16,
+"why": "Türkçe: kronolojik; sıklık 3.4"
+},
+{
+"w": "darts",
+"tr": "dart",
+"s": 5.15,
+"why": "Türkçe: dart; sıklık 3.4"
+},
+{
+"w": "reopen",
+"tr": "yeniden açmak",
+"s": 5.14,
+"why": "önek:re+open; sıklık 3.4"
+},
+{
+"w": "statistic",
+"tr": "istatistik, sayısal veri",
+"s": 5.1,
+"why": "Türkçe: istatistik; sıklık 3.5"
+},
+{
+"w": "cracker",
+"tr": "kraker",
+"s": 5.1,
+"why": "Türkçe: kraker; sıklık 3.5"
+},
+{
+"w": "homepage",
+"tr": "ana sayfa",
+"s": 5.1,
+"why": "birleşik:home+page; sıklık 3.5"
+},
+{
+"w": "brunch",
+"tr": "brunch",
+"s": 5.09,
+"why": "Türkçe: brunch; sıklık 3.5"
+},
+{
+"w": "rewrite",
+"tr": "yeniden yazmak",
+"s": 5.08,
+"why": "önek:re+write; sıklık 3.5"
+},
+{
+"w": "pianist",
+"tr": "piyanist",
+"s": 5.06,
+"why": "Türkçe: piyanist; sıklık 3.5"
+},
+{
+"w": "broccoli",
+"tr": "brokoli",
+"s": 5.04,
+"why": "Türkçe: brokoli; sıklık 3.5"
+},
+{
+"w": "outlaw",
+"tr": "yasaklamak; kanun kaçağı",
+"s": 5.03,
+"why": "birleşik:out+law; sıklık 3.5"
+},
+{
+"w": "encyclopedia",
+"tr": "ansiklopedi",
+"s": 5.02,
+"why": "Türkçe: ansiklopedi; sıklık 3.5"
+},
+{
+"w": "flute",
+"tr": "flüt",
+"s": 5.02,
+"why": "Türkçe: flüt; sıklık 3.5"
+},
+{
+"w": "trumpet",
+"tr": "trompet",
+"s": 4.94,
+"why": "Türkçe: trompet; sıklık 3.6"
+},
+{
+"w": "nucleus",
+"tr": "çekirdek, nükleus",
+"s": 4.93,
+"why": "Türkçe: nükleus; sıklık 3.6"
+},
+{
+"w": "gymnastics",
+"tr": "jimnastik",
+"s": 4.92,
+"why": "Türkçe: jimnastik; sıklık 3.6"
+},
+{
+"w": "wiki",
+"tr": "viki, ortak düzenlenen site",
+"s": 4.91,
+"why": "Türkçe: viki; sıklık 3.6"
+},
+{
+"w": "motel",
+"tr": "motel",
+"s": 4.91,
+"why": "Türkçe: motel; sıklık 3.6"
+},
+{
+"w": "lawful",
+"tr": "yasal",
+"s": 4.9,
+"why": "sonek:law+ful; sıklık 3.6"
+},
+{
+"w": "cosmetics",
+"tr": "kozmetik",
+"s": 4.84,
+"why": "Türkçe: kozmetik; sıklık 3.7"
+},
+{
+"w": "helpless",
+"tr": "çaresiz",
+"s": 4.81,
+"why": "sonek:help+less; sıklık 3.7"
+},
+{
+"w": "wallpaper",
+"tr": "duvar kâğıdı",
+"s": 4.81,
+"why": "birleşik:wall+paper; sıklık 3.7"
+},
+{
+"w": "alphabet",
+"tr": "alfabe",
+"s": 4.8,
+"why": "Türkçe: alfabe; sıklık 3.7"
+},
+{
+"w": "boulevard",
+"tr": "bulvar",
+"s": 4.8,
+"why": "Türkçe: bulvar; sıklık 3.7"
+},
+{
+"w": "sticker",
+"tr": "çıkartma, etiket",
+"s": 4.79,
+"why": "sonek:stick+er; sıklık 3.7"
+},
+{
+"w": "abnormal",
+"tr": "anormal, olağandışı",
+"s": 4.79,
+"why": "Türkçe: anormal; sıklık 3.7"
+},
+{
+"w": "ecology",
+"tr": "ekoloji",
+"s": 4.75,
+"why": "Türkçe: ekoloji; sıklık 3.7"
+},
+{
+"w": "skeleton",
+"tr": "iskelet",
+"s": 4.68,
+"why": "Türkçe: iskelet; sıklık 3.8"
+},
+{
+"w": "font",
+"tr": "yazı tipi, font",
+"s": 4.68,
+"why": "Türkçe: font; sıklık 3.8"
+},
+{
+"w": "rainfall",
+"tr": "yağış miktarı",
+"s": 4.66,
+"why": "birleşik:rain+fall; sıklık 3.8"
+},
+{
+"w": "replay",
+"tr": "tekrar oynatmak; tekrar maçı",
+"s": 4.66,
+"why": "önek:re+play; sıklık 3.8"
+},
+{
+"w": "genetics",
+"tr": "genetik bilimi",
+"s": 4.63,
+"why": "Türkçe: genetik; sıklık 3.8"
+},
+{
+"w": "teammate",
+"tr": "takım arkadaşı",
+"s": 4.63,
+"why": "birleşik:team+mate; sıklık 3.8"
+},
+{
+"w": "analyze",
+"tr": "analiz etmek, çözümlemek",
+"s": 4.63,
+"why": "Türkçe: analiz; sıklık 3.8"
+},
+{
+"w": "builder",
+"tr": "inşaatçı",
+"s": 4.62,
+"why": "sonek:build+er; sıklık 3.9"
+},
+{
+"w": "billboard",
+"tr": "reklam panosu",
+"s": 4.6,
+"why": "birleşik:bill+board; sıklık 3.9"
+},
+{
+"w": "wagon",
+"tr": "at arabası, vagon",
+"s": 4.56,
+"why": "Türkçe: vagon; sıklık 3.9"
+},
+{
+"w": "meditation",
+"tr": "meditasyon",
+"s": 4.5,
+"why": "Türkçe: meditasyon; sıklık 4.0"
+},
+{
+"w": "tactical",
+"tr": "taktiksel",
+"s": 4.48,
+"why": "Türkçe: taktiksel; sıklık 4.0"
+},
+{
+"w": "atomic",
+"tr": "atomik, atomla ilgili",
+"s": 4.46,
+"why": "Türkçe: atomik; sıklık 4.0"
+},
+{
+"w": "indirect",
+"tr": "dolaylı, dolambalı",
+"s": 4.44,
+"why": "önek:in+direct; sıklık 4.0"
+},
+{
+"w": "drone",
+"tr": "insansız hava aracı, dron",
+"s": 4.44,
+"why": "Türkçe: dron; sıklık 4.0"
+},
+{
+"w": "disk",
+"tr": "disk",
+"s": 4.43,
+"why": "Türkçe: disk; sıklık 4.0"
+},
+{
+"w": "lobby",
+"tr": "lobi, giriş salını",
+"s": 4.4,
+"why": "Türkçe: lobi; sıklık 4.0"
+},
+{
+"w": "mobility",
+"tr": "hareketlilik, mobilite",
+"s": 4.38,
+"why": "Türkçe: mobilite; sıklık 4.0"
+},
+{
+"w": "graph",
+"tr": "grafik, çizelge",
+"s": 4.38,
+"why": "Türkçe: grafik; sıklık 4.0"
+},
+{
+"w": "tolerance",
+"tr": "tolerans, hoşörü",
+"s": 4.37,
+"why": "Türkçe: tolerans; sıklık 4.1"
+},
+{
+"w": "keyboard",
+"tr": "klavye",
+"s": 4.31,
+"why": "birleşik:key+board; sıklık 4.1"
+},
+{
+"w": "helicopter",
+"tr": "helikopter",
+"s": 4.28,
+"why": "Türkçe: helikopter; sıklık 4.1"
+},
+{
+"w": "statistical",
+"tr": "istatistiksel",
+"s": 4.27,
+"why": "Türkçe: istatistiksel; sıklık 4.1"
+},
+{
+"w": "bacon",
+"tr": "domuz pastirması, bacon",
+"s": 4.26,
+"why": "Türkçe: bacon; sıklık 4.2"
+},
+{
+"w": "gentleman",
+"tr": "beyefendi, centilmen",
+"s": 4.25,
+"why": "birleşik:gentle+man; sıklık 4.2"
+},
+{
+"w": "politician",
+"tr": "politikacı",
+"s": 4.25,
+"why": "Türkçe: politikacı; sıklık 4.2"
+},
+{
+"w": "diabetes",
+"tr": "şekerhastalığı, diyabet",
+"s": 4.24,
+"why": "Türkçe: diyabet; sıklık 4.2"
+},
+{
+"w": "prisoner",
+"tr": "mahkum, tutuklu",
+"s": 4.2,
+"why": "sonek:prison+er; sıklık 4.2"
+},
+{
+"w": "laser",
+"tr": "lazer",
+"s": 4.2,
+"why": "Türkçe: lazer; sıklık 4.2"
+},
+{
+"w": "logo",
+"tr": "logo",
+"s": 4.1,
+"why": "Türkçe: logo; sıklık 4.3"
+},
+{
+"w": "terrorist",
+"tr": "terörist",
+"s": 4.02,
+"why": "Türkçe: terörist; sıklık 4.3"
+},
+{
+"w": "rugby",
+"tr": "ragbi",
+"s": 3.96,
+"why": "Türkçe: ragbi; sıklık 4.4"
+},
+{
+"w": "protest",
+"tr": "protesto etmek, karşı çıkmak",
+"s": 3.9,
+"why": "Türkçe: protesto; sıklık 4.5"
+},
+{
+"w": "finals",
+"tr": "final sınavları; final maçları",
+"s": 3.9,
+"why": "Türkçe: final; sıklık 4.5"
+},
+{
+"w": "campus",
+"tr": "kampüs",
+"s": 3.83,
+"why": "Türkçe: kampüs; sıklık 4.5"
+},
+{
+"w": "unknown",
+"tr": "bilinmeyen",
+"s": 3.8,
+"why": "önek:un+known; sıklık 4.5"
+},
+{
+"w": "protein",
+"tr": "protein",
+"s": 3.8,
+"why": "Türkçe: protein; sıklık 4.5"
+},
+{
+"w": "ex-husband",
+"tr": "eski eş (erkek)",
+"s": 3.73,
+"why": "birleşik:ex-+husband; sıklık 4.6"
+},
+{
+"w": "bomb",
+"tr": "bomba",
+"s": 3.72,
+"why": "Türkçe: bomba; sıklık 4.6"
+},
+{
+"w": "solo",
+"tr": "tek başına, solo",
+"s": 3.71,
+"why": "Türkçe: solo; sıklık 4.6"
+},
+{
+"w": "ex-wife",
+"tr": "eski eş (kadın)",
+"s": 3.64,
+"why": "birleşik:ex-+wife; sıklık 4.7"
+},
+{
+"w": "forever",
+"tr": "sonsuza kadar",
+"s": 3.55,
+"why": "birleşik:for+ever; sıklık 4.7"
+},
+{
+"w": "congress",
+"tr": "kongre, meclis",
+"s": 3.36,
+"why": "Türkçe: kongre; sıklık 4.9"
+},
+{
+"w": "lessen",
+"tr": "azaltılmak, hafifletmek",
+"s": 2.2,
+"why": "sıklık 3.4"
+},
+{
+"w": "lifespan",
+"tr": "ömür",
+"s": 2.2,
+"why": "sıklık 3.4"
+},
+{
+"w": "shorten",
+"tr": "kısaltmak",
+"s": 2.18,
+"why": "sıklık 3.4"
+},
+{
+"w": "subconscious",
+"tr": "bilinçaltı",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "misty",
+"tr": "puslu",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "robber",
+"tr": "soyguncu",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "scatter",
+"tr": "dağıtmak, saçmak",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "barrage",
+"tr": "yağmur gibi atış, baraj",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "scraps",
+"tr": "artıklar",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "graceful",
+"tr": "zarif, bir kuğu gibi hareket eden",
+"s": 2.17,
+"why": "sıklık 3.4"
+},
+{
+"w": "joyful",
+"tr": "neşeli",
+"s": 2.16,
+"why": "sıklık 3.4"
+},
+{
+"w": "hoodie",
+"tr": "kapüşonlu sweatshirt",
+"s": 2.16,
+"why": "sıklık 3.4"
+},
+{
+"w": "biking",
+"tr": "bisiklete binme",
+"s": 2.15,
+"why": "sıklık 3.4"
+},
+{
+"w": "ripple",
+"tr": "dalgacık",
+"s": 2.15,
+"why": "sıklık 3.4"
+},
+{
+"w": "tumble",
+"tr": "düşmek",
+"s": 2.15,
+"why": "sıklık 3.4"
+},
+{
+"w": "fortnight",
+"tr": "iki hafta",
+"s": 2.15,
+"why": "sıklık 3.4"
+},
+{
+"w": "projector",
+"tr": "projeksiyon cihazı",
+"s": 2.15,
+"why": "sıklık 3.4"
+},
+{
+"w": "bigotry",
+"tr": "bağnazlık",
+"s": 2.14,
+"why": "sıklık 3.4"
+},
+{
+"w": "ache",
+"tr": "ağrı, sızı",
+"s": 2.12,
+"why": "sıklık 3.4"
+},
+{
+"w": "mourn",
+"tr": "yas tutmak",
+"s": 2.12,
+"why": "sıklık 3.4"
+},
+{
+"w": "whoops",
+"tr": "hoppala",
+"s": 2.12,
+"why": "sıklık 3.4"
+},
+{
+"w": "riddle",
+"tr": "bilmece",
+"s": 2.11,
+"why": "sıklık 3.4"
+},
+{
+"w": "patio",
+"tr": "teras (taş döşeli)",
+"s": 2.11,
+"why": "sıklık 3.4"
+},
+{
+"w": "swarm",
+"tr": "sürü (böcek, arı)",
+"s": 2.11,
+"why": "sıklık 3.4"
+},
+{
+"w": "entertainer",
+"tr": "eğlence sanatçısı",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "knitting",
+"tr": "örgü örme",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "caretaker",
+"tr": "bina görevlisi, bakıcı",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "poorest",
+"tr": "en fakir",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "quake",
+"tr": "titremek",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "heed",
+"tr": "dikkate almak",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "mayhem",
+"tr": "kaos",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "merging",
+"tr": "birleşme",
+"s": 2.1,
+"why": "sıklık 3.5"
+},
+{
+"w": "coughing",
+"tr": "öksürme",
+"s": 2.09,
+"why": "sıklık 3.5"
+},
+{
+"w": "stormy",
+"tr": "fırtınalı",
+"s": 2.09,
+"why": "sıklık 3.5"
+},
+{
+"w": "flashlight",
+"tr": "el feneri",
+"s": 2.09,
+"why": "sıklık 3.5"
+},
+{
+"w": "simplify",
+"tr": "basitleştirmek",
+"s": 2.09,
+"why": "sıklık 3.5"
+},
+{
+"w": "rejoice",
+"tr": "sevinmek",
+"s": 2.09,
+"why": "sıklık 3.5"
+},
+{
+"w": "analyse",
+"tr": "analiz etmek, incelemek",
+"s": 2.08,
+"why": "sıklık 3.5"
+},
+{
+"w": "grumpy",
+"tr": "huysuz, ters",
+"s": 2.08,
+"why": "sıklık 3.5"
+},
+{
+"w": "voucher",
+"tr": "kupon",
+"s": 2.08,
+"why": "sıklık 3.5"
+},
+{
+"w": "alarmed",
+"tr": "telaşlı, endişeli",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "revise",
+"tr": "düzeltmek; tekrar çalışmak",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "uncover",
+"tr": "ortaya çıkarmak, açığa çıkarmak",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "foreigner",
+"tr": "yabancı",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "rinse",
+"tr": "durulamak",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "anyhow",
+"tr": "her neyse, her halükârda",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "crossroads",
+"tr": "kavşak",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "avalanche",
+"tr": "çığ",
+"s": 2.06,
+"why": "sıklık 3.5"
+},
+{
+"w": "neatly",
+"tr": "düzenli bir şekilde",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "parrot",
+"tr": "papağan",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "autograph",
+"tr": "imza (ünlünün)",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "paddle",
+"tr": "kürek çekmek",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "teller",
+"tr": "veznedar",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "simulated",
+"tr": "taklit edilmiş",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "webcam",
+"tr": "web kamerası",
+"s": 2.05,
+"why": "sıklık 3.5"
+},
+{
+"w": "moth",
+"tr": "güve, kelebeğe benzer gece böceği",
+"s": 2.04,
+"why": "sıklık 3.5"
+},
+{
+"w": "humid",
+"tr": "nemli, rutubetli",
+"s": 2.04,
+"why": "sıklık 3.5"
+},
+{
+"w": "router",
+"tr": "yönlendirici (modem)",
+"s": 2.04,
+"why": "sıklık 3.5"
+},
+{
+"w": "aloud",
+"tr": "yüksek sesle",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "chemist",
+"tr": "eczacı (UK)",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "stripe",
+"tr": "çizgi, şerit",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "dedicate",
+"tr": "adamak",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "diligence",
+"tr": "çalışkanlık",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "inbox",
+"tr": "gelen kutusu",
+"s": 2.03,
+"why": "sıklık 3.5"
+},
+{
+"w": "chuckle",
+"tr": "hafifçe gülmek",
+"s": 2.02,
+"why": "sıklık 3.5"
+},
+{
+"w": "socket",
+"tr": "priz",
+"s": 2.02,
+"why": "sıklık 3.5"
+},
+{
+"w": "unfit",
+"tr": "uygun olmayan; formda olmayan",
+"s": 2.02,
+"why": "sıklık 3.5"
+},
+{
+"w": "outward",
+"tr": "dışa doğru; dış",
+"s": 2.02,
+"why": "sıklık 3.5"
+},
+{
+"w": "alarming",
+"tr": "endişe verici, korkutucu",
+"s": 2.0,
+"why": "sıklık 3.5"
+},
+{
+"w": "magician",
+"tr": "sihirbaz",
+"s": 2.0,
+"why": "sıklık 3.5"
+},
+{
+"w": "almond",
+"tr": "badem",
+"s": 2.0,
+"why": "sıklık 3.5"
+},
+{
+"w": "blizzard",
+"tr": "kar fırtınası, tipi",
+"s": 2.0,
+"why": "sıklık 3.5"
+},
+{
+"w": "striped",
+"tr": "çizgili",
+"s": 1.99,
+"why": "sıklık 3.5"
+},
+{
+"w": "kettle",
+"tr": "su ısıtıcısı, çaydanlık",
+"s": 1.99,
+"why": "sıklık 3.5"
+},
+{
+"w": "stroll",
+"tr": "gezinmek, yürüyüş yapmak",
+"s": 1.99,
+"why": "sıklık 3.5"
+},
+{
+"w": "safeguard",
+"tr": "korumak",
+"s": 1.98,
+"why": "sıklık 3.5"
+},
+{
+"w": "heater",
+"tr": "ısıtıcı, soba",
+"s": 1.98,
+"why": "sıklık 3.5"
+},
+{
+"w": "acquaintance",
+"tr": "tanıdık; aşinalık",
+"s": 1.98,
+"why": "sıklık 3.5"
+},
+{
+"w": "blond",
+"tr": "sarışın",
+"s": 1.98,
+"why": "sıklık 3.5"
+},
+{
+"w": "turbulence",
+"tr": "türbülans",
+"s": 1.98,
+"why": "sıklık 3.5"
+},
+{
+"w": "hardship",
+"tr": "sıkıntı, zorluk",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "lettuce",
+"tr": "marul",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "ouch",
+"tr": "of!",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "furry",
+"tr": "tüylü, havlı",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "calculator",
+"tr": "hesap makinesi",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "blush",
+"tr": "kızarmak (utançtan)",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "scanner",
+"tr": "tarayıcı",
+"s": 1.97,
+"why": "sıklık 3.6"
+},
+{
+"w": "poisonous",
+"tr": "zehirli",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "swollen",
+"tr": "şişmiş",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "undo",
+"tr": "açmak, geri almak",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "shameful",
+"tr": "utanç verici",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "deserving",
+"tr": "hak eden",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "handwriting",
+"tr": "el yazısı",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "hassle",
+"tr": "dert, baş ağrısı, zahmet",
+"s": 1.96,
+"why": "sıklık 3.6"
+},
+{
+"w": "wrapping",
+"tr": "ambalaj, sargı",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "pineapple",
+"tr": "ananas",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "cushion",
+"tr": "minder, yastık",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "improper",
+"tr": "uygunsuz",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "similarity",
+"tr": "benzerlik",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "staircase",
+"tr": "merdiven",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "festive",
+"tr": "şenlikli, bayram havasında",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "swipe",
+"tr": "parmakla kaydırmak",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "flyer",
+"tr": "el ilanı, broşür",
+"s": 1.94,
+"why": "sıklık 3.6"
+},
+{
+"w": "admiration",
+"tr": "hayranlık, takdir",
+"s": 1.93,
+"why": "sıklık 3.6"
+},
+{
+"w": "courageous",
+"tr": "cesur",
+"s": 1.93,
+"why": "sıklık 3.6"
+},
+{
+"w": "tease",
+"tr": "alay etmek, takılmak",
+"s": 1.93,
+"why": "sıklık 3.6"
+},
+{
+"w": "prosperous",
+"tr": "refah içinde, zengin",
+"s": 1.92,
+"why": "sıklık 3.6"
+},
+{
+"w": "mosquito",
+"tr": "sivrisinek",
+"s": 1.91,
+"why": "sıklık 3.6"
+},
+{
+"w": "slippery",
+"tr": "kaygan",
+"s": 1.91,
+"why": "sıklık 3.6"
+},
+{
+"w": "storey",
+"tr": "kat",
+"s": 1.91,
+"why": "sıklık 3.6"
+},
+{
+"w": "CV",
+"tr": "özgeçmiş",
+"s": 1.91,
+"why": "sıklık 3.6"
+},
+{
+"w": "damp",
+"tr": "nemli, rutubetli",
+"s": 1.9,
+"why": "sıklık 3.6"
+},
+{
+"w": "fuss",
+"tr": "telaş, gürültü, yaygara",
+"s": 1.9,
+"why": "sıklık 3.6"
+},
+{
+"w": "unlucky",
+"tr": "şanssız",
+"s": 1.88,
+"why": "sıklık 3.6"
+},
+{
+"w": "edible",
+"tr": "yenilebilir",
+"s": 1.88,
+"why": "sıklık 3.6"
+},
+{
+"w": "lizard",
+"tr": "kertenkele",
+"s": 1.88,
+"why": "sıklık 3.6"
+},
+{
+"w": "groom",
+"tr": "damat",
+"s": 1.88,
+"why": "sıklık 3.6"
+},
+{
+"w": "attic",
+"tr": "çatı katı, tavan arası",
+"s": 1.88,
+"why": "sıklık 3.6"
+},
+{
+"w": "tuna",
+"tr": "ton balığı",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "camel",
+"tr": "deve",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "kitten",
+"tr": "yavru kedi",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "pup",
+"tr": "yavru köpek",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "thirst",
+"tr": "susuzluk",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "transitional",
+"tr": "geçiş (dönemi)",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "checkout",
+"tr": "kasa",
+"s": 1.87,
+"why": "sıklık 3.6"
+},
+{
+"w": "vacancy",
+"tr": "boş kadro, açık pozisyon",
+"s": 1.86,
+"why": "sıklık 3.6"
+},
+{
+"w": "fetch",
+"tr": "gidip getirmek",
+"s": 1.86,
+"why": "sıklık 3.6"
+},
+{
+"w": "courtyard",
+"tr": "avlu",
+"s": 1.86,
+"why": "sıklık 3.6"
+},
+{
+"w": "discomfort",
+"tr": "rahatsızlık",
+"s": 1.86,
+"why": "sıklık 3.6"
+},
+{
+"w": "knit",
+"tr": "örgü örmek",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "extinct",
+"tr": "soyu tükenmiş, sönmüş",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "freezer",
+"tr": "dondurucu",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "erase",
+"tr": "silmek",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "repay",
+"tr": "geri ödemek",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "spectators",
+"tr": "seyirciler",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "earnest",
+"tr": "ciddi, içten",
+"s": 1.85,
+"why": "sıklık 3.7"
+},
+{
+"w": "ripe",
+"tr": "olgun, ham olmayan",
+"s": 1.84,
+"why": "sıklık 3.7"
+},
+{
+"w": "harness",
+"tr": "(gücü) kullanmak, dizginlemek",
+"s": 1.84,
+"why": "sıklık 3.7"
+},
+{
+"w": "sip",
+"tr": "yudumlamak",
+"s": 1.84,
+"why": "sıklık 3.7"
+},
+{
+"w": "scenic",
+"tr": "manzaralı, doğal güzellikleri olan",
+"s": 1.84,
+"why": "sıklık 3.7"
+},
+{
+"w": "intern",
+"tr": "stajyer",
+"s": 1.84,
+"why": "sıklık 3.7"
+},
+{
+"w": "jewel",
+"tr": "mücevher, değerli taş",
+"s": 1.82,
+"why": "sıklık 3.7"
+},
+{
+"w": "honeymoon",
+"tr": "balayı",
+"s": 1.82,
+"why": "sıklık 3.7"
+},
+{
+"w": "drummer",
+"tr": "davulcu, bateristi",
+"s": 1.82,
+"why": "sıklık 3.7"
+},
+{
+"w": "greeting",
+"tr": "selamlama",
+"s": 1.82,
+"why": "sıklık 3.7"
+},
+{
+"w": "flock",
+"tr": "sürü, kuş sürüsü",
+"s": 1.81,
+"why": "sıklık 3.7"
+},
+{
+"w": "mustard",
+"tr": "hardal",
+"s": 1.81,
+"why": "sıklık 3.7"
+},
+{
+"w": "chalk",
+"tr": "tebeşir",
+"s": 1.81,
+"why": "sıklık 3.7"
+},
+{
+"w": "bracelet",
+"tr": "bilezik",
+"s": 1.8,
+"why": "sıklık 3.7"
+},
+{
+"w": "beware",
+"tr": "dikkat etmek, sakınmak",
+"s": 1.8,
+"why": "sıklık 3.7"
+},
+{
+"w": "stylish",
+"tr": "şık, modaya uygun",
+"s": 1.8,
+"why": "sıklık 3.7"
+},
+{
+"w": "downward",
+"tr": "aşağı doğru",
+"s": 1.79,
+"why": "sıklık 3.7"
+},
+{
+"w": "calf",
+"tr": "buzağı",
+"s": 1.79,
+"why": "sıklık 3.7"
+},
+{
+"w": "ebook",
+"tr": "e-kitap",
+"s": 1.79,
+"why": "sıklık 3.7"
+},
+{
+"w": "bleed",
+"tr": "kanamak",
+"s": 1.78,
+"why": "sıklık 3.7"
+},
+{
+"w": "razor",
+"tr": "ustıra, tıraş makinesi",
+"s": 1.78,
+"why": "sıklık 3.7"
+},
+{
+"w": "motto",
+"tr": "slogan, düstur",
+"s": 1.78,
+"why": "sıklık 3.7"
+},
+{
+"w": "unfinished",
+"tr": "bitmemiş",
+"s": 1.78,
+"why": "sıklık 3.7"
+},
+{
+"w": "hallway",
+"tr": "koridor",
+"s": 1.78,
+"why": "sıklık 3.7"
+},
+{
+"w": "glove",
+"tr": "eldiven",
+"s": 1.76,
+"why": "sıklık 3.7"
+},
+{
+"w": "sorrow",
+"tr": "keder, üzüntü",
+"s": 1.76,
+"why": "sıklık 3.7"
+},
+{
+"w": "oops",
+"tr": "hay aksi!",
+"s": 1.76,
+"why": "sıklık 3.7"
+},
+{
+"w": "devotion",
+"tr": "bağlılık, adanmışlık",
+"s": 1.76,
+"why": "sıklık 3.7"
+},
+{
+"w": "baggage",
+"tr": "bagaj",
+"s": 1.75,
+"why": "sıklık 3.7"
+},
+{
+"w": "vain",
+"tr": "kendini beğenmiş",
+"s": 1.75,
+"why": "sıklık 3.7"
+},
+{
+"w": "auxiliary",
+"tr": "yardımcı, ek",
+"s": 1.75,
+"why": "sıklık 3.7"
+},
+{
+"w": "dwelling",
+"tr": "konut",
+"s": 1.75,
+"why": "sıklık 3.7"
+},
+{
+"w": "butcher",
+"tr": "kasap",
+"s": 1.74,
+"why": "sıklık 3.8"
+},
+{
+"w": "gown",
+"tr": "uzun elbise, cüppe",
+"s": 1.74,
+"why": "sıklık 3.8"
+},
+{
+"w": "screenshot",
+"tr": "ekran görüntüsü",
+"s": 1.74,
+"why": "sıklık 3.8"
+},
+{
+"w": "calculation",
+"tr": "hesaplama",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "volcano",
+"tr": "yanardağ",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "geology",
+"tr": "jeoloji, yer bilimi",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "extinction",
+"tr": "neslin tükenmesi, yok olma",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "stubborn",
+"tr": "inatçı, dik başlı",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "unlocked",
+"tr": "kilitsiz",
+"s": 1.73,
+"why": "sıklık 3.8"
+},
+{
+"w": "herd",
+"tr": "sürü",
+"s": 1.72,
+"why": "sıklık 3.8"
+},
+{
+"w": "delightful",
+"tr": "çok hoş, nefis",
+"s": 1.72,
+"why": "sıklık 3.8"
+},
+{
+"w": "definite",
+"tr": "kesin, belirli",
+"s": 1.7,
+"why": "sıklık 3.8"
+},
+{
+"w": "faint",
+"tr": "zayıf, belli belirsiz",
+"s": 1.7,
+"why": "sıklık 3.8"
+},
+{
+"w": "phantom",
+"tr": "hayalet",
+"s": 1.7,
+"why": "sıklık 3.8"
+},
+{
+"w": "allergic",
+"tr": "alerjisi olan",
+"s": 1.7,
+"why": "sıklık 3.8"
+},
+{
+"w": "oppression",
+"tr": "zulüm, baskı",
+"s": 1.69,
+"why": "sıklık 3.8"
+},
+{
+"w": "imaginary",
+"tr": "hayali, gerçek olmayan",
+"s": 1.69,
+"why": "sıklık 3.8"
+},
+{
+"w": "kindergarten",
+"tr": "ana okulu",
+"s": 1.69,
+"why": "sıklık 3.8"
+},
+{
+"w": "shrimp",
+"tr": "karides",
+"s": 1.69,
+"why": "sıklık 3.8"
+},
+{
+"w": "goalkeeper",
+"tr": "kaleci",
+"s": 1.69,
+"why": "sıklık 3.8"
+},
+{
+"w": "explode",
+"tr": "patlamak, patlatılmak",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "glue",
+"tr": "yapıştırıcı",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "performer",
+"tr": "sanatçı, gösteri yapan",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "spicy",
+"tr": "acı, baharatlı",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "primitive",
+"tr": "ilkel, basit",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "unrelated",
+"tr": "ilgisiz",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "tutorial",
+"tr": "birebir/küçük grup dersi; eğitim videosu",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "coffin",
+"tr": "tabut",
+"s": 1.68,
+"why": "sıklık 3.8"
+},
+{
+"w": "enjoyment",
+"tr": "keyif, zevk",
+"s": 1.67,
+"why": "sıklık 3.8"
+},
+{
+"w": "competitor",
+"tr": "rakip, yarışmacı",
+"s": 1.67,
+"why": "sıklık 3.8"
+},
+{
+"w": "temper",
+"tr": "huy, öfke, sinir",
+"s": 1.67,
+"why": "sıklık 3.8"
+},
+{
+"w": "mic",
+"tr": "mikrofon",
+"s": 1.67,
+"why": "sıklık 3.8"
+},
+{
+"w": "rotten",
+"tr": "çürük, bozuk",
+"s": 1.67,
+"why": "sıklık 3.8"
+},
+{
+"w": "accidental",
+"tr": "tesadüfi, kazara",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "niece",
+"tr": "yeğen (kız)",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "tornado",
+"tr": "hortum, kasırga",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "despair",
+"tr": "umutsuzluk",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "hatch",
+"tr": "yumurtadan çıkmak",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "murderer",
+"tr": "katil",
+"s": 1.66,
+"why": "sıklık 3.8"
+},
+{
+"w": "entertain",
+"tr": "eğlendirmek, ağırlamak",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "shave",
+"tr": "tıraş olmak, tıraş etmek",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "toddler",
+"tr": "yeni yürüyen çocuk",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "dominance",
+"tr": "egemenlik, üstünlük",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "isle",
+"tr": "ada",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "sickness",
+"tr": "hastalık",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "applause",
+"tr": "alkış",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "bald",
+"tr": "kel",
+"s": 1.64,
+"why": "sıklık 3.8"
+},
+{
+"w": "farther",
+"tr": "daha uzakta, daha ileride",
+"s": 1.62,
+"why": "sıklık 3.9"
+},
+{
+"w": "necklace",
+"tr": "kolye",
+"s": 1.62,
+"why": "sıklık 3.9"
+},
+{
+"w": "yell",
+"tr": "bağırmak",
+"s": 1.62,
+"why": "sıklık 3.9"
+},
+{
+"w": "favorable",
+"tr": "olumlu, elverişli",
+"s": 1.62,
+"why": "sıklık 3.9"
+},
+{
+"w": "brotherhood",
+"tr": "kardeşlik",
+"s": 1.62,
+"why": "sıklık 3.9"
+},
+{
+"w": "curtain",
+"tr": "perde",
+"s": 1.61,
+"why": "sıklık 3.9"
+},
+{
+"w": "ant",
+"tr": "karınca",
+"s": 1.61,
+"why": "sıklık 3.9"
+},
+{
+"w": "antique",
+"tr": "antika",
+"s": 1.61,
+"why": "sıklık 3.9"
+},
+{
+"w": "dynasty",
+"tr": "hanı dan, sülale",
+"s": 1.6,
+"why": "sıklık 3.9"
+},
+{
+"w": "forehead",
+"tr": "alın",
+"s": 1.6,
+"why": "sıklık 3.9"
+},
+{
+"w": "shiny",
+"tr": "parlak, parıldayan",
+"s": 1.58,
+"why": "sıklık 3.9"
+},
+{
+"w": "sour",
+"tr": "ekşi, acı",
+"s": 1.58,
+"why": "sıklık 3.9"
+},
+{
+"w": "consume",
+"tr": "tüketmek",
+"s": 1.58,
+"why": "sıklık 3.9"
+},
+{
+"w": "bunny",
+"tr": "tavşan",
+"s": 1.58,
+"why": "sıklık 3.9"
+},
+{
+"w": "gossip",
+"tr": "dedikodu",
+"s": 1.58,
+"why": "sıklık 3.9"
+},
+{
+"w": "bury",
+"tr": "gömmek",
+"s": 1.57,
+"why": "sıklık 3.9"
+},
+{
+"w": "fry",
+"tr": "kızartmak",
+"s": 1.57,
+"why": "sıklık 3.9"
+},
+{
+"w": "nursery",
+"tr": "kreş, fidanlık",
+"s": 1.57,
+"why": "sıklık 3.9"
+},
+{
+"w": "trim",
+"tr": "budamak, kırpmak, kesmek",
+"s": 1.57,
+"why": "sıklık 3.9"
+},
+{
+"w": "voyage",
+"tr": "deniz yolculuğu, seyahat",
+"s": 1.57,
+"why": "sıklık 3.9"
+},
+{
+"w": "horizontal",
+"tr": "yatay",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "unemployed",
+"tr": "işsiz",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "moisture",
+"tr": "nem, rutubet",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "peanut",
+"tr": "yer fıstığı",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "vet",
+"tr": "veteriner",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "gosh",
+"tr": "aman tanrım!",
+"s": 1.56,
+"why": "sıklık 3.9"
+},
+{
+"w": "compliment",
+"tr": "iltifat etmek, övmek",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "ambition",
+"tr": "hırs, ideal, hedef",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "nickname",
+"tr": "takma ad, lakap",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "alcoholic",
+"tr": "alkollü",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "wool",
+"tr": "yün",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "inherited",
+"tr": "miras kalan",
+"s": 1.55,
+"why": "sıklık 3.9"
+},
+{
+"w": "gratitude",
+"tr": "minnettarlık, şükran",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "receipt",
+"tr": "makbuz, fiş",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "sculpture",
+"tr": "heykel, heykeltıraşlık",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "lounge",
+"tr": "salon, dinlenme odası",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "leisure",
+"tr": "boş zaman",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "runway",
+"tr": "pist",
+"s": 1.54,
+"why": "sıklık 3.9"
+},
+{
+"w": "sleeve",
+"tr": "kol (giysi), yen",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "wizard",
+"tr": "büyücü, sihirbaz",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "ginger",
+"tr": "züncıcıl, zıncıfil",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "thankful",
+"tr": "minnettar",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "satan",
+"tr": "şeytan",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "dial",
+"tr": "(numara) çevirmek",
+"s": 1.52,
+"why": "sıklık 3.9"
+},
+{
+"w": "scam",
+"tr": "dolandırıcılık, düzenbazlık",
+"s": 1.51,
+"why": "sıklık 3.9"
+},
+{
+"w": "cough",
+"tr": "öksürmek",
+"s": 1.5,
+"why": "sıklık 4.0"
+},
+{
+"w": "purse",
+"tr": "el çantası, cüzdan",
+"s": 1.5,
+"why": "sıklık 4.0"
+},
+{
+"w": "tense",
+"tr": "gergin",
+"s": 1.5,
+"why": "sıklık 4.0"
+},
+{
+"w": "frost",
+"tr": "don, kırağı",
+"s": 1.5,
+"why": "sıklık 4.0"
+},
+{
+"w": "underwear",
+"tr": "iç çamaşırı",
+"s": 1.49,
+"why": "sıklık 4.0"
+},
+{
+"w": "pillow",
+"tr": "yastık",
+"s": 1.49,
+"why": "sıklık 4.0"
+},
+{
+"w": "circular",
+"tr": "dairesel, yuvarlak",
+"s": 1.49,
+"why": "sıklık 4.0"
+},
+{
+"w": "preview",
+"tr": "ön izleme",
+"s": 1.49,
+"why": "sıklık 4.0"
+},
+{
+"w": "wholesale",
+"tr": "toptan satış",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "needle",
+"tr": "iğne",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "whale",
+"tr": "balina",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "cart",
+"tr": "araba, el arabası",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "bump",
+"tr": "çarpma; tümsek, şişlik",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "porter",
+"tr": "hamal, bellboy",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "freshman",
+"tr": "birinci sınıf öğrencisi",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "upload",
+"tr": "yüklemek",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "prohibited",
+"tr": "yasak",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "skinny",
+"tr": "çok zayıf, sıska",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "expedition",
+"tr": "keşif gezisi, sefer",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "straw",
+"tr": "pipet; saman",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "kindness",
+"tr": "naziklik, iyilik",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "slice",
+"tr": "dilim; dilimlemek",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "nephew",
+"tr": "yeğen (erkek)",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "loser",
+"tr": "kaybeden",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "goddess",
+"tr": "tanrıça",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "salmon",
+"tr": "somon",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "lamb",
+"tr": "kuzu eti, kuzu",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "subscribe",
+"tr": "abone olmak",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "fur",
+"tr": "tüy, kürk",
+"s": 1.4,
+"why": "sıklık 4.0"
+}
+],
+"B2": [
+{
+"w": "tumor",
+"tr": "tümör, şiş",
+"s": 4.48,
+"why": "Türkçe: tümör; sıklık 4.0"
+},
+{
+"w": "habitat",
+"tr": "yaşam alanı, habitat",
+"s": 4.46,
+"why": "Türkçe: habitat; sıklık 4.0"
+},
+{
+"w": "oval",
+"tr": "oval, yumurta biçimli",
+"s": 4.46,
+"why": "Türkçe: oval; sıklık 4.0"
+},
+{
+"w": "cathedral",
+"tr": "katedral",
+"s": 4.45,
+"why": "Türkçe: katedral; sıklık 4.0"
+},
+{
+"w": "sympathy",
+"tr": "sempati, halden anlama, acısını paylaşma",
+"s": 4.43,
+"why": "Türkçe: sempati; sıklık 4.0"
+},
+{
+"w": "vitamin",
+"tr": "vitamin",
+"s": 4.43,
+"why": "Türkçe: vitamin; sıklık 4.0"
+},
+{
+"w": "rider",
+"tr": "binici, sürücü",
+"s": 4.42,
+"why": "sonek:rid+er; sıklık 4.0"
+},
+{
+"w": "sponsor",
+"tr": "sponsorluk yapmak",
+"s": 4.39,
+"why": "Türkçe: sponsorluk; sıklık 4.0"
+},
+{
+"w": "measurement",
+"tr": "ölçü, ölçme",
+"s": 4.38,
+"why": "sonek:measure+ment; sıklık 4.0"
+},
+{
+"w": "tragic",
+"tr": "trajik, feci",
+"s": 4.34,
+"why": "Türkçe: trajik; sıklık 4.1"
+},
+{
+"w": "disc",
+"tr": "disk, plak",
+"s": 4.28,
+"why": "Türkçe: disk; sıklık 4.1"
+},
+{
+"w": "infected",
+"tr": "enfekte, bulaşmış",
+"s": 4.28,
+"why": "Türkçe: enfekte; sıklık 4.1"
+},
+{
+"w": "goodness",
+"tr": "iyilik",
+"s": 4.28,
+"why": "sonek:good+ness; sıklık 4.1"
+},
+{
+"w": "organ",
+"tr": "organ",
+"s": 4.27,
+"why": "Türkçe: organ; sıklık 4.1"
+},
+{
+"w": "lens",
+"tr": "mercek, lens",
+"s": 4.24,
+"why": "Türkçe: lens; sıklık 4.2"
+},
+{
+"w": "tropical",
+"tr": "tropik, tropikal",
+"s": 4.22,
+"why": "Türkçe: tropikal; sıklık 4.2"
+},
+{
+"w": "villa",
+"tr": "villa",
+"s": 4.2,
+"why": "Türkçe: villa; sıklık 4.2"
+},
+{
+"w": "terrorism",
+"tr": "terör, terörizm",
+"s": 4.15,
+"why": "Türkçe: terörizm; sıklık 4.2"
+},
+{
+"w": "oxygen",
+"tr": "oksijen",
+"s": 4.14,
+"why": "Türkçe: oksijen; sıklık 4.2"
+},
+{
+"w": "clip",
+"tr": "kısa video; mandal, klips",
+"s": 4.13,
+"why": "Türkçe: klips; sıklık 4.3"
+},
+{
+"w": "parallel",
+"tr": "paralel",
+"s": 4.12,
+"why": "Türkçe: paralel; sıklık 4.3"
+},
+{
+"w": "psychology",
+"tr": "psikoloji",
+"s": 4.07,
+"why": "Türkçe: psikoloji; sıklık 4.3"
+},
+{
+"w": "terminal",
+"tr": "terminal, son durağı",
+"s": 4.07,
+"why": "Türkçe: terminal; sıklık 4.3"
+},
+{
+"w": "ethnic",
+"tr": "etnik, ırksal",
+"s": 4.04,
+"why": "Türkçe: etnik; sıklık 4.3"
+},
+{
+"w": "honour",
+"tr": "onur, şeref",
+"s": 4.0,
+"why": "Türkçe: onur; sıklık 4.4"
+},
+{
+"w": "jury",
+"tr": "jüri",
+"s": 3.85,
+"why": "Türkçe: jüri; sıklık 4.5"
+},
+{
+"w": "gang",
+"tr": "çete, gang",
+"s": 3.84,
+"why": "Türkçe: gang; sıklık 4.5"
+},
+{
+"w": "index",
+"tr": "dizin, indeks",
+"s": 3.76,
+"why": "Türkçe: indeks; sıklık 4.6"
+},
+{
+"w": "resolution",
+"tr": "karar, çözüm, çözünürlük",
+"s": 3.73,
+"why": "önek:re+solution; sıklık 4.6"
+},
+{
+"w": "governor",
+"tr": "vali; guvernör",
+"s": 3.59,
+"why": "Türkçe: guvernör; sıklık 4.7"
+},
+{
+"w": "transfer",
+"tr": "aktarmak, transfer etmek; transfer",
+"s": 3.58,
+"why": "Türkçe: transfer; sıklık 4.7"
+},
+{
+"w": "chairman",
+"tr": "başkan",
+"s": 3.48,
+"why": "birleşik:chair+man; sıklık 4.8"
+},
+{
+"w": "civil",
+"tr": "sivil",
+"s": 3.32,
+"why": "Türkçe: sivil; sıklık 4.9"
+},
+{
+"w": "lord",
+"tr": "lord, asilzade",
+"s": 3.12,
+"why": "Türkçe: lord; sıklık 5.1"
+},
+{
+"w": "licence",
+"tr": "ruhsat, lisans",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "rub",
+"tr": "ovmak, ovalamak",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "sweep",
+"tr": "süpürmek; süpürge",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "thorough",
+"tr": "titiz, kapsamlı",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "fortunate",
+"tr": "şanslı",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "madness",
+"tr": "delilik",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "resign",
+"tr": "istifa etmek",
+"s": 1.48,
+"why": "sıklık 4.0"
+},
+{
+"w": "intake",
+"tr": "giriş, emiş, alınan miktar (hava/sıvı vb.)",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "manufacture",
+"tr": "üretmek, imal etmek",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "pity",
+"tr": "acıma, acınacak durum",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "rounded",
+"tr": "yuvarlak, kavisli",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "twisted",
+"tr": "bükülmüş, çarpık",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "refugee",
+"tr": "mülteci",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "cord",
+"tr": "ip, kablo",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "ruby",
+"tr": "yakut",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "jaw",
+"tr": "çene",
+"s": 1.46,
+"why": "sıklık 4.0"
+},
+{
+"w": "entrepreneur",
+"tr": "girişimci",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "resistant",
+"tr": "dirençli, dayanıklı",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "bent",
+"tr": "eğri, bükülmüş",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "neat",
+"tr": "düzenli, derli toplu",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "steep",
+"tr": "dik, sarp",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "offset",
+"tr": "dengelemek, telafi etmek, karşılamak",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "evident",
+"tr": "açık, belli",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "liking",
+"tr": "hoşlanma",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "perfection",
+"tr": "mükemmellik",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "sneak",
+"tr": "gizlice girmek",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "cylinder",
+"tr": "silindir",
+"s": 1.45,
+"why": "sıklık 4.0"
+},
+{
+"w": "betting",
+"tr": "bahis oynama",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "clerk",
+"tr": "memur, katip, tezgahçı",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "vaccine",
+"tr": "aşı",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "dash",
+"tr": "koşmak, fırlamak",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "nude",
+"tr": "çıplak",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "silicon",
+"tr": "silisyum",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "survivor",
+"tr": "hayatta kalan",
+"s": 1.44,
+"why": "sıklık 4.0"
+},
+{
+"w": "insert",
+"tr": "sokmak, yerleştirmek",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "thumb",
+"tr": "başparmak",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "liquor",
+"tr": "sert içki",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "harassment",
+"tr": "taciz",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "wheat",
+"tr": "buğday",
+"s": 1.43,
+"why": "sıklık 4.0"
+},
+{
+"w": "accommodate",
+"tr": "barındırmak, yer vermek",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "justified",
+"tr": "haklı, haklı çıkarılmış",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "gauge",
+"tr": "ölçmek, değerlendirmek, tahmin etmek",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "probability",
+"tr": "olasılık",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "goat",
+"tr": "keçi",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "convenience",
+"tr": "kolaylık, rahatlık, elverişlilik",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "broadcasting",
+"tr": "yayıncılık",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "arch",
+"tr": "kemer, tak",
+"s": 1.42,
+"why": "sıklık 4.0"
+},
+{
+"w": "remainder",
+"tr": "kalan, geri kalan",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "elect",
+"tr": "seçmek, oyla seçmek",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "reasonably",
+"tr": "oldukça, makul bir şekilde",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "suited",
+"tr": "uygun, uyumlu",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "crushed",
+"tr": "ezilmiş",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "ranch",
+"tr": "çiftlik",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "surviving",
+"tr": "hayatta kalan",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "trunk",
+"tr": "gövde; bagaj",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "uncertainty",
+"tr": "belirsizlik",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "dimensional",
+"tr": "boyutlu",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "kidney",
+"tr": "böbrek",
+"s": 1.4,
+"why": "sıklık 4.0"
+},
+{
+"w": "enhance",
+"tr": "geliştirmek, artırmak",
+"s": 1.39,
+"why": "sıklık 4.0"
+},
+{
+"w": "opposing",
+"tr": "karşı taraftaki, rakip",
+"s": 1.39,
+"why": "sıklık 4.0"
+},
+{
+"w": "bolt",
+"tr": "cıvata; sürgü",
+"s": 1.39,
+"why": "sıklık 4.0"
+},
+{
+"w": "adequate",
+"tr": "yeterli, kafi",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "declare",
+"tr": "ilan etmek, beyan etmek",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "withdraw",
+"tr": "geri çekmek, para çekmek",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "thesis",
+"tr": "tez, savunulan görüş",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "accomplish",
+"tr": "başarmak, tamamlamak",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "buzz",
+"tr": "vızıldamak",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "ignorant",
+"tr": "bilgisiz, cahil",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "stance",
+"tr": "duruş, tutum",
+"s": 1.38,
+"why": "sıklık 4.0"
+},
+{
+"w": "assure",
+"tr": "temin etmek, güvence vermek",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "grocery",
+"tr": "bakkal, market",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "indication",
+"tr": "belirti, işaret",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "cheer",
+"tr": "alkışlayıp bağırmak, tezahürat yapmak",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "demonstration",
+"tr": "gösteri; protesto",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "laundry",
+"tr": "çamaşır",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "purchasing",
+"tr": "satın alma",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "streak",
+"tr": "çizgi, şerit; ard arda gelen dönem",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "spectacular",
+"tr": "muhteşem, görkemli",
+"s": 1.37,
+"why": "sıklık 4.1"
+},
+{
+"w": "allied",
+"tr": "müttefik, bağlaşık",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "flame",
+"tr": "alev",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "rainbow",
+"tr": "gökkuşağı",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "miserable",
+"tr": "perişan, mutsuz",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "inn",
+"tr": "han, küçük otel",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "petty",
+"tr": "önemsiz, küçük",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "horizon",
+"tr": "ufuk",
+"s": 1.36,
+"why": "sıklık 4.1"
+},
+{
+"w": "dump",
+"tr": "çöplük, dağınık yer",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "gently",
+"tr": "nazikçe, yumuşakça",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "lacking",
+"tr": "yetersiz, eksik",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "variation",
+"tr": "değişim, varyasyon",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "beneficial",
+"tr": "faydalı, yararlı",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "hub",
+"tr": "merkez",
+"s": 1.34,
+"why": "sıklık 4.1"
+},
+{
+"w": "suspicious",
+"tr": "şüpheli, şüpheci",
+"s": 1.33,
+"why": "sıklık 4.1"
+},
+{
+"w": "skull",
+"tr": "kafatası",
+"s": 1.33,
+"why": "sıklık 4.1"
+},
+{
+"w": "surrender",
+"tr": "teslim olmak",
+"s": 1.33,
+"why": "sıklık 4.1"
+},
+{
+"w": "heated",
+"tr": "hararetli, ateşli",
+"s": 1.33,
+"why": "sıklık 4.1"
+},
+{
+"w": "lung",
+"tr": "akciğer",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "matching",
+"tr": "uyumlu, eşlenen",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "pose",
+"tr": "poz vermek; oluşturmak",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "nutrition",
+"tr": "beslenme, gıda",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "mighty",
+"tr": "güçlü, kudretli",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "innovative",
+"tr": "yenilikçi, yaratıcı",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "booth",
+"tr": "kabin, büfe",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "provider",
+"tr": "sağlayıcı",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "pine",
+"tr": "çam",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "hunger",
+"tr": "açlık",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "cliff",
+"tr": "uçurum, yalıyar",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "citizenship",
+"tr": "vatandaşlık",
+"s": 1.32,
+"why": "sıklık 4.1"
+},
+{
+"w": "overview",
+"tr": "genel bakış",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "humble",
+"tr": "alçakgönüllü, mütevazı",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "silk",
+"tr": "ipek",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "alternate",
+"tr": "dönüşümlü olarak değişmek; bir atlayarak",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "harmony",
+"tr": "uyum",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "editorial",
+"tr": "başyazı",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "bankruptcy",
+"tr": "iflas",
+"s": 1.31,
+"why": "sıklık 4.1"
+},
+{
+"w": "pursuit",
+"tr": "peşinde olma, arayış",
+"s": 1.3,
+"why": "sıklık 4.1"
+},
+{
+"w": "heal",
+"tr": "iyileşmek, iyileştirmek",
+"s": 1.3,
+"why": "sıklık 4.1"
+},
+{
+"w": "unfortunate",
+"tr": "talihsiz, ne yazık ki",
+"s": 1.3,
+"why": "sıklık 4.1"
+},
+{
+"w": "tribe",
+"tr": "kabile, aşiret",
+"s": 1.3,
+"why": "sıklık 4.1"
+},
+{
+"w": "ridge",
+"tr": "sırt (dağ), tepe çizgisi",
+"s": 1.3,
+"why": "sıklık 4.1"
+},
+{
+"w": "arrow",
+"tr": "ok",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "prospect",
+"tr": "olasılık, görünüş, ihtimal",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "separation",
+"tr": "ayrılık, ayırma",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "theft",
+"tr": "hırsızlık",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "eagle",
+"tr": "kartal",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "surgeon",
+"tr": "cerrah",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "visa",
+"tr": "vize",
+"s": 1.28,
+"why": "sıklık 4.1"
+},
+{
+"w": "peer",
+"tr": "akran, eş, yaşıt",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "accent",
+"tr": "aksan, şive",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "curve",
+"tr": "eğri, viraj; eğmek",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "lean",
+"tr": "yaslanmak, eğilmek",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "logical",
+"tr": "mantıklı, mantıksal",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "pile",
+"tr": "yığın",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "scream",
+"tr": "çığlık atmak; çığlık",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "inflation",
+"tr": "enflasyon",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "duration",
+"tr": "süre, devam süresi",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "addiction",
+"tr": "bağımlılık",
+"s": 1.27,
+"why": "sıklık 4.1"
+},
+{
+"w": "scholarship",
+"tr": "burs, akademik destek",
+"s": 1.26,
+"why": "sıklık 4.2"
+},
+{
+"w": "swift",
+"tr": "hızlı, çabuk",
+"s": 1.26,
+"why": "sıklık 4.2"
+},
+{
+"w": "screening",
+"tr": "tarama, taraması",
+"s": 1.26,
+"why": "sıklık 4.2"
+},
+{
+"w": "finest",
+"tr": "en iyi, en seçkin",
+"s": 1.26,
+"why": "sıklık 4.2"
+},
+{
+"w": "timeline",
+"tr": "zaman çizelgesi",
+"s": 1.26,
+"why": "sıklık 4.2"
+},
+{
+"w": "exhibit",
+"tr": "sergilemek, göstermek",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "creature",
+"tr": "yaratık, canlı",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "determination",
+"tr": "kararlılık, azim",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "embrace",
+"tr": "benimsemek, kucaklamak",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "infinite",
+"tr": "sonsuz",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "vocal",
+"tr": "sesli, açık sözlü",
+"s": 1.25,
+"why": "sıklık 4.2"
+},
+{
+"w": "genre",
+"tr": "tür, üslup",
+"s": 1.24,
+"why": "sıklık 4.2"
+},
+{
+"w": "trophy",
+"tr": "kupa",
+"s": 1.24,
+"why": "sıklık 4.2"
+},
+{
+"w": "lease",
+"tr": "kira sözleşmesi",
+"s": 1.24,
+"why": "sıklık 4.2"
+},
+{
+"w": "loyalty",
+"tr": "bağlılık, sadakat",
+"s": 1.24,
+"why": "sıklık 4.2"
+},
+{
+"w": "spray",
+"tr": "püskürtmek",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "compound",
+"tr": "bileşik (kimya)",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "acknowledge",
+"tr": "kabul etmek, itiraf etmek",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "devoted",
+"tr": "bağlı, sadık",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "restore",
+"tr": "geri getirmek, onarmak",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "chill",
+"tr": "soğukluk, ürperti; dinlenmek",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "vintage",
+"tr": "eski ve değerli",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "basement",
+"tr": "bodrum kat",
+"s": 1.22,
+"why": "sıklık 4.2"
+},
+{
+"w": "insight",
+"tr": "kavrayış, içgörü, sezgi",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "emerging",
+"tr": "ortaya çıkan, gelişen",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "partially",
+"tr": "kısmen",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "destiny",
+"tr": "kader",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "tobacco",
+"tr": "tütün",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "exploration",
+"tr": "keşif, inceleme",
+"s": 1.21,
+"why": "sıklık 4.2"
+},
+{
+"w": "wrap",
+"tr": "sarmak, paketlemek",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "dose",
+"tr": "doz, ilaç miktarı",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "distinguished",
+"tr": "seçkin, saygın, tanınmış",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "caring",
+"tr": "şefkatli, ilgili",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "flip",
+"tr": "çevirmek",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "cave",
+"tr": "mağara",
+"s": 1.2,
+"why": "sıklık 4.2"
+},
+{
+"w": "bitter",
+"tr": "acı (tat)",
+"s": 1.19,
+"why": "sıklık 4.2"
+},
+{
+"w": "manufacturer",
+"tr": "üretici, imalatçı",
+"s": 1.19,
+"why": "sıklık 4.2"
+},
+{
+"w": "disability",
+"tr": "engellilik, sakatlık",
+"s": 1.19,
+"why": "sıklık 4.2"
+},
+{
+"w": "imperial",
+"tr": "imparatorluğa ait",
+"s": 1.19,
+"why": "sıklık 4.2"
+},
+{
+"w": "permit",
+"tr": "izin vermek; izin belgesi",
+"s": 1.18,
+"why": "sıklık 4.2"
+},
+{
+"w": "nasty",
+"tr": "kötü, iğrenç",
+"s": 1.18,
+"why": "sıklık 4.2"
+},
+{
+"w": "outfit",
+"tr": "kıyafet takımı",
+"s": 1.18,
+"why": "sıklık 4.2"
+},
+{
+"w": "unity",
+"tr": "birlik",
+"s": 1.18,
+"why": "sıklık 4.2"
+},
+{
+"w": "bearing",
+"tr": "tutum, ilgi",
+"s": 1.18,
+"why": "sıklık 4.2"
+},
+{
+"w": "rubber",
+"tr": "kauçuk; silgi",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "asset",
+"tr": "varlık, mal varlığı, değer",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "invasion",
+"tr": "istila, işgal",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "usage",
+"tr": "kullanım, kullanım şekli",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "assuming",
+"tr": "varsayarsak",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "palm",
+"tr": "avuç içi; palmiye",
+"s": 1.16,
+"why": "sıklık 4.2"
+},
+{
+"w": "diverse",
+"tr": "çeşitli, farklılık gösteren",
+"s": 1.15,
+"why": "sıklık 4.2"
+},
+{
+"w": "bullet",
+"tr": "kurşun, mermi",
+"s": 1.15,
+"why": "sıklık 4.2"
+},
+{
+"w": "wound",
+"tr": "yara; yaralamak",
+"s": 1.15,
+"why": "sıklık 4.2"
+},
+{
+"w": "naval",
+"tr": "deniz kuvvetleriyle ilgili",
+"s": 1.15,
+"why": "sıklık 4.2"
+},
+{
+"w": "pat",
+"tr": "hafifçe vurmak",
+"s": 1.15,
+"why": "sıklık 4.2"
+},
+{
+"w": "outer",
+"tr": "dış, dıştaki",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "signature",
+"tr": "imza",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "racism",
+"tr": "ırkçılık",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "mercy",
+"tr": "merhamet, acıma",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "inspector",
+"tr": "müfettiş",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "powered",
+"tr": "güçle çalışan",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "venue",
+"tr": "mekân, etkinlik yeri",
+"s": 1.14,
+"why": "sıklık 4.2"
+},
+{
+"w": "encounter",
+"tr": "karşılaşmak, rastlamak",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "examination",
+"tr": "sınav; muayene",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "offense",
+"tr": "suç, kabahat (ABD)",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "requirement",
+"tr": "gereklilik, şart",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "fiscal",
+"tr": "mali, maliye ile ilgili",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "conspiracy",
+"tr": "komplo, gizli plan",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "oral",
+"tr": "sözlü, ağızla ilgili",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "terror",
+"tr": "dehşet, korku",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "homeless",
+"tr": "evsiz",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "controversy",
+"tr": "tartışma, anlaşmazlık",
+"s": 1.13,
+"why": "sıklık 4.3"
+},
+{
+"w": "tune",
+"tr": "melodi, ezgi; ayarlamak",
+"s": 1.12,
+"why": "sıklık 4.3"
+},
+{
+"w": "radiation",
+"tr": "radyasyon, ışınım",
+"s": 1.12,
+"why": "sıklık 4.3"
+},
+{
+"w": "margin",
+"tr": "kenar boşluğu, fark",
+"s": 1.12,
+"why": "sıklık 4.3"
+},
+{
+"w": "slip",
+"tr": "kaymak, ayağı kaymak; küçük hata",
+"s": 1.1,
+"why": "sıklık 4.3"
+},
+{
+"w": "tap",
+"tr": "musluk; hafifçe vurmak",
+"s": 1.1,
+"why": "sıklık 4.3"
+},
+{
+"w": "dependent",
+"tr": "bağımlı",
+"s": 1.1,
+"why": "sıklık 4.3"
+},
+{
+"w": "knight",
+"tr": "şövalye",
+"s": 1.1,
+"why": "sıklık 4.3"
+},
+{
+"w": "drag",
+"tr": "sürüklemek, çekmek",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "polish",
+"tr": "cilalamak; cila",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "ton",
+"tr": "ton",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "framework",
+"tr": "çerçeve, yapı, temel düzen",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "alien",
+"tr": "yabancı, uzaylı",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "tale",
+"tr": "hikâye, öykü",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "overseas",
+"tr": "yurtdışında, denizarı",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "coaching",
+"tr": "koçluk, antrenörlük",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "fool",
+"tr": "aptal; kandırmak",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "interaction",
+"tr": "etkileşim",
+"s": 1.09,
+"why": "sıklık 4.3"
+},
+{
+"w": "cooperation",
+"tr": "iş birliği",
+"s": 1.08,
+"why": "sıklık 4.3"
+}
+]
+},
+"phrases": [
+{
+"w": "keep on",
+"tr": "devam etmek, sürdürmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 13.26,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "look up",
+"tr": "aramak (sözlük)",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 13.11,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "run out",
+"tr": "tükenmek, bitmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 13.09,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "find out",
+"tr": "öğrenmek, keşfetmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 13.06,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "give in",
+"tr": "pes etmek, teslim olmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 13.01,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "give up",
+"tr": "pes etmek, bırakmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 13.01,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "end up",
+"tr": "sonunda … olmak, sonuçlanmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.98,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "keep up",
+"tr": "tempoyu sürdürmek, yetişmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.96,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "work out",
+"tr": "egzersiz yapmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.86,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "cut off",
+"tr": "kesmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.84,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "point out",
+"tr": "dikkat çekmek, işaret etmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.84,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hand over",
+"tr": "devretmek, teslim etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.71,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "look out",
+"tr": "dikkat etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.71,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pass on",
+"tr": "iletmek, devretmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.65,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn out",
+"tr": "çıkmak, ortaya çıkmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.62,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "give out",
+"tr": "dağıtmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.61,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "move on",
+"tr": "devam etmek, ilerlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.55,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hold on",
+"tr": "beklemek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.49,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "break down",
+"tr": "bozulmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.48,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "start out",
+"tr": "yola çıkmak; başlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.46,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "stand out",
+"tr": "öne çıkmak, dikkat çekmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.44,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "look back",
+"tr": "geçmişe bakmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 12.41,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "open up",
+"tr": "kalbini açmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.38,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pick up",
+"tr": "kaldırmak; almak; öğrenmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.38,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come along",
+"tr": "ilerlemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 12.38,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "give back",
+"tr": "geri vermek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.31,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "show up",
+"tr": "ortaya çıkmak, gelmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.28,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "move in",
+"tr": "taşınmak, yeni eve girmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.25,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "move out",
+"tr": "taşınmak, evden çıkmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.25,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "move back",
+"tr": "geri çekilmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.25,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "write down",
+"tr": "not almak, yazıya dökmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.23,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn down",
+"tr": "reddetmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.22,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn back",
+"tr": "geri dönmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.22,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn over",
+"tr": "ters çevirmek, çevirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.22,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn up",
+"tr": "gelmek, ortaya çıkmak; sesi açmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.22,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring about",
+"tr": "neden olmak, yol açmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.17,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring down",
+"tr": "düşürmek, azaltmak; yenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.17,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring out",
+"tr": "piyasaya sürmek, çıkarmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.17,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "call out",
+"tr": "greve çağırmak",
+"lv": "C1",
+"t": "phrasal verb",
+"s": 12.11,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hold back",
+"tr": "geri tutmak, engellemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.09,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hold out",
+"tr": "uzatmak; dayanmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.09,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hold up",
+"tr": "geciktirmek; soymak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.09,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "line up",
+"tr": "sıraya girmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 12.09,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "break off",
+"tr": "aniden kesmek; koparıp ayırmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.08,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "break up",
+"tr": "ayrılmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.08,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "wake up",
+"tr": "uyanmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 12.06,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "follow up",
+"tr": "devam etmek, takip etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 12.04,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pay off",
+"tr": "meyvesini vermek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 12.0,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "figure out",
+"tr": "çözümlemek, anlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.97,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "close down",
+"tr": "kapanmak, kapatmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.96,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "move up",
+"tr": "yükselmek, yer açmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.95,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "turn around",
+"tr": "geri dönmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.92,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "check out",
+"tr": "otelden çıkış yapmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.91,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go ahead",
+"tr": "buyurun, başlayın; devam etmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.91,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "grow up",
+"tr": "büyümek, yetişmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring back",
+"tr": "geri getirmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.87,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring up",
+"tr": "büyütmek, yetiştirmek; gündeme getirmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.87,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "clean up",
+"tr": "temizlemek, derleyip toparlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.87,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "bring in",
+"tr": "yürürlüğe sokmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.87,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "slow down",
+"tr": "yavaşlamak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.85,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "rule out",
+"tr": "elemek, reddetmek, olanaksız saymak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.84,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hang out",
+"tr": "takılmak, vakit geçirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.8,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "carry out",
+"tr": "yürütmek, uygulamak, gerçekleştirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.79,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "carry on",
+"tr": "devam etmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.79,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "catch up",
+"tr": "yetişmek, geride kalmamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.77,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "throw out",
+"tr": "atmak; dışarı atmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.73,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pull out",
+"tr": "çıkmak; çekip çıkarmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.72,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pull up",
+"tr": "durmak (araç)",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.72,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "send out",
+"tr": "göndermek, dağıtmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.71,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "shut down",
+"tr": "kapanmak, kapatmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.68,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "shut up",
+"tr": "susmak, sussun",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.68,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "walk out",
+"tr": "terk etmek, çıkıp gitmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.68,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "pick out",
+"tr": "seçmek, ayırt etmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.68,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "fill in",
+"tr": "doldurmak, yazmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.64,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "sort out",
+"tr": "halletmek, düzenlemek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "reach out",
+"tr": "ulaşmak, el uzatmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.54,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hang on",
+"tr": "beklemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.5,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "sit back",
+"tr": "arkana yaslanmak, rahat durmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.5,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "sit up",
+"tr": "yatmayıp uyanık beklemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.5,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "blow up",
+"tr": "patlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 11.49,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "wind up",
+"tr": "sonunda ...mek; bitirmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.44,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "fill out",
+"tr": "doldurmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.24,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "sum up",
+"tr": "özetlemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.24,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "lay out",
+"tr": "düzenlemek; ayrıntılı açıklamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 11.24,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "hang up",
+"tr": "telefonu kapatmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 11.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "settle down",
+"tr": "yerleşmek, sakinleşmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 10.97,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take on",
+"tr": "üstlenmek, işe almak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take over",
+"tr": "devralmak, ele geçirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "back up",
+"tr": "yedeklemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come on",
+"tr": "haydi, acıle et; yanmak (ışık)",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come out",
+"tr": "çıkmak, ortaya çıkmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get back",
+"tr": "geri dönmek, geri almak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get on",
+"tr": "binmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go through",
+"tr": "yaşamak, geçirmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put in",
+"tr": "yerleştirmek, takmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put up",
+"tr": "kaldırmak, dikmek; ağırlamak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "set out",
+"tr": "yola çıkmak; ortaya koymak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "set up",
+"tr": "kurmak; hazırlamak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take off",
+"tr": "çıkarmak; havalanmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come back",
+"tr": "geri dönmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.3,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come down",
+"tr": "düşmek, inmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get through",
+"tr": "başarmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go off",
+"tr": "patlamak; çalmak (alarm)",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go over",
+"tr": "gözden geçirmek, tekrar etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take in",
+"tr": "kavramak; kandırmak; içine almak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 9.2,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get off",
+"tr": "inmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.0,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put on",
+"tr": "giymek; açmak; eklemek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.0,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put out",
+"tr": "söndürmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 9.0,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "set about",
+"tr": "işe koyulmak, başlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come off",
+"tr": "ayrılmak, çıkmak; başarıyla sonuçlanmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come up",
+"tr": "yaklaşmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get in",
+"tr": "varmak (tren, uçak)",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go up",
+"tr": "yükselmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put back",
+"tr": "geri koymak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "set off",
+"tr": "yola çıkmak; başlatmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take down",
+"tr": "not almak; sökmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take up",
+"tr": "başlamak, üstlenmek; yer kaplamak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.9,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go down",
+"tr": "düşmek, inmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "make up",
+"tr": "uydurmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "put down",
+"tr": "yere koymak; yazmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take back",
+"tr": "geri almak; geri çekmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "get out",
+"tr": "dışarı çıkmak, inmek",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "take out",
+"tr": "çıkarmak, dışarı çıkarmak",
+"lv": "A2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "make out",
+"tr": "seçmek, anlamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come about",
+"tr": "olmak, meydana gelmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come through",
+"tr": "atlatmak; ulaşmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "set down",
+"tr": "bırakmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come around",
+"tr": "(düzenli olay) tekrar gelmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "come over",
+"tr": "(his) birden kaplamak, hissedilmek",
+"lv": "C1",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "go around",
+"tr": "(hastalık) yayılmak, dolaşmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 8.6,
+"why": "PHaVE; phrasal verb"
+},
+{
+"w": "as if",
+"tr": "sanki, gibi",
+"lv": "B1",
+"t": "conjunction",
+"s": 7.77,
+"why": "conjunction"
+},
+{
+"w": "get back to you",
+"tr": "sana geri dönmek",
+"lv": "B2",
+"t": "phrase",
+"s": 7.58,
+"why": "phrase"
+},
+{
+"w": "after you",
+"tr": "önce siz",
+"lv": "B1",
+"t": "phrase",
+"s": 7.58,
+"why": "phrase"
+},
+{
+"w": "take with you",
+"tr": "yanında götürmek",
+"lv": "B1",
+"t": "phrase",
+"s": 7.58,
+"why": "phrase"
+},
+{
+"w": "work on",
+"tr": "üzerinde çalışmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.56,
+"why": "phrasal verb"
+},
+{
+"w": "not at all",
+"tr": "hiç de değil, rica ederim",
+"lv": "B1",
+"t": "phrase",
+"s": 7.42,
+"why": "phrase"
+},
+{
+"w": "look into",
+"tr": "araştırmak, incelemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.41,
+"why": "phrasal verb"
+},
+{
+"w": "get used to",
+"tr": "alışmak, alışkın olmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.4,
+"why": "phrasal verb"
+},
+{
+"w": "good at",
+"tr": "... da iyi",
+"lv": "B1",
+"t": "preposition phrase",
+"s": 7.32,
+"why": "preposition phrase"
+},
+{
+"w": "end in",
+"tr": "sonuçlanmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.28,
+"why": "phrasal verb"
+},
+{
+"w": "keep up with",
+"tr": "ayak uydurmak, geride kalmamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.26,
+"why": "phrasal verb"
+},
+{
+"w": "now that",
+"tr": "artık ...dığına göre",
+"lv": "B1",
+"t": "conjunction",
+"s": 7.18,
+"why": "conjunction"
+},
+{
+"w": "read on",
+"tr": "okumaya devam etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.14,
+"why": "phrasal verb"
+},
+{
+"w": "after all",
+"tr": "sonuçta, nihayet",
+"lv": "B2",
+"t": "phrase",
+"s": 7.12,
+"why": "phrase"
+},
+{
+"w": "believe in",
+"tr": "…e inanmak, güvenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.11,
+"why": "phrasal verb"
+},
+{
+"w": "look on",
+"tr": "seyretmek, izlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.11,
+"why": "phrasal verb"
+},
+{
+"w": "as long as",
+"tr": "-dığı sürece, şartıyla",
+"lv": "B1",
+"t": "conjunction",
+"s": 7.11,
+"why": "conjunction"
+},
+{
+"w": "look like",
+"tr": "benzemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 7.11,
+"why": "phrasal verb"
+},
+{
+"w": "as well as",
+"tr": "-in yanı sıra",
+"lv": "B1",
+"t": "phrase",
+"s": 7.03,
+"why": "phrase"
+},
+{
+"w": "look up to",
+"tr": "hayran olmak, saygı duymak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 7.01,
+"why": "phrasal verb"
+},
+{
+"w": "first of all",
+"tr": "her şeyden önce",
+"lv": "B1",
+"t": "phrase",
+"s": 7.01,
+"why": "phrase"
+},
+{
+"w": "even if",
+"tr": "-se bile",
+"lv": "B1",
+"t": "conjunction",
+"s": 6.99,
+"why": "conjunction"
+},
+{
+"w": "think of as",
+"tr": "… olarak görmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.98,
+"why": "phrasal verb"
+},
+{
+"w": "think over",
+"tr": "iyice düşünmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.98,
+"why": "phrasal verb"
+},
+{
+"w": "think up",
+"tr": "uydurmak, akıl etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.98,
+"why": "phrasal verb"
+},
+{
+"w": "in the end",
+"tr": "sonunda",
+"lv": "B1",
+"t": "phrase",
+"s": 6.98,
+"why": "phrase"
+},
+{
+"w": "just in time",
+"tr": "tam zamanında",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.93,
+"why": "adverb phrase"
+},
+{
+"w": "turn to",
+"tr": "yönelmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.92,
+"why": "phrasal verb"
+},
+{
+"w": "play about",
+"tr": "oyalanmak, eğlenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.91,
+"why": "phrasal verb"
+},
+{
+"w": "play with",
+"tr": "… ile oynamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.91,
+"why": "phrasal verb"
+},
+{
+"w": "by the way",
+"tr": "bu arada, bu aralar",
+"lv": "B1",
+"t": "phrase",
+"s": 6.91,
+"why": "phrase"
+},
+{
+"w": "take place",
+"tr": "gerçekleşmek, yapılmak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.91,
+"why": "collocation"
+},
+{
+"w": "at most",
+"tr": "en fazla",
+"lv": "B1",
+"t": "phrase",
+"s": 6.9,
+"why": "phrase"
+},
+{
+"w": "let me know",
+"tr": "haber ver",
+"lv": "B1",
+"t": "phrase",
+"s": 6.9,
+"why": "phrase"
+},
+{
+"w": "let go",
+"tr": "bırakmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.9,
+"why": "phrasal verb"
+},
+{
+"w": "keep out",
+"tr": "uzak durmak, dışarıda tutmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.86,
+"why": "phrasal verb"
+},
+{
+"w": "keep out of",
+"tr": "…den uzak durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.86,
+"why": "phrasal verb"
+},
+{
+"w": "too much",
+"tr": "çok fazla",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.85,
+"why": "adverb phrase"
+},
+{
+"w": "live on",
+"tr": "… ile geçinmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.84,
+"why": "phrasal verb"
+},
+{
+"w": "point to",
+"tr": "işaret etmek, göstermek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.84,
+"why": "phrasal verb"
+},
+{
+"w": "other than",
+"tr": "...dışında, ...hariç",
+"lv": "B2",
+"t": "phrase",
+"s": 6.83,
+"why": "phrase"
+},
+{
+"w": "that is why",
+"tr": "işte bu yüzden",
+"lv": "B1",
+"t": "phrase",
+"s": 6.83,
+"why": "phrase"
+},
+{
+"w": "all in all",
+"tr": "tümüyle, kısacası",
+"lv": "B2",
+"t": "phrase",
+"s": 6.82,
+"why": "phrase"
+},
+{
+"w": "not only",
+"tr": "sadece değil",
+"lv": "B2",
+"t": "phrase",
+"s": 6.82,
+"why": "phrase"
+},
+{
+"w": "account for",
+"tr": "açıklamak, nedenini göstermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.81,
+"why": "phrasal verb"
+},
+{
+"w": "call for",
+"tr": "gerektirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.81,
+"why": "phrasal verb"
+},
+{
+"w": "long for",
+"tr": "özlemek, çok istemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.81,
+"why": "phrasal verb"
+},
+{
+"w": "so long",
+"tr": "hoşça kal",
+"lv": "B1",
+"t": "phrase",
+"s": 6.81,
+"why": "phrase"
+},
+{
+"w": "even though",
+"tr": "-e rağmen",
+"lv": "B1",
+"t": "conjunction",
+"s": 6.8,
+"why": "conjunction"
+},
+{
+"w": "be used to",
+"tr": "-e alışık olmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.8,
+"why": "phrase"
+},
+{
+"w": "happen to",
+"tr": "başına gelmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.79,
+"why": "phrasal verb"
+},
+{
+"w": "take part",
+"tr": "katılmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.78,
+"why": "phrasal verb"
+},
+{
+"w": "no more than",
+"tr": "en fazla",
+"lv": "B1",
+"t": "phrase",
+"s": 6.73,
+"why": "phrase"
+},
+{
+"w": "look forward to",
+"tr": "dört gözle beklemek, sabırsızlanmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.72,
+"why": "phrasal verb"
+},
+{
+"w": "call off",
+"tr": "iptal etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "look down on",
+"tr": "küçümsemek, hor görmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "look on with",
+"tr": "bir duyguyla izlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "look out for",
+"tr": "dikkat etmek, gözetlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "look through",
+"tr": "gözden geçirmek, bakmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "use up",
+"tr": "tüketmek, bitirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.71,
+"why": "phrasal verb"
+},
+{
+"w": "run out of",
+"tr": "bitmek, tükenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.69,
+"why": "phrasal verb"
+},
+{
+"w": "take part in",
+"tr": "katılmak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.68,
+"why": "collocation"
+},
+{
+"w": "for now",
+"tr": "şimdilik",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.68,
+"why": "adverb phrase"
+},
+{
+"w": "had better",
+"tr": "-se iyi olur",
+"lv": "B1",
+"t": "phrase",
+"s": 6.66,
+"why": "phrase"
+},
+{
+"w": "get together",
+"tr": "bir araya gelmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.66,
+"why": "phrasal verb"
+},
+{
+"w": "keep in",
+"tr": "cezalı olarak içeride tutmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.66,
+"why": "phrasal verb"
+},
+{
+"w": "own up",
+"tr": "suçunu itiraf etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.64,
+"why": "phrasal verb"
+},
+{
+"w": "speak up",
+"tr": "yüksek sesle konuşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.63,
+"why": "phrasal verb"
+},
+{
+"w": "write back",
+"tr": "cevap yazmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.63,
+"why": "phrasal verb"
+},
+{
+"w": "deal with",
+"tr": "ele almak, ilgilenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.62,
+"why": "phrasal verb"
+},
+{
+"w": "give away",
+"tr": "bedava vermek, dağıtmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.61,
+"why": "phrasal verb"
+},
+{
+"w": "give off",
+"tr": "yaymak, çıkarmak (koku, ısı)",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.61,
+"why": "phrasal verb"
+},
+{
+"w": "make your way",
+"tr": "yol almak, ilerlemek",
+"lv": "B2",
+"t": "collocation",
+"s": 6.61,
+"why": "collocation"
+},
+{
+"w": "the same",
+"tr": "aynı",
+"lv": "B2",
+"t": "adjective phrase",
+"s": 6.6,
+"why": "adjective phrase"
+},
+{
+"w": "go without",
+"tr": "… olmadan idare etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.59,
+"why": "phrasal verb"
+},
+{
+"w": "even so",
+"tr": "öyle olsa bile, yine de",
+"lv": "B2",
+"t": "phrase",
+"s": 6.59,
+"why": "phrase"
+},
+{
+"w": "show off",
+"tr": "gösteriş yapmak, hava atmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.58,
+"why": "phrasal verb"
+},
+{
+"w": "get along",
+"tr": "iyi geçinmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.58,
+"why": "phrasal verb"
+},
+{
+"w": "get along with",
+"tr": "iyi geçinmek, anlaşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.58,
+"why": "phrasal verb"
+},
+{
+"w": "in public",
+"tr": "açıkça, toplum önünde",
+"lv": "B1",
+"t": "phrase",
+"s": 6.57,
+"why": "phrase"
+},
+{
+"w": "keep away",
+"tr": "uzak durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.56,
+"why": "phrasal verb"
+},
+{
+"w": "keep away from",
+"tr": "uzak durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.56,
+"why": "phrasal verb"
+},
+{
+"w": "out of work",
+"tr": "işsiz",
+"lv": "B1",
+"t": "phrase",
+"s": 6.56,
+"why": "phrase"
+},
+{
+"w": "keep from",
+"tr": "... engel olmak, alıkoymak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.56,
+"why": "phrasal verb"
+},
+{
+"w": "keep it up",
+"tr": "böyle devam etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.56,
+"why": "phrasal verb"
+},
+{
+"w": "in case",
+"tr": "-e karşı, ihtimale karşı",
+"lv": "B1",
+"t": "conjunction",
+"s": 6.55,
+"why": "conjunction"
+},
+{
+"w": "watch out for",
+"tr": "-e dikkat etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.54,
+"why": "phrasal verb"
+},
+{
+"w": "live with",
+"tr": "katlanmak, idare edip yaşamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.54,
+"why": "phrasal verb"
+},
+{
+"w": "feel free to",
+"tr": "çekinmeyin",
+"lv": "B1",
+"t": "phrase",
+"s": 6.53,
+"why": "phrase"
+},
+{
+"w": "come before",
+"tr": "önce gelmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.53,
+"why": "phrasal verb"
+},
+{
+"w": "miss out",
+"tr": "fırsatı kaçırmak, dışta kalmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.52,
+"why": "phrasal verb"
+},
+{
+"w": "reason for",
+"tr": "... in nedeni",
+"lv": "B1",
+"t": "preposition phrase",
+"s": 6.52,
+"why": "preposition phrase"
+},
+{
+"w": "make use of",
+"tr": "yararlanmak, kullanmak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.51,
+"why": "phrase"
+},
+{
+"w": "so long as",
+"tr": "...mek şartıyla, ...dığı sürece",
+"lv": "B2",
+"t": "conjunction",
+"s": 6.51,
+"why": "conjunction"
+},
+{
+"w": "in some way",
+"tr": "bir şekilde",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.51,
+"why": "adverb phrase"
+},
+{
+"w": "go on doing",
+"tr": "…meye devam etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.5,
+"why": "phrasal verb"
+},
+{
+"w": "let off",
+"tr": "cezasız bırakmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.5,
+"why": "phrasal verb"
+},
+{
+"w": "lead to",
+"tr": "-e yol açmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.5,
+"why": "phrase"
+},
+{
+"w": "let in",
+"tr": "içeri almak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.5,
+"why": "phrasal verb"
+},
+{
+"w": "let out",
+"tr": "dışarı bırakmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.5,
+"why": "phrasal verb"
+},
+{
+"w": "hold on to",
+"tr": "sıkıca tutmak, bırakmamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.49,
+"why": "phrasal verb"
+},
+{
+"w": "in order to",
+"tr": "-mek için",
+"lv": "B1",
+"t": "phrase",
+"s": 6.49,
+"why": "phrase"
+},
+{
+"w": "in the long run",
+"tr": "uzun vadede",
+"lv": "B2",
+"t": "phrase",
+"s": 6.49,
+"why": "phrase"
+},
+{
+"w": "that is to say",
+"tr": "yani, diğer bir deyişle",
+"lv": "B2",
+"t": "phrase",
+"s": 6.49,
+"why": "phrase"
+},
+{
+"w": "meet up",
+"tr": "buluşmak, buluşma ayarlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.47,
+"why": "phrasal verb"
+},
+{
+"w": "learn about",
+"tr": "hakkında öğrenmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.47,
+"why": "phrasal verb"
+},
+{
+"w": "interest in",
+"tr": "ilgisini çekmek, ikna etmeye çalışmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.47,
+"why": "phrasal verb"
+},
+{
+"w": "care for",
+"tr": "bakmak, ilgilenmek; sevmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.46,
+"why": "phrasal verb"
+},
+{
+"w": "start off",
+"tr": "başlamak; yola çıkmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.46,
+"why": "phrasal verb"
+},
+{
+"w": "start up",
+"tr": "başlatmak, kurmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.46,
+"why": "phrasal verb"
+},
+{
+"w": "not ever",
+"tr": "asla",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.46,
+"why": "adverb phrase"
+},
+{
+"w": "start on",
+"tr": "-e başlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.46,
+"why": "phrasal verb"
+},
+{
+"w": "start over",
+"tr": "baştan başlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.46,
+"why": "phrasal verb"
+},
+{
+"w": "live through",
+"tr": "atlatmak, yaşayarak geçirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.44,
+"why": "phrasal verb"
+},
+{
+"w": "read out",
+"tr": "yüksek sesle okumak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.44,
+"why": "phrasal verb"
+},
+{
+"w": "read over",
+"tr": "bir göz atıp okumak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.44,
+"why": "phrasal verb"
+},
+{
+"w": "stand for",
+"tr": "temsil etmek; anlamına gelmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.44,
+"why": "phrasal verb"
+},
+{
+"w": "such ... that",
+"tr": "öyle ...ki",
+"lv": "B1",
+"t": "phrase",
+"s": 6.44,
+"why": "phrase"
+},
+{
+"w": "good point",
+"tr": "iyi bir nokta",
+"lv": "B1",
+"t": "phrase",
+"s": 6.44,
+"why": "phrase"
+},
+{
+"w": "amount to",
+"tr": "toplamı bulmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.43,
+"why": "phrasal verb"
+},
+{
+"w": "tell off",
+"tr": "azarlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.43,
+"why": "phrasal verb"
+},
+{
+"w": "eat in",
+"tr": "evde yemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.43,
+"why": "phrasal verb"
+},
+{
+"w": "not only ... but also",
+"tr": "yalnızca ...değil, aynı zamanda ...",
+"lv": "B2",
+"t": "phrase",
+"s": 6.42,
+"why": "phrase"
+},
+{
+"w": "call up",
+"tr": "telefon etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.41,
+"why": "phrasal verb"
+},
+{
+"w": "in fact",
+"tr": "asılında, gerçekte",
+"lv": "B1",
+"t": "phrase",
+"s": 6.41,
+"why": "phrase"
+},
+{
+"w": "look back on",
+"tr": "geriye dönüp bakmak, geçmişi düşünmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.41,
+"why": "phrasal verb"
+},
+{
+"w": "in the first place",
+"tr": "her şeyden önce, ilk olarak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.41,
+"why": "phrase"
+},
+{
+"w": "similar to",
+"tr": "benzer",
+"lv": "B1",
+"t": "preposition phrase",
+"s": 6.41,
+"why": "preposition phrase"
+},
+{
+"w": "look over",
+"tr": "göz gezdirmek, gözden geçirmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.41,
+"why": "phrasal verb"
+},
+{
+"w": "all the same",
+"tr": "yine de, buna rağmen",
+"lv": "B2",
+"t": "phrase",
+"s": 6.4,
+"why": "phrase"
+},
+{
+"w": "run for",
+"tr": "adaylığını koymak, seçimde yarışmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "run after",
+"tr": "peşinden koşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "run over",
+"tr": "üzerinden geçmek, çarpmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "run through",
+"tr": "bir göz atıp geçmek, prova etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "run into",
+"tr": "tesadüfen karşılaşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "run off",
+"tr": "kaçıp gitmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.39,
+"why": "phrasal verb"
+},
+{
+"w": "more or less",
+"tr": "aşağı yukarı, hemen hemen",
+"lv": "B1",
+"t": "phrase",
+"s": 6.39,
+"why": "phrase"
+},
+{
+"w": "walk up",
+"tr": "yaklaşmak, yürüyerek gitmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.38,
+"why": "phrasal verb"
+},
+{
+"w": "an increase in",
+"tr": "...da artış",
+"lv": "B1",
+"t": "phrase",
+"s": 6.38,
+"why": "phrase"
+},
+{
+"w": "it doesn't matter",
+"tr": "önemi yok",
+"lv": "B1",
+"t": "phrase",
+"s": 6.38,
+"why": "phrase"
+},
+{
+"w": "think it over",
+"tr": "iyice düşünmek",
+"lv": "B2",
+"t": "phrase",
+"s": 6.38,
+"why": "phrase"
+},
+{
+"w": "live together",
+"tr": "birlikte yaşamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.36,
+"why": "phrasal verb"
+},
+{
+"w": "put together",
+"tr": "bir araya getirmek, birleştirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.36,
+"why": "phrasal verb"
+},
+{
+"w": "stick to",
+"tr": "…e sadık kalmak, tutmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.36,
+"why": "phrasal verb"
+},
+{
+"w": "find time for",
+"tr": "-e zaman ayırmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.36,
+"why": "phrase"
+},
+{
+"w": "find work",
+"tr": "iş bulmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.36,
+"why": "phrase"
+},
+{
+"w": "go out together",
+"tr": "çıkmak, birlikte olmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.36,
+"why": "phrasal verb"
+},
+{
+"w": "find a way",
+"tr": "bir yol bulmak",
+"lv": "B2",
+"t": "collocation",
+"s": 6.36,
+"why": "collocation"
+},
+{
+"w": "face up to",
+"tr": "kabullenmek, yüzleşmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.35,
+"why": "phrasal verb"
+},
+{
+"w": "pass through",
+"tr": "içinden geçmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.35,
+"why": "phrasal verb"
+},
+{
+"w": "get round",
+"tr": "dolaşmak, ikna etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.34,
+"why": "phrasal verb"
+},
+{
+"w": "get round to",
+"tr": "bir işe vakit bulabilmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.34,
+"why": "phrasal verb"
+},
+{
+"w": "eat out",
+"tr": "dışarıda yemek yemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.33,
+"why": "phrasal verb"
+},
+{
+"w": "shall we",
+"tr": "... yapalım mı",
+"lv": "B1",
+"t": "phrase",
+"s": 6.33,
+"why": "phrase"
+},
+{
+"w": "talk over",
+"tr": "görüşmek, konuşmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.32,
+"why": "phrasal verb"
+},
+{
+"w": "for good",
+"tr": "sonsuza dek",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.32,
+"why": "adverb phrase"
+},
+{
+"w": "hand back",
+"tr": "geri vermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.31,
+"why": "phrasal verb"
+},
+{
+"w": "hand down",
+"tr": "miras bırakmak, devretmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.31,
+"why": "phrasal verb"
+},
+{
+"w": "hand out",
+"tr": "dağıtmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.31,
+"why": "phrasal verb"
+},
+{
+"w": "on the other hand",
+"tr": "öte yandan, diğer taraftan",
+"lv": "B1",
+"t": "phrase",
+"s": 6.31,
+"why": "phrase"
+},
+{
+"w": "have a look",
+"tr": "bir göz atmak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.31,
+"why": "collocation"
+},
+{
+"w": "based on",
+"tr": "dayanan",
+"lv": "B2",
+"t": "adjective phrase",
+"s": 6.31,
+"why": "adjective phrase"
+},
+{
+"w": "make up your mind",
+"tr": "karar vermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.31,
+"why": "phrasal verb"
+},
+{
+"w": "give yourself up",
+"tr": "teslim olmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.31,
+"why": "phrasal verb"
+},
+{
+"w": "just the same",
+"tr": "yine de, buna rağmen, aynı şekilde",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.3,
+"why": "adverb phrase"
+},
+{
+"w": "pay out",
+"tr": "bir miktar para harcamak, ödemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.3,
+"why": "phrasal verb"
+},
+{
+"w": "pay up",
+"tr": "ödemek, borç ödemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.3,
+"why": "phrasal verb"
+},
+{
+"w": "speed up",
+"tr": "hızlanmak, hızlandırmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.3,
+"why": "phrasal verb"
+},
+{
+"w": "that's true",
+"tr": "doğru",
+"lv": "B1",
+"t": "phrase",
+"s": 6.3,
+"why": "phrase"
+},
+{
+"w": "add on",
+"tr": "eklemek, takmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.29,
+"why": "phrasal verb"
+},
+{
+"w": "get lost",
+"tr": "kaybolmak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.29,
+"why": "collocation"
+},
+{
+"w": "go along with",
+"tr": "uymak, onaylamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.28,
+"why": "phrasal verb"
+},
+{
+"w": "come up against",
+"tr": "(sorunla) karşı karşıya gelmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.28,
+"why": "phrasal verb"
+},
+{
+"w": "put an end to",
+"tr": "...e son vermek",
+"lv": "B2",
+"t": "collocation",
+"s": 6.28,
+"why": "collocation"
+},
+{
+"w": "along with",
+"tr": "ile birlikte",
+"lv": "B2",
+"t": "preposition phrase",
+"s": 6.28,
+"why": "preposition phrase"
+},
+{
+"w": "go against",
+"tr": "aykırı olmak, ters düşmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.28,
+"why": "phrasal verb"
+},
+{
+"w": "have against",
+"tr": "... a karşı bir şikâyeti olmak, ... den hoşlanmamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.28,
+"why": "phrasal verb"
+},
+{
+"w": "show in",
+"tr": "içeri almak, içeri buyur etmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.28,
+"why": "phrasal verb"
+},
+{
+"w": "in need of",
+"tr": "-e ihtiyacı olan",
+"lv": "B2",
+"t": "phrase",
+"s": 6.27,
+"why": "phrase"
+},
+{
+"w": "team up",
+"tr": "ekip olmak, güçlerini birleştirmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.27,
+"why": "phrasal verb"
+},
+{
+"w": "laugh at",
+"tr": "…e gülmek, alay etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.26,
+"why": "phrasal verb"
+},
+{
+"w": "search for",
+"tr": "aramak, araştırmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.26,
+"why": "phrasal verb"
+},
+{
+"w": "keep at",
+"tr": "sebat etmek, sürdürmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.26,
+"why": "phrasal verb"
+},
+{
+"w": "keep down",
+"tr": "(ses, seviye) düşük tutmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.26,
+"why": "phrasal verb"
+},
+{
+"w": "keep off",
+"tr": "uzak durmak, kaçınmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.26,
+"why": "phrasal verb"
+},
+{
+"w": "move over",
+"tr": "yana kaymak, yer açmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.25,
+"why": "phrasal verb"
+},
+{
+"w": "for the time being",
+"tr": "şimdilik, geçici olarak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.25,
+"why": "phrase"
+},
+{
+"w": "with the help of",
+"tr": "...in yardımıyla",
+"lv": "B1",
+"t": "collocation",
+"s": 6.25,
+"why": "collocation"
+},
+{
+"w": "cause of",
+"tr": "... in nedeni",
+"lv": "B2",
+"t": "preposition phrase",
+"s": 6.25,
+"why": "preposition phrase"
+},
+{
+"w": "move about",
+"tr": "dolaşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.25,
+"why": "phrasal verb"
+},
+{
+"w": "move away",
+"tr": "taşınıp gitmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.25,
+"why": "phrasal verb"
+},
+{
+"w": "leave out",
+"tr": "dışlamak, atlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.24,
+"why": "phrasal verb"
+},
+{
+"w": "may i ask",
+"tr": "sorabilir miyim",
+"lv": "B1",
+"t": "phrase",
+"s": 6.24,
+"why": "phrase"
+},
+{
+"w": "stay away",
+"tr": "uzak durmak, yaklaşmamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.23,
+"why": "phrasal verb"
+},
+{
+"w": "stay out of",
+"tr": "üstüne gitmemek, karışmamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.23,
+"why": "phrasal verb"
+},
+{
+"w": "stay out",
+"tr": "dışarıda kalmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.23,
+"why": "phrasal verb"
+},
+{
+"w": "stay away from",
+"tr": "uzak durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.23,
+"why": "phrasal verb"
+},
+{
+"w": "be left over",
+"tr": "geriye kalmak, artmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.22,
+"why": "phrase"
+},
+{
+"w": "deal in",
+"tr": "… ticareti yapmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.22,
+"why": "phrasal verb"
+},
+{
+"w": "wear out",
+"tr": "eskimek, yıpranmak; çok yormak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.22,
+"why": "phrasal verb"
+},
+{
+"w": "miss out on",
+"tr": "...i kaçırmak, ...den yoksun kalmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.22,
+"why": "phrasal verb"
+},
+{
+"w": "as soon as possible",
+"tr": "mümkün olan en kısa sürede",
+"lv": "B1",
+"t": "phrase",
+"s": 6.22,
+"why": "phrase"
+},
+{
+"w": "check into",
+"tr": "araştırmak, incelemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "check on",
+"tr": "kontrol etmek, bir bakıp gelmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "check over",
+"tr": "kontrol etmek, gözden geçirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "check up on",
+"tr": "araştırmak, takip etmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "play down",
+"tr": "önemsizmiş gibi göstermek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "out of place",
+"tr": "yersiz",
+"lv": "B2",
+"t": "adjective phrase",
+"s": 6.21,
+"why": "adjective phrase"
+},
+{
+"w": "play up",
+"tr": "sorun çıkarmak, huysuzlanmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.21,
+"why": "phrasal verb"
+},
+{
+"w": "get in the way",
+"tr": "yoluna çıkmak, engel olmak",
+"lv": "B2",
+"t": "collocation",
+"s": 6.21,
+"why": "collocation"
+},
+{
+"w": "let up",
+"tr": "dinmek, hafiflemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.2,
+"why": "phrasal verb"
+},
+{
+"w": "an only child",
+"tr": "tek çocuk",
+"lv": "B1",
+"t": "collocation",
+"s": 6.2,
+"why": "collocation"
+},
+{
+"w": "leave behind",
+"tr": "geride bırakmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.19,
+"why": "phrasal verb"
+},
+{
+"w": "result from",
+"tr": "-den kaynaklanmak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.18,
+"why": "phrase"
+},
+{
+"w": "come to an end",
+"tr": "sona ermek",
+"lv": "B1",
+"t": "collocation",
+"s": 6.18,
+"why": "collocation"
+},
+{
+"w": "meet with",
+"tr": "ile görüşmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.17,
+"why": "phrasal verb"
+},
+{
+"w": "answer to",
+"tr": "birine bağlı olmak, hesap vermek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.17,
+"why": "phrasal verb"
+},
+{
+"w": "type in",
+"tr": "yazmak, bilgisayara girmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.17,
+"why": "phrasal verb"
+},
+{
+"w": "on average",
+"tr": "ortalama olarak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.16,
+"why": "phrase"
+},
+{
+"w": "no longer",
+"tr": "artık -mıyor, artık değil",
+"lv": "B1",
+"t": "phrase",
+"s": 6.16,
+"why": "phrase"
+},
+{
+"w": "at the start",
+"tr": "başta, başlangıçta",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.16,
+"why": "adverb phrase"
+},
+{
+"w": "on business",
+"tr": "iş için, iş seyahatinde",
+"lv": "B1",
+"t": "phrase",
+"s": 6.16,
+"why": "phrase"
+},
+{
+"w": "right on time",
+"tr": "tam zamanında",
+"lv": "B2",
+"t": "collocation",
+"s": 6.16,
+"why": "collocation"
+},
+{
+"w": "clear out",
+"tr": "boşaltmak, temizlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.15,
+"why": "phrasal verb"
+},
+{
+"w": "in other words",
+"tr": "başka bir deyişle, yani",
+"lv": "B1",
+"t": "phrase",
+"s": 6.15,
+"why": "phrase"
+},
+{
+"w": "in any case",
+"tr": "her halükârda",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.15,
+"why": "adverb phrase"
+},
+{
+"w": "stay clear",
+"tr": "uzak durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.15,
+"why": "phrasal verb"
+},
+{
+"w": "cut back",
+"tr": "azaltmak, kısmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "cut up",
+"tr": "küçük parçalara kesmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "live up to",
+"tr": "beklentileri karşılamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "on board",
+"tr": "gemide, uçakta, araçta",
+"lv": "B1",
+"t": "preposition phrase",
+"s": 6.14,
+"why": "preposition phrase"
+},
+{
+"w": "change to",
+"tr": "değişmek, dönüşmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "lie in",
+"tr": "geç saatlere kadar yatmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "read up on",
+"tr": "konu hakkında okuyup araştırmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "change down",
+"tr": "vitesi küçültmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.14,
+"why": "phrasal verb"
+},
+{
+"w": "tell on",
+"tr": "ispiyonlamak, şikayet etmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.13,
+"why": "phrasal verb"
+},
+{
+"w": "date back",
+"tr": "…e kadar uzanmak, …den kalmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.12,
+"why": "phrasal verb"
+},
+{
+"w": "range from",
+"tr": "...den ...e kadar değişmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.12,
+"why": "phrasal verb"
+},
+{
+"w": "stop work",
+"tr": "işi bırakmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.12,
+"why": "phrase"
+},
+{
+"w": "stop off",
+"tr": "yolda kısa mola vermek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.12,
+"why": "phrasal verb"
+},
+{
+"w": "call on",
+"tr": "ziyaret etmek; çağırmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "head for",
+"tr": "...e doğru gitmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "long time no see",
+"tr": "uzun zamandır görüşemedik",
+"lv": "B2",
+"t": "phrase",
+"s": 6.11,
+"why": "phrase"
+},
+{
+"w": "call in",
+"tr": "uğramak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "until now",
+"tr": "şimdiye kadar",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.11,
+"why": "adverb phrase"
+},
+{
+"w": "use up time",
+"tr": "zamanı tüketmek",
+"lv": "B2",
+"t": "phrase",
+"s": 6.11,
+"why": "phrase"
+},
+{
+"w": "call by",
+"tr": "kısaca uğramak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "call in on",
+"tr": "kısa süreliğine uğramak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "head off",
+"tr": "yola çıkmak, hareket etmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "play a part",
+"tr": "rol oynamak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.11,
+"why": "collocation"
+},
+{
+"w": "call around",
+"tr": "bir sürü yeri aramak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.11,
+"why": "phrasal verb"
+},
+{
+"w": "in terms of",
+"tr": "açısından, bakımından",
+"lv": "B2",
+"t": "phrase",
+"s": 6.1,
+"why": "phrase"
+},
+{
+"w": "in common",
+"tr": "ortak, ortak yönü olan",
+"lv": "B1",
+"t": "phrase",
+"s": 6.1,
+"why": "phrase"
+},
+{
+"w": "by far",
+"tr": "kesinlikle, ezici biçimde",
+"lv": "B2",
+"t": "phrase",
+"s": 6.1,
+"why": "phrase"
+},
+{
+"w": "side with",
+"tr": "yanında yer almak, tarafını tutmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.1,
+"why": "phrasal verb"
+},
+{
+"w": "out of order",
+"tr": "bozuk, çalışmıyor",
+"lv": "B1",
+"t": "phrase",
+"s": 6.09,
+"why": "phrase"
+},
+{
+"w": "run down",
+"tr": "kötülemek; çiğnemek; zayıflamak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.09,
+"why": "phrasal verb"
+},
+{
+"w": "run up",
+"tr": "borç biriktirmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.09,
+"why": "phrasal verb"
+},
+{
+"w": "break out",
+"tr": "aniden başlamak, patlak vermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.08,
+"why": "phrasal verb"
+},
+{
+"w": "break in",
+"tr": "zorla girmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.08,
+"why": "phrasal verb"
+},
+{
+"w": "break into",
+"tr": "zorla girmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.08,
+"why": "phrasal verb"
+},
+{
+"w": "result in",
+"tr": "sonuçlanmak, neden olmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.08,
+"why": "phrasal verb"
+},
+{
+"w": "as a result",
+"tr": "sonuç olarak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.08,
+"why": "phrase"
+},
+{
+"w": "for the most part",
+"tr": "büyük ölçüde, çoğu zaman",
+"lv": "B2",
+"t": "phrase",
+"s": 6.08,
+"why": "phrase"
+},
+{
+"w": "comment on",
+"tr": "yorum yapmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.08,
+"why": "phrasal verb"
+},
+{
+"w": "in general",
+"tr": "genel olarak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.07,
+"why": "phrase"
+},
+{
+"w": "on top of",
+"tr": "tepesinde, üstünde; ayrıca",
+"lv": "B1",
+"t": "preposition phrase",
+"s": 6.07,
+"why": "preposition phrase"
+},
+{
+"w": "sure of",
+"tr": "-den emin",
+"lv": "B1",
+"t": "adjective phrase",
+"s": 6.07,
+"why": "adjective phrase"
+},
+{
+"w": "on the whole",
+"tr": "genel olarak",
+"lv": "B2",
+"t": "phrase",
+"s": 6.06,
+"why": "phrase"
+},
+{
+"w": "together with",
+"tr": "ile birlikte",
+"lv": "B2",
+"t": "preposition phrase",
+"s": 6.06,
+"why": "preposition phrase"
+},
+{
+"w": "well worth",
+"tr": "kesinlikle değer",
+"lv": "B1",
+"t": "collocation",
+"s": 6.06,
+"why": "collocation"
+},
+{
+"w": "in working order",
+"tr": "çalışır durumda",
+"lv": "B1",
+"t": "phrase",
+"s": 6.05,
+"why": "phrase"
+},
+{
+"w": "in the face of",
+"tr": "-in karşısında, -e rağmen",
+"lv": "B1",
+"t": "phrase",
+"s": 6.05,
+"why": "phrase"
+},
+{
+"w": "cool down",
+"tr": "soğumak, sakinleşmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.05,
+"why": "phrasal verb"
+},
+{
+"w": "just in case",
+"tr": "her ihtimale karşı",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.05,
+"why": "adverb phrase"
+},
+{
+"w": "sleep on",
+"tr": "bir gece düşünmek, kararı ertelemek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.05,
+"why": "phrasal verb"
+},
+{
+"w": "change round",
+"tr": "yerlerini değiştirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "come round",
+"tr": "uğramak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "go round",
+"tr": "uğramak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "hand round",
+"tr": "elden ele vermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "look round",
+"tr": "etrafa bakmak, gezmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "show round",
+"tr": "gezdirmek, göstermek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "stand back",
+"tr": "geri çekilmek, geri durmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "stand by",
+"tr": "hazır beklemek, destek olmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "stand up for",
+"tr": "birini savunmak, desteklemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "turn round",
+"tr": "geri dönmek, arkasını dönmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "build on",
+"tr": "üzerine inşa etmek, geliştirmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.04,
+"why": "phrasal verb"
+},
+{
+"w": "in the hope of",
+"tr": "...umuduyla",
+"lv": "B2",
+"t": "collocation",
+"s": 6.04,
+"why": "collocation"
+},
+{
+"w": "up to a point",
+"tr": "bir noktaya kadar",
+"lv": "B2",
+"t": "adverb phrase",
+"s": 6.04,
+"why": "adverb phrase"
+},
+{
+"w": "count on",
+"tr": "güvenmek, bel bağlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "drive away",
+"tr": "uzaklaştırmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "drive off",
+"tr": "arabayla uzaklaşmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "eat up",
+"tr": "tümünü yemek, bitirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "match up",
+"tr": "eşleştirmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "fall out",
+"tr": "tartışıp küsmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "thanks to",
+"tr": "sayesinde",
+"lv": "B1",
+"t": "phrase",
+"s": 6.03,
+"why": "phrase"
+},
+{
+"w": "once more",
+"tr": "bir kez daha",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.03,
+"why": "adverb phrase"
+},
+{
+"w": "book up",
+"tr": "tüm yerleri ayırtmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.03,
+"why": "phrasal verb"
+},
+{
+"w": "bring forward",
+"tr": "ileri almak (tarihi), öne çekmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.02,
+"why": "phrasal verb"
+},
+{
+"w": "put forward",
+"tr": "öne sürmek, ileri sürmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.02,
+"why": "phrasal verb"
+},
+{
+"w": "provided that",
+"tr": "-mak şartıyla",
+"lv": "B2",
+"t": "conjunction",
+"s": 6.02,
+"why": "conjunction"
+},
+{
+"w": "rather than",
+"tr": "-mektense",
+"lv": "B2",
+"t": "phrase",
+"s": 6.02,
+"why": "phrase"
+},
+{
+"w": "give a talk",
+"tr": "konuşma yapmak",
+"lv": "B1",
+"t": "phrase",
+"s": 6.02,
+"why": "phrase"
+},
+{
+"w": "go forward",
+"tr": "ilerlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.02,
+"why": "phrasal verb"
+},
+{
+"w": "talk out of",
+"tr": "vazgeçirmek, caydırmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.02,
+"why": "phrasal verb"
+},
+{
+"w": "send for",
+"tr": "çağırtmak, getirtmek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.01,
+"why": "phrasal verb"
+},
+{
+"w": "state of mind",
+"tr": "ruh hali, zihin durumu",
+"lv": "B1",
+"t": "phrase",
+"s": 6.01,
+"why": "phrase"
+},
+{
+"w": "send off",
+"tr": "göndermek; uğurlamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 6.01,
+"why": "phrasal verb"
+},
+{
+"w": "pay attention",
+"tr": "dikkat etmek",
+"lv": "B1",
+"t": "collocation",
+"s": 6.01,
+"why": "collocation"
+},
+{
+"w": "gain weight",
+"tr": "kilo almak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.01,
+"why": "collocation"
+},
+{
+"w": "under pressure",
+"tr": "baskı altında",
+"lv": "B2",
+"t": "phrase",
+"s": 6.01,
+"why": "phrase"
+},
+{
+"w": "in place of",
+"tr": "...yerine",
+"lv": "B2",
+"t": "phrase",
+"s": 6.01,
+"why": "phrase"
+},
+{
+"w": "pay attention to",
+"tr": "...e dikkat etmek",
+"lv": "B1",
+"t": "collocation",
+"s": 6.01,
+"why": "collocation"
+},
+{
+"w": "hand on",
+"tr": "devretmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.01,
+"why": "phrasal verb"
+},
+{
+"w": "mind out",
+"tr": "dikkat etmek, çekilmek",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.01,
+"why": "phrasal verb"
+},
+{
+"w": "in particular",
+"tr": "özellikle",
+"lv": "B1",
+"t": "phrase",
+"s": 6.0,
+"why": "phrase"
+},
+{
+"w": "under control",
+"tr": "kontrol altında",
+"lv": "B1",
+"t": "phrase",
+"s": 6.0,
+"why": "phrase"
+},
+{
+"w": "in control of",
+"tr": "...ın kontrolünde",
+"lv": "B2",
+"t": "collocation",
+"s": 6.0,
+"why": "collocation"
+},
+{
+"w": "get a job",
+"tr": "iş bulmak",
+"lv": "B1",
+"t": "collocation",
+"s": 6.0,
+"why": "collocation"
+},
+{
+"w": "likely to",
+"tr": "-ması olası",
+"lv": "B1",
+"t": "adjective phrase",
+"s": 6.0,
+"why": "adjective phrase"
+},
+{
+"w": "side by side",
+"tr": "yan yana",
+"lv": "B1",
+"t": "adverb phrase",
+"s": 6.0,
+"why": "adverb phrase"
+},
+{
+"w": "despite the fact that",
+"tr": "olmasına rağmen",
+"lv": "B1",
+"t": "conjunction",
+"s": 6.0,
+"why": "conjunction"
+},
+{
+"w": "pay into",
+"tr": "hesaba yatırmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 6.0,
+"why": "phrasal verb"
+},
+{
+"w": "add up",
+"tr": "toplamak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 5.99,
+"why": "phrasal verb"
+},
+{
+"w": "add up to",
+"tr": "toplamı …yı bulmak, sonuçta …a varmak",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 5.99,
+"why": "phrasal verb"
+},
+{
+"w": "drop in",
+"tr": "uğramak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 5.99,
+"why": "phrasal verb"
+},
+{
+"w": "be known as",
+"tr": "diye bilinmek",
+"lv": "B1",
+"t": "phrase",
+"s": 5.99,
+"why": "phrase"
+},
+{
+"w": "win over",
+"tr": "ikna edip kazanmak",
+"lv": "B2",
+"t": "phrasal verb",
+"s": 5.99,
+"why": "phrasal verb"
+},
+{
+"w": "place an order",
+"tr": "sipariş vermek",
+"lv": "B1",
+"t": "collocation",
+"s": 5.99,
+"why": "collocation"
+},
+{
+"w": "cover up",
+"tr": "örtbas etmek, gizlemek",
+"lv": "B1",
+"t": "phrasal verb",
+"s": 5.98,
+"why": "phrasal verb"
+}
+],
+"c2": [
+{
+"w": "manly",
+"tr": "erkeksi",
+"s": 3.66,
+"why": "sıklık 3.7"
+},
+{
+"w": "tally",
+"tr": "örtüşmek, tutmak; saymak",
+"s": 3.62,
+"why": "sıklık 3.6"
+},
+{
+"w": "scholarly",
+"tr": "bilimsel, akademik",
+"s": 3.6,
+"why": "sıklık 3.6"
+},
+{
+"w": "skipper",
+"tr": "kaptan",
+"s": 3.54,
+"why": "sıklık 3.5"
+},
+{
+"w": "aforementioned",
+"tr": "yukarıda adı geçen",
+"s": 3.54,
+"why": "sıklık 3.5"
+},
+{
+"w": "brawl",
+"tr": "kavga, arbede",
+"s": 3.53,
+"why": "sıklık 3.5"
+},
+{
+"w": "vulgar",
+"tr": "bayağı, kaba",
+"s": 3.53,
+"why": "sıklık 3.5"
+},
+{
+"w": "tertiary",
+"tr": "üçüncü derece; yükseköğretim",
+"s": 3.53,
+"why": "sıklık 3.5"
+},
+{
+"w": "mediation",
+"tr": "arabuluculuk",
+"s": 3.51,
+"why": "sıklık 3.5"
+},
+{
+"w": "submerged",
+"tr": "su altında kalmış",
+"s": 3.51,
+"why": "sıklık 3.5"
+},
+{
+"w": "inflated",
+"tr": "şişirilmiş",
+"s": 3.51,
+"why": "sıklık 3.5"
+},
+{
+"w": "pulmonary",
+"tr": "akçiğere ilgili",
+"s": 3.5,
+"why": "sıklık 3.5"
+},
+{
+"w": "myriad",
+"tr": "sayısız, çok sayıda, binlerce",
+"s": 3.49,
+"why": "sıklık 3.5"
+},
+{
+"w": "sanity",
+"tr": "akıl sağlığı",
+"s": 3.49,
+"why": "sıklık 3.5"
+},
+{
+"w": "defiance",
+"tr": "meydan okuma, direnç",
+"s": 3.48,
+"why": "sıklık 3.5"
+},
+{
+"w": "terrestrial",
+"tr": "karasal",
+"s": 3.48,
+"why": "sıklık 3.5"
+},
+{
+"w": "commencement",
+"tr": "başlangıç (resmî)",
+"s": 3.48,
+"why": "sıklık 3.5"
+},
+{
+"w": "intrinsic",
+"tr": "içsel, asıl, doğuştan",
+"s": 3.47,
+"why": "sıklık 3.5"
+},
+{
+"w": "plight",
+"tr": "içinde bulunulan zor durum, sıkıntılı hal",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "alias",
+"tr": "takma ad",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "despicable",
+"tr": "aşağılık, nefret edilesi",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "intolerance",
+"tr": "hoşgörüsüzlük",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "peck",
+"tr": "gagalamak",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "serpent",
+"tr": "yılan",
+"s": 3.46,
+"why": "sıklık 3.5"
+},
+{
+"w": "blatant",
+"tr": "açıkça, pervasızca, bariz",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "qualitative",
+"tr": "nitel, niteliksel",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "discord",
+"tr": "uyuşmazlık, anlaşmazlık",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "patronage",
+"tr": "himaye, müşterilik",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "stout",
+"tr": "tıknaz; sağlam",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "oppressive",
+"tr": "baskıcı; bunaltıcı",
+"s": 3.45,
+"why": "sıklık 3.5"
+},
+{
+"w": "renal",
+"tr": "böbrekle ilgili",
+"s": 3.44,
+"why": "sıklık 3.4"
+},
+{
+"w": "precursor",
+"tr": "öncül",
+"s": 3.44,
+"why": "sıklık 3.4"
+},
+{
+"w": "hostilities",
+"tr": "çatışmalar, düşmanlık hâli",
+"s": 3.44,
+"why": "sıklık 3.4"
+},
+{
+"w": "stringent",
+"tr": "katı, sıkı",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "mundane",
+"tr": "sıradan, sıkıcı, dünyevi",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "appraisal",
+"tr": "değerlendirme",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "grit",
+"tr": "kum, çakıl; azim",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "repository",
+"tr": "depo, havuz",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "bogus",
+"tr": "sahte",
+"s": 3.43,
+"why": "sıklık 3.4"
+},
+{
+"w": "lavish",
+"tr": "bol, savurgan, cömert, gösterişli",
+"s": 3.42,
+"why": "sıklık 3.4"
+},
+{
+"w": "trooper",
+"tr": "asker",
+"s": 3.42,
+"why": "sıklık 3.4"
+},
+{
+"w": "turret",
+"tr": "küçük kule",
+"s": 3.42,
+"why": "sıklık 3.4"
+},
+{
+"w": "austerity",
+"tr": "kemer sıkma, tasarruf politikası",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "agile",
+"tr": "çevik",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "evasion",
+"tr": "kaçınma",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "expulsion",
+"tr": "kovulma, sürgün",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "ledge",
+"tr": "çıkıntı, raf",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "parity",
+"tr": "eşitlik, denklik",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "substantive",
+"tr": "esaslı, önemli",
+"s": 3.41,
+"why": "sıklık 3.4"
+},
+{
+"w": "deviation",
+"tr": "sapma",
+"s": 3.4,
+"why": "sıklık 3.4"
+},
+{
+"w": "sly",
+"tr": "kurnaz, sinsi",
+"s": 3.4,
+"why": "sıklık 3.4"
+},
+{
+"w": "seep",
+"tr": "sızmak",
+"s": 3.39,
+"why": "sıklık 2.8"
+},
+{
+"w": "futile",
+"tr": "boş, faydasız, geçersiz",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "conglomerate",
+"tr": "holding, şirketler grubu",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "counterfeit",
+"tr": "sahte, taklit",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "err",
+"tr": "hata yapmak, yanılmak",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "evade",
+"tr": "kaçınmak, sıyrılmak",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "maxim",
+"tr": "vecize, özdeyiş",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "preface",
+"tr": "önsöz",
+"s": 3.39,
+"why": "sıklık 3.4"
+},
+{
+"w": "carcinogenic",
+"tr": "kanserojen",
+"s": 3.39,
+"why": "sıklık 2.8"
+},
+{
+"w": "defamation",
+"tr": "iftira, şeref ve itibarı zedeleme",
+"s": 3.38,
+"why": "sıklık 3.4"
+},
+{
+"w": "inclination",
+"tr": "eğilim, meyil",
+"s": 3.37,
+"why": "sıklık 3.4"
+},
+{
+"w": "scarcity",
+"tr": "kıtlık, azlık",
+"s": 3.37,
+"why": "sıklık 3.4"
+},
+{
+"w": "endemic",
+"tr": "yerel, bir bölgeye özgü",
+"s": 3.37,
+"why": "sıklık 3.4"
+},
+{
+"w": "subdued",
+"tr": "bastırılmış, kısık",
+"s": 3.37,
+"why": "sıklık 3.4"
+},
+{
+"w": "wretched",
+"tr": "sefil, zavallı",
+"s": 3.37,
+"why": "sıklık 3.4"
+},
+{
+"w": "fleece",
+"tr": "polar; yün",
+"s": 3.36,
+"why": "sıklık 3.4"
+},
+{
+"w": "occupancy",
+"tr": "doluluk, iskân",
+"s": 3.36,
+"why": "sıklık 3.4"
+},
+{
+"w": "supplementary",
+"tr": "ek, tamamlayıcı",
+"s": 3.36,
+"why": "sıklık 3.4"
+},
+{
+"w": "hump",
+"tr": "kambur; tümsek",
+"s": 3.36,
+"why": "sıklık 3.4"
+},
+{
+"w": "archaic",
+"tr": "eskimiş, kullanımdan kalkmış",
+"s": 3.36,
+"why": "sıklık 3.4"
+},
+{
+"w": "awaken",
+"tr": "uyanmak, uyandırmak",
+"s": 3.35,
+"why": "sıklık 3.4"
+},
+{
+"w": "azure",
+"tr": "gök mavisi",
+"s": 3.35,
+"why": "sıklık 3.4"
+},
+{
+"w": "computation",
+"tr": "hesaplama",
+"s": 3.35,
+"why": "sıklık 3.4"
+},
+{
+"w": "reimbursement",
+"tr": "geri ödeme",
+"s": 3.35,
+"why": "sıklık 3.4"
+},
+{
+"w": "repent",
+"tr": "pişman olmak, tövbe etmek",
+"s": 3.35,
+"why": "sıklık 3.4"
+},
+{
+"w": "hindsight",
+"tr": "geçmişe bakınca anlama, sonradan görme",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "bog",
+"tr": "bataklık",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "devastation",
+"tr": "büyük yıkım",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "devout",
+"tr": "dindar",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "disproportionate",
+"tr": "orantısız",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "embodied",
+"tr": "somutlaşmış",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "intoxicated",
+"tr": "sarhoş",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "regal",
+"tr": "asil, kraliyete yakışır",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "ridicule",
+"tr": "alay etmek",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "slander",
+"tr": "iftira",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "vigilant",
+"tr": "tetikte",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "libel",
+"tr": "iftira (yazılı)",
+"s": 3.34,
+"why": "sıklık 3.3"
+},
+{
+"w": "deterrent",
+"tr": "caydırıcı (şey)",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "additive",
+"tr": "katkı maddesi",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "malignant",
+"tr": "kötü huylu, habis",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "intrusive",
+"tr": "müdahaleci",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "precedence",
+"tr": "öncelik",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "pristine",
+"tr": "bozulmamış, tertemiz",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "mane",
+"tr": "yele",
+"s": 3.33,
+"why": "sıklık 3.3"
+},
+{
+"w": "redundancy",
+"tr": "işinden çıkarılma, gereksizlik",
+"s": 3.32,
+"why": "sıklık 3.3"
+},
+{
+"w": "intestinal",
+"tr": "bağırsakla ilgili",
+"s": 3.32,
+"why": "sıklık 3.3"
+},
+{
+"w": "perish",
+"tr": "ölmek, yok olmak",
+"s": 3.32,
+"why": "sıklık 3.3"
+},
+{
+"w": "oblivious",
+"tr": "habersiz, farkında olmayan",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "gloom",
+"tr": "karamsarlık, loşluk",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "nurture",
+"tr": "bakmak, yetiştirmek",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "proprietor",
+"tr": "işletme sahibi",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "resurgence",
+"tr": "yeniden canlanma",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "embodiment",
+"tr": "vücut bulmuş hali",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "perjury",
+"tr": "yalancı şahitlik",
+"s": 3.31,
+"why": "sıklık 3.3"
+},
+{
+"w": "remnant",
+"tr": "kalıntı, artık",
+"s": 3.3,
+"why": "sıklık 3.3"
+},
+{
+"w": "carnage",
+"tr": "katliam, kıyım",
+"s": 3.3,
+"why": "sıklık 3.3"
+},
+{
+"w": "inaccessible",
+"tr": "ulaşılamaz",
+"s": 3.3,
+"why": "sıklık 3.3"
+},
+{
+"w": "inferno",
+"tr": "cehennem gibi yangın",
+"s": 3.3,
+"why": "sıklık 3.3"
+},
+{
+"w": "discrepancy",
+"tr": "çelişki, uyuşmazlık, tutarsızlık",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "denote",
+"tr": "göstermek, ifade etmek, anlamına gelmek",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "eradicate",
+"tr": "yok etmek, kökünü kazımak",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "ineligible",
+"tr": "uygun olmayan",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "mockery",
+"tr": "alay",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "purification",
+"tr": "arıtma",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "tempest",
+"tr": "fırtına",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "wreckage",
+"tr": "enkaz",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "proficient",
+"tr": "yeterli, usta",
+"s": 3.29,
+"why": "sıklık 3.3"
+},
+{
+"w": "cohesion",
+"tr": "bağlılık, uyum, bütünlük",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "adamant",
+"tr": "kararlı, inatçı, sert",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "ardent",
+"tr": "coşkulu, ateşli, tutkulu",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "solace",
+"tr": "teselli, avuntu, rahatlama",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "budding",
+"tr": "gelişmekte olan, filizlenen",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "zeal",
+"tr": "şevk, gayret",
+"s": 3.28,
+"why": "sıklık 3.3"
+},
+{
+"w": "restrain",
+"tr": "kısıtlamak, tutmak, zapt etmek",
+"s": 3.27,
+"why": "sıklık 3.3"
+},
+{
+"w": "venerable",
+"tr": "saygı duyulan, sayın, yüce",
+"s": 3.27,
+"why": "sıklık 3.3"
+},
+{
+"w": "gastrointestinal",
+"tr": "mide ve bağırsağa ilişkin",
+"s": 3.27,
+"why": "sıklık 3.3"
+},
+{
+"w": "potency",
+"tr": "etki gücü, güçlülük",
+"s": 3.27,
+"why": "sıklık 3.3"
+},
+{
+"w": "flushed",
+"tr": "kıpkırmızı, yüzü kızarmış",
+"s": 3.27,
+"why": "sıklık 3.3"
+},
+{
+"w": "fret",
+"tr": "endişelenmek",
+"s": 3.27,
+"why": "sıklık 3.3"
+}
+]
+}
