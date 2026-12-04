@@ -1,4 +1,8 @@
 # C1 Advanced (CAE): sınav ve çalışma bölümü
+import os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from common import _bal
+import copy
 # Biçim: Reading & Use of English 8 bölüm, Writing 2 görev (Part 2 seçmeli), Listening 4 bölüm, Speaking 4 bölüm
 INS={'R1':'Metni oku ve her boşluk için en uygun kelimeyi (A, B, C ya da D) seç.',
  'R2':'Metni oku ve her boşluğa TEK kelime yaz.',
@@ -151,7 +155,8 @@ SX=[{'id':'c1x-s1','p':1,'t':'Part 1 · Tanışma','ins':'Sınav görevlisi seni
   ['Should schools teach students how to identify false information online?',45,['absolutely','it\'s essential','not least because','in my view'],"Absolutely. In my view, it's as essential today as learning to read, not least because false information can have real consequences, from health decisions to elections."],
   ['To what extent should people with influence take responsibility for what they say?',45,['to a large extent','that said','there\'s a balance','freedom of expression'],"To a large extent, I think they should, because their words reach millions of people. That said, there's a balance to be struck with freedom of expression – we can't expect everyone to be an expert on every topic."]]}]
 
-EXAMS=[{'id':'c1-1','t':'Sınav 1','sec':{'R':{'min':90,'parts':R},'L':{'min':40,'parts':L},'W':{'min':90,'tasks':WX},'S':{'parts':SX}}}]
+RB=copy.deepcopy(R);LB=copy.deepcopy(L);_bal(RB+LB,'c1-1')   # Sınav 1: kaynak R/L'yi bozmadan kopya üzerinde dengele
+EXAMS=[{'id':'c1-1','t':'Sınav 1','sec':{'R':{'min':90,'parts':RB},'L':{'min':40,'parts':LB},'W':{'min':90,'tasks':WX},'S':{'parts':SX}}}]
 
 # ---------------- ÇALIŞMA ----------------
 PR=[

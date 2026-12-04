@@ -1,7 +1,7 @@
 # B1 Preliminary (PET): sınav ve çalışma bölümü
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-from common import load,pet,PETDIR
+from common import load,pet,PETDIR,_bal
 P1=load(os.path.join(PETDIR,'src','pet1.py'));P2=load(os.path.join(PETDIR,'src','pet2.py'));P3=load(os.path.join(PETDIR,'src','pet3.py'))
 WS=load(os.path.join(PETDIR,'ws.py'),'W');SS=load(os.path.join(PETDIR,'ws.py'),'S')+load(os.path.join(PETDIR,'src','ws3.py'),'S')
 PP1={p['k']:p for p in P1['parts']};PP2={p['k']:p for p in P2['parts']};PP3={p['k']:p for p in P3['parts']}
@@ -47,21 +47,6 @@ S_EXAM=[
   ['Do you think young people spend too much time online instead of meeting friends?',40,['I agree','I don\'t think','however','for example','these days'],"I partly agree. These days many young people chat online for hours, and that isn't the same as meeting face to face. However, online chats can also help you stay in touch with friends who live far away."]]}]
 
 X2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'));W2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'W2');S2=load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'b1_s2.py'),'S2')
-def _bal(parts,seed):   # doğru şık konumları dengeli ama sınava özgü karışık sırada (içerik değişmez)
-    import random,math
-    Q=[q for p in parts for q in p.get('q',[]) if 'o' in q and isinstance(q.get('a'),int)]
-    pos={}
-    for n in sorted({len(q['o']) for q in Q}):
-        m=sum(1 for q in Q if len(q['o'])==n);L=[i%n for i in range(m)];random.Random(seed+str(n)).shuffle(L);pos[n]=L
-    seq=[];ix={}
-    for q in Q:
-        n=len(q['o']);t=pos[n][ix.get(n,0)];ix[n]=ix.get(n,0)+1
-        r=q['o'][q['a']];w=[x for j,x in enumerate(q['o']) if j!=q['a']];w.insert(t,r);q['o']=w;q['a']=t;seq.append((n,t))
-    for n in pos:
-        c=[t for k,t in seq if k==n]
-        for t in range(n):assert c.count(t)<=math.ceil(len(c)/n)+1,('dengesiz şık dağılımı',seed,n,t)
-    _bal.seq[seed]=seq
-_bal.seq={}
 _bal(X2['parts'],'b1-2')
 PX2={p['k']:p for p in X2['parts']}
 import copy
