@@ -1,4 +1,8 @@
 # B2 First (FCE): sınav ve çalışma bölümü
+import os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from common import _bal
+import copy
 # Biçim: Reading & Use of English 7 bölüm, Writing 2 görev (Part 2 seçmeli), Listening 4 bölüm, Speaking 4 bölüm
 INS={'R1':'Metni oku ve her boşluk için en uygun kelimeyi (A, B, C ya da D) seç.',
  'R2':'Metni oku ve her boşluğa TEK kelime yaz.',
@@ -136,7 +140,8 @@ SX=[{'id':'b2x-s1','p':1,'t':'Part 1 · Tanışma','ins':'Sınav görevlisi seni
   ['Should local governments ask young people for their opinions before making decisions?',45,['definitely','after all','otherwise','I believe'],"Definitely. After all, they're the ones who will live with the results for the longest time. Otherwise, money might be spent on projects that nobody actually uses."],
   ['Some people say that technology has made young people less active. Do you agree?',45,['to some extent','however','on the other hand','for instance'],"I agree to some extent. Many teenagers spend hours on their phones. However, technology can also motivate people – for instance, fitness apps and online challenges have encouraged lots of my friends to start running."]]}]
 
-EXAMS=[{'id':'b2-1','t':'Sınav 1','sec':{'R':{'min':75,'parts':R},'L':{'min':40,'parts':L},'W':{'min':80,'tasks':WX},'S':{'parts':SX}}}]
+RB=copy.deepcopy(R);LB=copy.deepcopy(L);_bal(RB+LB,'b2-1')   # Sınav 1: kaynak R/L'yi bozmadan kopya üzerinde dengele
+EXAMS=[{'id':'b2-1','t':'Sınav 1','sec':{'R':{'min':75,'parts':RB},'L':{'min':40,'parts':LB},'W':{'min':80,'tasks':WX},'S':{'parts':SX}}}]
 
 # ---------------- ÇALIŞMA ----------------
 PR=[
