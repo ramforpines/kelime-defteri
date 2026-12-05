@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.187.3';
+const APP_VERSION = '4.188.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1469,7 +1469,7 @@ async function onLogin(user){
   CLOUD.pulled=false;CLOUD.known=0;
   try{await Promise.race([pullState(),new Promise((_,rj)=>setTimeout(rj,8000))])}catch(e){schedulePull(8000)}
   if(!S.prof.name)S.prof.name=CLOUD.username;
-  render();adShow();
+  render();adShow();wpRebind();
   if(CLOUD.admin){loadUsers();loadAdminStats()}
   loadAnn();loadLive();loadMyFb();appPing();loadStats();loadFlags();try{recalcPull()}catch(e){}if(CLOUD.admin){loadAdminFb();loadAdminRep()}
   if(!S.prof.name)S.prof.name=CLOUD.username;
@@ -2046,6 +2046,7 @@ function vAdmin(){
   const pendList=A.list.filter(u=>!u.approved&&!u.is_admin);const pend=pendList.length;
   const d=s=>s?new Date(s).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):'–';
   const ad=A.annDraft!=null?A.annDraft:(CLOUD.ann?CLOUD.ann.body:'');
+  if(!A.pnSt&&!A.pnStBusy&&CLOUD.admin)setTimeout(pnStats,0);
   const btn=(act,u,label,cls)=>`<button class="btn ${cls||''}" data-act="${act}" data-u="${esc(u)}">${label}</button>`;
   return`${adminStatsCard()}${adminSecCard()}${adminSxCard()}<div class="card stack"><div class="seg"><button class="chip" aria-pressed="${A.filter==='pending'}" data-adf="pending">Bekleyen (${pend})</button><button class="chip" aria-pressed="${A.filter==='ok'}" data-adf="ok">Onaylı (${A.list.length-pend})</button><button class="chip" aria-pressed="${A.filter==='all'}" data-adf="all">Hepsi</button></div>
   <input id="adq" class="nameinp" type="search" placeholder="Kullanıcı ara" value="${esc(A.q)}" autocomplete="off">
@@ -2065,7 +2066,11 @@ function vAdmin(){
     ${A.confirm===id?'<div class="small muted" style="margin-top:6px">Hesap, ilerleme ve puanlar kalıcı olarak silinir.</div>':''}${A.rs===id?'<div class="small muted" style="margin-top:6px">Bu kullanıcının ilerlemesi ve puanı silinir; hesabı kalır.</div>':''}`}</div>`}).join(''):'<div class="empty card">Bu listede kullanıcı yok.</div>'}
   <div class="card stack"><b>Duyuru</b><div class="small muted">Onaylı tüm kullanıcıların Bugün ekranında görünür. Boş bırakıp kaldırabilirsin.</div>
   <textarea id="annq" class="nameinp" rows="3" maxlength="4000" placeholder="Örn. Bu hafta 120 yeni kelime eklendi. (En fazla 500 kelime)">${esc(ad)}</textarea>
-  <div class="row"><button class="btn primary" data-act="ann-save">Yayınla</button>${CLOUD.ann?'<button class="btn" data-act="ann-clear">Duyuruyu kaldır</button>':''}</div></div>`;
+  <div class="row"><button class="btn primary" data-act="ann-save">Yayınla</button>${CLOUD.ann?'<button class="btn" data-act="ann-clear">Duyuruyu kaldır</button>':''}</div></div>
+  <div class="card stack"><b>Bildirim gönder</b><div class="small muted">Duyuru bildirimini açmış tüm cihazlara gider; uygulama kapalıyken de görünür. ${A.pnSt?`Abone: ${A.pnSt.users} kişi, ${A.pnSt.devices} cihaz (duyuru ${A.pnSt.announce}, günlük ${A.pnSt.daily}).`:'Abone sayısı yükleniyor…'}</div>
+  <input id="pnt" class="nameinp" maxlength="80" placeholder="Başlık" value="${esc(A.pnT||'')}" autocomplete="off">
+  <textarea id="pnb" class="nameinp" rows="2" maxlength="240" placeholder="Metin (en fazla 240 karakter)">${esc(A.pnB||'')}</textarea>
+  <div class="row"><button class="btn" data-act="pn-test" ${A.pnBusy?'disabled':''}>Sadece bana gönder</button>${A.pnConfirm?`<button class="btn danger" data-act="pn-send" ${A.pnBusy?'disabled':''}>${A.pnBusy?'Gönderiliyor…':'Evet, herkese gönder'}</button><button class="btn" data-act="pn-no">Vazgeç</button>`:`<button class="btn primary" data-act="pn-ask" ${A.pnBusy?'disabled':''}>Herkese gönder</button>`}</div></div>`;
 }
 function vLogin(){
   const A=UI.auth,su=A.mode==='signup';
@@ -5125,7 +5130,12 @@ function vSettings(){
   <h3>Hatırlatma</h3>
   <div class="row"><button class="btn" data-act="notif">${s.notif?'Hatırlatmayı kapat':'Hatırlatmayı aç'}</button>
   <label class="f" style="flex-direction:row;align-items:center;gap:8px">Saat<select id="hour">${[8,12,15,18,19,20,21,22].map(n=>`<option value="${n}" ${n===s.hour?'selected':''}>${String(n).padStart(2,'0')}:00</option>`).join('')}</select></label></div>
-  <div class="small muted">${nsup?'Bildirim tarayıcı izniyle çalışır ve uygulama sekmesi açıkken gösterilir. Kapalı uygulamaya bildirim göndermek için sunucu gerekir.':'Bu tarayıcı bildirimleri desteklemiyor. Hedef durumu Bugün sekmesinde görünür.'}</div></div>
+  <div class="small muted">${nsup?'Bu hatırlatma tarayıcı izniyle çalışır ve uygulama sekmesi açıkken gösterilir. Uygulama kapalıyken de bildirim almak için aşağıdaki "Bildirimler" kartını aç.':'Bu tarayıcı bildirimleri desteklemiyor. Hedef durumu Bugün sekmesinde görünür.'}</div></div>
+  <div class="card stack"><h3>Bildirimler</h3>
+  ${!wpSupported()?'<div class="small muted">Bu tarayıcı uygulama kapalıyken bildirimi desteklemiyor.</div>':(ios&&!standalone)?'<div class="small muted">iPhone/iPad: önce Paylaş düğmesi > "Ana Ekrana Ekle" ile uygulamayı kur, sonra buradan bildirimleri aç.</div>':`<button class="btn ${WP.sub?'':'primary'}" data-act="wp-toggle" ${WP.busy?'disabled':''}>${WP.busy?'Bekle…':WP.sub?'Bildirimleri kapat':'Bildirimleri aç'}</button>
+  ${WP.sub?`<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpA" ${s.pushA!==false?'checked':''}> Yönetici duyuruları</label>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpD" ${s.pushD!==false?'checked':''}> Günlük hatırlatma (saat: yukarıdaki Saat ayarı)</label>`:''}
+  <div class="small muted">Uygulama kapalıyken de gelir. Günlük hatırlatma; seri bitmek üzereyse, bugünün testi çözülmediyse ya da çalışma vakti geldiyse günde en fazla bir kez gönderilir. Bugünkü hedefi bitirdiysen gelmez.</div>`}</div>
   <div class="card stack"><h3>Yedek</h3><div class="small muted">İlerlemen hesabında saklanır. Bu yedek ekstra güvenlik içindir.</div>
   <div class="row"><button class="btn" data-act="export">Yedeği oluştur</button><button class="btn" data-act="import">Yedekten yükle</button></div>
   <textarea id="bk" placeholder="Yedek metni burada görünür. Yüklemek için buraya yapıştır." spellcheck="false">${esc(UI.backup)}</textarea></div>`;
@@ -6712,6 +6722,11 @@ document.addEventListener('click',async e=>{
     case'more':UI.dict.limit+=40;$('#dlist').innerHTML=dictList();break;
     case'unlearn':{const w=g('data-w');delete S.learned[w];save();render();toast('Kelime tekrar öğrenilecekler arasına alındı.');break}
     case'notif':toggleNotif();break;
+    case'wp-toggle':if(WP.sub)wpOff();else wpOn();break;
+    case'pn-test':pnSend(true);break;
+    case'pn-ask':UI.adm.pnConfirm=true;UI.adm.pnT=(document.getElementById('pnt')||{}).value||UI.adm.pnT||'';UI.adm.pnB=(document.getElementById('pnb')||{}).value||UI.adm.pnB||'';render();break;
+    case'pn-no':UI.adm.pnConfirm=false;render();break;
+    case'pn-send':pnSend(false);break;
     case'recheck':{await checkAccess();if(CLOUD.approved!==false){await onLogin({id:CLOUD.uid,email:CLOUD.username+'@x'})}else{toast('Henüz onaylanmadı.');render()}break}
     case'fb-kind':{const el2=document.getElementById('fbq');if(el2)UI.fb.draft=el2.value;UI.fb.kind=g('data-v');render();break}
     case'fb-send':sendFb();break;
@@ -6777,7 +6792,7 @@ document.addEventListener('click',async e=>{
     case'ann-toggle':UI.annOpen=!UI.annOpen;render();break;
     case'auth-mode':UI.auth.mode=g('data-v');UI.auth.msg='';render();break;
     case'auth-submit':doAuth();break;
-    case'logout':{clearTimeout(pushT);if(sb&&navigator.onLine){try{await pushNow()}catch(e){}}try{await sb.auth.signOut()}catch(e){}onLogout();break}
+    case'logout':{clearTimeout(pushT);if(sb&&navigator.onLine){try{await pushNow()}catch(e){}}try{await wpOff(true)}catch(e){}try{await sb.auth.signOut()}catch(e){}onLogout();break}
     case'chpw':{const v=(document.getElementById('newpw')||{}).value||'';if(v.length<6){toast('Şifre en az 6 karakter olmalı.');break}
       try{const r=await sb.auth.updateUser({password:v});if(r.error)throw r.error;document.getElementById('newpw').value='';toast('Şifre değiştirildi.')}catch(e){toast('Şifre değiştirilemedi.')}break}
     case'install':{if(window.__bip){window.__bip.prompt();window.__bip=null;render()}break}
@@ -6798,6 +6813,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='chq'){UI.chat.q=e.target.value;chatFind(e.target.value);const pos=e.target.selectionStart;render();const n=document.getElementById('chq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
   if(e.target.dataset&&e.target.dataset.fid){UI.afb.reply[e.target.dataset.fid]=e.target.value;return}
   if(e.target.id==='annq'){UI.adm.annDraft=e.target.value;return}
+  if(e.target.id==='pnt'){UI.adm.pnT=e.target.value;return}
+  if(e.target.id==='pnb'){UI.adm.pnB=e.target.value;return}
   if(e.target.id==='liveq'){UI.adm.liveDraft=e.target.value;return}
   if(e.target.hasAttribute&&e.target.hasAttribute('data-arr')){UI.arp.reply[e.target.getAttribute('data-arr')]=e.target.value;return}
   if(e.target.id==='chu'){UI.chat.uq=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById('chu');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
@@ -6809,7 +6826,9 @@ document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='posf'){UI.dict.pos=e.target.value;UI.dict.limit=40;render()}
   else if(id==='goal'){S.set.goal=+e.target.value;save();toast('Hedef güncellendi.')}
-  else if(id==='hour'){S.set.hour=+e.target.value;save()}
+  else if(id==='hour'){S.set.hour=+e.target.value;save();wpPrefs()}
+  else if(id==='wpA'){S.set.pushA=e.target.checked;save();wpPrefs()}
+  else if(id==='wpD'){S.set.pushD=e.target.checked;save();wpPrefs()}
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&UI.card){UI.card=null;render();return}
@@ -6847,10 +6866,72 @@ function toggleNotif(){
     }).catch(()=>toast('Bildirim izni alınamadı.'));
   }catch(e){toast('Bildirim izni alınamadı.')}
 }
+/* ---------- kapalıyken de gelen bildirimler (Web Push; sunucu: Edge Function send-push, supabase-push.sql) ---------- */
+const WP={sub:null,busy:false};
+const wpSupported=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+function wpKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
+async function wpCheck(){
+  if(!wpSupported())return;
+  try{const r=await navigator.serviceWorker.ready;WP.sub=await r.pushManager.getSubscription();if(WP.sub&&Notification.permission!=='granted')WP.sub=null;if(WP.sub)wpRebind()}catch(e){}
+  if(UI.tab==='me'&&UI.me==='set')render();
+}
+function wpRebind(){   // giriş yapan hesap bu cihazın abonesi olsun (hesap değişmiş olabilir) ve tercihler güncel kalsın
+  if(!WP.sub||!sb||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;
+  try{const j=WP.sub.toJSON();sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false}).then(()=>{},()=>{})}catch(e){}
+}
+function wpPrefs(){
+  if(!WP.sub||!sb||!CLOUD.uid)return;
+  try{sb.rpc('push_set_prefs',{p_endpoint:WP.sub.endpoint,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false}).then(()=>{},()=>{})}catch(e){}
+}
+async function wpOn(){
+  if(WP.busy)return;
+  if(!CLOUD.uid||CLOUD.approved===false){toast('Önce hesabınla giriş yap.');return}
+  WP.busy=true;render();
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){toast('Bildirim izni verilmedi.');return}
+    const k=await sb.rpc('push_vapid_public');
+    if(k.error||!k.data)throw new Error('anahtar');
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:wpKey(k.data)});
+    const j=sub.toJSON();
+    const r=await sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false});
+    if(r.error)throw r.error;
+    WP.sub=sub;toast('Bildirimler açıldı.');
+  }catch(e){toast('Bildirimler açılamadı. Birazdan yeniden dene.')}
+  finally{WP.busy=false;render()}
+}
+async function wpOff(silent){
+  const sub=WP.sub;WP.sub=null;
+  if(!sub){if(!silent)render();return}
+  try{if(sb&&CLOUD.uid)await sb.rpc('push_unsubscribe',{p_endpoint:sub.endpoint})}catch(e){}
+  try{await sub.unsubscribe()}catch(e){}
+  if(!silent){toast('Bildirimler kapatıldı.');render()}
+}
+async function pnStats(){
+  const A=UI.adm;if(A.pnStBusy)return;A.pnStBusy=true;
+  try{const r=await sb.rpc('admin_push_stats');if(!r.error&&r.data){A.pnSt=r.data;render()}}catch(e){}
+  A.pnStBusy=false;
+}
+async function pnSend(test){
+  const A=UI.adm,t=((document.getElementById('pnt')||{}).value||A.pnT||'').trim(),b=((document.getElementById('pnb')||{}).value||A.pnB||'').trim();
+  if(!t||!b){toast('Başlık ve metin yaz.');return}
+  A.pnT=t;A.pnB=b;A.pnBusy=true;render();
+  try{
+    const x=await sb.functions.invoke('send-push',{body:{mode:test?'test':'announce',title:t,body:b}});
+    if(x.error)throw x.error;
+    const d=x.data||{};
+    toast(test?(d.targets?`Sana gönderildi (${d.sent||0}/${d.targets} cihaz).`:'Bu hesapta bildirim açık cihaz yok. Ayarlar > Bildirimler\'den aç.'):`Gönderildi: ${d.sent||0} cihaz${d.removed?` (${d.removed} geçersiz abonelik silindi)`:''}.`);
+    if(!test){A.pnT='';A.pnB=''}
+  }catch(e){toast('Bildirim gönderilemedi.')}
+  A.pnBusy=false;A.pnConfirm=false;pnStats();render();
+}
 function maybeNotify(){
   plNotify();
   try{
     if(duelLock())return;
+    if(WP.sub&&S.set.pushD!==false)return;   // günlük hatırlatma sunucudan geliyor
     if(!S.set.notif||!('Notification' in window)||Notification.permission!=='granted')return;
     if(new Date().getHours()<S.set.hour||S.lastNotif===today())return;
     const left=goalEff()-dayStat().c;if(left<=0)return;
@@ -6865,7 +6946,7 @@ window.addEventListener('online',()=>{schedulePush();refreshBoard()});
 setInterval(()=>{if(!document.hidden&&(UI.tab==='rank'||UI.tab==='today'))refreshBoard()},JIT(120000));
 setInterval(()=>{if(document.hidden||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;loadMyFb();loadFlags();if(CLOUD.admin)loadAdminFb()},JIT(240000));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{const keep=[...document.querySelectorAll('script[src^="d/"]')].map(x=>x.src).concat(Object.values(window.ASSET||{}).map(u=>new URL(u,location.href).href));(r.active||navigator.serviceWorker.controller)&&(r.active||navigator.serviceWorker.controller).postMessage({keep})}).catch(()=>{})})}   // değişmeyen parçalar önbellekte kalır, eskiler silinir
-wodBackfill();render();maybeNotify();initAuth();
+wodBackfill();render();maybeNotify();initAuth();window.addEventListener('load',()=>setTimeout(wpCheck,2500));
 })();
 </script>
 </body>

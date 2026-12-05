@@ -34,3 +34,18 @@ self.addEventListener('fetch',e=>{
     }).catch(()=>caches.match(req).then(hit=>hit||caches.match('index.html')))
   );
 });
+
+/* Sunucudan gelen bildirimler (Web Push): payload {title, body, url, tag} */
+self.addEventListener('push',e=>{
+  let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():''}}
+  e.waitUntil(self.registration.showNotification(String(d.title||'Kelime Defteri').slice(0,100),{body:String(d.body||'').slice(0,300),icon:'icon-192.png',badge:'icon-192.png',tag:d.tag==='daily'?'kd-daily':undefined,data:{url:String(d.url||'./')}}));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  const sc=self.registration.scope;let u=sc;
+  try{const x=new URL((e.notification.data&&e.notification.data.url)||'./',sc).href;if(x.startsWith(sc))u=x}catch(_){}
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+    for(const c of cs){if(c.url.startsWith(sc)&&'focus' in c)return c.focus()}
+    return self.clients.openWindow(u);
+  }));
+});
