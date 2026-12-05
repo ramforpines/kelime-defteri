@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.188.1';
+const APP_VERSION = '4.188.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -5119,7 +5119,6 @@ function vLearned(){
 }
 function vSettings(){
   const s=S.set;
-  const nsup=('Notification' in window);
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   return`<div class="card stack"><h3>Hesap</h3><div>Kullanıcı adı: <b>${esc(CLOUD.username)}</b></div>
   <div class="small muted">${navigator.onLine?(CLOUD.err?'Eşitleme bekliyor, birazdan yeniden denenecek.':'İlerleme hesabınla eşitleniyor.'):'Çevrimdışısın. İnternet gelince eşitlenir.'} · Sürüm ${APP_VERSION}</div>
@@ -5127,14 +5126,12 @@ function vSettings(){
   <div class="row"><button class="btn" data-act="chpw">Şifreyi değiştir</button><button class="btn" data-act="logout">Çıkış yap</button></div>
   ${standalone?'':(window.__bip?'<button class="btn primary" data-act="install">Uygulamayı cihaza yükle</button>':ios?'<div class="small muted">iPhone/iPad: Paylaş düğmesi > "Ana Ekrana Ekle".</div>':'<div class="small muted">Tarayıcı menüsünden "Uygulamayı yükle" veya "Ana ekrana ekle" seç.</div>')}</div>
   <div class="card stack"><h3>Günlük hedef</h3><label class="f">Günde kaç doğru cevap?<select id="goal">${[20,30,50,80,100].map(n=>`<option ${n===goalEff()?'selected':''}>${n}</option>`).join('')}</select></label>
-  <h3>Hatırlatma</h3>
-  <div class="row"><button class="btn" data-act="notif">${s.notif?'Hatırlatmayı kapat':'Hatırlatmayı aç'}</button>
-  <label class="f" style="flex-direction:row;align-items:center;gap:8px">Saat<select id="hour">${[8,12,15,18,19,20,21,22].map(n=>`<option value="${n}" ${n===s.hour?'selected':''}>${String(n).padStart(2,'0')}:00</option>`).join('')}</select></label></div>
-  <div class="small muted">${nsup?'Bu hatırlatma tarayıcı izniyle çalışır ve uygulama sekmesi açıkken gösterilir. Uygulama kapalıyken de bildirim almak için aşağıdaki "Bildirimler" kartını aç.':'Bu tarayıcı bildirimleri desteklemiyor. Hedef durumu Bugün sekmesinde görünür.'}</div></div>
+  </div>
   <div class="card stack"><h3>Bildirimler</h3>
   ${!wpSupported()?'<div class="small muted">Bu tarayıcı uygulama kapalıyken bildirimi desteklemiyor.</div>':(ios&&!standalone)?'<div class="small muted">iPhone/iPad: önce Paylaş düğmesi > "Ana Ekrana Ekle" ile uygulamayı kur, sonra buradan bildirimleri aç.</div>':`<button class="btn ${WP.sub?'':'primary'}" data-act="wp-toggle" ${WP.busy?'disabled':''}>${WP.busy?'Bekle…':WP.sub?'Bildirimleri kapat':'Bildirimleri aç'}</button>
   ${WP.sub?`<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpA" ${s.pushA!==false?'checked':''}> Yönetici duyuruları</label>
-  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpD" ${s.pushD!==false?'checked':''}> Günlük hatırlatma (saat: yukarıdaki Saat ayarı)</label>`:''}
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpD" ${s.pushD!==false?'checked':''}> Günlük hatırlatma</label>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px">Hatırlatma saati<select id="hour">${[8,12,15,18,19,20,21,22].map(n=>`<option value="${n}" ${n===s.hour?'selected':''}>${String(n).padStart(2,'0')}:00</option>`).join('')}</select></label>`:''}
   <div class="small muted">Uygulama kapalıyken de gelir. Günlük hatırlatma; seri bitmek üzereyse, bugünün testi çözülmediyse ya da çalışma vakti geldiyse günde en fazla bir kez gönderilir. Bugünkü hedefi bitirdiysen gelmez.</div>`}</div>
   <div class="card stack"><h3>Yedek</h3><div class="small muted">İlerlemen hesabında saklanır. Bu yedek ekstra güvenlik içindir.</div>
   <div class="row"><button class="btn" data-act="export">Yedeği oluştur</button><button class="btn" data-act="import">Yedekten yükle</button></div>
@@ -6721,7 +6718,6 @@ document.addEventListener('click',async e=>{
     case'sv-q':{const q2=UI.quiz;if(q2){const w=q2.items[q2.i].w.word;toggleSaved(w);toast(isSaved(w)?'Kaydedildi: Çalışma → Kaydedilenler':'Kayıttan çıkarıldı.');render()}break}
     case'more':UI.dict.limit+=40;$('#dlist').innerHTML=dictList();break;
     case'unlearn':{const w=g('data-w');delete S.learned[w];save();render();toast('Kelime tekrar öğrenilecekler arasına alındı.');break}
-    case'notif':toggleNotif();break;
     case'wp-toggle':if(WP.sub)wpOff();else wpOn();break;
     case'pn-test':pnSend(true);break;
     case'pn-ask':UI.adm.pnConfirm=true;UI.adm.pnT=(document.getElementById('pnt')||{}).value||UI.adm.pnT||'';UI.adm.pnB=(document.getElementById('pnb')||{}).value||UI.adm.pnB||'';render();break;
@@ -6856,16 +6852,6 @@ function importBackup(){
     S=Object.assign(fresh(),p);S.set=Object.assign(fresh().set,p.set||{});S.prof=Object.assign(fresh().prof,p.prof||{});S.rs=Date.now();save();render();toast('Yedek yüklendi.');
   }catch(e){toast('Yedek metni geçersiz.')}
 }
-function toggleNotif(){
-  if(S.set.notif){S.set.notif=false;save();render();return}
-  if(!('Notification' in window)){toast('Bu tarayıcı bildirimleri desteklemiyor.');return}
-  try{
-    Notification.requestPermission().then(p=>{
-      if(p==='granted'){S.set.notif=true;save();render();toast('Hatırlatma açıldı.')}
-      else toast('Bildirim izni verilmedi.');
-    }).catch(()=>toast('Bildirim izni alınamadı.'));
-  }catch(e){toast('Bildirim izni alınamadı.')}
-}
 /* ---------- kapalıyken de gelen bildirimler (Web Push; sunucu: Edge Function send-push, supabase-push.sql) ---------- */
 const WP={sub:null,busy:false};
 const wpSupported=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
@@ -6927,18 +6913,7 @@ async function pnSend(test){
   }catch(e){toast('Bildirim gönderilemedi.')}
   A.pnBusy=false;A.pnConfirm=false;pnStats();render();
 }
-function maybeNotify(){
-  plNotify();
-  try{
-    if(duelLock())return;
-    if(WP.sub&&S.set.pushD!==false)return;   // günlük hatırlatma sunucudan geliyor
-    if(!S.set.notif||!('Notification' in window)||Notification.permission!=='granted')return;
-    if(new Date().getHours()<S.set.hour||S.lastNotif===today())return;
-    const left=goalEff()-dayStat().c;if(left<=0)return;
-    new Notification('Kelime Defteri',{body:`Bugünkü hedefe ${left} doğru cevap kaldı.`});
-    S.lastNotif=today();save();
-  }catch(e){}
-}
+function maybeNotify(){plNotify()}   // yerel günlük hedef bildirimi kaldırıldı; günlük hatırlatma sunucudan (Web Push) gelir
 setInterval(maybeNotify,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(pushT);pushNow()}else{if(CLOUD.uid&&CLOUD.approved!==false&&applyDecay()>0)persistLocal();rqApply();maybeNotify();if(UI.tab==='today')render()}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;if(UI.tab==='me'&&UI.me==='set')render()});
