@@ -79,10 +79,11 @@ grant execute on function public.admin_push_stats() to authenticated;
 
 -- Günlük hatırlatma: şimdi (TR saati) bildirim saati gelen, bugün henüz bildirim almamış kullanıcılar ve bildirim türü.
 -- Yalnızca sunucu (service_role) çağırır. Seçilen kullanıcılar aynı çağrıda "bugün gönderildi" olarak işaretlenir.
---  streak : serisi (>=2 gün) sürüyor, bugünkü hedef henüz bitmedi (hedef: ayarlardaki günlük hedef, en az 20)
+--  streak : serisi (>=2 gün) sürüyor, bugünkü hedef (asgari 20 doğru) henüz bitmedi
 --  test   : bugün çalışmaya başlamış ya da (çift günlerde) hiç başlamamış → "bugünün testini çöz"
 --  study  : bugün hiç çalışmamış (tek günlerde) → "hadi İngilizce çalışalım"
--- Bugünkü hedefi bitirenlere ve 14 gündür hiç açmayanlara gönderilmez.
+--  back   : 14+ gündür girmeyen abone → son girişinden sonra yalnızca BİR kez "geri dön" bildirimi; döndükten sonra yine gidip gelirse bir daha
+-- Bugünkü hedefi (20 doğru) bitirenlere gönderilmez. Kişisel hedef ayarı kullanılmaz.
 create or replace function public.push_due()
 returns table(endpoint text, p256dh text, auth text, user_id uuid, kind text, st int)
 language plpgsql security definer set search_path = public as $$
@@ -92,14 +93,18 @@ begin
   return query
   with c as (
     select s.user_id uid, s.endpoint ep, s.p256dh pk, s.auth ak, sc.st sst,
-      case when sc.dk = ts and sc.dc >= greatest(case when (us.state->'set'->>'goal') ~ '^[0-9]{1,4}$' then (us.state->'set'->>'goal')::int else 20 end, 20) then null   -- bugünkü hedef bitti
+      case when sc.updated_at <= now() - interval '14 days' then 'back'
+           when sc.dk = ts and coalesce(sc.dc,0) >= 20 then null
            when coalesce(sc.st,0) >= 2 and sc.sd >= ys then 'streak'
            when sc.dk = ts and coalesce(sc.dc,0) > 0 then 'test'
            when extract(doy from t)::int % 2 = 0 then 'test'
            else 'study' end k
-    from public.push_subs s join public.scores sc on sc.user_id = s.user_id left join public.user_state us on us.user_id = s.user_id
-    where s.daily and s.hour = h and sc.updated_at > now() - interval '14 days'
+    from public.push_subs s join public.scores sc on sc.user_id = s.user_id
+    where s.daily and s.hour = h
       and not exists (select 1 from public.push_log l where l.user_id = s.user_id and l.day = t)
+      and (sc.updated_at > now() - interval '14 days'
+           or not exists (select 1 from public.push_log l2 where l2.user_id = s.user_id and l2.kind = 'back'
+                          and l2.day >= (sc.updated_at at time zone 'Europe/Istanbul')::date))
   ), ins as (
     insert into public.push_log(user_id,day,kind) select distinct on (uid) uid, t, k from c where k is not null
     on conflict do nothing returning push_log.user_id uid, push_log.kind k

@@ -91,6 +91,10 @@ const DAILY: Record<string, (st: number) => { title: string; body: string }[]> =
     { title: "📝 Bugünün testi seni bekliyor", body: "Birkaç dakikada çöz, hedefe yaklaş." },
     { title: "📝 Bugünün testini çöz", body: "Kısa bir test, güne iyi bir katkı." },
   ],
+  back: () => [
+    { title: "👋 Seni özledik!", body: "Kelime Defteri'nde kaldığın yerden devam edelim. 5 dakika yeter." },
+    { title: "👋 Uzun zaman oldu", body: "Birkaç kelimeyle geri dön, ilerlemen seni bekliyor." },
+  ],
   study: () => [
     { title: "📚 Hadi İngilizce çalışalım!", body: "Bugün birkaç kelime bile fark yaratır." },
     { title: "📚 İngilizce vakti", body: "Kelime Defteri seni bekliyor. 5 dakika yeter." },
