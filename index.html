@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.188.4';
+const APP_VERSION = '4.188.5';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -5127,7 +5127,7 @@ function vSettings(){
   ${standalone?'':(window.__bip?'<button class="btn primary" data-act="install">Uygulamayı cihaza yükle</button>':ios?'<div class="small muted">iPhone/iPad: Paylaş düğmesi > "Ana Ekrana Ekle".</div>':'<div class="small muted">Tarayıcı menüsünden "Uygulamayı yükle" veya "Ana ekrana ekle" seç.</div>')}</div>
   <div class="card stack"><h3>Bildirimler</h3>
   ${!wpSupported()?'<div class="small muted">Bu tarayıcı uygulama kapalıyken bildirimi desteklemiyor.</div>':(ios&&!standalone)?'<div class="small muted">iPhone/iPad: önce Paylaş düğmesi > "Ana Ekrana Ekle" ile uygulamayı kur, sonra buradan bildirimleri aç.</div>':`<button class="btn ${WP.sub?'':'primary'}" data-act="wp-toggle" ${WP.busy?'disabled':''}>${WP.busy?'Bekle…':WP.sub?'Bildirimleri kapat':'Bildirimleri aç'}</button>
-  <div class="small muted">Uygulama kapalıyken de gelir. Yönetici duyuruları ve günlük hatırlatma (akşam 20:00) bu bildirimle gelir; günde en fazla bir hatırlatma gönderilir. Bugünkü hedefi bitirdiysen hatırlatma gelmez.</div>`}</div>
+  `}</div>
   <div class="card stack"><h3>Yedek</h3><div class="small muted">İlerlemen hesabında saklanır. Bu yedek ekstra güvenlik içindir.</div>
   <div class="row"><button class="btn" data-act="export">Yedeği oluştur</button><button class="btn" data-act="import">Yedekten yükle</button></div>
   <textarea id="bk" placeholder="Yedek metni burada görünür. Yüklemek için buraya yapıştır." spellcheck="false">${esc(UI.backup)}</textarea></div>`;
