@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.188.3';
+const APP_VERSION = '4.188.4';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -5127,10 +5127,7 @@ function vSettings(){
   ${standalone?'':(window.__bip?'<button class="btn primary" data-act="install">Uygulamayı cihaza yükle</button>':ios?'<div class="small muted">iPhone/iPad: Paylaş düğmesi > "Ana Ekrana Ekle".</div>':'<div class="small muted">Tarayıcı menüsünden "Uygulamayı yükle" veya "Ana ekrana ekle" seç.</div>')}</div>
   <div class="card stack"><h3>Bildirimler</h3>
   ${!wpSupported()?'<div class="small muted">Bu tarayıcı uygulama kapalıyken bildirimi desteklemiyor.</div>':(ios&&!standalone)?'<div class="small muted">iPhone/iPad: önce Paylaş düğmesi > "Ana Ekrana Ekle" ile uygulamayı kur, sonra buradan bildirimleri aç.</div>':`<button class="btn ${WP.sub?'':'primary'}" data-act="wp-toggle" ${WP.busy?'disabled':''}>${WP.busy?'Bekle…':WP.sub?'Bildirimleri kapat':'Bildirimleri aç'}</button>
-  ${WP.sub?`<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpA" ${s.pushA!==false?'checked':''}> Yönetici duyuruları</label>
-  <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wpD" ${s.pushD!==false?'checked':''}> Günlük hatırlatma</label>
-  <label class="f" style="flex-direction:row;align-items:center;gap:8px">Hatırlatma saati<select id="hour">${[8,12,15,18,19,20,21,22].map(n=>`<option value="${n}" ${n===s.hour?'selected':''}>${String(n).padStart(2,'0')}:00</option>`).join('')}</select></label>`:''}
-  <div class="small muted">Uygulama kapalıyken de gelir. Günlük hatırlatma; seri bitmek üzereyse, bugünün testi çözülmediyse ya da çalışma vakti geldiyse günde en fazla bir kez gönderilir. Bugünkü hedefi bitirdiysen gelmez.</div>`}</div>
+  <div class="small muted">Uygulama kapalıyken de gelir. Yönetici duyuruları ve günlük hatırlatma (akşam 20:00) bu bildirimle gelir; günde en fazla bir hatırlatma gönderilir. Bugünkü hedefi bitirdiysen hatırlatma gelmez.</div>`}</div>
   <div class="card stack"><h3>Yedek</h3><div class="small muted">İlerlemen hesabında saklanır. Bu yedek ekstra güvenlik içindir.</div>
   <div class="row"><button class="btn" data-act="export">Yedeği oluştur</button><button class="btn" data-act="import">Yedekten yükle</button></div>
   <textarea id="bk" placeholder="Yedek metni burada görünür. Yüklemek için buraya yapıştır." spellcheck="false">${esc(UI.backup)}</textarea></div>`;
@@ -6819,9 +6816,6 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='posf'){UI.dict.pos=e.target.value;UI.dict.limit=40;render()}
-  else if(id==='hour'){S.set.hour=+e.target.value;save();wpPrefs()}
-  else if(id==='wpA'){S.set.pushA=e.target.checked;save();wpPrefs()}
-  else if(id==='wpD'){S.set.pushD=e.target.checked;save();wpPrefs()}
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&UI.card){UI.card=null;render();return}
@@ -6860,11 +6854,7 @@ async function wpCheck(){
 }
 function wpRebind(){   // giriş yapan hesap bu cihazın abonesi olsun (hesap değişmiş olabilir) ve tercihler güncel kalsın
   if(!WP.sub||!sb||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;
-  try{const j=WP.sub.toJSON();sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false}).then(()=>{},()=>{})}catch(e){}
-}
-function wpPrefs(){
-  if(!WP.sub||!sb||!CLOUD.uid)return;
-  try{sb.rpc('push_set_prefs',{p_endpoint:WP.sub.endpoint,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false}).then(()=>{},()=>{})}catch(e){}
+  try{const j=WP.sub.toJSON();sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:20,p_announce:true,p_daily:true}).then(()=>{},()=>{})}catch(e){}
 }
 async function wpOn(){
   if(WP.busy)return;
@@ -6879,7 +6869,7 @@ async function wpOn(){
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:wpKey(k.data)});
     const j=sub.toJSON();
-    const r=await sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:S.set.hour,p_announce:S.set.pushA!==false,p_daily:S.set.pushD!==false});
+    const r=await sb.rpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_hour:20,p_announce:true,p_daily:true});
     if(r.error)throw r.error;
     WP.sub=sub;toast('Bildirimler açıldı.');
   }catch(e){toast('Bildirimler açılamadı. Birazdan yeniden dene.')}
