@@ -45,7 +45,7 @@ self.addEventListener('notificationclick',e=>{
   const sc=self.registration.scope;let u=sc;
   try{const x=new URL((e.notification.data&&e.notification.data.url)||'./',sc).href;if(x.startsWith(sc))u=x}catch(_){}
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
-    for(const c of cs){if(c.url.startsWith(sc)&&'focus' in c)return c.focus()}
+    for(const c of cs){if(c.url.startsWith(sc)&&'focus' in c){try{c.postMessage({type:'go',url:u})}catch(_){}return c.focus()}}
     return self.clients.openWindow(u);
   }));
 });
