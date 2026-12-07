@@ -593,7 +593,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.188.5';
+const APP_VERSION = '4.189.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -6908,6 +6908,43 @@ window.addEventListener('online',()=>{schedulePush();refreshBoard()});
 setInterval(()=>{if(!document.hidden&&(UI.tab==='rank'||UI.tab==='today'))refreshBoard()},JIT(120000));
 setInterval(()=>{if(document.hidden||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;loadMyFb();loadFlags();if(CLOUD.admin)loadAdminFb()},JIT(240000));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{const keep=[...document.querySelectorAll('script[src^="d/"]')].map(x=>x.src).concat(Object.values(window.ASSET||{}).map(u=>new URL(u,location.href).href));(r.active||navigator.serviceWorker.controller)&&(r.active||navigator.serviceWorker.controller).postMessage({keep})}).catch(()=>{})})}   // değişmeyen parçalar önbellekte kalır, eskiler silinir
+/* Bildirimden derin bağlantı: ?go=<konu> ya da servis çalışanından {type:'go'} mesajı */
+function goTo(topic){
+  try{
+    if(!AUTH.ready||!CLOUD.uid||CLOUD.approved===false||maintBlocked()||duelLock())return false;
+    ttsStop();UI.card=null;UI.quiz=null;UI.plr=null;UI.pl=0;UI.sxmic=null;
+    const tab=(t)=>{UI.tab=t;try{sessionStorage.setItem('kd-tab',t)}catch(e){}};
+    const study=(t)=>{UI.qmode='solo';qHold(false);lastStudy=t;tab(t)};
+    switch(topic){
+      case'gram':study('gram');break;
+      case'exam':UI.sxm='x';tab('pet');lastStudy='pet';break;
+      case'pl':UI.sxm='t';tab('pet');lastStudy='pet';break;
+      case'word':study('dict');break;
+      case'review':study('review');break;
+      case'rank':tab('rank');break;
+      case'duel':
+        UI.qmode='duel';qHold(true);tab('quiz');lastStudy='quiz';
+        if(DUEL.phase==='result')dReset();duelRecord();duelSync();lobbyLoad();break;
+      default:tab('today')}   // test, today ve bilinmeyen konular
+    render();window.scrollTo(0,0);
+    if(UI.tab==='rank'||UI.tab==='today')refreshBoard();
+    return true;
+  }catch(e){try{UI.tab='today';render()}catch(_){}return true}
+}
+let goPendT=null;
+function goPend(topic){
+  clearInterval(goPendT);let n=0;
+  const run=()=>{if(goTo(topic)||++n>40)clearInterval(goPendT)};
+  if(!run())goPendT=setInterval(run,500);
+}
+try{
+  const gq=new URLSearchParams(location.search).get('go');
+  if(gq){const u=new URL(location.href);u.searchParams.delete('go');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);goPend(String(gq).slice(0,12))}
+}catch(e){}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{
+  const d=ev&&ev.data;if(!d||d.type!=='go')return;
+  try{const u=new URL(String(d.url||''),location.href);const t=u.searchParams.get('go');if(t&&u.origin===location.origin)goPend(t.slice(0,12))}catch(e){}
+})}catch(e){}
 wodBackfill();render();maybeNotify();initAuth();window.addEventListener('load',()=>setTimeout(wpCheck,2500));
 })();
 </script>
