@@ -1,5 +1,5 @@
 // Web Push gönderimi (Supabase Edge Function: send-push). verify_jwt KAPALI: yetkilendirmeyi kendisi yapar.
-//  mode "daily"    : yalnızca cron (x-cron-secret) çağırır; push_due() ile saati gelen HER kullanıcıya günde en az bir bildirim (konu kişiye ve güne göre döner)
+//  mode "daily"    : yalnızca cron (x-cron-secret) çağırır; push_due2() ile saati gelenlere: akşam herkese, öğle yalnızca o gün çalışmamışlara (en çok 2/gün)
 //  mode "announce" : yönetici (oturum belirteci) → duyuru bildirimini duyuru izni olan herkese
 //  mode "test"     : yönetici → bildirimi yalnızca kendi cihazlarına
 //  mode "init"     : cron parolası ya da yönetici → VAPID anahtarlarını yoksa üretir
@@ -274,7 +274,7 @@ type Due = { user_id: string; kind: string; st: number; dc?: number; pl_due?: bo
 
 // Kullanıcı ve güne göre konu + metin. dn: İstanbul gün numarası.
 function pickMessage(d: Due, dn: number): { topic: string; title: string; body: string } {
-  const h = hash(d.user_id), x = dn + h;
+  const h = hash(d.user_id), x = dn + h + (d.kind === "noon" ? 3 : 0);   // öğle bildirimi akşamkinden farklı konuda
   if (d.kind === "streak") { const v = STREAK(d.st); const m = v[dn % v.length]; return { topic: "test", title: m[0], body: m[1] }; }
   if (d.kind === "back") { const m = BACK[dn % BACK.length]; return { topic: "today", title: m[0], body: m[1] }; }
   const extra = d.kind === "extra";
