@@ -238,6 +238,11 @@ nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft
 .opt{display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;align-items:start;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;min-height:52px;overflow-wrap:anywhere}
 .opt kbd{font-family:var(--font-mono);font-size:.8rem;background:var(--surface2);border-radius:6px;display:grid;place-items:center;height:26px;color:var(--muted)}
 .opt:hover:not([disabled]){border-color:var(--accent)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.sgrid figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.sgrid img{display:block;width:100%;height:auto}.sgrid figcaption{padding:5px 8px}
+.opts.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt.ip{display:block;padding:6px;text-align:center}.opt.ip img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px}.opt.ip kbd{display:inline-grid;width:30px}
+.xsign{background:#1d4e89;color:#fff;border:5px solid #fff;outline:3px solid #1d4e89;border-radius:10px;padding:14px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;box-shadow:0 3px 8px #0004;margin-bottom:10px}.xsign h3{margin:0 0 6px;font-size:1.25rem;letter-spacing:2px;color:#ffd34d}.xsign p{margin:4px 0;font-size:1.02rem;line-height:1.45}
+.xphone{max-width:290px;margin:0 auto 12px;background:#111;border-radius:26px;padding:10px 7px 14px;box-shadow:0 3px 8px #0004}.xbar{color:#bbb;font-size:.72rem;display:flex;justify-content:space-between;padding:0 12px 6px}.xscr{background:#e9eef2;border-radius:16px;padding:10px 8px}.xbub{background:#fff;color:#222;border-radius:16px 16px 16px 4px;padding:9px 11px;font-size:.92rem;line-height:1.45;box-shadow:0 1px 2px #0002;white-space:normal}
 .opt.ok{border-color:var(--ok);background:var(--ok-bg)}
 .opt.bad{border-color:var(--bad);background:var(--bad-bg)}
 .opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
@@ -593,7 +598,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.189.0';
+const APP_VERSION = '4.190.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4046,10 +4051,14 @@ function sxLoad(){if(window.SINAV||SX_LOADING)return;SX_LOADING=true;const s=doc
 const sxAud=n=>'audio/sx/'+n+'.mp3';
 const sxScTxt=sc=>{const many=new Set(sc.map(x=>x[0])).size>1;return sc.filter(x=>!String(x[1]).startsWith('#')).map(x=>(many?SX_VO[x[0]]+': ':'')+x[1]).join('\n')};
 const sxPara=p=>p==null?null:Array.isArray(p)?p:String(p).split('\n');
+function sxXs(it){const L=String(it.pass[0]||'').split('\n'),t=it.xs;
+  if(t==='sign'){const h=/^[A-Z !'’:,.\-0-9£]+$/.test(L[0])&&L.length>1?L.shift():'';return`<div class="xsign" lang="en">${h?`<h3>${esc(h)}</h3>`:''}${L.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
+  if(t==='msg'){const nm=(L[L.length-1]||'').length<16&&L.length>2?L.pop():'';return`<div class="xphone" lang="en"><div class="xbar"><span>${esc(nm||'Mesaj')}</span><span>▂▄▆</span></div><div class="xscr"><div class="xbub">${L.map(x=>esc(x)).join('<br>')}</div></div></div>`}
+  return''}
 function sxItems(p,owner){
   const out=[],pass=sxPara(p.p),pau=p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
   const b=(n,o)=>Object.assign({k:p.k,nm:p.nm,ins:n===1?p.ins:'',n,pt:p.title||'Metin',au:pau,sc:psc,pass},o);
-  if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,a:q.a,tg:q.tg,e:q.e})));
+  if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,xs:q.xs,a:q.a,tg:q.tg,e:q.e})));
   else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
     p.q.forEach((q,i)=>out.push(b(i+1,{pass:ps,pt:p.pl||p.title||'Metinler',q:q.q,o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(q.a),tg:q.tg,e:q.e})))}
   else if(p.ty==='gap'){const lab=p.opts.map(o=>o[0]);p.a.forEach((a,i)=>out.push(b(i+1,{q:'Boşluk ('+(i+1)+') için hangisi uygun?',o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(a),tg:p.tg[i],e:p.e[i]})))}
@@ -4185,10 +4194,11 @@ function vSxRun(){
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.q)}</div><div><span class="badge" style="font-size:1rem;letter-spacing:.06em">${esc(it.kw)}</span></div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.s2)}</div>`:`<h2 lang="en" style="white-space:pre-line">${esc(it.q)}</h2>`;
   const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cevabını yaz" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">Kaydet</button></div>`
+    :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}.svg?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
     :`<div class="opts" lang="en">${it.o.map((o,i)=>`<button class="opt" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}
-  ${it.pass?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
+  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
   ${body}${ans}
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← Önceki</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?'Sonraki →':'Bitir →'}</button></div></div>
   <details class="card small"><summary style="cursor:pointer">Soru listesi</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
@@ -4229,7 +4239,9 @@ function vSxW(){
 }
 function sxWSubmit(auto){const id=UI.sxw;if(!id)return;const r=sxRec(id);r.state.sec.W.done=true;sxSave(id,true);clearInterval(SXT);SXT=null;UI.sxw=null;UI.sxe=id;sxCheckFinish(id);render();window.scrollTo(0,0)}
 /* --- sınav: konuşma bölümü (PS kayıt altyapısını kullanır) --- */
-function sxScene(T){const n=(T.img||[]).length;return`${(T.img||[]).map(([em,cap,im,en],i)=>im?`<div class="card" style="padding:8px">${n>1?`<div class="small muted" style="margin:0 0 6px 4px"><b>Fotoğraf ${i+1}</b></div>`:''}<img src="img/sx/${esc(im)}.svg?v=${APP_VERSION}" alt="${esc(en||'Fotoğraf '+(i+1))}" style="display:block;width:100%;height:auto;border-radius:10px">${en?`<details style="margin:8px 4px 2px"><summary class="small muted" style="cursor:pointer">Açıklamayı göster</summary><div class="small" lang="en" style="margin-top:4px;line-height:1.5">${esc(en)}</div></details>`:''}</div>`:`<div class="card" style="text-align:center"><div style="font-size:2.6rem;line-height:1.3;letter-spacing:.1em">${esc(em)}</div><div class="small muted" style="margin-top:6px">${esc(cap)}</div></div>`).join('')}
+function sxScene(T){const n=(T.img||[]).length;
+  if(T.grid&&n)return`<div class="sgrid">${T.img.map(([em,cap,im,en],i)=>`<figure><img src="img/${esc(im.includes('/')?im:'sx/'+im)}.svg?v=${APP_VERSION}" alt="${esc(en||cap||'Resim '+(i+1))}"><figcaption class="small muted"><b>${String.fromCharCode(65+i)}</b> ${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+  return`${(T.img||[]).map(([em,cap,im,en],i)=>im?`<div class="card" style="padding:8px">${n>1?`<div class="small muted" style="margin:0 0 6px 4px"><b>Fotoğraf ${i+1}</b></div>`:''}<img src="img/${esc(im.includes('/')?im:'sx/'+im)}.svg?v=${APP_VERSION}" alt="${esc(en||'Fotoğraf '+(i+1))}" style="display:block;width:100%;height:auto;border-radius:10px">${en?`<details style="margin:8px 4px 2px"><summary class="small muted" style="cursor:pointer">Açıklamayı göster</summary><div class="small" lang="en" style="margin-top:4px;line-height:1.5">${esc(en)}</div></details>`:''}</div>`:`<div class="card" style="text-align:center"><div style="font-size:2.6rem;line-height:1.3;letter-spacing:.1em">${esc(em)}</div><div class="small muted" style="margin-top:6px">${esc(cap)}</div></div>`).join('')}
   ${T.opts?`<div class="card"><div class="row" style="flex-wrap:wrap;gap:6px;justify-content:center">${T.opts.map(o=>`<span class="badge" style="font-size:.95rem;padding:6px 10px">${esc(o)}</span>`).join('')}</div></div>`:''}`}
 function sxSpSave(){const P=UI.ps;if(!P||!P.exam)return;const r=sxRec(P.exam);r.state.sec.S.tr[P.pi+'-'+P.qi]={t:(P.fin||'').trim(),dur:Math.round(P.dur||0)};sxSave(P.exam,true)}
 function sxSpDraft(){const P=UI.ps;if(!P||!P.exam)return;const r=sxRec(P.exam);r.state.sec.S.dr={k:P.pi+'-'+P.qi,t:(P.fin||'').trim(),dur:Math.round(P.dur||0)};sxSave(P.exam,true)}   // onaylanmamış cevap: ara verilse de kalır

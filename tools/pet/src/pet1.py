@@ -3,10 +3,10 @@
 TEST={'id':'pet1','t':'PET Deneme 1','parts':[
 
 {'k':'R1','ti':'Reading Part 1','ins':'Her kısa metni oku ve metnin ne söylediğini en iyi anlatan seçeneği bul.','q':[
- {'x':'NOTICE\nSwimming pool closed for cleaning on Monday morning. Lessons will start at 2 p.m. instead of 10 a.m.',
+ {'xs':'sign','x':'NOTICE\nSwimming pool closed for cleaning on Monday morning. Lessons will start at 2 p.m. instead of 10 a.m.',
   'q':'What does the notice say?','o':['Swimming lessons have been cancelled for the whole of Monday.','Monday\'s swimming lessons will take place later than usual.','The pool will be cleaned every Monday morning.'],'a':1,'tg':['detail'],
   'e':'Dersler iptal edilmiyor, sabah 10 yerine öğleden sonra 2\'de başlıyor: yani her zamankinden geç.'},
- {'x':'Hi Tom,\nI\'ve left the keys with Mrs Hill next door because I\'ll be back late tonight. Please don\'t forget to feed the cat!\nAnna',
+ {'xs':'msg','x':'Hi Tom,\nI\'ve left the keys with Mrs Hill next door because I\'ll be back late tonight. Please don\'t forget to feed the cat!\nAnna',
   'q':'Why has Anna written this message?','o':['to tell Tom where he can find the keys','to ask Tom to collect the cat from Mrs Hill','to explain why she forgot the keys'],'a':0,'tg':['purpose','present-perfect'],
   'e':'"I\'ve left the keys with Mrs Hill" anahtarların nerede olduğunu söylüyor. Kedi Mrs Hill\'de değil; Tom\'dan kediyi beslemesi isteniyor.'},
  {'x':'SALE\nAll winter coats half price this week only. Cards accepted, but not for items under £5.',
@@ -71,19 +71,19 @@ TEST={'id':'pet1','t':'PET Deneme 1','parts':[
 
 {'k':'L1','ti':'Listening Part 1','ins':'Yedi kısa kayıt dinleyeceksin. Her soru için doğru cevabı seç.','q':[
  {'id':'l1a','sc':[('M','Excuse me, how much is a return ticket to Oxford?'),('F','It\'s twelve pounds fifty. But if you travel after half past nine, it\'s only nine pounds twenty.'),('M','Oh, I\'m leaving at ten, so that\'s fine.')],
-  'q':'How much will the man pay?','o':['£12.50','£9.20','£9.50'],'a':1,'tg':['detail','spelling'],'e':'Saat 10\'da gidiyor; 9.30\'dan sonra bilet 9,20 sterlin.'},
+  'q':'How much will the man pay?','o':['£12.50','£9.20','£9.50'],'a':1,'im':{'£12.50':'l1a-1250','£9.20':'l1a-920','£9.50':'l1a-950'},'tg':['detail','spelling'],'e':'Saat 10\'da gidiyor; 9.30\'dan sonra bilet 9,20 sterlin.'},
  {'id':'l1b','sc':[('F','Did you buy the present for Grandma?'),('M','Yes. I was going to get her a scarf, but she has so many. So I got her a book about gardens instead.'),('F','Good idea. She loves her garden.')],
-  'q':'What did the boy buy for his grandmother?','o':['a scarf','a book','some flowers'],'a':1,'tg':['detail'],'e':'"I was going to get her a scarf ... I got her a book" – sonunda kitap aldı.'},
+  'q':'What did the boy buy for his grandmother?','o':['a scarf','a book','some flowers'],'a':1,'im':{'a scarf':'l1b-scarf','a book':'l1b-book','some flowers':'l1b-flowers'},'tg':['detail'],'e':'"I was going to get her a scarf ... I got her a book" – sonunda kitap aldı.'},
  {'id':'l1c','sc':[('M','Hi, it\'s Sam. Sorry, I\'ll be late for the meeting. My train has been delayed. I think I\'ll be there by quarter to eleven, not half past ten as we planned.')],
-  'q':'What time will Sam arrive?','o':['10.15','10.30','10.45'],'a':2,'tg':['detail','passive-advanced'],'e':'quarter to eleven = 10.45. 10.30 planlanan saatti.'},
+  'q':'What time will Sam arrive?','o':['10.15','10.30','10.45'],'a':2,'im':{'10.15':'l1c-1015','10.30':'l1c-1030','10.45':'l1c-1045'},'tg':['detail','passive-advanced'],'e':'quarter to eleven = 10.45. 10.30 planlanan saatti.'},
  {'id':'l1d','sc':[('F','What was the weather like on your holiday?'),('M','Well, the first two days were sunny, but then it rained for the rest of the week. We spent most of the time in museums.')],
-  'q':'What was the weather like for most of the holiday?','o':['sunny','rainy','windy'],'a':1,'tg':['detail'],'e':'İlk iki gün güneşli, haftanın geri kalanı yağmurlu.'},
+  'q':'What was the weather like for most of the holiday?','o':['sunny','rainy','windy'],'a':1,'im':{'sunny':'l1d-sunny','rainy':'l1d-rainy','windy':'l1d-windy'},'tg':['detail'],'e':'İlk iki gün güneşli, haftanın geri kalanı yağmurlu.'},
  {'id':'l1e','sc':[('M','Where shall we meet tomorrow? At the café?'),('F','It\'s closed on Sundays. Let\'s meet outside the station, and we can walk to the park from there.'),('M','OK, see you there.')],
-  'q':'Where will they meet?','o':['outside the café','at the station','in the park'],'a':1,'tg':['detail','will-going-to'],'e':'Kafe pazar kapalı; istasyonun önünde buluşacaklar.'},
+  'q':'Where will they meet?','o':['outside the café','at the station','in the park'],'a':1,'im':{'outside the café':'l1e-cafe','at the station':'l1e-station','in the park':'l1e-park'},'tg':['detail','will-going-to'],'e':'Kafe pazar kapalı; istasyonun önünde buluşacaklar.'},
  {'id':'l1f','sc':[('F','Have you finished your project yet?'),('M','Almost. I\'ve written the text and I\'ve found the photos. I just need to print it. The printer at home isn\'t working, so I\'ll do it at the library tomorrow.')],
-  'q':'What does the boy still need to do?','o':['finish writing the text','find some photos','print the project'],'a':2,'tg':['detail','present-perfect'],'e':'Metni yazmış, fotoğrafları bulmuş; yalnızca yazdırması kaldı.'},
+  'q':'What does the boy still need to do?','o':['finish writing the text','find some photos','print the project'],'a':2,'im':{'finish writing the text':'l1f-write','find some photos':'l1f-photos','print the project':'l1f-print'},'tg':['detail','present-perfect'],'e':'Metni yazmış, fotoğrafları bulmuş; yalnızca yazdırması kaldı.'},
  {'id':'l1g','sc':[('M','I really want to learn a musical instrument. I tried the guitar last year, but it hurt my fingers. My sister plays the piano, but we haven\'t got space for one. I think I\'ll try the violin.')],
-  'q':'Which instrument is the man going to learn?','o':['the guitar','the piano','the violin'],'a':2,'tg':['detail'],'e':'Gitarı denedi, piyanoya yer yok; kemanı deneyecek.'},
+  'q':'Which instrument is the man going to learn?','o':['the guitar','the piano','the violin'],'a':2,'im':{'the guitar':'l1g-guitar','the piano':'l1g-piano','the violin':'l1g-violin'},'tg':['detail'],'e':'Gitarı denedi, piyanoya yer yok; kemanı deneyecek.'},
 ]},
 
 {'k':'L2','ti':'Listening Part 2','ins':'Altı kısa konuşma dinleyeceksin. Her soru için doğru cevabı seç.','q':[
