@@ -47,7 +47,7 @@ TOPICS=[{
 'vocab':['happen','expect','signature','accept','manager','invite','choose','break','drop','report','knock','wait'],
 'quiz':[
  Q(1,'Özne','Who ___ this cake? It\'s delicious!','made',{'did make':'Özne sorusunda did yok.','did you make':'Özne sorusu: Who made.'},'Who + V (özne).'),
- Q(1,'Nesne','Who ___ at the station?','did you see',{'saw you':'Bu "seni kim gördü" demek.','you saw':'Nesne sorusunda did gerekir.'},'Who did you + V (nesne).'),
+ Q(1,'Nesne','A: Who ___ at the station? B: I saw Anna and her brother.','did you see',{'saw you':'Bu "seni kim gördü" demek; cevap "Anna saw me" olurdu.','you saw':'Nesne sorusunda did gerekir.'},'Who did you + V (nesne): gören sensin, görülen kişiyi soruyorsun.'),
  Q(1,'Özne','What ___ the noise last night?','caused',{'did cause':'Özne sorusu: did yok.','did it cause':'Bozuk.'},'What + V.'),
  Q(1,'Özne','Who ___ the phone? I can\'t hear it.','is answering',{'are you answering':'Anlam farklı; kimin açtığı soruluyor.','does answering':'Bozuk.'},'Özne sorusu.'),
  Q(1,'Nesne','What ___ for breakfast this morning?','did you have',{'had you':'did gerekir.','you had':'did gerekir.'},'Nesne sorusu.'),

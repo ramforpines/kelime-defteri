@@ -6,6 +6,7 @@ Her kalıba 5–6 İngilizce soru: 0 diyalog, 1 işlev etiketiyle boşluk, 2 iş
 Yanlış şıklar, anlamca yakın gruplardan (ör. tamamen ↔ kısmen katılma) ve seviyesi yakın kalıplardan seçilir."""
 import os,re,json,glob,importlib.util,random
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
+SKIP4={"It's on me.","I think there's a mistake.",'Compared with ...'}
 NOSYN={'gframes','gprep','gpv','gpv2','gidiom','gcoll','gbody'}
 LV=['A1','A2','B1','B2','C1','C2'];REG={'','resmî','samimi'};errs=[];groups=[];gseen=set()
 def load(f,name):
@@ -132,6 +133,7 @@ for f in sorted(glob.glob(os.path.join(HERE,'src','*.py')),key=lambda x:ORDER.in
         if G['id'] in NOSYN:   # sözlük tarzı gruplarda aynı kategori ≠ yakın anlam (rapor: give up ≈ pick up): yalnız Türkçe karşılığı ortak olan kalıp yakın sayılır
             def stems(q):return {w[:6] for w in re.findall(r'[a-zçğıöşü]{6,}',q['tr'].lower())}
             sib=[q for q in sib if stems(q)&stems(p)]
+        if p['en'] in SKIP4:sib=[]   # raporlar: aynı kategoride ama anlamı eşdeğer olmayan kalıplar (It's on me ≠ Let's split the bill)
         if sib:
             right=sib[0]['en'];o=opts(rng,right,[q['en'] for q in cand if q['cat']!=p['cat']])
             add(4,('Which phrase is closest in meaning to “%s”?' if G['id'] in NOSYN else 'Which phrase is used for the same purpose as “%s”?')%p['en'],o,right,'Both “%s” and “%s” are used for %s.'%(p['en'],right,FUNC_EN[p['cat']]))
