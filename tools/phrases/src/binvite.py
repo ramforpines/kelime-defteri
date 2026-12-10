@@ -7,7 +7,7 @@ GROUP={'id':'binvite','t':'Davet etmek ve buluşmak','en':'Invitations and arran
 'sub':[
  {'k':'iinv','t':'Davet etmek','en':'Inviting someone','items':[
   P("Would you like to come to ...?","... gelmek ister misin?","B1","","Would you like to come to my birthday party?","Doğum günü partime gelmek ister misin?",("I'm having a party on Saturday.","___ ?"  ,["Sorry, I won't be able to come.","Shall we meet outside the cinema?"])),
-  P("I'd like to invite you to ...","... ister misin diye düşünüyordum","B2","","I'd like to invite you to dinner on Friday.","Seni cuma günü akşam yemeğine davet etmek istiyorum.",("Are you free on Friday evening?","Yes. Why?  ___ dinner?"  ,["Sorry, I won't be able to come.","What time shall we meet?"])),
+  P("I'd like to invite you to ...","Seni ... davet etmek istiyorum","B2","","I'd like to invite you to dinner on Friday.","Seni cuma günü akşam yemeğine davet etmek istiyorum.",("Are you free on Friday evening?","Yes. Why?  ___ dinner."  ,["Sorry, I won't be able to come.","What time shall we meet?"])),
   P("Are you doing anything on ...?","... günü bir şey yapıyor musun?","A2","","Are you doing anything on Sunday afternoon?","Pazar öğleden sonra bir şey yapıyor musun?",("I'd like to see you soon.","___ Sunday?"  ,["I'd love to, thanks.","Let's make it six o'clock."])),
   P("Why don't you join us?","Neden bize katılmıyorsun?","B1","","We're going for a picnic. Why don't you join us?","Pikniğe gidiyoruz. Neden bize katılmıyorsun?",("What are you doing this weekend?","We're going for a picnic. ___"  ,["Sorry, I won't be able to come.","Let's make it six o'clock."])),
  ]},

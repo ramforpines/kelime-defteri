@@ -21,7 +21,7 @@ GROUP={'id':'gadv','t':'Tavsiye ve uyarı','en':'Advice and warnings',
   P("Watch out for ...","... -e dikkat et","B2","","Watch out for icy roads tonight.","Bu gece buzlu yollara dikkat et.",("I'm driving home tonight.","Okay. ___ icy roads.",["It would be wise to ...","Any tips for ..."])),
   P("Be careful not to ...","... -memeye dikkat et","B2","","Be careful not to spill the coffee.","Kahveyi dökmemeye dikkat et.",("I'm carrying the hot cups.","___ spill the coffee.",["My advice would be to ...","What would you recommend for ..."])),
   P("Make sure you don't ...","... -mediğinden emin ol","B2","","Make sure you don't leave your bag on the train.","Çantanı trende bırakmadığından emin ol.",("I'm travelling by train tomorrow.","___ leave your bag.",["You had better ...","I could use some advice about ..."])),
-  P("You'd better not ...","... -sen iyi olmaz (yalın fiil)","B2","","You'd better not touch that wire.","O kabloya dokunmasan iyi olur.",("Can I touch this?","Please, ___ touch that wire.",["The best thing to do is to ...","What do you think I should do about ..."])),
+  P("You'd better not ...","... -mesen iyi olur (yalın fiil)","B2","","You'd better not touch that wire.","O kabloya dokunmasan iyi olur.",("Can I touch this?","Please, ___ touch that wire.",["The best thing to do is to ...","What do you think I should do about ..."])),
   P("I must warn you that ...","Sizi uyarmam gerek ...","C1","resmî","I must warn you that the exam is very difficult.","Sizi uyarmam gerek, sınav çok zor.",("Is the test easy?","Not at all. ___ it is very difficult.",["I'd strongly advise you to ...","Any tips for ..."])),
  ]},
 ]}

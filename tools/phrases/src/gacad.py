@@ -20,7 +20,7 @@ GROUP={'id':'gacad','t':'Akademik yazım kalıpları','en':'Academic writing pat
   P("tend to ...","... eğiliminde olmak","B2","","Young people tend to prefer online news.","Gençler çevrimiçi haberleri tercih etme eğiliminde.",("Where do young people read the news?","They ___ prefer online news.",["lead to ...","account for ..."])),
   P("it is generally accepted that ...","... yaygın olarak kabul edilir","B2","resmî","It is generally accepted that exercise improves memory.","Egzersizin hafızayı geliştirdiği genel olarak kabul edilir.",("Does exercise help the brain?","___ exercise improves memory.",["owing to ...","fluctuate around ..."])),
   P("as a consequence of ...","... -in sonucu olarak","B2","","As a consequence of the storm, the school was closed.","Fırtınanın sonucu olarak okul kapatıldı.",("Why was the school closed?","___ the storm.",["according to ...","result from ..."])),
-  P("it can be said that ...","... savunulabilir","C1","resmî","It can be said that the law is unfair.","Yasanın adaletsiz olduğu söylenebilir.",("Is the new law fair?","___ the law is unfair.",["give rise to ...","relative to ..."])),
+  P("it can be said that ...","... denebilir","C1","resmî","It can be said that the law is unfair.","Yasanın adaletsiz olduğu söylenebilir.",("Is the new law fair?","___ the law is unfair.",["give rise to ...","relative to ..."])),
  ]},
  {'k':'asource','t':'Kaynak ve karşılaştırma','en':'Sources and comparison','items':[
   P("according to ...","... -e göre","B1","","According to the report, crime is falling.","Rapora göre suç oranı düşüyor.",("Is crime going up?","___ the report, it is falling.",["tend to ...","lead to ..."])),
