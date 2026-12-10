@@ -19,7 +19,7 @@ QX.update({
 "Would it be possible to ...":[
  S("You are at a hotel reception. Your room is noisy, and you want to ask politely for a quieter one.","Would it be possible to move to a quieter room?",["I'm afraid it's not possible to move to a quieter room.","Feel free to move to a quieter room."],"Resmî rica: 'Would it be possible to'; 'I'm afraid it's not possible' reddetmedir."),
  M("... -mek mümkün olur mu?","Would it be possible to ...",["I'd rather you didn't ...","I'm afraid it's not possible to ..."],"Bu kalıp rica eder; diğerleri istememe ve reddetme."),
- U("Would it be possible to ...","Would it be possible to extend the deadline by one day?",["Would it be possible to extend the deadline? Certainly, feel free to.","Would it be possible to extend the deadline, dude? Come on, do it now!"],"Resmî rica; cevabıyla birlikte ya da emir tonuyla yanlıştır.")],
+ U("Would it be possible to ...","Would it be possible to extend the deadline by one day?",["Would it be possible to extend the deadline? Certainly, feel free to.","Would it be possible to extend the deadline? No, I'd never ask that."],"Resmî rica; cevabıyla birlikte ya da emir tonuyla yanlıştır.")],
 "I'd really appreciate it if you could ...":[
  S("You are ending a polite email to a client. You need him to confirm the details by Monday.","I'd really appreciate it if you could confirm the details by Monday.",["I'd rather you didn't confirm the details by Monday.","Do you mind if I confirm the details by Monday?"],"Nazik rica: 'I'd really appreciate it if you could'; diğerleri istememe ve izin isteme."),
  M("... -ebilirseniz çok memnun olurum","I'd really appreciate it if you could ...",["Do you mind if I ...","I'm afraid it's not possible to ..."],"Bu kalıp karşıdakinden resmî rica; diğerleri izin ve reddetme."),
@@ -27,11 +27,11 @@ QX.update({
 "May I ...":[
  S("You are in a library and want to use the librarian's phone. You want to sound polite.","May I use your phone for a moment?",["Feel free to use my phone for a moment.","I'd rather you didn't use my phone."],"İzin isteme: 'May I'; diğerleri izin verme ve istememe."),
  M("... -ebilir miyim?","May I ...",["Would you mind ...","Feel free to ..."],"'May I' kendin için izin ister; diğerleri rica ve izin verme."),
- U("May I ...","May I come in? I have an appointment at ten.",["May I come in? Yes, please do.","May I come in, dude? Open up now!"],"Resmî izin sorusu; cevabıyla birlikte ya da emir tonuyla yanlıştır.")],
+ U("May I ...","May I come in? I have an appointment at ten.",["May I come in? Yes, please do.","May I come in? No, you may not, so I'm coming in."],"Resmî izin sorusu; cevabıyla birlikte ya da emir tonuyla yanlıştır.")],
 "Is it all right if I ...":[
  S("You are in a friend's flat and your phone battery is nearly dead. You want to ask if you can use a socket.","Is it all right if I charge my phone here?",["Would you mind charging my phone here?","Feel free to charge my phone here."],"Kendin için izin: 'Is it all right if I'; diğerleri karşıdan rica ya da izin verme."),
  M("... -mem sorun olur mu?","Is it all right if I ...",["Could you possibly ...","I'd rather you didn't ..."],"Kendin için izin ister; diğerleri rica ve istememe."),
- U("Is it all right if I ...","Is it all right if I bring a friend to the party?",["Is it all right if I bring a friend? Yes, it's all right, bring one.","Is it all right if I bring a friend, yo? Just say yes!"],"İzin sorusu; cevabı içermez ve emir tonu taşımaz.")],
+ U("Is it all right if I ...","Is it all right if I bring a friend to the party?",["Is it all right if I bring a friend? Yes, it's all right, bring one.","Is it all right if I bring a friend? Yes, I am bringing one tomorrow."],"İzin sorusu; cevabı içermez ve emir tonu taşımaz.")],
 "Do you mind if I ...":[
  S("You are in a room where your friend is reading. You want to switch on the TV yourself.","Do you mind if I switch on the TV?",["Would you mind switching on the TV for me?","I was wondering if you could switch on the TV."],"Kendin yapacağın şey için 'Do you mind if I'; diğerleri karşıdan yapmasını ister."),
  M("... -mamın bir sakıncası var mı?","Do you mind if I ...",["I was wondering if you could ...","By all means ..."],"Kendin için izin ister; diğerleri rica ve izin verme."),
