@@ -85,7 +85,7 @@
   "w": 640,
   "prompt": "Create an image: a teacher explaining a lesson at the board in a classroom while students take notes, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "b2-online",
@@ -93,7 +93,7 @@
   "w": 640,
   "prompt": "Create an image: a teenager at home wearing headphones watching an online lesson on a laptop, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "b2-birthday",
@@ -101,7 +101,7 @@
   "w": 640,
   "prompt": "Create an image: a big family birthday party at home with a cake, grandparents, parents and children, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "b2-fireworks",
@@ -109,7 +109,7 @@
   "w": 640,
   "prompt": "Create an image: a big New Year celebration in a city square at night with fireworks and a crowd, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "b2-office",
