@@ -58,7 +58,7 @@ def part(p,owner,P):
             if q.get('im') is not None:
                 if set(q['im'])!=set(q['o']):E(P+'[%d]: im anahtarları şıklarla aynı olmalı'%i)
                 for f in q['im'].values():
-                    if not os.path.exists(os.path.join(ROOT,'img','pet',f+'.svg')):E(P+'[%d]: resim yok '%i+f)
+                    if not os.path.exists(os.path.join(ROOT,'img','pet',f+('' if f.endswith('.jpg') else '.svg'))):E(P+'[%d]: resim yok '%i+f)
     elif ty=='match':
         L=[o[0] for o in p['opts']]
         if len(set(L))!=len(L):E(P+': harf tekrarı')

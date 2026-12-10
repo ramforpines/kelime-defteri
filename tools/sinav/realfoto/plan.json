@@ -1,0 +1,394 @@
+[
+ {
+  "id": "s3-b1x-art",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: two teenagers painting pictures next to an easel in a school art room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x-sport",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: young people playing football on a pitch with a goal and a ball, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x-film",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: three friends sitting in armchairs watching a film on a big screen with popcorn, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x-park",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: two teenagers picking up litter in a park and putting it in a green bag, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x-music",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: a teenager singing into a microphone on a small stage, a table for judges next to the stage, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x2-skate",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: a teenager jumping on a skateboard in a skate park with ramps, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x2-wifi",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: two young people sitting on a bench with a phone and a laptop in a town square, free wifi concept without any text, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x2-cinema",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: young people sitting on the grass at night watching a film on a big outdoor screen, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x2-green",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: two teenagers sitting on a bench among trees and flowers in a green city park, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "s3-b1x2-stage",
+  "dir": "pet",
+  "w": 520,
+  "prompt": "Create an image: two musicians playing on an open-air stage while young people cheer in front of it, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 1,
+  "done": false
+ },
+ {
+  "id": "b2-classroom",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a teacher explaining a lesson at the board in a classroom while students take notes, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "b2-online",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a teenager at home wearing headphones watching an online lesson on a laptop, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "b2-birthday",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a big family birthday party at home with a cake, grandparents, parents and children, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "b2-fireworks",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a big New Year celebration in a city square at night with fireworks and a crowd, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "b2-office",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a young woman working on a laptop in a busy open-plan office, two colleagues talking behind her, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "b2-farm",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a farmer in a cap standing in a green field next to a red tractor, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "c1-doctor",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a doctor talking to a patient in a hospital consultation room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "c1-fire",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: firefighters fighting a fire at a building at night, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "c1-globe",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a young person holding a globe, a world map on the wall behind, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "c1-mechanic",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a mechanic repairing a car engine in a garage, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 2,
+  "done": false
+ },
+ {
+  "id": "c1-phone",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: a person looking at a smartphone on a busy city street, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "c1-rescue",
+  "dir": "sx",
+  "w": 640,
+  "prompt": "Create an image: rescue workers helping people after a flood, a boat and a helicopter, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1b-scarf",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a folded red striped wool scarf on a wooden table, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1b-book",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a closed hardback book with a green cover on a wooden table, no title text, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1b-flowers",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a bunch of colourful fresh flowers in a vase on a table, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1d-sunny",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a sunny beach holiday with blue sky and calm sea, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1d-rainy",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a rainy day on a holiday street, people with umbrellas, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1d-windy",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a very windy day at the coast, trees and clothes blowing, a person holding their hat, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1e-cafe",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: people meeting outside a small cafe with tables on the pavement, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1e-station",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a railway station entrance with people waiting, no readable signs, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 3,
+  "done": false
+ },
+ {
+  "id": "l1e-park",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a green city park with a bench and trees, two friends meeting, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1f-write",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a teenager writing a school project text on a laptop at a desk, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1f-photos",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a teenager looking at printed photos spread on a desk for a school project, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1f-print",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a printer printing pages for a school project on a desk, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1g-guitar",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: an acoustic guitar leaning against a wall in a living room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1g-piano",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: an upright piano in a living room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "l1g-violin",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a violin and bow lying on a table, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "x2-l1b-kitchen",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a smartphone lying on a kitchen counter, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "x2-l1b-chair",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a smartphone lying on a wooden chair, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "x2-l1b-coat",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a smartphone sticking out of a coat pocket, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 4,
+  "done": false
+ },
+ {
+  "id": "x2-l1d-heating",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a radiator heater in a flat, a person touching it, it looks cold inside, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1d-leak",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: water leaking from a ceiling in a flat, a bucket on the floor, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1d-landlord",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a landlord talking to a tenant at the door of a flat, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1e-rainy",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a rainy afternoon in a city park, wet paths and grey clouds, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1e-windy",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a windy afternoon in a park, trees bending, leaves flying, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1e-sunny",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a sunny afternoon in a city park, people on the grass, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1f-fish",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a plate of grilled fish with lemon and vegetables, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1f-pasta",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a plate of spaghetti with tomato sauce and basil, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ },
+ {
+  "id": "x2-l1f-curry",
+  "dir": "pet",
+  "w": 420,
+  "prompt": "Create an image: a bowl of chicken curry with rice, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 5,
+  "done": false
+ }
+]
