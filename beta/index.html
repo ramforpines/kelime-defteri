@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.194.1';
+const APP_VERSION = '4.194.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4207,7 +4207,7 @@ function vSxRun(){
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.q)}</div><div><span class="badge" style="font-size:1rem;letter-spacing:.06em">${esc(it.kw)}</span></div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.s2)}</div>`:`<h2 lang="en" style="white-space:pre-line">${esc(it.q)}</h2>`;
   const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cevabını yaz" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">Kaydet</button></div>`
-    :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}.svg?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
+    :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}${/\.jpg$/.test(it.im[o])?'':'.svg'}?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
     :`<div class="opts" lang="en">${it.o.map((o,i)=>`<button class="opt" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}
