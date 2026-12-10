@@ -3,10 +3,10 @@
 TEST={'id':'pet1','t':'PET Deneme 1','parts':[
 
 {'k':'R1','ti':'Reading Part 1','ins':'Her kısa metni oku ve metnin ne söylediğini en iyi anlatan seçeneği bul.','q':[
- {'xs':'sign','x':'NOTICE\nSwimming pool closed for cleaning on Monday morning. Lessons will start at 2 p.m. instead of 10 a.m.',
+ {'x':'NOTICE\nSwimming pool closed for cleaning on Monday morning. Lessons will start at 2 p.m. instead of 10 a.m.',
   'q':'What does the notice say?','o':['Swimming lessons have been cancelled for the whole of Monday.','Monday\'s swimming lessons will take place later than usual.','The pool will be cleaned every Monday morning.'],'a':1,'tg':['detail'],
   'e':'Dersler iptal edilmiyor, sabah 10 yerine öğleden sonra 2\'de başlıyor: yani her zamankinden geç.'},
- {'xs':'msg','x':'Hi Tom,\nI\'ve left the keys with Mrs Hill next door because I\'ll be back late tonight. Please don\'t forget to feed the cat!\nAnna',
+ {'x':'Hi Tom,\nI\'ve left the keys with Mrs Hill next door because I\'ll be back late tonight. Please don\'t forget to feed the cat!\nAnna',
   'q':'Why has Anna written this message?','o':['to tell Tom where he can find the keys','to ask Tom to collect the cat from Mrs Hill','to explain why she forgot the keys'],'a':0,'tg':['purpose','present-perfect'],
   'e':'"I\'ve left the keys with Mrs Hill" anahtarların nerede olduğunu söylüyor. Kedi Mrs Hill\'de değil; Tom\'dan kediyi beslemesi isteniyor.'},
  {'x':'SALE\nAll winter coats half price this week only. Cards accepted, but not for items under £5.',
