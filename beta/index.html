@@ -426,7 +426,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 
 <!--ASSETS: tools/release/assets.py üretir, elle düzenleme-->
 <script src="d/w00-20f8236311.js"></script>
-<script src="d/w01-18f6f123b1.js"></script>
+<script src="d/w01-8391795d6e.js"></script>
 <script src="d/w02-d4447e84ef.js"></script>
 <script src="d/w03-a3726bed6e.js"></script>
 <script src="d/w04-16e517794a.js"></script>
@@ -480,7 +480,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/s03-141356be38.js"></script>
 <script src="d/s04-6e070bed40.js"></script>
 <script src="d/s05-00716f528f.js"></script>
-<script src="d/s06-fc6dd70133.js"></script>
+<script src="d/s06-0e8a65bd0e.js"></script>
 <script src="d/s07-d5873499ff.js"></script>
 <script src="d/s08-6b2e220497.js"></script>
 <script src="d/s09-60e92c6b70.js"></script>
@@ -501,7 +501,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-6519b89b36.js", "sinav.js": "d/sinav-b850b51f77.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-ce9a814450.js", "sinav.js": "d/sinav-b850b51f77.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -598,7 +598,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.192.0';
+const APP_VERSION = '4.191.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -2760,12 +2760,17 @@ function senseQ1(t,s,st){
   return{question:b.question+'\n(Anlamı: '+ct+')',correct:b.correct,distractors:b.distractors};
 }
 /* Raporlanan hatalı şıklar: bu kelimenin sorularında şık olarak çıkmaz (cümleye de uyabilen şıklar). Kullanıcı raporlarına göre büyür */
-const BAN_OPT={'hit the roof':['furious','angry','enraged','livid','irritated'],motivation:['guidance','devotion'],shift:['vary, oscillate','rotate','suppress, restrain']};
+const BAN_OPT={'hit the roof':['furious','angry','enraged','livid','irritated'],motivation:['guidance','devotion'],shift:['vary, oscillate','rotate','suppress, restrain'],
+  'in case':[/\bif\b|condition|suppos/],   // rapor: 'if; on the condition that' da uygun görünüyor (in case ≈ if, lest)
+  'set out':['strike out','set up','set off','head out','take off'],   // rapor: 'strike out for' da yola çıkmak, 'set up' hazırlanmak çağrıştırıyor
+  'pay up':['hand on','hand over','pass on'],   // rapor: para devretmek ödemeye yakın
+  fee:['credit']};   // rapor: credit de ödemeyle ilgili görünüyor
+const banHit=(ban,x)=>{x=String(x).toLowerCase();return ban.some(y=>y instanceof RegExp?y.test(x):y===x)};
 function buildQuestion(t,k,opts){
   const ban=BAN_OPT[String(t.word).toLowerCase()];
   for(let i=0;i<8;i++){
     const b=buildQuestionRaw(t,k,opts);
-    if(!b||!ban||!b.distractors||!b.distractors.some(x=>ban.indexOf(String(x).toLowerCase())!==-1))return b;
+    if(!b||!ban||!b.distractors||!b.distractors.some(x=>banHit(ban,x)))return b;
   }
   return null;
 }
