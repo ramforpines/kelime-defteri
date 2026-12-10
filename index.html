@@ -574,10 +574,18 @@ function optOwners(it){   // şıklar kelime değilse (Türkçe, tanım, eş/zı
   if(rows.filter(r=>r.m.length).length<3)return'';
   return`<div class="small" style="margin-top:8px"><b>Şıklar hangi kelimenin?</b>${rows.map(r=>`<div style="margin-top:2px;${r.o===it.correct?'color:var(--ok)':r.i===it.chosen?'color:var(--bad)':''}">${r.o===it.correct?'✓':r.i===it.chosen?'✗':'•'} <b>${esc(r.o)}</b>${r.m.length?' → '+r.m.map(a=>esc(a.w)+' <span class="muted">('+a.k+')</span>'+svBtn(a.w)).join(', '):''}</div>`).join('')}</div>`;
 }
+function synTr(it){   // "anlamca en yakın" sorularında hedef kelimenin bu sorudaki Türkçe anlamı (doğru şık bu anlamla açıklanır)
+  const w=it&&it.w,q=String(it&&it.question||'');
+  if(!w||!w.word||!/anlamca en yakın/.test(q))return null;
+  const z=(w.sn||[]).find(x=>x.e&&q.indexOf(x.e)!==-1);
+  const t=String(noPar(z?z.t:w.tr||'')).split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,2).join(', ');
+  return t?{tr:t,word:w.word,multi:!z&&/;/.test(String(w.tr||''))}:null;   // multi: kelimenin birden fazla anlamı var, hangisinin kastedildiği belli değil
+}
 function optMeans(it){
   if(it&&it.w&&it.w.phr)return phOptMeans(it);
-  if(!it.options||optMean(it.correct)===null)return optOwners(it);
-  const rows=it.options.map((o,i)=>({o,i,m:optMean(o)}));
+  const sy=synTr(it);
+  if(!it.options||(!sy&&optMean(it.correct)===null))return optOwners(it);
+  const rows=it.options.map((o,i)=>{let m=optMean(o);if(sy&&o===it.correct)m=sy.multi?(m&&{nm:o,sw:m.sw,tr:m.tr+' (“'+sy.word+'” sözcüğünün anlamlarından biriyle aynı)'}):{nm:o,sw:m&&m.sw,tr:sy.tr+' (“'+sy.word+'” ile aynı anlamda)'};return{o,i,m}});
   if(rows.filter(r=>r.m).length<2)return'';
   return`<div class="small" style="margin-top:8px"><b>Şıkların anlamı</b>${rows.map(r=>`<div style="margin-top:2px;${r.o===it.correct?'color:var(--ok)':r.i===it.chosen?'color:var(--bad)':''}">${r.o===it.correct?'✓':r.i===it.chosen?'✗':'•'} <b>${esc(r.o)}</b>${r.m?' — '+esc(r.m.tr)+svBtn(r.m.sw):''}</div>`).join('')}</div>`;
 }
@@ -598,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.192.0';
+const APP_VERSION = '4.192.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
