@@ -36,7 +36,7 @@ N('Hangi cümle YANLIŞ?','He has been knowing her for years.','know durum fiili
 N('Hangi cümle YANLIŞ?','They have been play tennis since noon.',"been'den sonra -ing gelir.",{'They have been playing tennis since noon.': 'Doğru.', 'They have played tennis twice today.': 'Doğru.'}),
 N('Hangi cümle YANLIŞ?','She has been working here since five years.','Beş yıl bir süredir: for gerekir.',{'She has been working here for five years.': 'Doğru.', 'She has been working here since 2020.': 'Doğru.'}),
 N('Hangi cümle mutfağın BİTTİĞİNİ vurgular?','I have painted the kitchen.','Biten iş ve sonuç: Present Perfect Simple.',{'I have been painting the kitchen.': 'Süreç vurgusu; bitip bitmediği belli değil.', 'I am painting the kitchen.': 'Şu an süren işi anlatır.'}),
-N('Hangi cümle yapılan işin SAYISINI vurgular?','I have read five chapters today.','Sayı: Present Perfect Simple.',{'I have been read five chapters today.': "been'den sonra -ing gelir.", 'I have been reading five chapters today.': 'Sayı belirtmek için Simple gerekir.'}),
+N('Hangi cümle işin ne kadar sürdüğünü değil, kaç bölüm bittiğini (sonucu/sayıyı) vurgular?','I have read five chapters today.','Sayı/bitmiş sonuç: Present Perfect Simple. Süre: Continuous.',{'I have been reading since breakfast.': 'since + başlangıç noktası: süreyi vurgular.', 'I have been reading for three hours.': 'for + süre: süreyi vurgular.'}),
 N('Hangi cümle YANLIŞ?','I have been liking this song for years.','like durum fiilidir.',{'I have been listening to this song for years.': 'Doğru.', 'I have liked this song for years.': 'Doğru.'}),
 N('Hangi cümle YANLIŞ?','Have you been seeing my keys?','see (görmek) durum fiilidir.',{'Have you seen my keys?': 'Doğru.', 'Have you been looking for my keys?': 'Doğru.'}),
 ]

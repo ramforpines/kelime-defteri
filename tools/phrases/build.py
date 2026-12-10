@@ -6,6 +6,7 @@ Her kalıba 5–6 İngilizce soru: 0 diyalog, 1 işlev etiketiyle boşluk, 2 iş
 Yanlış şıklar, anlamca yakın gruplardan (ör. tamamen ↔ kısmen katılma) ve seviyesi yakın kalıplardan seçilir."""
 import os,re,json,glob,importlib.util,random
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
+SKIP4={"It's on me.","I think there's a mistake.",'Compared with ...'}
 NOSYN={'gframes','gprep','gpv','gpv2','gidiom','gcoll','gbody'}
 LV=['A1','A2','B1','B2','C1','C2'];REG={'','resmî','samimi'};errs=[];groups=[];gseen=set()
 def load(f,name):
@@ -69,8 +70,9 @@ from ext_meta import NEAR_X,FUNC_X
 NEAR.update(NEAR_X);FUNC_EN.update(FUNC_X)
 ORDER=['opinion','suggest','speculate','contrast','directions','offers','restaurant','plans','acad_opinion','acad_hedge','acad_compare','gframes','gprep','gpv','gacad','gidiom','gcoll','gpv2','gbody','gpres','glike','greact','gpara','greq','gthank','gconv','gclar','gadv','gfeel','gcong','gtel','bhotel','bhealth','bshop','bspeak','bwrite','bjob','bdebate','bstudy','btrans','binvite','bsmall','bnarr','binstr','bfeel','bempath','bapol','bclar','bcomp','bhosp','bserv','bproc','bmedia']
 for f in sorted(glob.glob(os.path.join(HERE,'src','*.py')),key=lambda x:ORDER.index(os.path.basename(x)[:-3]) if os.path.basename(x)[:-3] in ORDER else 99):
-    if f.endswith('_dlg.py'):continue
+    if f.endswith('_dlg.py') or f.endswith('_q.py'):continue
     G=load(f,'GROUP');dlg=load(f[:-3]+'_dlg.py','D') if os.path.exists(f[:-3]+'_dlg.py') else {}
+    qxf=f[:-3]+'_q.py';QXG=load(qxf,'QX') if os.path.exists(qxf) else {}
     allp=[];seen=set()
     for s in G['sub']:
         for p in s['items']:
@@ -132,6 +134,7 @@ for f in sorted(glob.glob(os.path.join(HERE,'src','*.py')),key=lambda x:ORDER.in
         if G['id'] in NOSYN:   # sözlük tarzı gruplarda aynı kategori ≠ yakın anlam (rapor: give up ≈ pick up): yalnız Türkçe karşılığı ortak olan kalıp yakın sayılır
             def stems(q):return {w[:6] for w in re.findall(r'[a-zçğıöşü]{6,}',q['tr'].lower())}
             sib=[q for q in sib if stems(q)&stems(p)]
+        if p['en'] in SKIP4:sib=[]   # raporlar: aynı kategoride ama anlamı eşdeğer olmayan kalıplar (It's on me ≠ Let's split the bill)
         if sib:
             right=sib[0]['en'];o=opts(rng,right,[q['en'] for q in cand if q['cat']!=p['cat']])
             add(4,('Which phrase is closest in meaning to “%s”?' if G['id'] in NOSYN else 'Which phrase is used for the same purpose as “%s”?')%p['en'],o,right,'Both “%s” and “%s” are used for %s.'%(p['en'],right,FUNC_EN[p['cat']]))
@@ -140,6 +143,19 @@ for f in sorted(glob.glob(os.path.join(HERE,'src','*.py')),key=lambda x:ORDER.in
             other=[q for q in by[p['cat']]+cand if q['reg']!=p['reg'] and q['en']!=p['en']]
             o=opts(rng,p['en'],[q['en'] for q in other])
             add(5,'Which phrase is the most formal?' if p['reg']=='resmî' else 'Which phrase is the most informal (used with friends)?',o,p['en'],'“%s” is %s.'%(p['en'],'formal' if p['reg']=='resmî' else 'informal'))
+        # elle yazılmış sorular (src/<grup>_q.py, QX): f1 durum → kalıp, f2 Türkçe → kalıp, f4 doğru kullanım; otomatik f1/f2/f4 yerine geçer
+        X=QXG.get(p['en']) if QXG else None
+        if not X:Q=[x for x in Q if x['f']!=4]   # el yazımı soru yoksa otomatik 'yakın anlam' (f4) sorusu kaldırılır: yanlış eşleşmeler raporlandı
+        if True:
+            if X and len(X)!=3:errs.append('el yazımı soru 3 olmalı: '+p['en'])
+            elif X:
+                Q=[x for x in Q if x['f'] not in(1,2,4)]
+                for fx,x in zip((1,2,4),X):
+                    w=list(x['w'])
+                    if not(2<=len(w)<=3) or not x.get('q') or not x.get('c') or not x.get('e'):errs.append('soru alanı eksik: %s f%d'%(p['en'],fx));continue
+                    o=[x['c']]+w;random.Random(G['id']+'|x|'+p['en']+str(fx)).shuffle(o)
+                    Q.append({'f':fx,'q':x['q'],'o':o,'a':o.index(x['c']),'e':x['e']})
+                Q.sort(key=lambda x:x['f'])
         for q in Q:
             if len(set(q['o']))!=len(q['o']) or len(q['o'])<3:errs.append('şık sorunu: %s f%d %s'%(p['en'],q['f'],q['o']))
         p['qs']=Q;nq+=len(Q)

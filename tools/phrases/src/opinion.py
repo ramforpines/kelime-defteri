@@ -69,7 +69,7 @@ GROUP={'id':'opinion','t':'Fikir belirtme','en':'Giving opinions, agreeing and d
   P('I totally disagree.','Kesinlikle katılmıyorum.','B1','','I totally disagree. Homework is important.','Kesinlikle katılmıyorum. Ödev önemli.'),
   P('That\'s not true at all.','Bu hiç doğru değil.','B2','','That\'s not true at all. I was there the whole time.','Bu hiç doğru değil. Ben baştan sona oradaydım.'),
   P('No way!','Asla! / Olamaz!','B2','samimi','"Let\'s walk home in the rain." "No way!"','"Yağmurda eve yürüyelim." "Asla!"'),
-  P('I couldn\'t disagree more.','Hiç katılmıyorum. (Bundan daha fazla katılmayamazdım.)','B2','','"Social media is harmless." "I couldn\'t disagree more."','"Sosyal medya zararsız." "Hiç katılmıyorum."'),
+  P('I couldn\'t disagree more.','Kesinlikle katılmıyorum. (Daha fazla katılmamam mümkün değil.)','B2','','"Social media is harmless." "I couldn\'t disagree more."','"Sosyal medya zararsız." "Hiç katılmıyorum."'),
   P('That\'s out of the question.','Bu söz konusu bile olamaz.','C1','','Cancel the trip now? That\'s out of the question.','Geziyi şimdi iptal etmek mi? Bu söz konusu bile olamaz.'),
   P('You can\'t be serious!','Ciddi olamazsın!','C1','samimi','"I\'m quitting my job tomorrow." "You can\'t be serious!"','"Yarın işimi bırakıyorum." "Ciddi olamazsın!"')]},
  {'k':'unsure','c':'⚪','t':'Kararsız kalmak','en':'Being undecided','items':[

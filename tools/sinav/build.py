@@ -54,6 +54,11 @@ def part(p,owner,P):
             tags(q.get('tg'),P+'[%d]'%i)
             if not q.get('e'):E(P+'[%d]: açıklama yok'%i)
             if q.get('sc'):aud(owner,q.get('id'),q['sc'],P+'[%d]'%i)
+            if q.get('xs') not in(None,'sign','msg'):E(P+'[%d]: xs sign/msg olmalı'%i)
+            if q.get('im') is not None:
+                if set(q['im'])!=set(q['o']):E(P+'[%d]: im anahtarları şıklarla aynı olmalı'%i)
+                for f in q['im'].values():
+                    if not os.path.exists(os.path.join(ROOT,'img','pet',f+'.svg')):E(P+'[%d]: resim yok '%i+f)
     elif ty=='match':
         L=[o[0] for o in p['opts']]
         if len(set(L))!=len(L):E(P+': harf tekrarı')
@@ -180,7 +185,9 @@ for lv,pr in prac.items():
 def _imgcap(parts):
     for t in parts:
         for im in t.get('img',[]):
-            if len(im)>=3:
+            if len(im)==4 and im[2].startswith('pet/'):
+                if not os.path.exists(os.path.join(ROOT,'img',im[2]+'.svg')):E('resim yok: '+im[2])
+            elif len(im)>=3:
                 if im[2] not in _tm.IMG:E('İngilizce resim açıklaması yok: '+im[2])
                 else:im[:]=im[:3]+[_tm.IMG[im[2]]]
 for X in exams:_imgcap(X['sec']['S']['parts'])

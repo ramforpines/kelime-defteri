@@ -12,7 +12,7 @@ GROUP={'id':'gbody','t':'Hayvan, vücut ve renk deyimleri','en':'Animal, body an
  ]},
  {'k':'bbody','t':'Vücut deyimleri','en':'Body idioms','items':[
   P("cost an arm and a leg","çok pahalıya mal olmak","B2","","That watch must have cost an arm and a leg.","O saat çok pahalıya mal olmuş olmalı.",("Why didn't you buy the car?","It would ___.",["get cold feet","keep your fingers crossed"])),
-  P("get cold feet","son anda korkup vazgeçmek","C1","","Many people get cold feet just before the wedding.","Düğünden hemen önce korkup vazgeçti.",("Did he sign the contract?","No, he ___ at the last minute.",["cost an arm and a leg","see red"])),
+  P("get cold feet","son anda korkup vazgeçmek","C1","","Many people get cold feet just before the wedding.","Birçok kişi düğünden hemen önce korkup vazgeçer.",("Did he sign the contract?","No, he ___ at the last minute.",["cost an arm and a leg","see red"])),
   P("keep your fingers crossed","şans dilemek, parmak çaprazlamak","B2","","Keep your fingers crossed for me tomorrow.","Yarın benim için dua et, şans dile.",("I have my interview tomorrow.","Good luck! I'll ___.",["bite your tongue","let the cat out of the bag"])),
   P("bite your tongue","dilini tutmak, söylemek istediğini yutmak","C1","","Sometimes you have to bite your tongue at family dinners.","Aile yemeklerinde bazen dilini tutmak gerekir.",("Did you tell him what you thought?","No, I had to ___.",["put your foot down","get cold feet"])),
   P("put your foot down","kesin bir tavır koymak","C1","","It is time to put your foot down about the noise.","Gürültü konusunda kesin tavır koyma zamanı.",("The kids keep staying up late.","You need to ___.",["keep your fingers crossed","kill two birds with one stone"])),

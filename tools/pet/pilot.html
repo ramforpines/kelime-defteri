@@ -1,0 +1,78 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PET görsel pilotu</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;background:#f4f1ea;color:#222;margin:0;padding:16px;max-width:900px;margin:auto}
+h2{font-size:17px;margin:26px 0 4px}h2 small{font-weight:400;color:#777}
+.card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px #0002}
+.q{font-weight:600;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid #ddd;border-radius:10px;overflow:hidden;cursor:pointer;background:#fff}
+.opt:hover{border-color:#4a7bd1}.opt.sel{border-color:#4a7bd1;box-shadow:0 0 0 2px #4a7bd133}
+.opt svg{display:block;width:100%;height:auto}.opt b{display:block;text-align:center;padding:5px;background:#f3f3f3}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.board .p{border-radius:10px;overflow:hidden;border:1px solid #ddd}.board .p svg{display:block;width:100%;height:auto}
+.board .p:nth-child(5){grid-column:1}
+.sit{background:#fff7dc;border-left:5px solid #f2b134;padding:10px 12px;border-radius:6px}
+.ctr{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* Okuma P1 */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.rg{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}}
+.sign{background:#1d4e89;color:#fff;border:6px solid #fff;outline:3px solid #1d4e89;border-radius:10px;padding:14px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;box-shadow:0 3px 8px #0004}
+.sign h3{margin:0 0 6px;font-size:20px;letter-spacing:2px;color:#ffd34d}.sign p{margin:0;font-size:16px}
+.sign .ic{font-size:30px}
+.phone{width:250px;margin:auto;background:#111;border-radius:30px;padding:12px 8px 16px;box-shadow:0 3px 8px #0004}
+.phone .bar{color:#bbb;font-size:11px;display:flex;justify-content:space-between;padding:0 12px 6px}
+.phone .scr{background:#e9eef2;border-radius:18px;padding:10px 8px;min-height:150px}
+.phone .hd{font-size:12px;color:#555;text-align:center;margin-bottom:8px}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:9px 11px;font-size:14px;max-width:88%;box-shadow:0 1px 2px #0002;margin-bottom:5px}
+.t{font-size:10px;color:#888;margin-left:6px}
+.ol{list-style:none;padding:0;margin:10px 0 0}.ol li{border:1px solid #ddd;border-radius:8px;padding:7px 10px;margin-bottom:6px;cursor:pointer;background:#fff}
+.ol li:hover{background:#f0f5ff}.ol li.sel{border-color:#4a7bd1;background:#eef4ff}
+.note{font-size:12px;color:#777;margin-top:6px}
+</style>
+<h1 style="font-size:20px">PET görsel pilotu <small style="font-weight:400;color:#777">(örnek; mevcut pet1 sorularıyla)</small></h1>
+
+<h2>1) Listening Part 1 <small>— resimli şıklar</small></h2>
+<div class="card">
+ <div class="note">🎧 (Ses: "Did you buy the present for Grandma?" … "I was going to get her a scarf, but she has so many. So I got her a book about gardens instead.")</div>
+ <div class="q">What did the boy buy for his grandmother?</div>
+ <div class="opts" id="o1">
+  <div class="opt"><img src="../../img/pet/l1b-scarf.svg" style="width:100%;display:block"><b>A</b></div>
+  <div class="opt"><img src="../../img/pet/l1b-book.svg" style="width:100%;display:block"><b>B</b></div>
+  <div class="opt"><img src="../../img/pet/l1b-flowers.svg" style="width:100%;display:block"><b>C</b></div>
+ </div>
+</div>
+
+<h2>2) Speaking Part 3 <small>— 7 resimli pano</small></h2>
+<div class="card">
+ <div class="sit"><b>Durum:</b> Mia çok çalışıyor ve rahatlamak istiyor. Resimler ona yardım edebilecek farklı etkinlikleri gösteriyor.<br>
+ <i>Talk together about the different things Mia could do to relax. Then decide which would be best for her.</i></div>
+ <div class="board">
+  <div class="p"><img src="../../img/pet/s3-fishing.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-cooking.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-swimming.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-dog.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-reading.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-painting.svg" style="width:100%;display:block"></div>
+  <div class="p"><img src="../../img/pet/s3-dancing.svg" style="width:100%;display:block"></div>
+ </div>
+</div>
+
+<h2>3) Reading Part 1 <small>— tabela ve telefon mesajı görünümü</small></h2>
+<div class="rg">
+ <div class="card">
+  <div class="sign"><div class="ic">🏊</div><h3>NOTICE</h3><p>Swimming pool closed for cleaning on Monday morning.</p><p style="margin-top:8px;font-weight:bold">Lessons will start at 2 p.m. instead of 10 a.m.</p></div>
+  <div class="q" style="margin-top:12px">What does the notice say?</div>
+  <ul class="ol"><li><b>A</b> Swimming lessons have been cancelled for the whole of Monday.</li><li><b>B</b> Monday's swimming lessons will take place later than usual.</li><li><b>C</b> The pool will be cleaned every Monday morning.</li></ul>
+ </div>
+ <div class="card">
+  <div class="phone"><div class="bar"><span>17:42</span><span>▂▄▆ 🔋</span></div><div class="scr">
+   <div class="hd"><b>Anna</b> · Mesaj</div>
+   <div class="bub">Hi Tom,<br>I've left the keys with Mrs Hill next door because I'll be back late tonight. Please don't forget to feed the cat! 🐱<br><span class="t">Anna · 17:40</span></div></div></div>
+  <div class="q" style="margin-top:12px">Why has Anna written this message?</div>
+  <ul class="ol"><li><b>A</b> to tell Tom where he can find the keys</li><li><b>B</b> to ask Tom to collect the cat from Mrs Hill</li><li><b>C</b> to explain why she forgot the keys</li></ul>
+ </div>
+</div>
+<script>document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{o.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel')});
+document.querySelectorAll('.ol li').forEach(o=>o.onclick=()=>{o.parentNode.querySelectorAll('li').forEach(x=>x.classList.remove('sel'));o.classList.add('sel')});</script>
+</html>

@@ -37,7 +37,7 @@ DQ=[
  Q(4,'Karışık','Hangi cümle YANLIŞ?','They have been play tennis since noon.',['They have been playing tennis since noon.','They have played tennis twice today.'],'been fiilinden sonra -ing gelir.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','She has been working here since five years.',['She has been working here for five years.','She has been working here since 2020.'],'Beş yıl bir süredir: for gerekir.'),
  Q(4,'Fark','Hangi cümle mutfağın BİTTİĞİNİ vurgular?','I have painted the kitchen.',['I have been painting the kitchen.','I am painting the kitchen.'],'Biten iş ve sonuç: Present Perfect Simple.'),
- Q(4,'Fark','Hangi cümle yapılan işin SAYISINI vurgular?','I have read five chapters today.',['I have been reading five chapters today.','I have been read five chapters today.'],'Sayı: Present Perfect Simple.'),
+ Q(4,'Fark','Hangi cümle işin ne kadar sürdüğünü değil, kaç bölüm bittiğini (sonucu/sayıyı) vurgular?','I have read five chapters today.',['I have been reading since breakfast.','I have been reading for three hours.'],'Sayı/bitmiş sonuç: Present Perfect Simple. Süre: Continuous.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','I have been liking this song for years.',['I have liked this song for years.','I have been listening to this song for years.'],'like durum fiilidir.'),
  Q(4,'Karışık','Hangi cümle YANLIŞ?','Have you been seeing my keys?',['Have you seen my keys?','Have you been looking for my keys?'],'see (görmek) durum fiilidir.'),
 ]
