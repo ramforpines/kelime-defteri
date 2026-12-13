@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.195.1';
+const APP_VERSION = '4.196.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -6925,6 +6925,26 @@ async function pnSend(test){
   }catch(e){toast('Bildirim gönderilemedi.')}
   A.pnBusy=false;A.pnConfirm=false;pnStats();render();
 }
+/* ---------- bildirim hatırlatma kartı: giriş yapmış kullanıcıda bildirim kapalıysa her açılışta (oturum başına bir kez) çıkar ---------- */
+let nagShown=false;
+function nagClose(){const e=document.getElementById('nagov');if(e)e.remove()}
+function nagShow(){
+  if(nagShown||document.getElementById('nagov'))return;nagShown=true;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  const denied=window.Notification&&Notification.permission==='denied',need=ios&&!standalone;
+  const d=document.createElement('div');d.id='nagov';d.className='ov';d.style.zIndex=90;
+  d.innerHTML='<div class="sheet stack" role="dialog" aria-label="Bildirimler"><h3 style="margin:0">Bildirimleri aç</h3><div class="small muted">Günlük hedef hatırlatması, düello davetleri ve duyurular uygulama kapalıyken de sana ulaşsın.</div>'
+   +(need?'<div class="small">iPhone/iPad: önce Paylaş düğmesi > "Ana Ekrana Ekle" ile uygulamayı kur, sonra uygulamayı oradan açıp bildirimleri aç.</div>'
+    :denied?'<div class="small">Bildirimler tarayıcıda engellenmiş. Adres çubuğundaki kilit simgesi > Bildirimler > İzin ver yap, sonra sayfayı yenile.</div>'
+    :'<button class="btn primary" id="nagon">Bildirimleri aç</button>')
+   +'<button class="btn" id="nagno">Şimdi değil</button></div>';
+  document.body.appendChild(d);
+  const on=document.getElementById('nagon');if(on)on.onclick=async()=>{await wpOn();if(WP.sub)nagClose();else if(Notification.permission==='denied'){nagShown=false;nagClose();nagShow()}};
+  document.getElementById('nagno').onclick=nagClose;
+}
+function nagWatch(){let n=0;const t=setInterval(()=>{n++;if(n>40||nagShown){clearInterval(t);return}
+  if(!wpSupported()||WP.sub){if(WP.sub)clearInterval(t);return}
+  if(CLOUD.uid&&CLOUD.approved!==false&&!duelLock()){clearInterval(t);nagShow()}},1500)}
 function maybeNotify(){plNotify()}   // yerel günlük hedef bildirimi kaldırıldı; günlük hatırlatma sunucudan (Web Push) gelir
 setInterval(maybeNotify,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(pushT);pushNow()}else{if(CLOUD.uid&&CLOUD.approved!==false&&applyDecay()>0)persistLocal();rqApply();maybeNotify();if(UI.tab==='today')render()}});
@@ -6970,7 +6990,7 @@ try{if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('me
   const d=ev&&ev.data;if(!d||d.type!=='go')return;
   try{const u=new URL(String(d.url||''),location.href);const t=u.searchParams.get('go');if(t&&u.origin===location.origin)goPend(t.slice(0,12))}catch(e){}
 })}catch(e){}
-wodBackfill();render();maybeNotify();initAuth();window.addEventListener('load',()=>setTimeout(wpCheck,2500));
+wodBackfill();render();maybeNotify();initAuth();window.addEventListener('load',()=>{setTimeout(wpCheck,2500);setTimeout(nagWatch,4000)});
 })();
 </script>
 </body>
