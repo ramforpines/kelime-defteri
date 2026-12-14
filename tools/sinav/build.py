@@ -22,6 +22,32 @@ VOICE={'M':'bm_george','F':'bf_emma','M2':'bm_lewis','F2':'bf_isabella',
  'F3':'bf_lily','M3':'bm_daniel','AF':('af_heart','en-us'),'AM':('am_michael','en-us'),
  'IF':'hf_alpha','IM':'hm_omega','SM':'em_alex','SF':'ef_dora','FF':'ff_siwis','IT':'im_nicola'}
 def vlang(sp):v=VOICE[sp];return (v,'en-gb') if isinstance(v,str) else v
+
+# Ses çeşitlendirme: M/F/M2/F2 etiketleri her ses dosyasında (dosya adına göre sabit) farklı sesler/aksanlar alır.
+_FN=[('bf_emma','en-gb'),('bf_isabella','en-gb'),('bf_lily','en-gb'),('bf_alice','en-gb'),('af_heart','en-us'),('af_sarah','en-us'),('af_nicole','en-us'),('af_bella','en-us'),('af_nova','en-us')]
+_MN=[('bm_george','en-gb'),('bm_lewis','en-gb'),('bm_daniel','en-gb'),('bm_fable','en-gb'),('am_michael','en-us'),('am_adam','en-us'),('am_onyx','en-us'),('am_eric','en-us'),('am_liam','en-us')]
+_FA=[('hf_alpha','en-gb'),('hf_beta','en-gb'),('ef_dora','en-gb'),('ff_siwis','en-gb'),('if_sara','en-gb')]
+_MA=[('hm_omega','en-gb'),('hm_psi','en-gb'),('em_alex','en-gb'),('im_nicola','en-gb')]
+def diversify(name,sc):
+    labs=[]
+    for sp,_ in sc:
+        if sp in('M','F','M2','F2') and sp not in labs:labs.append(sp)
+    if not labs:return sc
+    h=int(hashlib.sha1(name.encode()).hexdigest(),16)
+    accent_ok=not re.search(r'(^|-)a2|a2-',name)
+    acc_i=(h>>8)%len(labs) if accent_ok and (h>>4)%10<5 else -1
+    used=set();m={}
+    for i,l in enumerate(labs):
+        fem=l.startswith('F')
+        pool=(_FA if fem else _MA) if i==acc_i else (_FN if fem else _MN)
+        j=(h>>(12+3*i))%len(pool)
+        for t in range(len(pool)):
+            c=pool[(j+t)%len(pool)]
+            if c[0] not in used:break
+        used.add(c[0]);m[l]=c
+    for l,c in m.items():
+        key='D:'+c[0];VOICE[key]=c;m[l]=key
+    return [(m.get(sp,sp),t) for sp,t in sc]
 errs=[];warn=[]
 def E(m):errs.append(m)
 gr=open(os.path.join(ROOT,'grammar.js'),encoding='utf8').read()
@@ -201,6 +227,7 @@ AD=os.path.join(ROOT,'audio','sx');os.makedirs(AD,exist_ok=True)
 if '--no-audio' not in sys.argv:
     k=None;todo=[]
     for name,sc in audio:
+        sc=diversify(name,sc)
         sig=hashlib.sha1(json.dumps(sc,ensure_ascii=False).encode()).hexdigest()[:16]
         mp3=os.path.join(AD,name+'.mp3');sg=mp3+'.sig'
         if os.path.exists(mp3) and os.path.exists(sg) and open(sg).read()==sig:continue
