@@ -30,18 +30,18 @@ IMG={'b1-rain':'Two girls are walking in the rain with colourful umbrellas. A bu
 'b1-cooking.jpg':'Three young people are cooking together in a kitchen: one is making a pizza, one is preparing a salad and one is checking the oven.',
 'b1-restaurant.jpg':'Two people sit at a table in a restaurant with plates of food, and a waiter in a black uniform stands next to them.',
 'b1-bikeshop.jpg':'A shop assistant helps a customer in a bicycle shop, and several new bicycles stand in a row behind them.',
-'b2-office':'A young woman is working on a laptop in a busy open-plan office. Two colleagues are working behind her, and there is a coffee machine.',
-'b2-farm':'A farmer in a cap is standing in a green field next to a red tractor on a sunny day.',
-'b2-classroom':'A teacher is writing on the board in a classroom while three students sit at their desks and take notes.',
-'b2-online':'A young man with headphones is following an online lesson on his laptop at home.',
-'b2-birthday':'A family is celebrating a birthday at home. There is a cake with candles on the table and balloons in the room.',
-'b2-fireworks':'A big crowd is watching fireworks over a city at night.',
-'c1-fire':'Two firefighters are using a hose to put out a fire in a building.',
-'c1-rescue':'Two mountain rescuers are carrying an injured person on a stretcher in the snow.',
-'c1-doctor':'A doctor is checking on a patient in a hospital at night. A heart monitor is on the wall.',
-'c1-phone':'A teenage boy is showing his grandmother how to use a smartphone on the sofa.',
-'c1-mechanic':'An experienced mechanic is showing a young apprentice how to repair a car in a garage.',
-'c1-globe':'A teacher is showing a globe to a group of young children in a classroom.'}
+'b2-office.jpg':'A young woman is working on a laptop in a busy open-plan office. Two colleagues are working behind her, and there is a coffee machine.',
+'b2-farm.jpg':'A farmer in a cap is standing in a green field next to a red tractor on a sunny day.',
+'b2-classroom.jpg':'A teacher is writing on the board in a classroom while three students sit at their desks and take notes.',
+'b2-online.jpg':'A young man with headphones is following an online lesson on his laptop at home.',
+'b2-birthday.jpg':'A family is celebrating a birthday at home. There is a cake with candles on the table and balloons in the room.',
+'b2-fireworks.jpg':'A big crowd is watching fireworks over a city at night.',
+'c1-fire.jpg':'Two firefighters are using a hose to put out a fire in a building.',
+'c1-rescue.jpg':'Two mountain rescuers are carrying an injured person on a stretcher in the snow.',
+'c1-doctor.jpg':'A doctor is checking on a patient in a hospital at night. A heart monitor is on the wall.',
+'c1-phone.jpg':'A teenage boy is showing his grandmother how to use a smartphone on the sofa.',
+'c1-mechanic.jpg':'An experienced mechanic is showing a young apprentice how to repair a car in a garage.',
+'c1-globe.jpg':'A teacher is showing a globe to a group of young children in a classroom.'}
 
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
