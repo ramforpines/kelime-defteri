@@ -117,7 +117,7 @@
   "w": 640,
   "prompt": "Create an image: a young woman working on a laptop in a busy open-plan office, two colleagues talking behind her, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "b2-farm",
@@ -125,7 +125,7 @@
   "w": 640,
   "prompt": "Create an image: a farmer in a cap standing in a green field next to a red tractor, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-doctor",
@@ -133,7 +133,7 @@
   "w": 640,
   "prompt": "Create an image: a doctor talking to a patient in a hospital consultation room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-fire",
@@ -141,7 +141,7 @@
   "w": 640,
   "prompt": "Create an image: firefighters fighting a fire at a building at night, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-globe",
@@ -149,7 +149,7 @@
   "w": 640,
   "prompt": "Create an image: a young person holding a globe, a world map on the wall behind, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-mechanic",
@@ -157,7 +157,7 @@
   "w": 640,
   "prompt": "Create an image: a mechanic repairing a car engine in a garage, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 2,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-phone",
@@ -165,7 +165,7 @@
   "w": 640,
   "prompt": "Create an image: a person looking at a smartphone on a busy city street, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "c1-rescue",
@@ -173,7 +173,7 @@
   "w": 640,
   "prompt": "Create an image: rescue workers helping people after a flood, a boat and a helicopter, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1b-scarf",
