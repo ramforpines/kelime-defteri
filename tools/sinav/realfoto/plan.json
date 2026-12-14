@@ -181,7 +181,7 @@
   "w": 420,
   "prompt": "Create an image: a folded red striped wool scarf on a wooden table, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1b-book",
@@ -189,7 +189,7 @@
   "w": 420,
   "prompt": "Create an image: a closed hardback book with a green cover on a wooden table, no title text, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1b-flowers",
@@ -197,7 +197,7 @@
   "w": 420,
   "prompt": "Create an image: a bunch of colourful fresh flowers in a vase on a table, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1d-sunny",
