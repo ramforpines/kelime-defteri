@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.197.0';
+const APP_VERSION = '4.197.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -2150,6 +2150,7 @@ function related(a,b){
   const aw=a.word.toLowerCase(),bw=b.word.toLowerCase();
   const as=a._sy||(a._sy=toksR(a.syn)),bs=b._sy||(b._sy=toksR(b.syn));   // kelime başına önbellek
   if(as.indexOf(bw)!==-1||bs.indexOf(aw)!==-1||(a._an||(a._an=toksR(a.ant))).indexOf(bw)!==-1||(b._an||(b._an=toksR(b.ant))).indexOf(aw)!==-1)return true;
+  const xa=XSYN[aw],xb=XSYN[bw];if((xa&&xa.indexOf(bw)!==-1)||(xb&&xb.indexOf(aw)!==-1))return true;   // elle eklenen yakın anlamlılar şık olamaz
   return as.some(x=>bs.indexOf(x)!==-1);
 }
 let ADJ=null,BYL=null;
@@ -2163,7 +2164,7 @@ const tl=x=>toks(x).map(y=>y.toLowerCase());
 function nb2(list){const out=new Set();for(const x of list){out.add(x);const n=ADJ.get(x);if(n)n.forEach(y=>out.add(y))}return out}
 const XTR={mediation:['uzlaş','anlaş','barış']};   // raporlardan: bu kelimenin Türkçe şıkkında bulunamayacak parçalar
 const xtrBan=(t,txt)=>{const b=XTR[String(t.word).toLowerCase()];return !!b&&b.some(x=>String(txt||'').toLowerCase().indexOf(x)!==-1)};
-const XSYN={surpass:['improve','enhance','better'],tackle:['resolve','solve','handle'],mindful:['careful','cautious','considerate','thoughtful','heedful','conscious','wary'],frightening:['scared','afraid','frightened','terrified','fearful','terrifying','alarming'],matching:['alike','similar','same','identical','equal','like','twin'],opposing:['against','opposed','hostile','contrary','opposite','conflicting']};   // raporlardan: bu kelimeler için şık olamayacak yakın anlamlılar
+const XSYN={relieve:['soften','ease','soothe','alleviate','lessen','reduce','calm','comfort'],surpass:['improve','enhance','better'],tackle:['resolve','solve','handle'],mindful:['careful','cautious','considerate','thoughtful','heedful','conscious','wary'],frightening:['scared','afraid','frightened','terrified','fearful','terrifying','alarming'],matching:['alike','similar','same','identical','equal','like','twin'],opposing:['against','opposed','hostile','contrary','opposite','conflicting']};   // raporlardan: bu kelimeler için şık olamayacak yakın anlamlılar
 function validSyn(t){adjInit();return nb2([String(t.word).toLowerCase()].concat(tl(t.syn),XSYN[String(t.word).toLowerCase()]||[]))}   // t'nin gerçekten eş anlamlı sayılabilecek kelimeleri
 function validAnt(t){   // t'nin gerçekten zıt anlamlı sayılabilecek kelimeleri (eş anlamlılarının zıtları dahil)
   adjInit();const base=nb2([String(t.word).toLowerCase()].concat(tl(t.syn))),s=new Set(tl(t.ant));
