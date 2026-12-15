@@ -205,7 +205,7 @@
   "w": 420,
   "prompt": "Create an image: a sunny beach holiday with blue sky and calm sea, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1d-rainy",
@@ -213,7 +213,7 @@
   "w": 420,
   "prompt": "Create an image: a rainy day on a holiday street, people with umbrellas, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1d-windy",
@@ -221,7 +221,7 @@
   "w": 420,
   "prompt": "Create an image: a very windy day at the coast, trees and clothes blowing, a person holding their hat, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1e-cafe",
@@ -229,7 +229,7 @@
   "w": 420,
   "prompt": "Create an image: people meeting outside a small cafe with tables on the pavement, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1e-station",
@@ -237,7 +237,7 @@
   "w": 420,
   "prompt": "Create an image: a railway station entrance with people waiting, no readable signs, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 3,
-  "done": false
+  "done": true
  },
  {
   "id": "l1e-park",
