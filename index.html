@@ -501,7 +501,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-b40857da0f.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-f9dc2f4b1d.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.197.0';
+const APP_VERSION = '4.198.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1923,7 +1923,7 @@ function vHelp(){
     '<b>Nerede görünür</b>: gelişimin Ben → İstatistik\'te grafik ve tablo olarak; herkesin en son tamamladığı sınav Sıralamalar → 🧭 Seviye\'de; son sonucun profil kartında. Çok kısa sürede biten ya da olağan dışı görünen sınavlar yönetici kontrolünden sonra sıralamaya girer.',
     '<b>Hatalı soru</b>: sorunun altındaki ⚑ Bildir ile yöneticiye bildirebilirsin.']))}
   ${sec('📝 Testler ve soru türleri',li([
-    '<b>Bugünün testi</b>: her zaman 30 soru; en çok 7 tekrar zamanı gelen kelime, 5 Yanlış defteri sorusu, 3 günün kelimesi, 2 kalıp, 5 gramer sorusu ve kalanı (en az 8) yeni kelimelerden karışık hazırlanır. Seviye ayarından bağımsızdır: kalıp ve gramer her seviyeden (ağırlık B1–B2), yeni kelimeler %5 A2, %35 B1, %40 B2, %15 C1, %5 C2 gelir; 🎯 Odak modu açıksa yeni kelimeler Odak listesinden gelir. Tekrar ya da defter azsa yerini yeni kelime alır. Çalışma ekranındaki soru sayısı bunu etkilemez.',
+    '<b>Bugünün testi</b>: her zaman 30 soru; en çok 7 tekrar zamanı gelen kelime, 5 Yanlış defteri sorusu, 3 günün kelimesi, 2 kalıp, 5 gramer sorusu ve kalanı (en az 8) yeni kelimelerden karışık hazırlanır. Seviye ayarından bağımsızdır: kalıp ve gramer her seviyeden (ağırlık B1–B2), yeni kelimeler %5 A2, %35 B1, %40 B2, %15 C1, %5 C2 gelir; 🎯 Odak modu açıksa yeni kelimeler Odak listesinden gelir. Tekrar ya da defter azsa yerini yeni kelime alır. Yeni kelime sorularında önce yarım kalan kelimelerin (bazı soruları çözülmüş) kalan soruları gelir; böylece kelimeler düzenli tamamlanır, sonra yeni kelimeye geçilir. Çalışma ekranındaki soru sayısı bunu etkilemez.',
     '<b>Yeni test</b>: seçtiğin seviye ve türden henüz öğrenmediğin kelimeler gelir. Test ekranında kelime havuzunu (Tüm sözlük / 🎯 Odak) ve "Kelime mi ifade mi?" seçimini (Hepsi / Kelimeler / İfadeler) de yaparsın.',
     '<b>Soru türleri</b>: Türkçe karşılık (bazen Türkçeden İngilizceye), İngilizce tanım, kelime türü, boşluk doldurma, yakın anlam, karşıt anlam, V2/V3 (düzensiz fiiller), atasözü tamamlama, eksik kelime (deyim ve kalıplarda), edat kalıbı, ek, anlamdan ifadeye ve çok anlamlı kelimelerde cümledeki anlam. Ek sorularında (ör. -less, -ness) kelimeden ek çıkarılır, hangi ekle türetildiğini ya da boşluğa hangi önekin geldiğini ("_____week" → mid-) seçersin.',
     '<b>Kart bilgisinden gelen sorular</b>: kelime türetme ("The country gained _____ (DEPENDENT)" → independence), kullanım kalıbı ("I enjoy _____ in the sea" → swimming), karıştırılan kelime ("Can I _____ your pen?" → borrow), yalancı eşdeğer ("actually" ne demek?) ve sayılamaz isim ("some advice" mı "an advice" mı?). Cevaptan sonra kalıp ya da kural notu gösterilir. Bu sorular araya karışır, kelimenin "öğrenildi" sayılması için şart değildir.',
@@ -2150,6 +2150,7 @@ function related(a,b){
   const aw=a.word.toLowerCase(),bw=b.word.toLowerCase();
   const as=a._sy||(a._sy=toksR(a.syn)),bs=b._sy||(b._sy=toksR(b.syn));   // kelime başına önbellek
   if(as.indexOf(bw)!==-1||bs.indexOf(aw)!==-1||(a._an||(a._an=toksR(a.ant))).indexOf(bw)!==-1||(b._an||(b._an=toksR(b.ant))).indexOf(aw)!==-1)return true;
+  const xa=XSYN[aw],xb=XSYN[bw];if((xa&&xa.indexOf(bw)!==-1)||(xb&&xb.indexOf(aw)!==-1))return true;   // elle eklenen yakın anlamlılar şık olamaz
   return as.some(x=>bs.indexOf(x)!==-1);
 }
 let ADJ=null,BYL=null;
@@ -2163,7 +2164,7 @@ const tl=x=>toks(x).map(y=>y.toLowerCase());
 function nb2(list){const out=new Set();for(const x of list){out.add(x);const n=ADJ.get(x);if(n)n.forEach(y=>out.add(y))}return out}
 const XTR={mediation:['uzlaş','anlaş','barış']};   // raporlardan: bu kelimenin Türkçe şıkkında bulunamayacak parçalar
 const xtrBan=(t,txt)=>{const b=XTR[String(t.word).toLowerCase()];return !!b&&b.some(x=>String(txt||'').toLowerCase().indexOf(x)!==-1)};
-const XSYN={surpass:['improve','enhance','better'],tackle:['resolve','solve','handle'],mindful:['careful','cautious','considerate','thoughtful','heedful','conscious','wary'],frightening:['scared','afraid','frightened','terrified','fearful','terrifying','alarming'],matching:['alike','similar','same','identical','equal','like','twin'],opposing:['against','opposed','hostile','contrary','opposite','conflicting']};   // raporlardan: bu kelimeler için şık olamayacak yakın anlamlılar
+const XSYN={relieve:['soften','ease','soothe','alleviate','lessen','reduce','calm','comfort'],surpass:['improve','enhance','better'],tackle:['resolve','solve','handle'],mindful:['careful','cautious','considerate','thoughtful','heedful','conscious','wary'],frightening:['scared','afraid','frightened','terrified','fearful','terrifying','alarming'],matching:['alike','similar','same','identical','equal','like','twin'],opposing:['against','opposed','hostile','contrary','opposite','conflicting']};   // raporlardan: bu kelimeler için şık olamayacak yakın anlamlılar
 function validSyn(t){adjInit();return nb2([String(t.word).toLowerCase()].concat(tl(t.syn),XSYN[String(t.word).toLowerCase()]||[]))}   // t'nin gerçekten eş anlamlı sayılabilecek kelimeleri
 function validAnt(t){   // t'nin gerçekten zıt anlamlı sayılabilecek kelimeleri (eş anlamlılarının zıtları dahil)
   adjInit();const base=nb2([String(t.word).toLowerCase()].concat(tl(t.syn))),s=new Set(tl(t.ant));
@@ -3023,11 +3024,22 @@ async function adminFocus(w){   // yönetici: herkesin listesine ekle/çıkar; k
 }
 const focusOn=()=>!!(S.set.focus&&(window.CORE||[]).length);
 function coreStat(){coreInit();let n=0;CORESET.forEach(x=>{if(S.learned[x])n++});return{n,t:CORESET.size}}
+function ipFirst(c,n,out){   // yarım kalmış kelimeler (bazı soru türleri çözülmüş) önce: kalan soruları hemen sorulur, kelime düzenli tamamlanır; en az sorusu kalan başa
+  const used=new Set(),rem=w=>applicable(w).filter(f=>f<24&&(S.prog[w.word]||[]).indexOf(f)===-1).length;
+  const ip=shuffle(c.filter(w=>(S.prog[w.word]||[]).length>0)).map(w=>[w,rem(w)]).filter(x=>x[1]>0).sort((a,b)=>a[1]-b[1]);
+  for(const [w] of ip){
+    if(out.length>=n)break;
+    const done=S.prog[w.word]||[];
+    let feats=applicable(w).filter(f=>f<24&&done.indexOf(f)===-1);
+    for(const f of shuffle(feats)){const it=makeItem(w,f,'new');if(it){out.push(it);used.add(w.word);break}}
+  }
+  return used;
+}
 function focusItems(n,level,skip,wt0){   // Odak listesinden rastgele (sıklık sırası yalnız sözlükte gösterim içindir)
   coreInit();
   const c=W.filter(w=>CORESET.has(w.word)&&!S.learned[w.word]&&(wt0||lvOk(level,w.level))&&typeOK(w)&&!skip.has(w.word));
-  const out=[];
-  for(const w of shuffle(c)){
+  const out=[],ip=ipFirst(c,n,out);
+  for(const w of shuffle(c.filter(x=>!ip.has(x.word)))){
     if(out.length>=n)break;
     const done=S.prog[w.word]||[];
     let feats=applicable(w).filter(f=>done.indexOf(f)===-1);
@@ -3042,6 +3054,7 @@ function newItems(n,level,skip,wt0){
   W.forEach(w=>{if(!S.learned[w.word]&&(wt0||lvOk(level,w.level))&&typeOK(w)&&!skip.has(w.word))(bk[w.level]||(bk[w.level]=[])).push(w)});
   LEVELS.forEach(l=>{bk[l]=shuffle(bk[l])});
   const wt=wt0||LVW[Math.min(myLeague(),LVW.length-1)],out=[];
+  {const all=[];LEVELS.forEach(l=>{all.push(...bk[l])});const ip=ipFirst(all,n,out);if(ip.size)LEVELS.forEach(l=>{bk[l]=bk[l].filter(x=>!ip.has(x.word))})}
   while(out.length<n){
     let tot=0;const av=LEVELS.map((l,i)=>{const x=bk[l].length?wt[i]:0;tot+=x;return x});
     if(!tot)break;
