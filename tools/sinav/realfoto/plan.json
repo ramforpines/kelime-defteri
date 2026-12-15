@@ -245,7 +245,7 @@
   "w": 420,
   "prompt": "Create an image: a green city park with a bench and trees, two friends meeting, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "l1f-write",
@@ -253,7 +253,7 @@
   "w": 420,
   "prompt": "Create an image: a teenager writing a school project text on a laptop at a desk, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "l1f-photos",
@@ -261,7 +261,7 @@
   "w": 420,
   "prompt": "Create an image: a teenager looking at printed photos spread on a desk for a school project, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "l1f-print",
@@ -269,7 +269,7 @@
   "w": 420,
   "prompt": "Create an image: a printer printing pages for a school project on a desk, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "l1g-guitar",
@@ -277,7 +277,7 @@
   "w": 420,
   "prompt": "Create an image: an acoustic guitar leaning against a wall in a living room, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "l1g-piano",
