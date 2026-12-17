@@ -309,7 +309,7 @@
   "w": 420,
   "prompt": "Create an image: a smartphone lying on a wooden chair, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1b-coat",
@@ -317,7 +317,7 @@
   "w": 420,
   "prompt": "Create an image: a smartphone sticking out of a coat pocket, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 4,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1d-heating",
@@ -325,7 +325,7 @@
   "w": 420,
   "prompt": "Create an image: a radiator heater in a flat, a person touching it, it looks cold inside, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1d-leak",
@@ -333,7 +333,7 @@
   "w": 420,
   "prompt": "Create an image: water leaking from a ceiling in a flat, a bucket on the floor, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1d-landlord",
@@ -341,7 +341,7 @@
   "w": 420,
   "prompt": "Create an image: a landlord talking to a tenant at the door of a flat, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1e-rainy",
@@ -349,7 +349,7 @@
   "w": 420,
   "prompt": "Create an image: a rainy afternoon in a city park, wet paths and grey clouds, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1e-windy",
@@ -357,7 +357,7 @@
   "w": 420,
   "prompt": "Create an image: a windy afternoon in a park, trees bending, leaves flying, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1e-sunny",
@@ -365,7 +365,7 @@
   "w": 420,
   "prompt": "Create an image: a sunny afternoon in a city park, people on the grass, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
-  "done": false
+  "done": true
  },
  {
   "id": "x2-l1f-fish",
