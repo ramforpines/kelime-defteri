@@ -83,7 +83,7 @@ TEST={'id':'pet1','t':'PET Deneme 1','parts':[
  {'id':'l1f','sc':[('F','Have you finished your project yet?'),('M','Almost. I\'ve written the text and I\'ve found the photos. I just need to print it. The printer at home isn\'t working, so I\'ll do it at the library tomorrow.')],
   'q':'What does the boy still need to do?','o':['finish writing the text','find some photos','print the project'],'a':2,'im':{'finish writing the text':'l1f-write.jpg','find some photos':'l1f-photos.jpg','print the project':'l1f-print.jpg'},'tg':['detail','present-perfect'],'e':'Metni yazmış, fotoğrafları bulmuş; yalnızca yazdırması kaldı.'},
  {'id':'l1g','sc':[('M','I really want to learn a musical instrument. I tried the guitar last year, but it hurt my fingers. My sister plays the piano, but we haven\'t got space for one. I think I\'ll try the violin.')],
-  'q':'Which instrument is the man going to learn?','o':['the guitar','the piano','the violin'],'a':2,'im':{'the guitar':'l1g-guitar.jpg','the piano':'l1g-piano','the violin':'l1g-violin'},'tg':['detail'],'e':'Gitarı denedi, piyanoya yer yok; kemanı deneyecek.'},
+  'q':'Which instrument is the man going to learn?','o':['the guitar','the piano','the violin'],'a':2,'im':{'the guitar':'l1g-guitar.jpg','the piano':'l1g-piano.jpg','the violin':'l1g-violin'},'tg':['detail'],'e':'Gitarı denedi, piyanoya yer yok; kemanı deneyecek.'},
 ]},
 
 {'k':'L2','ti':'Listening Part 2','ins':'Altı kısa konuşma dinleyeceksin. Her soru için doğru cevabı seç.','q':[
