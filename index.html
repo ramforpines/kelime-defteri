@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.200.0';
+const APP_VERSION = '4.200.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4280,14 +4280,13 @@ function vFin(){
     <div class="card stack"><h3 style="margin:0">Exercises</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Listening · no course audio, so the script was re-recorded to match the questions':'')).join('')}</div>
     <div class="card stack"><h3 style="margin:0">Words (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
     ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Useful language</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
-  const seg=`<div class="seg">${[['u','Units'],['p','Exam parts'],['d','Practice exams'],['s','Speaking']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const seg=`<div class="seg">${[['u','Units'],['p','Exam parts'],['d','Practice exams']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
   let body='';
-  if(m==='s')body=vSpHome();
-  else if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} words · ${n}/${x.parts.length} exercises done</div></button>`}).join('');
+  if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} words · ${n}/${x.parts.length} exercises done</div></button>`}).join('');
   else if(m==='p')body=['L','R'].map(k=>[1,2,3,4,5].map(no=>{const nm=(k==='L'?'Listening':'Reading')+' Part '+no;
       const L=F.exams.flatMap((X,i)=>X.parts.filter(p=>p.k===k&&p.t.startsWith(nm)).map(p=>({p,i})));
-      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Exam '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('');
-  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Listening','Questions 1–35')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Reading','Questions 36–70')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Full exam','70 questions, in exam order')}</div>`).join('');
+      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Exam '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('')+spParts();
+  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Listening','Questions 1–35')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Reading','Questions 36–70')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Full exam','70 questions, in exam order')}${spExamBtn(X)}</div>`).join('');
   return`<div class="top"><h1>İngilizce Final</h1></div><div class="stack">${seg}${body}</div>`}
 
 /* İngilizce Final konuşma sınavı (30 puan): süreli hazırlık + ses kaydı (yalnız cihazda) + kılavuz ölçütleriyle öz puanlama */
@@ -4308,13 +4307,11 @@ function spRec(){const P=UI.spk;if(!P)return;const T=P.L[P.i];P.st='rec';P.t0=Da
 function spStop(){const P=UI.spk;if(!P||P.st!=='rec')return;clearInterval(SPT);P.dur=Math.round((Date.now()-P.t0)/1000);P.st='done';if(SPR&&SPR.state!=='inactive')SPR.stop();render()}
 function spScore(k,v){const P=UI.spk;if(!P)return;P.sc[k]=v;const C=window.FINAL.speaking.criteria,T=P.L[P.i];
   if(C.every((_,i)=>P.sc[i]!=null)){const c=C.reduce((a,_,i)=>a+P.sc[i],0),F=S.fin||(S.fin={}),id='sp-'+T.t.id,o=F[id];F[id]={c,n:T.p.pts,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save();P.saved=true}render()}
-const spBest=p=>Math.max(0,...p.tasks.map(t=>((S.fin||{})['sp-'+t.id]||{}).c||0));
 const spGuide=p=>`<details class="card small"><summary style="cursor:pointer;font-weight:600">Part ${p.n} guide</summary><div class="stack" style="margin-top:8px">${p.guide.map(([h,x])=>`<div><b>${esc(h)}</b><div style="white-space:pre-line;line-height:1.6">${esc(x)}</div></div>`).join('')}</div></details>`;
-function vSpHome(){const F=window.FINAL.speaking,total=F.parts.reduce((a,p)=>a+spBest(p),0);
-  return`<div class="card stack" lang="en"><div class="row" style="justify-content:space-between"><b>Speaking test · 30 points</b><span class="badge">my best: ${total}/30</span></div><div class="small muted">Listening and reading are 70 points; speaking is 30. You score yourself with the exam criteria. Recordings stay on this device and are not saved.</div><button class="btn primary block" data-act="sp-full">Full speaking test (3 parts, random tasks)</button></div>
-  ${F.parts.map(p=>`<div class="card stack" lang="en"><h3 style="margin:0">Part ${p.n} · ${esc(p.t)}</h3><div class="small muted">${p.pts} points · ${p.prep?'1 minute to prepare':'no preparation'} · 2 minutes to speak</div>${p.tasks.map(t=>finBtn0('sp-open',t.id,'sp-'+t.id,t.t)).join('')}${spGuide(p)}</div>`).join('')}
-  <div class="card small" lang="en"><b>Avoid</b><ul style="margin:6px 0 0;padding-left:18px">${F.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 const finBtn0=(act,v,id,t)=>`<button class="btn block" style="text-align:left" data-act="${act}" data-v="${esc(v)}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(t)}</b>${finBadge(id)}</div></button>`;
+function spParts(){return window.FINAL.speaking.parts.map(p=>`<div class="card stack" lang="en"><h3 style="margin:0">Speaking Part ${p.n} <span class="small muted">${p.pts} points</span></h3>${p.tasks.map(t=>finBtn0('sp-open',t.id,'sp-'+t.id,t.t)).join('')}</div>`).join('')}
+function spExamBtn(X){const F=window.FINAL,i=F.exams.indexOf(X),T=F.speaking.parts.map(p=>p.tasks[i%p.tasks.length]),R=T.map(t=>(S.fin||{})['sp-'+t.id]),done=R.filter(Boolean).length,c=R.reduce((a,r)=>a+(r?r.c:0),0);
+  return`<button class="btn block" style="text-align:left" data-act="sp-exam" data-v="${esc(T.map(t=>t.id).join(','))}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>🎤 Speaking</b><div class="small muted">3 parts · 30 points</div></span>${done?`<span class="badge">${c}/30${done<3?' · '+done+'/3 parts':''}</span>`:''}</div></button>`}
 function vSpk(){const P=UI.spk,{p,t}=P.L[P.i],C=window.FINAL.speaking.criteria,max=p.pts/4,busy=P.st==='prep'||P.st==='rec'||P.st==='wait';
   const task=p.n===2?`<div class="small muted">Describe both pictures. Say which one you prefer and why.</div>${t.img.map(([src,alt],i)=>`<figure style="margin:0"><figcaption class="small muted">Picture ${i+1}</figcaption><img src="img/${esc(src)}?v=${APP_VERSION}" alt="${esc(alt)}" style="width:100%;border-radius:10px"></figure>`).join('')}`
     :`<h2 style="margin:0">${esc(t.q)}</h2>${t.also?`<div class="small muted">You may also be asked:</div><ul class="small" style="margin:0;padding-left:18px">${t.also.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
@@ -4326,9 +4323,9 @@ function vSpk(){const P=UI.spk,{p,t}=P.L[P.i],C=window.FINAL.speaking.criteria,m
     :`<div class="small muted">You spoke for ${P.dur} of ${p.talk} seconds.</div>${P.url?`<audio controls src="${P.url}" style="width:100%"></audio>`:''}<button class="btn block" data-act="sp-start">Try again</button>`;
   const rate=P.st==='done'?`<div class="card stack"><h3 style="margin:0">Score yourself (${p.pts} points)</h3>${C.map((c,i)=>`<div><div class="small"><b>${esc(c)}</b> (max ${max})</div><div class="row" style="gap:4px;flex-wrap:wrap">${[0,1,2,3,4,5,6].map(k=>k*.5).filter(v=>v<=max).map(v=>`<button class="chip" aria-pressed="${P.sc[i]===v}" data-act="sp-sc" data-v="${i}|${v}">${v}</button>`).join('')}</div></div>`).join('')}${P.saved?`<b>Saved: ${C.reduce((a,_,i)=>a+P.sc[i],0)}/${p.pts}</b>`:''}</div>
     ${t.model?`<details class="card small"><summary style="cursor:pointer;font-weight:600">Model answer</summary><div style="line-height:1.6;margin-top:6px">${esc(t.model)}</div><button class="btn" data-say="${esc(t.model)}" style="margin-top:6px">🔊 Listen</button></details>`:''}`:'';
-  return`<div class="stack" lang="en"><div class="row" style="justify-content:space-between"><button class="btn" data-act="sp-back">← Speaking</button><span class="muted small">${P.L.length>1?(P.i+1)+'/'+P.L.length:''}</span></div>
+  return`<div class="stack" lang="en"><div class="row" style="justify-content:space-between"><button class="btn" data-act="sp-back">← Back</button><span class="muted small">${P.L.length>1?(P.i+1)+'/'+P.L.length:''}</span></div>
   <div class="card stack"><span class="badge">Part ${p.n} · ${esc(p.t)} · ${p.pts} points</span>${task}${notes}${ctl}</div>${rate}
-  ${P.st==='done'&&P.i+1<P.L.length?'<button class="btn primary block" data-act="sp-next">Next part →</button>':''}${busy?'':spGuide(p)}</div>`}
+  ${P.st==='done'&&P.i+1<P.L.length?'<button class="btn primary block" data-act="sp-next">Next part →</button>':''}${busy?'':spGuide(p)+`<div class="card small"><b>Avoid</b><ul style="margin:6px 0 0;padding-left:18px">${window.FINAL.speaking.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}</div>`}
 document.addEventListener('input',e=>{if(e.target.id==='spn'&&UI.spk)UI.spk.notes=e.target.value});
 
 /* --- sınav: yazma bölümü --- */
@@ -6787,7 +6784,7 @@ document.addEventListener('click',async e=>{
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
     case'fin-go':finGo(g('data-v'));break;
     case'sp-open':spOpen([g('data-v')]);break;
-    case'sp-full':spOpen(window.FINAL.speaking.parts.map(p=>p.tasks[Math.floor(Math.random()*p.tasks.length)].id));break;
+    case'sp-exam':spOpen(g('data-v').split(','));break;
     case'sp-start':spStart();break;
     case'sp-skip':if(UI.spk&&UI.spk.st==='prep')spRec();break;
     case'sp-stop':spStop();break;
