@@ -506,7 +506,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-2c023b7377.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -611,7 +611,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.204.0';
+const APP_VERSION = '4.205.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4323,7 +4323,7 @@ function vFin(){
   if(UI.spk)return vSpk();
   const F=window.FINAL,u=F.units.find(x=>x.id===UI.finu),m=UI.finm||'u';
   if(u)return`<div class="qtop" lang="en"><button class="btn" data-act="fin-u" data-v="">← Units</button></div><div class="top"><h1>${esc(u.t)}</h1></div><div class="stack">
-    <div class="card stack"><h3 style="margin:0">Exercises</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Listening · no course audio, so the script was re-recorded to match the questions':'')).join('')}</div>
+    <div class="card stack"><h3 style="margin:0">Exercises</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Listening · teacher\'s recording':'')).join('')}</div>
     <div class="card stack"><h3 style="margin:0">Words (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
     ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Useful language</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
   const seg=`<div class="seg">${[['u','Units'],['p','Exam parts'],['d','Practice exams']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
