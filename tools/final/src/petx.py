@@ -2,7 +2,7 @@
 from common import *
 import pet,pet2,pet3
 def named(p,sec,part,rng,extra=''):
-    p['nm']=p['t']='%s Part %d%s (%s)'%(sec,part,extra,rng);return p
+    p['nm']=p['t']='%s Part %d%s (%s)'%({'Dinleme':'Listening','Okuma':'Reading'}[sec],part,extra,rng);return p
 # ---- Dinleme 1: resimli (emoji sahnesi) ----
 PICS={
 'pet1':[['🚶📵','📚✏️','🎬🍿'],['📦🌱','🔋☀️','💡🛏️'],['📱👀','🚏⏳','⏰😴'],['🔍❌','📖🌙','🗣️💯'],['🍽️🕕','🏫📖','👭🛏️'],['£6','£8','£10']],
@@ -204,5 +204,5 @@ def build():
         t=X['id'];O={p['id'][len(t)+1:]:p for p in X['parts']}
         parts=[listen1(t,O['l1']),listen2(t,O['l2']),listen3(t,O['l4']),listen4(t,O['l3']),listen5(t),
                read1(t,O['r1']),read2(t),read3(t,O['r3'])]+read4(t)+read5(t)
-        res.append(dict(id=t,t='Final Denemesi %s · 70 soru'%t[-1],parts=parts))
+        res.append(dict(id=t,t='Practice Exam %s · 70 questions'%t[-1],parts=parts))
     return res

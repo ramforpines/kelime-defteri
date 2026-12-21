@@ -48,13 +48,24 @@ def check(p):
     elif p['ty']=='open':
         gaps(len(p['a']))
         if len(p['e'])!=len(p['a']) or (p.get('st') and len(p['st'])!=len(p['a'])):E(P+': boşluk sayısı')
+EN=json.load(open(os.path.join(ROOT,'tools','final','en.json'),encoding='utf8'))   # menü tamamen İngilizce: tr→en ve tanımlar
+DEF={r[0].lower():r[1] for r in json.loads(subprocess.check_output(['node','-e','global.window={};require("./words.js");console.log(JSON.stringify(window.WORDS.map(w=>[w[0],w[1]])))'],cwd=ROOT))}
+def meaning(w):
+    d=EN['defs'].get(w) or DEF.get(w.lower())
+    if not d:E(w+': İngilizce tanım yok')
+    return d
+def english(o):   # tüm metinlerde Türkçe karşılıkları İngilizceye çevirir (ses metinleri zaten İngilizce)
+    if isinstance(o,str):return re.sub(r'^Okuma:','Reading:',re.sub(r'^Dinleme:','Listening:',EN['map'].get(o,o)))
+    if isinstance(o,(list,tuple)):return [english(x) for x in o]
+    if isinstance(o,dict):return {k:(v if k in('sc','vocab','id','im') else english(v)) for k,v in o.items()}
+    return o
 def vocab_quiz(u):
     q=[];V=u['vocab']
     for n,(w,tr,ex) in enumerate(V):
         r=rng(u['id']+w);o=r.sample([x[0] for x in V if x[0]!=w],3)+[w];r.shuffle(o)
-        q.append(dict(id='%s-vq-%d'%(u['id'],n+1),q='"%s" anlamına gelen kelime hangisi?'%tr,o=o,a=o.index(w),tg=['vocab'],e='%s = %s. Örnek: %s'%(w,tr,ex)))
+        q.append(dict(id='%s-vq-%d'%(u['id'],n+1),q='Which word means "%s"?'%meaning(w),o=o,a=o.index(w),tg=['vocab'],e='%s = %s. Example: %s'%(w,meaning(w),ex)))
     rng(u['id']).shuffle(q)
-    return dict(id=u['id']+'-vq',t='Kelime testi',nm='Kelime testi',k='R',ty='mc',ins='Anlamı verilen kelimeyi seç.',q=q)
+    return dict(id=u['id']+'-vq',t='Vocabulary quiz',nm='Vocabulary quiz',k='R',ty='mc',ins='Choose the word that matches the definition.',q=q)
 units=[]
 for i in range(1,10):
     u=importlib.import_module('u%d'%i).UNIT;u['parts']=[vocab_quiz(u)]+u['parts'];units.append(u)
@@ -112,6 +123,10 @@ if '--no-audio' not in sys.argv:
         if f not in keep:os.remove(os.path.join(AD,f))
     miss=[n for n in audio if not os.path.exists(os.path.join(AD,n+'.mp3'))]
     if miss:sys.exit('eksik ses: %s'%miss)
+for u in units:u['vocab']=[[w,meaning(w),ex] for w,tr,ex in u['vocab']]
+units,exams=english(units),english(exams)
+left=sorted(set(x for x in re.findall(r'"((?:[^"\\]|\\.)*)"',json.dumps([units,exams],ensure_ascii=False)) if re.search('[çğışöüÇĞİŞÖÜ]',x)))
+if left:sys.exit('Türkçe kalan metin: %r'%left)
 out='/* İngilizce Final. tools/final/build.py ile üretilir; elle düzenleme. */\nwindow.FINAL='+json.dumps({'units':units,'exams':exams},ensure_ascii=False,separators=(',',':'))+';\n'
 open(os.path.join(ROOT,'final.js'),'w',encoding='utf8').write(out)
 print('tamam: %d ünite, %d parça, %d deneme, %d ses, %d KB'%(len(units),sum(len(u['parts']) for u in units),len(exams),len(audio),len(out)//1024))
