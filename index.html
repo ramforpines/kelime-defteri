@@ -611,7 +611,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.203.0';
+const APP_VERSION = '4.204.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1149,6 +1149,7 @@ function mergeStates(a,b){
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
   {const x={};[ot.fin||{},m.fin||{}].forEach(o=>Object.keys(o).forEach(k=>{const a=x[k];if(!a)x[k]=o[k];else{const n=(o[k].u||0)>(a.u||0)?o[k]:a;x[k]=Object.assign({},n,{b:Math.max(a.b||0,o[k].b||0)})}}));if(ot.fin||m.fin)m.fin=x}   // İngilizce Final sonuçları
+  ['tt','finU'].forEach(k=>{if((ot[k]||'')>(m[k]||''))m[k]=ot[k]});   // bugünün testi çözüldü / İngilizce Final kilidi açıldı
   {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
   if(ot.plr||m.plr)m.plr=Object.assign({},ot.plr||{},m.plr||{});   // seviye tespiti sonuçları: birleşir
   {const x=m.plc,y=ot.plc;if(y&&(!x||(y.u||0)>(x.u||0)))m.plc=y;if(m.plc&&m.plr&&m.plr[m.plc.id])delete m.plc}   // yarım kalan seviye tespiti: en son ilerleyen kazanır
@@ -1451,7 +1452,7 @@ ADS.unshift({id:'fin-duyuru',name:'İngilizce Final',once:true,cls:'fina',due:()
 ${row(214,'📚','Üniteler ve kelimeler','Derste işlenen konularla alıştırmalar',.5)}
 ${row(280,'📝','Sınav formatında denemeler','35 dinleme + 35 okuma sorusu',.75)}
 ${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalarını söyler',1)}
-<g class="ad-in" style="--d:1.3s">${T(428,12.5,'#e6c46a','Çalışma → İngilizce Final',600)}</g>
+<g class="ad-in" style="--d:1.3s">${T(428,11.5,'#e6c46a','🔒 Açmak için: bugünün testi + günlük hedef + bildirimler',600)}</g>
 ${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
 </svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
 function adCss(){return`
@@ -3273,7 +3274,7 @@ function answerText(){
 }
 function next(){
   const qz=UI.quiz;
-  if(qz.i+1>=qz.items.length){qz.done=true;if(qz.mode==='exam')examSave(qz)}else qz.i++;
+  if(qz.i+1>=qz.items.length){qz.done=true;if(qz.mode==='exam')examSave(qz);if(qz.mode==='today'){S.tt=today();save()}}else qz.i++;
   render();window.scrollTo(0,0);
 }
 
@@ -4298,7 +4299,25 @@ function finGo(key){const x=finPick(key);if(!x)return;sxAudioStop();ttsStop();
   x.parts.forEach(p=>items.filter(it=>it.nm===p.nm&&it.e===(p.e||[])[it.n-1]).forEach(it=>{if(EQ[p.ty])it.q=EQ[p.ty](it.n);else if(p.ty==='open')it.q=p.st?'Gap ('+it.n+'): write the correct form of '+p.st[it.n-1]+'.':'Write the missing word(s) for gap ('+it.n+').'}));
   items.forEach(it=>{it.op=1;it.pt=it.pt==='Metinler'?'Texts':it.pt==='Metin'?'Text':it.pt;if(it.sc)it.sc=it.sc.replace(/^Erkek/gm,'Man').replace(/^Kadın/gm,'Woman')});
   UI.sq={mode:'f',id:x.id,key,title:x.title,lv:'B1',sk:'R',items,i:0,ans:[]};render();window.scrollTo(0,0)}
+/* İngilizce Final kilidi: aynı gün bugünün testi + günlük hedef + bildirimler açık → kalıcı açılır (yöneticiler muaf) */
+const finNeed=()=>({test:S.tt===today(),goal:dayStat().c>=reqFor().n,notif:!!WP.sub&&window.Notification&&Notification.permission==='granted'});
+function finOpen(){
+  if(S.finU||CLOUD.admin)return true;
+  const n=finNeed();if(!(n.test&&n.goal&&n.notif))return false;
+  S.finU=today();save();toast('🔓 İngilizce Final açıldı!',3000);return true;
+}
+function vFinLock(){
+  const n=finNeed(),q=reqFor().n,c=Math.min(dayStat().c,q),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),denied=window.Notification&&Notification.permission==='denied';
+  const row=(ok,t,sub,btn)=>`<div class="card stack" style="gap:8px"><div class="row" style="justify-content:space-between;gap:8px"><b>${ok?'✅':'🔒'} ${t}</b><span class="badge ${ok?'ok':'warn'}">${ok?'Tamam':'Bekliyor'}</span></div><div class="small muted">${sub}</div>${ok?'':btn||''}</div>`;
+  return`<div class="top"><h1>🔒 İngilizce Final</h1></div><div class="stack">
+  <div class="small">Bölümü açmak için üç adımı aynı gün tamamla. Bir kez açılınca hep açık kalır.</div>
+  ${row(n.test,'Bugünün testini çöz',TODAY_N+' soruluk testi sonuna kadar bitir.','<button class="btn primary block" data-act="start-today">Bugünün testini başlat</button>')}
+  ${row(n.goal,'Günlük hedefe ulaş',c+'/'+q+' doğru. Test ve çalışmalardaki doğru cevapların sayılır.')}
+  ${row(n.notif,'Bildirimleri aç',!wpSupported()?(ios?'Önce Paylaş > "Ana Ekrana Ekle" ile uygulamayı kur, oradan açıp bildirimleri aç.':'Bu tarayıcı bildirimleri desteklemiyor; Chrome ya da Safari ile aç.'):denied?'Bildirimler engellenmiş. Site ayarlarından izin ver, sonra sayfayı yenile.':'Hatırlatmalar ve duyurular uygulama kapalıyken de gelsin.',wpSupported()&&!denied?`<button class="btn primary block" data-act="fin-notif" ${WP.busy?'disabled':''}>${WP.busy?'Açılıyor…':'Bildirimleri aç'}</button>`:'')}
+  </div>`;
+}
 function vFin(){
+  if(!finOpen())return vFinLock();
   if(!window.FINAL){finLoad();return`<div class="card"><div class="muted">Loading…</div></div>`}
   if(UI.sq&&UI.sq.mode==='f')return vSxRun();
   if(UI.spk)return vSpk();
@@ -6903,6 +6922,7 @@ document.addEventListener('click',async e=>{
     case'sv-q':{const q2=UI.quiz;if(q2){const w=q2.items[q2.i].w.word;toggleSaved(w);toast(isSaved(w)?'Kaydedildi: Çalışma → Kaydedilenler':'Kayıttan çıkarıldı.');render()}break}
     case'more':UI.dict.limit+=40;$('#dlist').innerHTML=dictList();break;
     case'unlearn':{const w=g('data-w');delete S.learned[w];save();render();toast('Kelime tekrar öğrenilecekler arasına alındı.');break}
+    case'fin-notif':wpOn();break;
     case'wp-toggle':if(WP.sub)wpOff();else wpOn();break;
     case'pn-test':pnSend(true);break;
     case'pn-ask':UI.adm.pnConfirm=true;UI.adm.pnT=(document.getElementById('pnt')||{}).value||UI.adm.pnT||'';UI.adm.pnB=(document.getElementById('pnb')||{}).value||UI.adm.pnB||'';render();break;
@@ -7040,7 +7060,7 @@ function wpKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g
 async function wpCheck(){
   if(!wpSupported())return;
   try{const r=await navigator.serviceWorker.ready;WP.sub=await r.pushManager.getSubscription();if(WP.sub&&Notification.permission!=='granted')WP.sub=null;if(WP.sub)wpRebind()}catch(e){}
-  if(UI.tab==='me'&&UI.me==='set')render();
+  if((UI.tab==='me'&&UI.me==='set')||(UI.tab==='fin'&&!UI.sq&&!UI.spk))render();
 }
 function wpRebind(){   // giriş yapan hesap bu cihazın abonesi olsun (hesap değişmiş olabilir) ve tercihler güncel kalsın
   if(!WP.sub||!sb||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;
