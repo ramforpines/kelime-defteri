@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.201.2';
+const APP_VERSION = '4.201.3';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -5216,16 +5216,19 @@ function plNotify(){   // tarayıcı bildirimi: 21 gün dolunca bir kez (bildiri
     new Notification('Kelime Defteri',{body:'Seviye tespitin yeniden açıldı. Son sonucun: '+plBand(last.t).name+'. Yeniden ölç, gelişimini gör.'});S.plNt=last.id;save()}catch(e){}}
 /* yönetici: yapay zekâ kullanımı, tahmini bakiye, hatalar (supabase-pl3.sql → admin_ai_stats) */
 const AIS={d:null,busy:false,err:''};
-const AI_COST={w:0.016,pl:0.016,s:0.02,x:0.06};   // Sonnet 5.5 tahmini $/değerlendirme (x: tam sınav = en çok 3 yazma + konuşma)
+const AI_COST={w:0.0008,pl:0.0008,s:0.001,x:0.003};   // Haiku 5.5 tahmini $/değerlendirme (x: tam sınav = en çok 3 yazma + konuşma)
+const AI_COST_OLD={w:0.016,pl:0.016,s:0.02,x:0.06};   // Haiku'ya geçişten önceki değerlendirmeler (Sonnet 5.5)
+const AI_SWITCH='2026-12-21T17:42:00+03:00';
 const AI_CODE={ai:'Yapay zekâ hatası (bakiye / model)',limit:'Günlük hak doldu',net:'Bağlantı',setup:'Kurulum',auth:'Oturum',db:'Sunucu',short:'Kısa metin'};
 const aiBud=()=>Object.assign({usd:5,from:'2026-12-03'},S.set.aiBud||{});
 async function aisLoad(){if(!sb||!CLOUD.admin||AIS.busy)return;AIS.busy=true;
-  try{const r=await sb.rpc('admin_ai_stats',{p_since:new Date(aiBud().from+'T00:00:00+03:00').toISOString()});if(r.error)throw r.error;AIS.d=r.data||{};AIS.err=''}
+  try{const from=new Date(aiBud().from+'T00:00:00+03:00'),get=async d=>{const r=await sb.rpc('admin_ai_stats',{p_since:d.toISOString()});if(r.error)throw r.error;return r.data||{}};
+    const[d,nw]=await Promise.all([get(from),get(new Date(Math.max(+from,+new Date(AI_SWITCH))))]);AIS.d=d;AIS.nw=nw.ok||{};AIS.err=''}
   catch(e){AIS.d=AIS.d||{};AIS.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
   AIS.busy=false;render()}
 function vAiAdm(){
   if(!AIS.d&&!AIS.busy)setTimeout(aisLoad,0);
-  const D=AIS.d||{},ok=D.ok||{},B=aiBud(),sp=Object.keys(AI_COST).reduce((a,k)=>a+(ok[k]|0)*AI_COST[k],0),rem=Math.max(0,B.usd-sp),pc=B.usd?rem/B.usd:0;
+  const D=AIS.d||{},ok=D.ok||{},B=aiBud(),nw=AIS.nw||{},sp=Object.keys(AI_COST).reduce((a,k)=>a+(nw[k]|0)*AI_COST[k]+Math.max(0,(ok[k]|0)-(nw[k]|0))*AI_COST_OLD[k],0),rem=Math.max(0,B.usd-sp),pc=B.usd?rem/B.usd:0;
   const n=Object.keys(AI_COST).reduce((a,k)=>a+(ok[k]|0),0),er=D.err||{},ne=Object.values(er).reduce((a,b)=>a+(b|0),0),aiE=er.ai|0,runs=D.runs|0;
   const bar=(p,c)=>`<div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.round(Math.min(1,p)*100)}%;background:${c}"></div></div>`;
   return`<div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h2 style="margin:0">🤖 Yapay zekâ</h2><button class="btn" data-act="ais-load" ${AIS.busy?'disabled':''}>${AIS.busy?'Yükleniyor…':'Yenile'}</button></div>
@@ -5237,7 +5240,7 @@ function vAiAdm(){
   <div class="small"><b>Hatalar</b> ${ne?Object.keys(er).map(k=>`<span class="badge ${k==='ai'?'bad':''}">${esc(AI_CODE[k]||k)}: ${er[k]}</span>`).join(' '):'<span class="muted">yok</span>'}</div>
   ${(D.last||[]).length?`<details class="small"><summary style="cursor:pointer">Son hatalar</summary>${D.last.map(x=>`<div style="border-top:1px solid var(--line);padding:4px 0">${esc(new Date(x.at).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(x.name||'—')} · ${esc(x.kind)} · <b>${esc(AI_CODE[x.code]||x.code)}</b>${x.detail?`<br><span class="muted" style="word-break:break-all">${esc(x.detail)}</span>`:''}</div>`).join('')}</details>`:''}
   <div class="row" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="small">Yüklenen bakiye ($)<br><input data-aibud="usd" type="number" min="0" step="1" value="${esc(B.usd)}" style="width:90px"></label><label class="small">Yükleme tarihi<br><input data-aibud="from" type="date" value="${esc(B.from)}"></label><button class="btn" data-act="aibud-save">Kaydet</button></div>
-  <div class="small muted">Harcama, başarılı değerlendirme sayısından tahmin edilir (Sonnet 5.5: yazma ≈ $0,016, konuşma ≈ $0,02, tam sınav ≈ $0,06). Kesin tutar Anthropic Console → Usage'tadır. Yeni bakiye yükleyince tutarı ve tarihi güncelle.</div></div>
+  <div class="small muted">Harcama, başarılı değerlendirme sayısından tahmin edilir (Haiku 5.5: yazma ≈ $0,0008, konuşma ≈ $0,001, tam sınav ≈ $0,003; 21 Aralık 17:42 öncesi Sonnet 5.5 fiyatıyla). Kesin tutar Anthropic Console → Usage'tadır. Yeni bakiye yükleyince tutarı ve tarihi güncelle.</div></div>
   <div class="card stack"><h2 style="margin:0">📐 Kalibrasyon verisi</h2>
   <div class="row" style="justify-content:space-between"><span class="small">Tamamlanmış seviye tespiti</span><b class="mono">${runs} / ${PL_CAL_N}</b></div>${bar(runs/PL_CAL_N,'var(--accent)')}
   <div class="small muted">${runs>=PL_CAL_N?'Yeterli veri var: Seviye tespiti ekranındaki “Kalibrasyon verisini kopyala” ile Claude\'a yapıştır.':`${D.users|0} kişiden ${runs} sınav. ${PL_CAL_N} sınava ulaşınca Bugün ekranında hatırlatma çıkar.`}</div></div>`}
