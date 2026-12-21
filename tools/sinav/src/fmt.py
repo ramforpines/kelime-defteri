@@ -18,3 +18,45 @@ def pictures(q,pics,root,exam):
     q['im']={}
     for i,(o,s) in enumerate(zip(q['o'],pics)):
         f='fmt-%s-%s-%d'%(exam,q['id'],i);emo(f,s,root);q['im'][o]=f
+
+def b1(X,s,root,exam):
+    """PET yapısındaki bir sınavı hocanın formatına çevirir. s: eklenecek içerik (fmt_b1_*.py)."""
+    old={p['k']:copy.deepcopy(p) for k in 'LR' for p in X['sec'][k]['parts']}
+    l1=old['L1'];l1['q'].append(s['l1'])
+    for q in l1['q']:pictures(q,[s['pic'][q['id']][o] for o in q['o']],root,exam)
+    l1.update(nm=nm('Dinleme',1,'1–8'),ins='Kısa kayıtları dinle ve doğru resmi işaretle. Her kaydı iki kez dinleyebilirsin.')
+    l2=old['L2'];l2['q']+=s['l2'];l2.update(nm=nm('Dinleme',2,'9–16'),ins='Sekiz kısa durum dinleyeceksin. Her biri için doğru seçeneği işaretle.')
+    l3=old['L4'];l3['q'].append(s['l3'])
+    for q in l3['q']:q.setdefault('id','')
+    l3.update(k='L3',nm=nm('Dinleme',3,'17–23'),ins='Röportajı dinle ve her soru için doğru seçeneği işaretle.')
+    l4=old['L3'];line,ans,e=s['l4'];l4['p']=l4['p']+'\n'+line;l4['a'].append(ans);l4['tg'].append(['detail']);l4['e'].append(e)
+    l4.update(k='L4',nm=nm('Dinleme',4,'24–30'),ins='Duyuruyu dinle. Her boşluğa bir ya da iki kelime (ya da sayı) yaz.')
+    l5=dict(s['l5'],k='L5',id='l5f',ty='match',nm=nm('Dinleme',5,'31–35'),ti='Listening Part 5',pl='Seçenekler (A–E)',uniq=True)
+    r1=old['R1'];r1['q']+=s['r1'];r1.update(nm=nm('Okuma',1,'36–42'),ins='Her kısa metni oku ve doğru seçeneği işaretle.')
+    r2=old['R5'];r2['p']=list([r2['p']] if isinstance(r2['p'],str) else r2['p'])+[s['r2p']]
+    for o,e in s['r2']:r2['o'].append(CL(o,e,seed=exam));r2['e'].append(e)
+    r2.update(k='R2',nm=nm('Okuma',2,'43–51'),ins='Metni oku ve her boşluk için doğru seçeneği işaretle.')
+    r3=old['R3'];r3['q']+=s['r3'];r3.update(nm=nm('Okuma',3,'52–58'),ins='Metni oku ve her soru için doğru seçeneği işaretle.')
+    r=old['R2'];O={o[0]:o for o in r['opts']};qs=r['q']
+    def sec(n,rng,letters,q):
+        mp={l:'ABCD'[i] for i,l in enumerate(letters)}
+        return dict(k='R4',ti='Reading Part 4',ty='match',pl='Metinler (A–D)',nm=nm('Okuma',4,rng,' (%d. bölüm)'%n),
+          ins='Üç kişinin her biri için en uygun seçeneği bul. Bir seçenek fazladır.',opts=[[mp[l]]+O[l][1:] for l in letters],q=[dict(x,a=mp[x['a']]) for x in q])
+    s1=sec(1,'59–61',s['m1'],qs[:3]);s2=sec(2,'62–64',s['m2'],[qs[3],qs[4],s['person']])
+    g=old['R4'];S=dict((o[0],o[1]) for o in g['opts']);S['X']=s['sx']
+    def gap(n,rng,ps,order,ans,es):
+        return dict(k='R5',ti='Reading Part 5',ty='gap',title=g['title'],nm=nm('Okuma',5,rng,' (%d. bölüm)'%n),
+          ins='Metindeki boşluklara uyan cümleleri seç. Bir cümle fazladır.',p=ps,opts=[['ABCD'[i],S[x]] for i,x in enumerate(order)],
+          a=['ABCD'[order.index(x)] for x in ans],tg=[['coherence']]*3,e=es)
+    g1=gap(1,'65–67',*s['g1']);g2=gap(2,'68–70',*s['g2'])
+    X['sec']={'L':{'min':40,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45,'parts':[r1,r2,r3,s1,s2,g1,g2]},'S':X['sec']['S']}
+    X['v']=2
+
+def speaking(X,exam,intro,pics,pic_q,pic_model,op_q,op_model):
+    X['sec']['S']={'min':X['sec']['S'].get('min',8),'parts':[
+     {'id':exam+'-f1','p':1,'t':'Part 1 · Kendini tanıtma (6 puan)','ins':'Hazırlık süresi yok. Yaklaşık 2 dakika kendini tanıt.','prep':0,'q':[
+       ["Introduce yourself. Say where you are from, what you do, what you like doing in your free time and what your plans are for the future.",120,['my name is','I come from','in my free time','in the future','because'],intro]]},
+     {'id':exam+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':pics,'q':[
+       [pic_q,120,['in the first picture','whereas','both','I would choose','because'],pic_model]]},
+     {'id':exam+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle.','prep':60,'q':[
+       [op_q,120,['in my opinion','for example','on the other hand','that is why','to sum up'],op_model]]}]}
