@@ -1,0 +1,16 @@
+ROWS=[
+['home-cooked','prepared at home, not bought ready-made','evde pişirilmiş, ev yapımı','adjective','There is nothing like a home-cooked meal.','','','B2','houm-KUKT','',''],
+['processed','(of food) changed in a factory, not fresh','işlenmiş (gıda)','adjective','Try to eat less processed food.','','fresh','B2','PROU-sest','',''],
+['balanced','including a healthy variety; fair and sensible','dengeli','adjective','A balanced diet includes vegetables.','','','B1','BÄ-lınst','',''],
+['mealtime','a time when a meal is eaten','yemek vakti, öğün saati','noun','Mealtime is when the family talks.','','','B1','MİL-taym','',''],
+['rediscover','to find or enjoy something again','yeniden keşfetmek','verb','Young people are rediscovering cooking.','','','C1','ri-dis-KA-vır','',''],
+['insomnia','the condition of being unable to sleep','uykusuzluk','noun','He suffered from insomnia for months.','','','C1','in-SAM-ni-ı','',''],
+['well-rested','having had enough good sleep','dinlenmiş, uykusunu almış','adjective','You think clearly when you are well-rested.','','exhausted','B2','wel-RES-tıd','',''],
+['absorbed','giving something your complete attention','kendini kaptırmış, dalmış','adjective','She was totally absorbed in the story.','','','C1','ıb-SORBD','',''],
+['influencer','a person with many followers who affects what others buy or think','fenomen, etkileyici kişi','noun','She became a full-time influencer.','','','B2','İN-flu-ın-sır','',''],
+['burnout','extreme tiredness from too much work or stress','tükenmişlik','noun','Many creators suffer from burnout.','','','C1','BIRN-aut','',''],
+['cashless','using cards or phones instead of cash','nakitsiz','adjective','Sweden is nearly a cashless society.','','','B2','KÄŞ-lıs','',''],
+['overspend','to spend more money than you should','fazla harcamak','verb','It is easy to overspend with a card.','','','B2','ou-vır-SPEND','',''],
+['impulse buy','something bought suddenly, without planning','plansız alışveriş, ani alım','noun','That jacket was an impulse buy.','','','B2','İM-pıls bay','',''],
+['tempting','making you want something','cezbedici, ayartıcı','adjective','Free delivery is very tempting.','','','B2','TEMP-ting','',''],
+]
