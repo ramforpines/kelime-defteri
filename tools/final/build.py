@@ -124,9 +124,10 @@ if '--no-audio' not in sys.argv:
     miss=[n for n in audio if not os.path.exists(os.path.join(AD,n+'.mp3'))]
     if miss:sys.exit('eksik ses: %s'%miss)
 for u in units:u['vocab']=[[w,meaning(w),ex] for w,tr,ex in u['vocab']]
+from speaking import SPEAKING
 units,exams=english(units),english(exams)
-left=sorted(set(x for x in re.findall(r'"((?:[^"\\]|\\.)*)"',json.dumps([units,exams],ensure_ascii=False)) if re.search('[çğışöüÇĞİŞÖÜ]',x)))
+left=sorted(set(x for x in re.findall(r'"((?:[^"\\]|\\.)*)"',json.dumps([units,exams,SPEAKING],ensure_ascii=False)) if re.search('[çğışöüÇĞİŞÖÜ]',x)))
 if left:sys.exit('Türkçe kalan metin: %r'%left)
-out='/* İngilizce Final. tools/final/build.py ile üretilir; elle düzenleme. */\nwindow.FINAL='+json.dumps({'units':units,'exams':exams},ensure_ascii=False,separators=(',',':'))+';\n'
+out='/* İngilizce Final. tools/final/build.py ile üretilir; elle düzenleme. */\nwindow.FINAL='+json.dumps({'units':units,'exams':exams,'speaking':SPEAKING},ensure_ascii=False,separators=(',',':'))+';\n'
 open(os.path.join(ROOT,'final.js'),'w',encoding='utf8').write(out)
 print('tamam: %d ünite, %d parça, %d deneme, %d ses, %d KB'%(len(units),sum(len(u['parts']) for u in units),len(exams),len(audio),len(out)//1024))
