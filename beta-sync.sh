@@ -17,7 +17,7 @@ SRC=$(git rev-parse --short HEAD)
 WT=$(mktemp -d)
 git fetch -q origin main
 git worktree add -q --detach "$WT" FETCH_HEAD
-FILES="index.html core.js afx.js fam.js pat.js conf.js lab.js freq.js grammar.js sinav.js phrases.js words.js extr.js examples.js senses.js gloss.js exam.js mock.js supabase.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png duel-nav.svg duel-swords.svg"
+FILES="index.html core.js afx.js fam.js pat.js conf.js lab.js freq.js grammar.js sinav.js final.js phrases.js words.js extr.js examples.js senses.js gloss.js exam.js mock.js supabase.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png duel-nav.svg duel-swords.svg"
 mkdir -p "$WT/beta"
 rm -f "$WT"/beta/reading*.js "$WT/beta/pet.js"   # artık kullanılmayan eski dosyalar
 for f in $FILES; do [ -f "$f" ] && cp "$f" "$WT/beta/$f"; done

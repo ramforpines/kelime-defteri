@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.198.7';
+const APP_VERSION = '4.199.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1143,6 +1143,7 @@ function mergeStates(a,b){
   {const q=Object.assign({},ot.exq||{});Object.keys(m.exq||{}).forEach(k=>{q[k]=(q[k]|0)|(m.exq[k]|0)});m.exq=q}
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
+  {const x={};[ot.fin||{},m.fin||{}].forEach(o=>Object.keys(o).forEach(k=>{const a=x[k];if(!a)x[k]=o[k];else{const n=(o[k].u||0)>(a.u||0)?o[k]:a;x[k]=Object.assign({},n,{b:Math.max(a.b||0,o[k].b||0)})}}));if(ot.fin||m.fin)m.fin=x}   // İngilizce Final sonuçları
   {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
   if(ot.plr||m.plr)m.plr=Object.assign({},ot.plr||{},m.plr||{});   // seviye tespiti sonuçları: birleşir
   {const x=m.plc,y=ot.plc;if(y&&(!x||(y.u||0)>(x.u||0)))m.plc=y;if(m.plc&&m.plr&&m.plr[m.plc.id])delete m.plc}   // yarım kalan seviye tespiti: en son ilerleyen kazanır
@@ -3286,7 +3287,7 @@ const GRAM_ON=true;   // Gramer: herkese açık (A1–C2)
 const GRAM_BETA=true;   // C1 gramer, Kalıplar ve Sınav artık herkese açık
 const GRAM_HIDE=['C1','C2'];
 const gramList=()=>(window.GRAMMAR||[]).filter(t=>GRAM_BETA||!GRAM_HIDE.includes(t.lv));
-const NEWF_D={pet:'2026-11-10'};   // yeni menüler (eklenme tarihi): ilk açılışta ya da NEW_DAYS gün sonra 'Yeni' işareti kalkar
+const NEWF_D={pet:'2026-11-10',fin:'2026-12-21'};   // yeni menüler (eklenme tarihi): ilk açılışta ya da NEW_DAYS gün sonra 'Yeni' işareti kalkar
 const nwSeen=()=>{try{return JSON.parse(localStorage.getItem('kd-new1')||'{}')}catch(e){return{}}};
 const NEWT_D={'p:bcomp':'2026-11-21','p:bhosp':'2026-11-21','p:bserv':'2026-11-21','p:bproc':'2026-11-21','p:bmedia':'2026-11-21','p:bhotel':'2026-11-20','p:bhealth':'2026-11-20','p:bshop':'2026-11-20','p:bspeak':'2026-11-20','p:bwrite':'2026-11-20','p:bjob':'2026-11-20','p:bdebate':'2026-11-20','p:bstudy':'2026-11-20','p:btrans':'2026-11-20','p:binvite':'2026-11-20','p:bsmall':'2026-11-20','p:bnarr':'2026-11-20','p:binstr':'2026-11-20','p:bfeel':'2026-11-20','p:bempath':'2026-11-21','p:bapol':'2026-11-21','p:bclar':'2026-11-21'};   // yeni eklenen konu/gruplar ('g:<gramer id>' / 'p:<kalıp grubu id>'): eklenme tarihi; kullanıcı açana kadar ya da NEW_DAYS gün dolana kadar 'Yeni' işareti durur
 const NEW_DAYS=14;
@@ -3297,8 +3298,8 @@ const NT={gram:'g:',phr:'p:'};
 const nwIs=k=>NT[k]?(NEWT.some(x=>x.startsWith(NT[k])&&!nwSeen()[x])||(!!NEWF[k]&&!nwSeen()[k])):((NEWT.includes(k)||!!NEWF[k])&&!nwSeen()[k]);
 const nwBd=k=>nwIs(k)?' <span class="nw">Yeni</span>':'';
 const nwMark=k=>{if(!nwIs(k))return;try{const o=nwSeen();o[k]=1;localStorage.setItem('kd-new1',JSON.stringify(o))}catch(e){}};
-const STUDY=[['dict','Sözlük'],['quiz','Test'],['review','Tekrar'],['saved','Kaydedilenler']].concat(GRAM_ON?[['gram','Gramer']]:[]).concat(GRAM_BETA?[['pet','Sınav']]:[]);   // Kalıplar ve Sınav: herkese açık
-const isStudy=t=>(t==='gram'&&GRAM_ON)||((t==='pet'||t==='phr')&&GRAM_BETA)||t==='dict'||t==='quiz'||t==='review'||t==='exam'||t==='saved';
+const STUDY=[['dict','Sözlük'],['quiz','Test'],['review','Tekrar'],['saved','Kaydedilenler']].concat(GRAM_ON?[['gram','Gramer']]:[]).concat(GRAM_BETA?[['pet','Sınav']]:[]).concat([['fin','İngilizce Final']]);   // Kalıplar ve Sınav: herkese açık
+const isStudy=t=>(t==='gram'&&GRAM_ON)||((t==='pet'||t==='phr')&&GRAM_BETA)||t==='dict'||t==='quiz'||t==='review'||t==='exam'||t==='saved'||t==='fin';
 const isSaved=w=>!!(S.sav&&S.sav[w]>0);
 function toggleSaved(w){S.sav=S.sav||{};S.sav[w]=isSaved(w)?-Date.now():Date.now();save()}
 const savedWords=()=>Object.keys(S.sav||{}).filter(k=>S.sav[k]>0&&BYWORD.has(k)).sort((a,b)=>S.sav[b]-S.sav[a]).map(k=>BYWORD.get(k));
@@ -3378,7 +3379,8 @@ function vGram(){
 }
 function studySeg(){
   if(UI.quiz)return'';
-  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done)||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
+  if(UI.tab==='fin'&&UI.sq&&UI.sq.mode==='f'&&!UI.sq.done)return'';
+  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
   if(UI.tab==='quiz'&&UI.qmode==='duel')return'';   // düello ortadaki ana menüden açılır, çalışma sekmeleri görünmez
   if(UI.tab==='quiz'&&UI.qmode==='duel'&&['count','play','wait'].includes(DUEL.phase))return'';
   return`<div class="seg" style="margin-bottom:12px">${STUDY.filter(x=>x[0]!=='duel').map(([k,l])=>k==='quiz'||k==='duel'?`<button class="chip" aria-pressed="${UI.tab==='quiz'&&(k==='duel')===(UI.qmode==='duel')}" data-act="qmode" data-v="${k==='duel'?'duel':'solo'}">${l}</button>`:`<button class="chip" aria-pressed="${UI.tab===k||(k==='gram'&&UI.tab==='phr')}" data-tab="${k}"${k==='exam'?` style="background:#6b1f3a;border-color:#6b1f3a;color:#fff;${UI.tab===k?'box-shadow:0 0 0 2px #c05a7d;font-weight:700':'opacity:.9'}"`:''}>${l}${nwIs(k)||(k==='gram'&&nwIs('phr'))?'<span class="nw">Yeni</span>':''}</button>`).join('')}</div>`;
@@ -3386,7 +3388,7 @@ function studySeg(){
 function renderNav(){
   const adm=true,inDuel=UI.tab==='quiz'&&UI.qmode==='duel';   // ortadaki düello butonu herkeste
   const nv=$('#nav');nv.classList.toggle('adm5',adm);
-  const btn=([k,l])=>`<button data-tab="${k}" ${(k==='study'?isStudy(UI.tab)&&!(adm&&inDuel):UI.tab===k)?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${k==='study'&&!isStudy(UI.tab)&&['phr','pet','gram'].some(nwIs)?'<i class="nbd">Yeni</i>':''}</button>`;
+  const btn=([k,l])=>`<button data-tab="${k}" ${(k==='study'?isStudy(UI.tab)&&!(adm&&inDuel):UI.tab===k)?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${k==='study'&&!isStudy(UI.tab)&&['phr','pet','gram','fin'].some(nwIs)?'<i class="nbd">Yeni</i>':''}</button>`;
   const duel=`<button class="duelb" data-act="qmode" data-v="duel" aria-label="Düello" ${inDuel?'aria-current="page"':''}><img src="duel-nav.svg" alt="" width="92" height="120"><span>Düello</span></button>`;
   nv.innerHTML=adm?TABS.slice(0,2).map(btn).join('')+duel+TABS.slice(2).map(btn).join(''):TABS.map(btn).join('');
   fabUpdate();
@@ -3482,6 +3484,7 @@ function render(){
   else if(UI.tab==='saved')h=vSaved();
   else if(UI.tab==='gram'&&GRAM_ON)h=vGram();
   else if(UI.tab==='pet'&&GRAM_BETA)h=vSx();
+  else if(UI.tab==='fin')h=vFin();
   else if(UI.tab==='phr'&&GRAM_BETA)h=vPhr();
   else if(UI.tab==='rank')h=vRank();
   else if(UI.tab==='chat')h=vChat();
@@ -4074,7 +4077,7 @@ const sxSkName=(lv,k)=>k==='R'&&(lv==='B2'||lv==='C1')?'Okuma ve dil kullanımı
 const SX_VO={M:'Erkek',F:'Kadın',M2:'Erkek 2',F2:'Kadın 2'};
 let SX_LOADING=false;
 function sxLoad(){if(window.SINAV||SX_LOADING)return;SX_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['sinav.js'])||('sinav.js?v='+APP_VERSION);s.onload=()=>{SX_LOADING=false;if(UI.tab==='pet'||UI.tab==='rank'||UI.me==='adm')render()};s.onerror=()=>{SX_LOADING=false;toast('Sınav dosyası yüklenemedi. İnternetini kontrol et.',4000)};document.head.appendChild(s)}
-const sxAud=n=>'audio/sx/'+n+'.mp3';
+const sxAud=n=>(n.startsWith('fin-')?'audio/fin/':'audio/sx/')+n+'.mp3';
 const sxScTxt=sc=>{const many=new Set(sc.map(x=>x[0])).size>1;return sc.filter(x=>!String(x[1]).startsWith('#')).map(x=>(many?SX_VO[x[0]]+': ':'')+x[1]).join('\n')};
 const sxPara=p=>p==null?null:Array.isArray(p)?p:String(p).split('\n');
 function sxXs(it){const L=String(it.pass[0]||'').split('\n'),t=it.xs;
@@ -4082,7 +4085,7 @@ function sxXs(it){const L=String(it.pass[0]||'').split('\n'),t=it.xs;
   if(t==='msg'){const nm=(L[L.length-1]||'').length<16&&L.length>2?L.pop():'';return`<div class="xphone" lang="en"><div class="xbar"><span>${esc(nm||'Mesaj')}</span><span>▂▄▆</span></div><div class="xscr"><div class="xbub">${L.map(x=>esc(x)).join('<br>')}</div></div></div>`}
   return''}
 function sxItems(p,owner){
-  const out=[],pass=sxPara(p.p),pau=p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
+  const out=[],pass=sxPara(p.p),pau=p.au?sxAud(owner+'-'+p.au):p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
   const b=(n,o)=>Object.assign({k:p.k,nm:p.nm,ins:n===1?p.ins:'',n,pt:p.title||'Metin',au:pau,sc:psc,pass},o);
   if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,xs:q.xs,a:q.a,tg:q.tg,e:q.e})));
   else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
@@ -4199,7 +4202,8 @@ function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.m
 function sxSubmit(auto){const Q=UI.sq;if(!Q)return;sxAudioStop();
   if(Q.mode==='x'){const r=sxRec(Q.id),s=r.state.sec[Q.sk];s.done=true;s.i=Q.items.length;sxSave(Q.id,true);clearInterval(SXT);SXT=null;const id=Q.id;UI.sq=null;UI.sxe=id;sxCheckFinish(id);render();window.scrollTo(0,0);return}
   Q.done=true;const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length;sxpMig();
-  const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save();
+  if(Q.mode==='f'){const F=S.fin||(S.fin={}),o=F[Q.id];F[Q.id]={c,n:Q.items.length,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save()}
+  else{const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save()}
   render();window.scrollTo(0,0)}
 function sxGrid(Q,A){return`<div class="row" style="flex-wrap:wrap;gap:4px">${Q.items.map((it,i)=>{const has=A[i]!=null&&A[i]!=='';return`<button class="chip" style="min-width:34px;padding:4px 6px;${i===Q.i?'outline:2px solid var(--accent);':''}${has?'background:rgba(46,158,91,.15)':''}" data-act="sx-go" data-v="${i}">${i+1}</button>`}).join('')}</div>`}
 function vSxRun(){
@@ -4224,7 +4228,7 @@ function vSxRun(){
     :`<div class="opts" lang="en">${it.o.map((o,i)=>`<button class="opt" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}
-  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
+  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||it.op||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
   ${body}${ans}
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← Önceki</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?'Sonraki →':'Bitir →'}</button></div></div>
   <details class="card small"><summary style="cursor:pointer">Soru listesi</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
@@ -4245,8 +4249,39 @@ function sxAnalysis(items,ans){
      <div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Konuşma metni</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.sc)}</div></details>`:''}${it.pass&&!it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Metin</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:''}`;
 }
 function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,n=Q.items.length;
+  if(Q.mode==='f')return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · %${Math.round(c/n*100)}</div></div>
+  ${sxAnalysis(Q.items,Q.ans)}<div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Tekrar çöz</button><button class="btn" data-act="sx-home">İngilizce Final'e dön</button></div></div>`;
   return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.items[0].nm)} · çalışma. Puan vermez, sıralamayı etkilemez.</div></div>
   ${sxAnalysis(Q.items,Q.ans)}<div class="row"><button class="btn primary" data-act="sx-home">Çalışmaya dön</button></div></div>`}
+
+/* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
+let FIN_LOADING=false;
+function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
+const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · en iyi '+r.b:''}</span>`:''};
+const finBtn=(key,id,t,sub)=>`<button class="btn block" style="text-align:left" data-act="fin-go" data-v="${esc(key)}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(t)}</b>${sub?`<div class="small muted">${esc(sub)}</div>`:''}</span>${finBadge(id)}</div></button>`;
+function finPick(key){const F=window.FINAL;if(!F)return null;const[k,id]=key.split('|'),all=[...F.units,...F.exams];
+  if(k==='part'){for(const u of all){const p=u.parts.find(x=>x.id===id);if(p)return{id,parts:[p],title:u.t.split(' · ')[0]+' · '+p.t}}return null}
+  const[eid,sec]=id.split('-'),X=F.exams.find(x=>x.id===eid);if(!X)return null;
+  return{id,parts:X.parts.filter(p=>sec==='A'||p.k===sec),title:X.t.split(' · ')[0]+(sec==='A'?' · tam sınav':sec==='L'?' · dinleme':' · okuma')}}
+function finGo(key){const x=finPick(key);if(!x)return;sxAudioStop();ttsStop();
+  const items=x.parts.flatMap(p=>sxItems(p,'fin'));items.forEach(it=>it.op=1);
+  UI.sq={mode:'f',id:x.id,key,title:x.title,lv:'B1',sk:'R',items,i:0,ans:[]};render();window.scrollTo(0,0)}
+function vFin(){
+  if(!window.FINAL){finLoad();return`<div class="card"><div class="muted">İngilizce Final yükleniyor…</div></div>`}
+  if(UI.sq&&UI.sq.mode==='f')return vSxRun();
+  const F=window.FINAL,u=F.units.find(x=>x.id===UI.finu),m=UI.finm||'u';
+  if(u)return`<div class="qtop"><button class="btn" data-act="fin-u" data-v="">← Üniteler</button></div><div class="top"><h1>${esc(u.t)}</h1></div><div class="stack">
+    <div class="card stack"><h3 style="margin:0">Alıştırmalar</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Dinleme · ders kaydı olmadığı için metin sorulara göre yeniden seslendirildi':'')).join('')}</div>
+    <div class="card stack"><h3 style="margin:0">Kelimeler (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
+    ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Kalıp ifadeler</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
+  const seg=`<div class="seg">${[['u','Üniteler'],['p','Sınav bölümleri'],['d','Denemeler']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} kelime · ${n}/${x.parts.length} alıştırma çözüldü</div></button>`}).join('');
+  else if(m==='p')body=['L','R'].map(k=>[1,2,3,4,5].map(no=>{const nm=(k==='L'?'Dinleme':'Okuma')+' Part '+no;
+      const L=F.exams.flatMap((X,i)=>X.parts.filter(p=>p.k===k&&p.t.startsWith(nm)).map(p=>({p,i})));
+      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}. sorular</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Deneme '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('');
+  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Dinleme','1–35. sorular')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Okuma','36–70. sorular')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Tam sınav','70 soru, sınav sırasıyla')}</div>`).join('');
+  return`<div class="top"><h1>İngilizce Final</h1></div><div class="stack">${seg}${body}</div>`}
 
 /* --- sınav: yazma bölümü --- */
 const sxWc=t=>(String(t||'').match(/\S+/g)||[]).length;
@@ -4812,7 +4847,7 @@ const sxDoneRec=id=>{sxpMig();const r=S.sxp[id];return r&&(r.n||r.f)?r:null};
 function sxReset(id){sxpMig();if(sxResetIn(id)>0)return;S.sxp[id]={x:Date.now(),u:Date.now()};if(S.pw&&S.pw[id])delete S.pw[id].f;save();render()}
 function vSx(){
   if(!window.SINAV){sxLoad();return`<div class="card"><div class="muted">Sınavlar yükleniyor…</div></div>`}
-  if(UI.sq)return vSxRun();
+  if(UI.sq&&UI.sq.mode!=='f')return vSxRun();
   if(UI.sxw)return vSxW();
   if(UI.sxmic)return vSxMic();
   if(UI.ps&&UI.ps.exam)return vSxS();
@@ -6701,6 +6736,9 @@ document.addEventListener('click',async e=>{
     case'sx-l':UI.sxl=g('data-v');render();break;
     case'sx-k':UI.sxk=g('data-v');render();break;
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
+    case'fin-go':finGo(g('data-v'));break;
+    case'fin-m':UI.finm=g('data-v');render();break;
+    case'fin-u':UI.finu=g('data-v');render();window.scrollTo(0,0);break;
     case'sx-home':sxAudioStop();ttsStop();UI.sq=null;UI.sxe=null;UI.sxres=false;render();window.scrollTo(0,0);break;
     case'sx-sec':sxStartSec(UI.sxe,g('data-v'));break;
     case'sx-res':UI.sxres=true;aiLeft();render();window.scrollTo(0,0);break;
