@@ -82,10 +82,10 @@ MC('u2-lis','Dinleme: Can Machines Be Creative?',[
 ('"Imitate" is closest in meaning to:',["improve something","copy something closely","destroy something","sell something"],'B',"imitate = yakından kopyalamak.",'vocab'),
 ("What do both guests seem to believe by the end?",["AI will replace all human artists.","AI should be banned from art.","Humans and AI can work well together.","Art is no longer important."],'C',"İkisi de birlikte çalışılabileceğinde anlaşıyor.",'gist')],k='L',sc=LIS),
 MATCH('u2-lm','Dinleme: Kim söyledi?',['Sara','Dr Chen'],[
-("AI is clever imitation, but it has no feelings or story.",'Sara',"Sara'nın eleştirisi."),
+("AI is clever imitation, but it has no feelings or story.",'Dr Chen',"Dr Chen explains that AI only imitates."),
 ("The final emotion in my art still comes from me.",'Sara',"Ressam olan Sara."),
 ("New technology usually creates new opportunities too.",'Dr Chen',"Fotoğraf örneğini veren Dr Chen."),
-("Artists who succeed will learn to use these tools.",'Dr Chen',"Dr Chen'in sözü."),
+("Artists who succeed will learn to use these tools.",'Sara',"Sara says it when asked about creative jobs."),
 ("AI will change how designers work, not replace them.",'Dr Chen',"Dr Chen'in görüşü.")],sc=LIS,k='L'),
 ])
 UNIT['parts'][-1]['au']='u2-lis'

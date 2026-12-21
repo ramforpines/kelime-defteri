@@ -85,7 +85,7 @@ MATCH('u3-lm','Dinleme: Kim söyledi?',['Aylin','Marco'],[
 ("Moving to another country left me feeling homesick.",'Aylin',"Yurt dışına giden Aylin."),
 ("Following a daily routine gave me a stronger sense of control.",'Marco',"Rutin Marco'nun yöntemi."),
 ("Joining a club turned out to be a turning point for me.",'Aylin',"Fotoğraf kulübü."),
-("Being too shy to ask questions made the situation more difficult.",'Aylin',"'I was too shy to ask questions.'"),
+("Being too shy to ask questions made the situation more difficult.",'Marco',"Marco: in my first week I was too shy."),
 ("The move helped me become much more independent.",'Marco',"Marco'nun sözü.")],sc=LIS,k='L'),
 ])
 UNIT['parts'][-1]['au']='u3-lis'

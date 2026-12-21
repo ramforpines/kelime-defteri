@@ -99,7 +99,7 @@ Students should evaluate information ___ instead of accepting everything AI tell
 Some students become too ___ on AI tools when completing assignments.|Rely|reliant|be reliant on = bağımlı olmak (sıfat)
 AI tools can ___ learning activities according to students' individual needs.|Personalized|personalize/personalise|can + fiilin yalın hali
 Active ___ in classroom discussions can improve learning.|Engage|engagement|active + isim: engagement
-A complete ___ on AI tools may prevent students from benefiting from new technology.|Banned|ban|a ban on = yasak (isim)
+A complete ___ on AI tools may prevent students from benefiting from new technology.|Banned|ban/banning|a ban on = yasak (isim)
 Students who need additional academic support can attend ___ sessions after class.|Tutor|tutoring|tutoring sessions = etüt dersleri
 Teachers should give students clear ___ before they begin their tasks.|Assign|assignments|clear + çoğul isim: assignments
 The experienced speaker answered all the questions ___, without needing much time to think.|Effort|effortlessly|zarf: effortlessly
@@ -122,9 +122,9 @@ Some teachers do not think schools should (7) ______ AI tools completely.
 """,[('tutor',"'work like a tutor'"),('feedback',"'get feedback quickly'"),('shortcut',"'use AI as a shortcut'"),('cheating',"'may be considered cheating'"),('rely on',"'rely on it too much'"),('critical thinking',"'critical thinking skills'"),('ban',"'should ban AI tools completely'")],TALK),
 MATCH('u8-spk','Dinleme: Konuşmacı – ifade',[
 "I use AI to help me understand difficult material rather than to complete my work for me.","I became more careful about AI after discovering that some of its information was incorrect.","I find AI most useful when it gives me feedback on work I have already produced.","I find AI particularly useful when writing poems for a club I belong to.","I have found that AI can help me prepare more effectively for lessons and exams.","I decided to reduce my use of AI because I was becoming too dependent on it."],
-[('Speaker 1',"I use AI to help me understand difficult material rather than to complete my work for me.","Anlamak için kullanıyor, ödevi kendi yazıyor."),
-('Speaker 2',"I find AI most useful when it gives me feedback on work I have already produced.","Yazdığına yorum istiyor."),
-('Speaker 3',"I have found that AI can help me prepare more effectively for lessons and exams.","Ders ve sınav hazırlığı."),
-('Speaker 4',"I became more careful about AI after discovering that some of its information was incorrect.","Yanlış tarih verince dikkatli oldu."),
-('Speaker 5',"I decided to reduce my use of AI because I was becoming too dependent on it.","Bağımlı olduğunu fark edip azalttı.")],sc=SPK,k='L',ins='Her konuşmacı için uygun ifadeyi seç. Bir ifade fazladır.'),
+[('Speaker 1',"I have found that AI can help me prepare more effectively for lessons and exams.","practice questions before exams and lessons"),
+('Speaker 2',"I became more careful about AI after discovering that some of its information was incorrect.","noticed a wrong date"),
+('Speaker 3',"I decided to reduce my use of AI because I was becoming too dependent on it.","started to rely on it too much"),
+('Speaker 4',"I use AI to help me understand difficult material rather than to complete my work for me.","asks for simpler explanations"),
+('Speaker 5',"I find AI most useful when it gives me feedback on work I have already produced.","immediate feedback on essays")],sc=SPK,k='L',ins='Her konuşmacı için uygun ifadeyi seç. Bir ifade fazladır.'),
 ])

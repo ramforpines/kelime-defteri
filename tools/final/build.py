@@ -66,10 +66,15 @@ def vocab_quiz(u):
         q.append(dict(id='%s-vq-%d'%(u['id'],n+1),q='Which word means "%s"?'%meaning(w),o=o,a=o.index(w),tg=['vocab'],e='%s = %s. Example: %s'%(w,meaning(w),ex)))
     rng(u['id']).shuffle(q)
     return dict(id=u['id']+'-vq',t='Vocabulary quiz',nm='Vocabulary quiz',k='R',ty='mc',ins='Choose the word that matches the definition.',q=q)
+REAL=os.path.join(HERE,'real')   # hocanın ses kayıtları (audio/fin'de hazır) + yazıya dökülmüş metni; TTS üretilmez
+def real(name):return os.path.exists(os.path.join(REAL,name+'.txt'))
+def use_real(p):
+    name='fin-'+(p.get('au') or p['id'])
+    if p.get('sc') and real(name):p['sc']=[('M',l) for l in open(os.path.join(REAL,name+'.txt'),encoding='utf8').read().split('\n') if l.strip()]
 units=[]
-for i in range(1,10):
+for i in range(1,len([f for f in os.listdir(os.path.join(HERE,'src')) if re.fullmatch(r'u\d+\.py',f)])+1):
     u=importlib.import_module('u%d'%i).UNIT;u['parts']=[vocab_quiz(u)]+u['parts'];units.append(u)
-    for p in u['parts']:check(p)
+    for p in u['parts']:use_real(p);check(p)
 import petx
 def pic(name,s):   # resimli şık: emoji/rakam sahnesi
     size=76 if len(s.replace('\u200d',''))<=3 else 62
@@ -100,6 +105,7 @@ AD=os.path.join(ROOT,'audio','fin');os.makedirs(AD,exist_ok=True)
 if '--no-audio' not in sys.argv:
     k=None
     for name,sc in audio.items():
+        if real(name):continue
         r=rng(name);vm=r.sample(M,len(M));vf=r.sample(F,len(F));V={}
         for sp,_ in sc:
             if sp not in V:V[sp]=(vm if sp.startswith('M') else vf).pop()

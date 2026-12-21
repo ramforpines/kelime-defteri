@@ -70,7 +70,7 @@ MATCH('u5-who','Kim ne diyor?',['Emma','Mr Costa','Researcher / Experts','Critic
 ("You see a completely different side of a country when you slow down.",'Emma',"Yavaşlayıp köyleri gezen Emma."),
 ("Visitors now buy bread from the baker and hire local guides.",'Mr Costa',"Pansiyon sahibi yerel kazancı anlatıyor."),
 ("The aim isn't to feel guilty — it's to travel with greater awareness and thoughtfulness.",'Researcher / Experts',"Araştırmacının görüşü."),
-("This way of travelling offers a richer experience for visitors while benefiting the local community.",'Mr Costa',"Ziyaretçi + yerel halk faydası; bir konuşan iki kez kullanılıyor (Mr Costa).")],TEXT),
+("This way of travelling offers a richer experience for visitors while benefiting the local community.",'Emma',"The teacher's answer key gives Emma.")],TEXT),
 WM('u5-wm',['solo','adventure','freedom','spontaneous','accommodation','budget','get around','rewarding','stranger','journey'],[
 ("done suddenly, without planning",'spontaneous'),("a place to stay",'accommodation'),("a person you do not know",'stranger'),("done alone",'solo'),("the money you have to spend",'budget'),("an exciting or unusual experience",'adventure'),("the ability to do what you want",'freedom'),("to travel from place to place",'get around'),("giving a good, satisfying feeling",'rewarding'),("an act of travelling from one place to another",'journey')]),
 MC('u5-lis','Dinleme: Going It Alone',[

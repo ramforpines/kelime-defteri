@@ -94,8 +94,8 @@ However, operating an entire city through connected digital networks introduces 
 WF('u9-wf',"""
 Many factories are becoming more ___ as companies introduce machines that can perform repetitive tasks.|Automation|automated|more + sıfat: automated
 The company introduced training programs to reduce the risk of ___ among its employees.|Redundant|redundancy|the risk of + isim: redundancy
-Many designers prefer to work as ___ because they can choose their own clients.|Freelance|freelancers|work as + kişi adı (çoğul)
-Companies need ___ employees who can adapt to new technologies.|Reskill|reskilled|isimden önce sıfat: reskilled
+Many designers prefer to work as ___ because they can choose their own clients.|Freelance|freelancers/freelancing|work as + kişi adı (çoğul)
+Companies need ___ employees who can adapt to new technologies.|Reskill|reskilled/reskilling|isimden önce sıfat: reskilled
 New career opportunities continue to ___ as technology develops.|Emerging|emerge|continue to + fiil
 Employees who can ___ to new situations are more likely to succeed in a changing workplace.|Adaptability|adapt|can + fiil: adapt
 Some factories use ___ arms to perform tasks that require great precision.|Robot|robotic|isimden önce sıfat: robotic
@@ -119,9 +119,9 @@ The speaker suggests that (7) ______ will be particularly important for dealing 
 """,[('automation',"'result from automation'"),('redundant',"'become redundant'"),('remote work',"'growth of remote work'"),('commute',"'have to commute'"),('emerging',"'emerging careers'"),('reskill',"'need to reskill'"),('adaptability',"'adaptability will be important'")],TALK),
 MATCH('u9-spk','Dinleme: Konuşmacı – beklenti',[
 "I expect technology to take over some routine tasks and make my working life easier.","I think earning a high salary will be the most important part of my future career.","I would prefer to work in an environment that is calm and not too competitive.","I would like to continue developing new skills throughout my working life.","I want to have a successful career without giving up the other important parts of my life.","I would like the freedom to work from different places rather than always going to the same workplace."],
-[('Speaker 1',"I expect technology to take over some routine tasks and make my working life easier.","Makineler tekrarlı işleri yapacak."),
-('Speaker 2',"I would like the freedom to work from different places rather than always going to the same workplace.","Farklı yerlerden çalışmak."),
-('Speaker 3',"I would like to continue developing new skills throughout my working life.","Öğrenmeye devam."),
-('Speaker 4',"I want to have a successful career without giving up the other important parts of my life.","İş-hayat dengesi."),
-('Speaker 5',"I would prefer to work in an environment that is calm and not too competitive.","Sakin, rekabetsiz ortam.")],sc=SPK,k='L',ins='Her konuşmacı için uygun ifadeyi seç. Bir ifade fazladır.'),
+[('Speaker 1',"I would like the freedom to work from different places rather than always going to the same workplace.","wants to choose where to work"),
+('Speaker 2',"I would prefer to work in an environment that is calm and not too competitive.","cooperation, not competition"),
+('Speaker 3',"I would like to continue developing new skills throughout my working life.","expects to keep learning"),
+('Speaker 4',"I expect technology to take over some routine tasks and make my working life easier.","automation for routine tasks"),
+('Speaker 5',"I want to have a successful career without giving up the other important parts of my life.","work should not take over life")],sc=SPK,k='L',ins='Her konuşmacı için uygun ifadeyi seç. Bir ifade fazladır.'),
 ])

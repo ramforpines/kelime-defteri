@@ -86,6 +86,6 @@ MATCH('u4-lm','Dinleme: Kim söyledi?',['Dr Osei','Paul'],[
 ("On a cloudy, calm day, we still need backup power.",'Paul',"Paul'ün çekincesi."),
 ("Not changing will be even more expensive in the end.",'Dr Osei',"Dr Osei'nin cevabı."),
 ("Building all the new equipment costs a great deal of money.",'Paul',"Maliyet kaygısı."),
-("Governments investing properly could make change happen faster.",'Paul',"Paul sonunda bunu kabul ediyor.")],sc=LIS,k='L'),
+("Governments investing properly could make change happen faster.",'Dr Osei',"Dr Osei: with proper investment we can move faster.")],sc=LIS,k='L'),
 ])
 UNIT['parts'][-1]['au']='u4-lis'
