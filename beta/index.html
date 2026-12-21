@@ -501,7 +501,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-cb77afec57.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-34bd2d3b57.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-cb77afec57.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-0e0d1921cd.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.199.0';
+const APP_VERSION = '4.199.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4208,30 +4208,31 @@ function sxSubmit(auto){const Q=UI.sq;if(!Q)return;sxAudioStop();
 function sxGrid(Q,A){return`<div class="row" style="flex-wrap:wrap;gap:4px">${Q.items.map((it,i)=>{const has=A[i]!=null&&A[i]!=='';return`<button class="chip" style="min-width:34px;padding:4px 6px;${i===Q.i?'outline:2px solid var(--accent);':''}${has?'background:rgba(46,158,91,.15)':''}" data-act="sx-go" data-v="${i}">${i+1}</button>`}).join('')}</div>`}
 function vSxRun(){
   const Q=UI.sq;if(Q.done)return vSxPracRep(Q);
+  const en=Q.mode==='f',L=(t,e)=>en?e:t;   // İngilizce Final: arayüz İngilizce
   const A=sxAns(),tot=Q.items.length,X=Q.mode==='x'?sxExam(Q.id):null,s=X?sxRec(Q.id).state.sec[Q.sk]:null;
-  const head=`<div class="qtop"><button class="btn" data-act="sx-quit">${Q.mode==='x'?'Ara ver':'Çık'}</button><div class="bar"><i style="width:${Math.round(A.filter(x=>x!=null&&x!=='').length/tot*100)}%"></i></div>${s?`<b class="mono" id="sxtm" style="${s.left<=300?'color:var(--bad)':''}">${sxMMSS(s.left)}</b>`:`<span class="mono muted">${Math.min(Q.i+1,tot)}/${tot}</span>`}</div>`;
+  const head=`<div class="qtop"><button class="btn" data-act="sx-quit">${Q.mode==='x'?'Ara ver':L('Çık','Quit')}</button><div class="bar"><i style="width:${Math.round(A.filter(x=>x!=null&&x!=='').length/tot*100)}%"></i></div>${s?`<b class="mono" id="sxtm" style="${s.left<=300?'color:var(--bad)':''}">${sxMMSS(s.left)}</b>`:`<span class="mono muted">${Math.min(Q.i+1,tot)}/${tot}</span>`}</div>`;
   if(Q.i>=tot&&Q.mode==='x'&&SXA&&!SXA.paused)SXA.pause();
   if(Q.i>=tot){const empty=Q.items.filter((it,i)=>A[i]==null||A[i]==='').length;
-    return head+`<div class="card stack"><h2 style="margin:0">${Q.mode==='x'?'Bölümü teslim et':'Bitir'}</h2>
-    <div class="small">${empty?`<b style="color:var(--bad)">${empty} soru boş.</b> Numaraya dokunarak dönebilirsin.`:'Tüm soruları cevapladın.'}${Q.mode==='x'?' Teslim ettikten sonra bu bölümdeki cevaplarını değiştiremezsin.':''}</div>
-    ${sxGrid(Q,A)}<button class="btn primary block" data-act="sx-submit">${Q.mode==='x'?'Teslim et':'Bitir ve sonucu gör'}</button></div>`}
+    return head+`<div class="card stack"><h2 style="margin:0">${Q.mode==='x'?'Bölümü teslim et':L('Bitir','Finish')}</h2>
+    <div class="small">${empty?`<b style="color:var(--bad)">${empty} ${L('soru boş.','unanswered.')}</b> ${L('Numaraya dokunarak dönebilirsin.','Tap a number to go back.')}`:L('Tüm soruları cevapladın.','You answered every question.')}${Q.mode==='x'?' Teslim ettikten sonra bu bölümdeki cevaplarını değiştiremezsin.':''}</div>
+    ${sxGrid(Q,A)}<button class="btn primary block" data-act="sx-submit">${Q.mode==='x'?'Teslim et':L('Bitir ve sonucu gör','Finish and see results')}</button></div>`}
   const it=Q.items[Q.i],ua=A[Q.i];
   if(Q.mode==='x'&&SXA&&!SXA.paused&&SXA.dataset.src!==it.au)SXA.pause();   // yeni soruya geçilince önceki sorunun sesi durur
   const shr=(()=>{if(!it.au)return'';const ix=Q.items.map((x,i)=>x.au===it.au?i+1:0).filter(Boolean);if(ix.length<2)return'';const rg=ix[ix.length-1]-ix[0]===ix.length-1?ix[0]+'–'+ix[ix.length-1]:ix.join(', ');
-    return`<div class="small" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(43,78,255,.08)">Bu ses kaydı <b>${ix.length} soru</b> için tek parça: <b>${rg}. soruları</b> bu kayda göre cevapla.</div>`})();
+    return`<div class="small" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(43,78,255,.08)">${L(`Bu ses kaydı <b>${ix.length} soru</b> için tek parça: <b>${rg}. soruları</b> bu kayda göre cevapla.`,`One recording for <b>${ix.length} questions</b>: answer questions <b>${rg}</b> from it.`)}</div>`})();
   const au=it.au?shr+(Q.mode==='x'?sxPlayBtn(it.au):`<div data-exaud="${esc(it.au)}" style="margin-bottom:10px"></div>`):'';
   const body=it.kw?`<div class="small muted">Birinci cümleyle aynı anlamı verecek şekilde ikinci cümleyi tamamla. Kalın kelimeyi değiştirmeden kullan; 2–${it.mx} kelime yaz.</div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.q)}</div><div><span class="badge" style="font-size:1rem;letter-spacing:.06em">${esc(it.kw)}</span></div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.s2)}</div>`:`<h2 lang="en" style="white-space:pre-line">${esc(it.q)}</h2>`;
-  const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cevabını yaz" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">Kaydet</button></div>`
+  const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${L('Cevabını yaz','Type your answer')}" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">${L('Kaydet','Save')}</button></div>`
     :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}${/\.jpg$/.test(it.im[o])?'':'.svg'}?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
     :`<div class="opts" lang="en">${it.o.map((o,i)=>`<button class="opt" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}
-  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||it.op||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
+  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||it.op||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||L('Metin','Text'))}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
   ${body}${ans}
-  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← Önceki</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?'Sonraki →':'Bitir →'}</button></div></div>
-  <details class="card small"><summary style="cursor:pointer">Soru listesi</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← ${L('Önceki','Back')}</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?L('Sonraki','Next')+' →':L('Bitir','Finish')+' →'}</button></div></div>
+  <details class="card small"><summary style="cursor:pointer">${L('Soru listesi','Questions')}</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
 }
 /* sonuç analizi: yanlışlar ve konular (çalışma ve sınav) */
 function sxAnalysis(items,ans){
@@ -4249,38 +4250,42 @@ function sxAnalysis(items,ans){
      <div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Konuşma metni</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.sc)}</div></details>`:''}${it.pass&&!it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Metin</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:''}`;
 }
 function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,n=Q.items.length;
-  if(Q.mode==='f')return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · %${Math.round(c/n*100)}</div></div>
-  ${sxAnalysis(Q.items,Q.ans)}<div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Tekrar çöz</button><button class="btn" data-act="sx-home">İngilizce Final'e dön</button></div></div>`;
+  if(Q.mode==='f'){const W=Q.items.map((it,i)=>[it,Q.ans[i],i]).filter(([it,a])=>!sxOk(it,a));
+    return`<div class="top"><h1>Results</h1></div><div class="stack" lang="en"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · ${Math.round(c/n*100)}%</div></div>
+  ${W.length?`<div class="card stack"><h3 style="margin:0">Your mistakes (${W.length})</h3>${W.map(([it,a,i])=>`<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${i+1}.</b> ${esc(it.q)}</summary><div style="margin-top:6px">Your answer: <span style="color:#e5484d">${a==null||a===''?'(blank)':esc(sxUa(it,a))}</span><br>Correct answer: <b>${esc(sxCa(it))}</b></div><div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc||it.pass?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">${it.sc?'Transcript':'Text'}</summary><div style="white-space:pre-line;margin-top:4px">${esc(it.sc||it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:'<div class="card">All answers are correct.</div>'}
+  <div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Try again</button><button class="btn" data-act="sx-home">Back</button></div></div>`}
   return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.items[0].nm)} · çalışma. Puan vermez, sıralamayı etkilemez.</div></div>
   ${sxAnalysis(Q.items,Q.ans)}<div class="row"><button class="btn primary" data-act="sx-home">Çalışmaya dön</button></div></div>`}
 
 /* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
 let FIN_LOADING=false;
 function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
-const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · en iyi '+r.b:''}</span>`:''};
+const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · best '+r.b:''}</span>`:''};
 const finBtn=(key,id,t,sub)=>`<button class="btn block" style="text-align:left" data-act="fin-go" data-v="${esc(key)}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(t)}</b>${sub?`<div class="small muted">${esc(sub)}</div>`:''}</span>${finBadge(id)}</div></button>`;
 function finPick(key){const F=window.FINAL;if(!F)return null;const[k,id]=key.split('|'),all=[...F.units,...F.exams];
   if(k==='part'){for(const u of all){const p=u.parts.find(x=>x.id===id);if(p)return{id,parts:[p],title:u.t.split(' · ')[0]+' · '+p.t}}return null}
   const[eid,sec]=id.split('-'),X=F.exams.find(x=>x.id===eid);if(!X)return null;
-  return{id,parts:X.parts.filter(p=>sec==='A'||p.k===sec),title:X.t.split(' · ')[0]+(sec==='A'?' · tam sınav':sec==='L'?' · dinleme':' · okuma')}}
+  return{id,parts:X.parts.filter(p=>sec==='A'||p.k===sec),title:X.t.split(' · ')[0]+(sec==='A'?' · full exam':sec==='L'?' · listening':' · reading')}}
 function finGo(key){const x=finPick(key);if(!x)return;sxAudioStop();ttsStop();
-  const items=x.parts.flatMap(p=>sxItems(p,'fin'));items.forEach(it=>it.op=1);
+  const items=x.parts.flatMap(p=>sxItems(p,'fin'));const EQ={gap:n=>'Which sentence fits gap ('+n+')?',cloze:n=>'Choose the word for gap ('+n+').'};
+  x.parts.forEach(p=>items.filter(it=>it.nm===p.nm&&it.e===(p.e||[])[it.n-1]).forEach(it=>{if(EQ[p.ty])it.q=EQ[p.ty](it.n);else if(p.ty==='open')it.q=p.st?'Gap ('+it.n+'): write the correct form of '+p.st[it.n-1]+'.':'Write the missing word(s) for gap ('+it.n+').'}));
+  items.forEach(it=>{it.op=1;it.pt=it.pt==='Metinler'?'Texts':it.pt==='Metin'?'Text':it.pt;if(it.sc)it.sc=it.sc.replace(/^Erkek/gm,'Man').replace(/^Kadın/gm,'Woman')});
   UI.sq={mode:'f',id:x.id,key,title:x.title,lv:'B1',sk:'R',items,i:0,ans:[]};render();window.scrollTo(0,0)}
 function vFin(){
-  if(!window.FINAL){finLoad();return`<div class="card"><div class="muted">İngilizce Final yükleniyor…</div></div>`}
+  if(!window.FINAL){finLoad();return`<div class="card"><div class="muted">Loading…</div></div>`}
   if(UI.sq&&UI.sq.mode==='f')return vSxRun();
   const F=window.FINAL,u=F.units.find(x=>x.id===UI.finu),m=UI.finm||'u';
-  if(u)return`<div class="qtop"><button class="btn" data-act="fin-u" data-v="">← Üniteler</button></div><div class="top"><h1>${esc(u.t)}</h1></div><div class="stack">
-    <div class="card stack"><h3 style="margin:0">Alıştırmalar</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Dinleme · ders kaydı olmadığı için metin sorulara göre yeniden seslendirildi':'')).join('')}</div>
-    <div class="card stack"><h3 style="margin:0">Kelimeler (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
-    ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Kalıp ifadeler</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
-  const seg=`<div class="seg">${[['u','Üniteler'],['p','Sınav bölümleri'],['d','Denemeler']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(u)return`<div class="qtop" lang="en"><button class="btn" data-act="fin-u" data-v="">← Units</button></div><div class="top"><h1>${esc(u.t)}</h1></div><div class="stack">
+    <div class="card stack"><h3 style="margin:0">Exercises</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Listening · no course audio, so the script was re-recorded to match the questions':'')).join('')}</div>
+    <div class="card stack"><h3 style="margin:0">Words (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
+    ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Useful language</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
+  const seg=`<div class="seg">${[['u','Units'],['p','Exam parts'],['d','Practice exams']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
   let body='';
-  if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} kelime · ${n}/${x.parts.length} alıştırma çözüldü</div></button>`}).join('');
-  else if(m==='p')body=['L','R'].map(k=>[1,2,3,4,5].map(no=>{const nm=(k==='L'?'Dinleme':'Okuma')+' Part '+no;
+  if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} words · ${n}/${x.parts.length} exercises done</div></button>`}).join('');
+  else if(m==='p')body=['L','R'].map(k=>[1,2,3,4,5].map(no=>{const nm=(k==='L'?'Listening':'Reading')+' Part '+no;
       const L=F.exams.flatMap((X,i)=>X.parts.filter(p=>p.k===k&&p.t.startsWith(nm)).map(p=>({p,i})));
-      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}. sorular</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Deneme '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('');
-  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Dinleme','1–35. sorular')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Okuma','36–70. sorular')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Tam sınav','70 soru, sınav sırasıyla')}</div>`).join('');
+      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Exam '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('');
+  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Listening','Questions 1–35')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Reading','Questions 36–70')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Full exam','70 questions, in exam order')}</div>`).join('');
   return`<div class="top"><h1>İngilizce Final</h1></div><div class="stack">${seg}${body}</div>`}
 
 /* --- sınav: yazma bölümü --- */
@@ -6756,7 +6761,7 @@ document.addEventListener('click',async e=>{
     case'sx-go':sxGo(+g('data-v'));break;
     case'sx-play':sxPlay(g('data-v'));break;
     case'sx-submit':if(UI.sq&&UI.sq.mode==='x'&&!confirm('Bölüm teslim edilsin mi? Sonra değiştiremezsin.'))break;sxSubmit();break;
-    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm('Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
+    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
     case'sxw-ch':{const r=sxRec(UI.sxw);r.state.sec.W.ch=g('data-v')||null;sxSave(UI.sxw);render();break}
     case'sxw-pause':{const id=UI.sxw;sxSave(id,true);UI.sxw=null;UI.sxe=id;UI.sxres=false;render();window.scrollTo(0,0);break}
     case'sxw-submit':{const r=sxRec(UI.sxw),X=sxExam(UI.sxw),T=sxWTasks(X),miss=T.filter(t=>sxWc(r.state.sec.W.t[t.choice?r.state.sec.W.ch:t.id])<10).length;if(!confirm((miss?miss+' görev boş ya da çok kısa. ':'')+'Yazma bölümü teslim edilsin mi? Sonra değiştiremezsin.'))break;sxWSubmit();break}
