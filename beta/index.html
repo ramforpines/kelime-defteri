@@ -501,7 +501,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-696e399408.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-2c023b7377.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-2c023b7377.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.202.3';
+const APP_VERSION = '4.202.4';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1909,8 +1909,8 @@ function vHelp(){
     '<b>Kalıplar</b>: Gramer ekranının üstündeki seçimle Kalıplar\'a geçersin. Gramer konusunun altındaki "İlgili kalıplar" ve kalıp grubunun altındaki "İlgili gramer konuları" satırlarındaki mavi <b>Git →</b> düğmeleriyle ikisi arasında doğrudan gidersin.']))}
   ${sec('🗣 Kalıplar ve Sınav',li([
     '<b>Kalıplar</b> (Gramer menüsünde): günlük ve akademik ifade kalıpları, '+(window.PHRASES?window.PHRASES.length+' grup halinde':'gruplar halinde')+' (selamlaşma, fikir belirtme, öneri, rica, telefon ve e-posta, phrasal verb, deyim, kolokasyon vb.). Kalıba dokununca Türkçesi ve örnek cümlesi açılır; ▶ ile sesli duyabilir, ☆ ile kaydedebilirsin. Her grubun sonundaki sorular kalıbı diyalogda ve boşlukta kullanmanı ister. Kaydettiğin kalıplar Kaydedilenler\'de görünür; kalıp soruları Bugünün testinde de çıkar.',
-    '<b>Sınav</b>: Cambridge sınavlarının formatında A2, B1, B2 ve C1 sınavları; her sınavda <b>okuma, dinleme, yazma ve konuşma</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
-    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Bir seviyenin Sınav 2\'si, o seviyenin Sınav 1\'i bitince hemen açılır. Dört bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Yazma ve konuşma, sınavı bitirince yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonrasında günde 1 değerlendirme hakkı; hak dolarsa ertesi gün sonuç sayfasını açınca otomatik değerlendirilir). Resmî Cambridge sınavı değildir.',
+    '<b>Sınav</b>: Cambridge sınavlarının formatında A2, B1, B2 ve C1 sınavları; her sınavda <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
+    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Bir seviyenin Sınav 2\'si, o seviyenin Sınav 1\'i bitince hemen açılır. Üç bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Konuşma, sınavı bitirince yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonrasında günde 1 değerlendirme hakkı; hak dolarsa ertesi gün sonuç sayfasını açınca otomatik değerlendirilir). Resmî Cambridge sınavı değildir.',
     '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez. Yazmada kelime sayısı, maddeler ve bağlaçlar canlı kontrol edilir, bitirince öz değerlendirme ve örnek cevap açılır; konuşmada konuşman yazıya dökülür ve örnek cevapla karşılaştırırsın. Çalışmalarda yapay zekâ değerlendirmesi yoktur.',
     '<b>Çalışmada tamamlanan bölüm</b>: listenin sonuna iner, sonucu yanında yazar ("✓ 5/5" ya da "✓ Tamamlandı"). <b>15 gün sonra</b> "↺ Sıfırla" ile yeniden çözebilirsin.',
     '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → 📝 Sınavlar sekmesinden görürsün.']))}
@@ -4155,7 +4155,7 @@ function sxCheckFinish(id){const r=sxRec(id),X=sxExam(id);if(!r||r.status==='don
 function sxScores(X,r){
   const lv=X.lv,res=r.result||{},ai=res.ai||{},o={},rv=r.state?r.state.v||0:res.v||0;r={sv:rv,result:r.result};
   ['R','L'].forEach(k=>{if(res[k]){const[c,n]=res[k];o[k]={raw:c+'/'+n,sc:sxScale(lv,c/n)}}});
-  if(ai.w){const n=(ai.w||[]).length||1;let t=0;(ai.w||[]).forEach(x=>{if(x&&x.scores)t+=['content','communicative','organisation','language'].reduce((a,k)=>a+(+x.scores[k]||0),0)});o.W={raw:t+'/'+n*20,sc:sxScale(lv,t/(n*20))}}
+  if(ai.w&&ai.w.length){const n=ai.w.length;let t=0;(ai.w||[]).forEach(x=>{if(x&&x.scores)t+=['content','communicative','organisation','language'].reduce((a,k)=>a+(+x.scores[k]||0),0)});o.W={raw:t+'/'+n*20,sc:sxScale(lv,t/(n*20))}}
   if(ai.w&&'s' in ai&&(ai.w.length||ai.s||ai.none)){const s=ai.s&&ai.s.scores||{},t=(+s.grammar_vocab||0)+(+s.discourse||0);o.S={raw:t+'/10',sc:sxScale(lv,t/10)}}
   const v=['R','L','W','S'].filter(k=>o[k]).map(k=>o[k].sc);o.all=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;o.full=v.length===sxSecs((r.sv!=null?r.sv:X.v)||0).length;return o}
 
@@ -4941,7 +4941,7 @@ function vSx(){
   if(m==='t'&&PL_ON())return vPlHome(seg);
   if(m==='x'){const R=sxRecs();
     return`<div class="top"><h1>Sınavlar</h1></div><div class="stack">${seg}
-    <div class="card small">Cambridge sınavlarının gerçek formatında <b>okuma, dinleme, yazma ve konuşma</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Sınav 2, aynı seviyenin Sınav 1'i bitince açılır. Yazma ve konuşma yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonra 1 hak). Resmî Cambridge sınavı değildir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
+    <div class="card small">Final formatında <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Sınav 2, aynı seviyenin Sınav 1'i bitince açılır. Konuşma yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonra 1 hak). Resmî Cambridge sınavı değildir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
     ${SX_LV.map(lv=>{const L=SN.exams.filter(x=>x.lv===lv);if(!L.length)return'';return`<div class="card stack"><div class="row" style="justify-content:space-between"><b>${esc(SX_NM[lv])}</b><span class="badge">${lv} · ${SX_SHORT[lv]}</span></div>
       ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?sxSecs(X.v).filter(k=>r.state.sec[k].done).length:0;
         const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+(o.all??'–')+' · '+esc(o.all!=null?sxLevel(lv,o.all):''):r?'Devam ediyor · '+nd+'/'+sxSecs(X.v).length+' bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
@@ -4972,7 +4972,7 @@ function sxBoardCard(){
    ${UI.sxbErr?'<div class="small" style="color:var(--bad)">Sıralama alınamadı. (supabase-sinav2.sql çalıştırıldı mı?)</div>':!UI.sxb?'<div class="small muted">Yükleniyor…</div>':!rows.length?'<div class="small muted">Bu sınavı henüz bitiren yok.</div>':
    `<div style="overflow-x:auto;margin:0 -4px"><table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="border-bottom:1px solid var(--line)"><th style="padding:6px 4px;text-align:left">#</th><th style="padding:6px 4px;text-align:left">Ad</th><th ${th} title="Okuma">📖</th><th ${th} title="Dinleme">🎧</th><th ${th} title="Yazma">✍️</th><th ${th} title="Konuşma">🎤</th><th ${th}>Toplam</th></tr></thead><tbody>
    ${rows.map(({x,o},i)=>`<tr style="border-bottom:1px solid var(--line);${x.user_id===me?'background:rgba(80,120,255,.10);font-weight:600':''}"><td style="padding:6px 4px">${i+1}</td><td style="padding:6px 4px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name||x.username||'')}</td><td ${th}>${c(o.R)}</td><td ${th}>${c(o.L)}</td><td ${th}>${c(o.W)}</td><td ${th}>${c(o.S)}</td><td ${th}><b>${o.all??'–'}</b>${o.all!=null?`<div class="small muted">${esc(sxLevel(X.lv,o.all))}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
-   <div class="small muted">📖 Okuma · 🎧 Dinleme · ✍️ Yazma · 🎤 Konuşma. Puanlar Cambridge ölçeğine yakın değerlerdir. Toplam, dört bölüm puanının ortalamasıdır. Sınav bitince yazma ve konuşma otomatik değerlendirilir; hesaplama tamamlanınca sonuç tabloya eklenir.</div>`}</div>`}
+   <div class="small muted">📖 Okuma · 🎧 Dinleme · ✍️ Yazma · 🎤 Konuşma. Puanlar Cambridge ölçeğine yakın değerlerdir. Toplam, çözülen bölüm puanlarının ortalamasıdır (yeni formatta yazma yoktur). Sınav bitince konuşma otomatik değerlendirilir; hesaplama tamamlanınca sonuç tabloya eklenir.</div>`}</div>`}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='sxbsel')sxBoardLoad(e.target.value)});
 document.addEventListener('toggle',e=>{const k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-phd');if(k){UI.phOpen=UI.phOpen||{};UI.phOpen[k]=e.target.open}},true);   // kalıp başlıklarının açık/kapalı durumu yeniden çizimde korunur
 if(GRAM_BETA)setTimeout(phLoad,1200);   // kalıplar: Kaydedilenler, Yanlış defteri ve günün testi için
