@@ -606,7 +606,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.200.1';
+const APP_VERSION = '4.201.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4291,20 +4291,45 @@ function vFin(){
 
 /* İngilizce Final konuşma sınavı (30 puan): süreli hazırlık + ses kaydı (yalnız cihazda) + kılavuz ölçütleriyle öz puanlama */
 const spAll=()=>window.FINAL.speaking.parts.flatMap(p=>p.tasks.map(t=>({p,t})));
-let SPR=null,SPS=null,SPT=null;
+let SPR=null,SPS=null,SPT=null,SPSR=null;
+// telefonda mikrofonu aynı anda hem tanıma hem kayıt kullanamayabiliyor: tanıma varsa telefonda yalnız yazıya dökülür
+const spRecOk=()=>!PS_REC||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const spText=P=>((P.base||'')+' '+(P.sess||'')).replace(/\s+/g,' ').trim();
+function spListen(P){const r=new PS_REC();r.lang='en-GB';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{const x=srParts(e.results);P.sess=(x.fin+' '+x.tmp).trim();const el=document.getElementById('sptr');if(el)el.textContent=spText(P)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){P.nosr=true;toast('Microphone permission was not given.',4000)}};
+  r.onend=()=>{P.base=spText(P);P.sess='';if(UI.spk!==P)return;if(P.st==='rec'&&!P.nosr){try{spListen(P)}catch(e){}}else if(P.st==='done'){SPSR=null;render()}};
+  SPSR=r;r.start()}
+async function spAi(){const P=UI.spk;if(!P||P.st!=='done'||P.aiBusy||P.ai)return;const{p,t}=P.L[P.i],text=spText(P);
+  if((text.match(/\S+/g)||[]).length<5){toast('Say at least 5 words first.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Sign in to use AI scoring.',3000);return}
+  const task=p.n===2?'Describe two pictures, say which one you prefer and give reasons. Picture 1: '+t.img[0][1]+'. Picture 2: '+t.img[1][1]+'.':p.n===1?'Introduce yourself and talk about your life and plans.':t.q;
+  P.aiBusy=true;P.aiErr='';render();let res=null,err='',left=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'s',id:'fin-'+t.id,lv:'B1',part:p.n,task,limit:p.talk,dur:P.dur,text,topics:[]}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;left=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  P.aiBusy=false;if(UI.spk!==P||P.L[P.i].t!==t||spText(P)!==text)return;
+  if(res&&res.scores){P.ai=res;P.left=left;const max=p.pts/4,pt=v=>Math.round(Math.max(0,Math.min(5,+v||0))/5*max*2)/2;
+    spScore(0,pt(res.scores.discourse));spScore(2,pt(res.scores.grammar_vocab));spScore(3,pt(res.scores.grammar_vocab))}
+  else{P.aiErr=err==='limit'?'You have used your AI scoring for today.':'AI scoring failed. Try again.';render()}}
+const spAiCard=P=>{const a=P.ai,text=spText(P);
+  return`<div class="card stack"><h3 style="margin:0">What you said</h3><div class="small" style="white-space:pre-line;line-height:1.6">${text?esc(text):'<span class="muted">No speech was recognised.</span>'}</div>
+  ${!PS_REC?'<div class="small muted">This browser cannot turn speech into text. Use Chrome or Safari, or score yourself.</div>':a?`${(a.errors||[]).length?`<b class="small">Corrections</b>${a.errors.map(x=>`<div class="small"><span style="color:#e5484d;text-decoration:line-through">${esc(x.orig)}</span> → <b>${esc(x.fix)}</b></div>`).join('')}`:''}${a.improved?`<b class="small">A better version of your answer</b><div class="small" style="line-height:1.6">${esc(a.improved)}</div>`:''}<div class="small muted">AI filled in three criteria from the transcript. Score pronunciation yourself.</div>`
+   :`<button class="btn primary block" data-act="sp-ai" ${P.aiBusy||!text?'disabled':''}>${P.aiBusy?'Scoring…':'Score with AI'}</button><div class="small muted">One scoring a day (admins three), shared with the Sınav section.</div>${P.aiErr?`<div class="small" style="color:#b35a00">${P.aiErr}</div>`:''}`}</div>`};
 const spMMSS=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
-function spRelease(){clearInterval(SPT);SPT=null;if(SPR){try{SPR.onstop=null;SPR.stop()}catch(e){}SPR=null}if(SPS){SPS.getTracks().forEach(t=>t.stop());SPS=null}}
+function spRelease(){clearInterval(SPT);SPT=null;if(SPSR){try{SPSR.onend=SPSR.onresult=SPSR.onerror=null;SPSR.abort()}catch(e){}SPSR=null}if(SPR){try{SPR.onstop=null;SPR.stop()}catch(e){}SPR=null}if(SPS){SPS.getTracks().forEach(t=>t.stop());SPS=null}}
 function spClose(){spRelease();const P=UI.spk;if(P&&P.url)URL.revokeObjectURL(P.url);UI.spk=null}
 function spOpen(ids){spClose();const L=ids.map(id=>spAll().find(x=>x.t.id===id)).filter(Boolean);if(!L.length)return;UI.spk={L,i:0,st:'idle',notes:'',url:'',sc:{}};render();window.scrollTo(0,0)}
 function spCount(sec,done){const end=Date.now()+sec*1000;clearInterval(SPT);const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000)),el=document.getElementById('sptm');if(el)el.textContent=spMMSS(left);if(!left){clearInterval(SPT);done()}};SPT=setInterval(tick,250)}
-async function spStart(){const P=UI.spk;if(!P||P.st!=='idle'&&P.st!=='done')return;ttsStop();spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{url:'',sc:{},saved:false,st:'wait'});render();
-  let stream=null;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('No microphone: you can still practise with the timer.',4000)}
+async function spStart(){const P=UI.spk;if(!P||P.st!=='idle'&&P.st!=='done')return;ttsStop();spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{url:'',sc:{},saved:false,st:'wait',base:'',sess:'',nosr:false,ai:null,aiErr:'',aiBusy:false});render();
+  let stream=null;if(spRecOk())try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('No microphone: you can still practise with the timer.',4000)}
   if(UI.spk!==P){if(stream)stream.getTracks().forEach(t=>t.stop());return}
   SPS=stream;const sec=P.L[P.i].p.prep;if(!sec)return spRec();P.st='prep';render();spCount(sec,spRec)}
 function spRec(){const P=UI.spk;if(!P)return;const T=P.L[P.i];P.st='rec';P.t0=Date.now();
   if(SPS&&window.MediaRecorder){try{const chunks=[],r=new MediaRecorder(SPS);r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onstop=()=>{if(SPS){SPS.getTracks().forEach(t=>t.stop());SPS=null}SPR=null;if(UI.spk===P&&chunks.length){P.url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));render()}};SPR=r;r.start()}catch(e){SPR=null}}
+  if(PS_REC)try{spListen(P)}catch(e){}
   render();spCount(T.p.talk,spStop)}
-function spStop(){const P=UI.spk;if(!P||P.st!=='rec')return;clearInterval(SPT);P.dur=Math.round((Date.now()-P.t0)/1000);P.st='done';if(SPR&&SPR.state!=='inactive')SPR.stop();render()}
+function spStop(){const P=UI.spk;if(!P||P.st!=='rec')return;clearInterval(SPT);P.dur=Math.round((Date.now()-P.t0)/1000);P.st='done';if(SPSR)try{SPSR.stop()}catch(e){}if(SPR&&SPR.state!=='inactive')SPR.stop();render()}
 function spScore(k,v){const P=UI.spk;if(!P)return;P.sc[k]=v;const C=window.FINAL.speaking.criteria,T=P.L[P.i];
   if(C.every((_,i)=>P.sc[i]!=null)){const c=C.reduce((a,_,i)=>a+P.sc[i],0),F=S.fin||(S.fin={}),id='sp-'+T.t.id,o=F[id];F[id]={c,n:T.p.pts,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save();P.saved=true}render()}
 const spGuide=p=>`<details class="card small"><summary style="cursor:pointer;font-weight:600">Part ${p.n} guide</summary><div class="stack" style="margin-top:8px">${p.guide.map(([h,x])=>`<div><b>${esc(h)}</b><div style="white-space:pre-line;line-height:1.6">${esc(x)}</div></div>`).join('')}</div></details>`;
@@ -4319,9 +4344,9 @@ function vSpk(){const P=UI.spk,{p,t}=P.L[P.i],C=window.FINAL.speaking.criteria,m
   const ctl=P.st==='idle'?`<button class="btn primary block" data-act="sp-start">${p.prep?'Start preparation (1 min)':'🎤 Start speaking (2 min)'}</button>`
     :P.st==='wait'?'<div class="muted">Waiting for the microphone…</div>'
     :P.st==='prep'?`<div class="row" style="justify-content:space-between"><b>Preparation</b><b id="sptm">${spMMSS(p.prep)}</b></div><button class="btn block" data-act="sp-skip">I am ready: start speaking</button>`
-    :P.st==='rec'?`<div class="row" style="justify-content:space-between"><b style="color:#e5484d">● Speak now</b><b id="sptm">${spMMSS(p.talk)}</b></div><button class="btn primary block" data-act="sp-stop">Finish</button>`
+    :P.st==='rec'?`<div class="row" style="justify-content:space-between"><b style="color:#e5484d">● Speak now</b><b id="sptm">${spMMSS(p.talk)}</b></div>${PS_REC?`<div id="sptr" class="small" style="min-height:3em">${esc(spText(P))}</div>`:''}<button class="btn primary block" data-act="sp-stop">Finish</button>`
     :`<div class="small muted">You spoke for ${P.dur} of ${p.talk} seconds.</div>${P.url?`<audio controls src="${P.url}" style="width:100%"></audio>`:''}<button class="btn block" data-act="sp-start">Try again</button>`;
-  const rate=P.st==='done'?`<div class="card stack"><h3 style="margin:0">Score yourself (${p.pts} points)</h3>${C.map((c,i)=>`<div><div class="small"><b>${esc(c)}</b> (max ${max})</div><div class="row" style="gap:4px;flex-wrap:wrap">${[0,1,2,3,4,5,6].map(k=>k*.5).filter(v=>v<=max).map(v=>`<button class="chip" aria-pressed="${P.sc[i]===v}" data-act="sp-sc" data-v="${i}|${v}">${v}</button>`).join('')}</div></div>`).join('')}${P.saved?`<b>Saved: ${C.reduce((a,_,i)=>a+P.sc[i],0)}/${p.pts}</b>`:''}</div>
+  const rate=P.st==='done'?`${spAiCard(P)}<div class="card stack"><h3 style="margin:0">Score yourself (${p.pts} points)</h3>${C.map((c,i)=>`<div><div class="small"><b>${esc(c)}</b> (max ${max})</div><div class="row" style="gap:4px;flex-wrap:wrap">${[0,1,2,3,4,5,6].map(k=>k*.5).filter(v=>v<=max).map(v=>`<button class="chip" aria-pressed="${P.sc[i]===v}" data-act="sp-sc" data-v="${i}|${v}">${v}</button>`).join('')}</div></div>`).join('')}${P.saved?`<b>Saved: ${C.reduce((a,_,i)=>a+P.sc[i],0)}/${p.pts}</b>`:''}</div>
     ${t.model?`<details class="card small"><summary style="cursor:pointer;font-weight:600">Model answer</summary><div style="line-height:1.6;margin-top:6px">${esc(t.model)}</div><button class="btn" data-say="${esc(t.model)}" style="margin-top:6px">🔊 Listen</button></details>`:''}`:'';
   return`<div class="stack" lang="en"><div class="row" style="justify-content:space-between"><button class="btn" data-act="sp-back">← Back</button><span class="muted small">${P.L.length>1?(P.i+1)+'/'+P.L.length:''}</span></div>
   <div class="card stack"><span class="badge">Part ${p.n} · ${esc(p.t)} · ${p.pts} points</span>${task}${notes}${ctl}</div>${rate}
@@ -6788,8 +6813,9 @@ document.addEventListener('click',async e=>{
     case'sp-start':spStart();break;
     case'sp-skip':if(UI.spk&&UI.spk.st==='prep')spRec();break;
     case'sp-stop':spStop();break;
+    case'sp-ai':spAi();break;
     case'sp-sc':{const[k,v]=g('data-v').split('|');spScore(+k,+v);break}
-    case'sp-next':{const P=UI.spk;if(P&&P.i+1<P.L.length){spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{i:P.i+1,st:'idle',notes:'',url:'',sc:{},saved:false});render();window.scrollTo(0,0)}break}
+    case'sp-next':{const P=UI.spk;if(P&&P.i+1<P.L.length){spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{i:P.i+1,st:'idle',notes:'',url:'',sc:{},saved:false,base:'',sess:'',ai:null,aiErr:'',aiBusy:false});render();window.scrollTo(0,0)}break}
     case'sp-back':ttsStop();spClose();render();window.scrollTo(0,0);break;
     case'fin-m':UI.finm=g('data-v');render();break;
     case'fin-u':UI.finu=g('data-v');render();window.scrollTo(0,0);break;
