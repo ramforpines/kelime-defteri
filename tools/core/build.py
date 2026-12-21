@@ -104,8 +104,9 @@ if os.path.exists(ADMF):
 BKF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'book.json')
 if os.path.exists(BKF):
     LI2=lambda w:['B1','B2','C1','C2'].index('B1' if low[w.lower()][7] in('A1','A2') else low[w.lower()][7]) if low.get(w.lower()) and low[w.lower()][7] in('A1','A2','B1','B2','C1','C2') else 0
+    BKS={x.lower() for x in json.load(open(BKF,encoding='utf8'))};out=[x for x in out if x.lower() in BKS]   # Odak = yalnız kitap kelimeleri (kullanıcı kararı 2026-12-21)
     inout=set(out);BKM=[]
-    for k in sorted({low[x.lower()][0] for x in json.load(open(BKF,encoding='utf8'))+(json.load(open(BKF.replace('book','keep'),encoding='utf8')) if os.path.exists(BKF.replace('book','keep')) else []) if x.lower() in low},key=lambda k:-z(k)):
+    for k in sorted({low[x.lower()][0] for x in json.load(open(BKF,encoding='utf8')) if x.lower() in low},key=lambda k:-z(k)):
         if k in inout:continue
         l=LI2(k);i=next((j for j,x in enumerate(out) if LI2(x)>l or (LI2(x)==l and ' ' not in x and z(x)<z(k))),len(out));out.insert(i,k);inout.add(k);BKM.append(k)
     print('kitaptan eklenen:',len(BKM))
