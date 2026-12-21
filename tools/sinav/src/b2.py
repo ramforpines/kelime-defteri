@@ -231,3 +231,6 @@ PS=[
   ['How might education change in the next twenty years?',45,['I imagine','is likely to','will probably','might'],"I imagine technology is likely to play a much bigger role. Lessons will probably be more personalised, with programs adapting to each student's level. But I think teachers will still be needed to motivate students."]]}]
 
 PRAC={'R':PR,'L':PL,'W':PW,'S':PS}
+
+import fmt_b2_1
+fmt_b2_1.apply(EXAMS[0])
