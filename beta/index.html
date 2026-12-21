@@ -611,7 +611,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.202.5';
+const APP_VERSION = '4.203.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1437,7 +1437,25 @@ ${sp(30,150,9,0)}${sp(330,95,8,.6)}${sp(188,150,7,1.1)}${sp(52,330,8,.3)}${sp(32
 const PL_AD={from:'2026-12-03',to:'2026-12-09'};   // Seviye tespiti afişi: 1 hafta her girişte (seviye tespiti açık olanlara)
 ADS.unshift({id:'pl-duyuru',name:'Seviye tespiti',once:true,cls:'oda',due:()=>{const t=today();return PL_ON()&&t>=PL_AD.from&&t<=PL_AD.to},
   html:()=>`<img src="img/ann/pl-4184.jpg" alt="Yeni: Seviye tespiti, Sınav bölümünde. A1'den C2'ye İngilizcede tam olarak nerede olduğunu öğren. 12 bölüm: kelime, gramer, okuma, dinleme, dikte, yazma. Yazını yapay zekâ değerlendirir; sonucuna göre çalışma planı, gelişim grafiği ve seviye sıralaması. Yaklaşık 75 dakika; ara verip sonra devam edebilirsin, 21 günde bir yeniden ölçebilirsin." style="display:block;width:100%;height:auto"><button class="adgo" type="button" data-adgo="pl">🧭 Seviyeni ölç</button>`});
+/* İngilizce Final afişi (kadife kırmızı): final dönemi boyunca her girişte */
+const FIN_AD={from:'2026-12-21',to:'2026-12-31'};
+ADS.unshift({id:'fin-duyuru',name:'İngilizce Final',once:true,cls:'fina',due:()=>{const t=today();return t>=FIN_AD.from&&t<=FIN_AD.to},
+  html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(y,size,fill,txt,w=800,extra='')=>`<text x="180" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
+    row=(y,ic,a,b,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="34" y="${y}" width="292" height="56" rx="14" fill="#2a0610" stroke="#d6aa5a" stroke-opacity=".55"/><text x="64" y="${y+37}" text-anchor="middle" font-size="24">${ic}</text><text x="92" y="${y+25}" font-family="${F}" font-weight="800" font-size="15" fill="#ffe08a">${a}</text><text x="92" y="${y+43}" font-family="${F}" font-size="11.5" fill="#e6c46a">${b}</text></g>`,
+    st=(x,y,r,d)=>`<path class="ad-tw" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#ffe9a8"/>`;
+    return`<svg viewBox="0 0 360 460" role="img" aria-label="İngilizce Final bölümü açıldı: üniteler ve kelimeler, sınav formatında denemeler, yapay zekâ puanlı konuşma sınavı. Çalışma menüsünden İngilizce Final'e dokun.">
+<defs><radialGradient id="finBg" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#9c1c38"/><stop offset=".5" stop-color="#5e0f22"/><stop offset="1" stop-color="#2c050f"/></radialGradient></defs>
+<rect width="360" height="460" fill="url(#finBg)"/><rect x="12" y="12" width="336" height="436" rx="14" fill="none" stroke="#d6aa5a" stroke-width="1.5"/><rect x="18" y="18" width="324" height="424" rx="10" fill="none" stroke="#d6aa5a" stroke-opacity=".4"/>
+<g class="ad-in" style="--d:.05s">${T(58,13,'#e6c46a','FİNAL HAFTASI',800,'letter-spacing="5"')}${T(106,44,'#ffe08a','İNGİLİZCE')}${T(152,44,'#ffe08a','FİNAL')}<path d="M110 168h58M192 168h58" stroke="#d6aa5a" stroke-width="1.5"/><path d="M180 161l7 7-7 7-7-7Z" fill="#ffe08a"/></g>
+<g class="ad-in" style="--d:.3s">${T(198,15,'#f3d27a','Finale uygulamada hazırlan',600)}</g>
+${row(214,'📚','Üniteler ve kelimeler','Derste işlenen konularla alıştırmalar',.5)}
+${row(280,'📝','Sınav formatında denemeler','35 dinleme + 35 okuma sorusu',.75)}
+${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalarını söyler',1)}
+<g class="ad-in" style="--d:1.3s">${T(428,12.5,'#e6c46a','Çalışma → İngilizce Final',600)}</g>
+${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
+</svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
 function adCss(){return`
+#adov .adb.fina{overflow:auto;border-color:#d6aa5a;background:#2c050f}#adov .adb.fina .adt{display:none}#adov .adb.fina svg{max-height:none}#adov .adb.fina .adgo{background:linear-gradient(#ffe08a,#d6aa5a);color:#3a0814}#adov .adb.fina .adc{background:#3a0814;color:#f3d27a}
 #adov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.62);backdrop-filter:blur(3px);animation:adfade .25s ease both}
 #adov .adb{position:relative;width:min(92vw,400px);max-height:92vh;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #ffe29a;background:#fff;animation:adbox .45s cubic-bezier(.2,1.3,.4,1) both}
 #adov svg{display:block;width:100%;height:auto;max-height:80vh}
@@ -1473,7 +1491,7 @@ function adShow(){
   if(!document.getElementById('adcss')){const s=document.createElement('style');s.id='adcss';s.textContent=adCss();document.head.appendChild(s)}
   const o=document.createElement('div');o.id='adov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reklam: '+a.name);
   o.innerHTML=`<div class="adb${a.once?' rka':''}${a.cls?' '+a.cls:''}"><span class="adt">${a.once?'Duyuru':'Reklam'}</span><button class="adx" aria-label="Kapat" type="button">×</button>${a.svg?a.svg():a.html()}<button class="adc" type="button">Kapat ve devam et</button></div>`;
-  o.addEventListener('click',e=>{if(e.target.closest('[data-adgo]')){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
+  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
   document.addEventListener('keydown',adKey);
   document.body.appendChild(o);
 }
