@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.206.15';
+const APP_VERSION = '4.207.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -5069,6 +5069,28 @@ const PW_SELF=[['İçerik','Tüm maddelere değindim.','Okuyucu ne demek istedi�
   ['İletişim','E-posta / makale / hikâye biçimine uygun yazdım (hitap, başlık, kapanış).','Okuyucuya uygun bir ton kullandım (arkadaş / öğretmen).','Okuyucunun ilgisini çekecek ayrıntılar verdim.'],
   ['Düzen','Paragraflara ayırdım.','Bağlaçlarla cümleleri bağladım (because, however, so...).','Fikirler mantıklı bir sırada.'],
   ['Dil','Farklı zamanlar ve yapılar kullandım.','Kelime seçimim çeşitli, aynı kelimeyi tekrar etmedim.','Yazım ve dilbilgisi hatalarımı kontrol ettim.']];
+/* Çalışma: yazma ve konuşma alıştırmaları da sınavlardaki gibi yapay zekâyla puanlanır (hak sınavlarla ortak) */
+async function pwAi(){
+  const P=UI.pw,T=P&&sxWTask(P.id);if(!T||UI.aiBusy)return;const d=((S.pw||{})[T.id])||{},txt=(d.t||'').trim(),wc=sxWc(txt);
+  if(wc<20){toast('Önce en az 20 kelimelik cevap yaz.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Yapay zekâ puanı için giriş yapmalısın.',3000);return}
+  UI.aiBusy=true;UI.aiErr=UI.aiErr||{};delete UI.aiErr['pw'];render();let res=null,err=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'w',id:'pw-'+T.id,lv:sxLvOfTask(T.id),part:T.part,genre:T.kind||'email',task:T.in+'\n\n'+T.mail,points:(T.pts||[]).map(p=>'- '+p[0]).join('\n'),text:txt,words:wc,min:T.min,max:T.max,topics:(window.GRAMMAR||[]).map(t=>({id:t.id,t:t.title}))}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;UI.aiLeft=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  UI.aiBusy=false;if(err){UI.aiErr['pw']=err;aiErrLog('pw',err,'');render();return}
+  S.pw=S.pw||{};const dd=S.pw[T.id]||(S.pw[T.id]={});dd.ai=res;dd.aiT=txt;save();render()}
+async function psAi(){
+  const P=UI.ps,T=P&&P.T;if(!T||P.exam||UI.aiBusy)return;const q=T.q[P.qi],tr=(P.fin||'').trim();
+  if(sxWc(tr)<5){toast('Önce en az 5 kelime konuş.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Yapay zekâ puanı için giriş yapmalısın.',3000);return}
+  UI.aiBusy=true;UI.aiErr=UI.aiErr||{};delete UI.aiErr['ps'];render();let res=null,err=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'s',id:'ps-'+T.id,lv:sxLvOfTask(T.id),part:T.p||1,task:q[0],limit:q[1],dur:Math.round(P.dur||0),text:tr,topics:[]}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;UI.aiLeft=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  UI.aiBusy=false;if(UI.ps!==P)return;if(err){UI.aiErr['ps']=err;aiErrLog('ps',err,'');render();return}
+  P.ai=res;P.aiT=tr;render()}
+const aiBox=(res,kind,act,busy,err,ok)=>res?`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3>${aiHtml(res,kind)}</div>`:`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3><div class="small muted">Sınavlardakiyle aynı değerlendirme: puan, düzeltmeler ve geliştirilmiş hâli. Hak, sınavlarla ortak.${UI.aiLeft!=null?' Kalan: <b>'+UI.aiLeft+'</b>':''}</div><button class="btn primary block" data-act="${act}" ${busy||!ok?'disabled':''}>${busy?'Puanlanıyor…':'Yapay zekâyla puanla'}</button>${err?`<div class="small" style="color:#b35a00">${esc(AI_ERR[err]||AI_ERR.ai)}</div>`:''}</div>`;
 function vPetW(){
   const P=UI.pw,T=sxWTask(P.id);if(!T){UI.pw=null;return vSx()}
   const d=(S.pw||{})[T.id]||{},txt=d.t||'';
@@ -5076,6 +5098,7 @@ function vPetW(){
   <div class="card stack"><b>${esc(T.t)}</b><div class="small muted" lang="en">${esc(T.in)}</div><div class="card small" lang="en" style="white-space:pre-line">${esc(T.mail)}</div></div>
   <div class="card stack"><textarea id="petw" lang="en" spellcheck="false" autocapitalize="sentences" rows="11" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit" placeholder="Cevabını İngilizce yaz…">${esc(txt)}</textarea><div id="petwck">${pwCkHtml(T,txt)}</div>
   ${P.done?'':`<button class="btn primary block" data-act="pw-done">Bitir: örnek cevap ve değerlendirme</button>`}</div>
+  ${P.done?aiBox(d.ai,'w','pw-ai',UI.aiBusy,(UI.aiErr||{}).pw,sxWc(txt)>=20):''}
   ${P.done?`<div class="card stack"><h3 style="margin:0">Öz değerlendirme</h3><div class="small muted">Cambridge yazma bölümü 4 ölçütle puanlanır (her biri 0–5). Doğru olanları işaretle.</div>
     ${PW_SELF.map((c,ci)=>`<div><b>${c[0]}</b> <span class="small muted" id="pws${ci}"></span>${c.slice(1).map((x,i)=>`<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:4px"><input type="checkbox" data-pwc="${ci}-${i}" ${(d.c||{})[ci+'-'+i]?'checked':''}> <span>${esc(x)}</span></label>`).join('')}</div>`).join('')}
     <div id="pwsum" class="small"></div></div>
@@ -5127,6 +5150,7 @@ function vPetS(){
       <div class="small">Süre: <b>${Math.round(dur)}</b>/${q[1]} sn · Kelime: <b>${wn}</b> · Hız: <b>${wpm}</b> kelime/dk${P.pz>=3?` · En uzun duraklama: <b>${Math.round(P.pz)}</b> sn`:''}${fill?` · Dolgu sesi (um, er): ${fill}`:''}</div>
       <div class="small muted">${wn<q[1]*0.9?'Biraz daha uzun konuş: sınavda sessiz kalmak ya da çok kısa cevap vermek puan kaybettirir.':wpm<70?'Akıcılığı artırmak için cümleleri önceden düşünmeden, kısa ve bağlantılı söylemeye çalış.':'Güzel uzunluk. Şimdi cümleleri because, so, however ile bağlamaya ve farklı zamanlar kullanmaya odaklan.'}</div>
       <div class="small"><b>Kullanışlı kalıplar:</b> ${kw.map(([k,ok])=>`<span class="badge" style="${ok?'background:rgba(46,158,91,.15);color:#2e9e5b':''}">${ok?'✓ ':''}${esc(k)}</span>`).join(' ')}</div></div>
+      ${P.exam?'':aiBox(P.ai&&P.aiT===tr?P.ai:null,'s','ps-ai',UI.aiBusy,(UI.aiErr||{}).ps,wn>=5)}
       <div class="card stack"><h3 style="margin:0">Örnek cevaplar</h3><div class="small muted">Aynı soruya iki farklı bakış açısıyla, süreyi dolduracak uzunlukta örnekler. Dinleyip kendi cevabınla karşılaştır.</div>${(Array.isArray(q[3])?q[3]:[q[3]]).map((m,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;gap:8px"><b class="small">Örnek ${i+1} <span class="muted">· ${(m.match(/\S+/g)||[]).length} kelime</span></b><button class="btn" style="padding:4px 10px" data-act="ps-say" data-v="m${i}">🔊 Dinle</button></div><div class="small" lang="en" style="line-height:1.6;margin-top:4px">${esc(m)}</div></div>`).join('')}</div>`;
   }
   return`<div class="top"><h1>${esc(T.t)}</h1><span class="muted small">${esc(sxLvOfTask(T.id))}</span></div><div class="stack">
@@ -6898,6 +6922,8 @@ document.addEventListener('click',async e=>{
     case'sxs-ok':{ttsStop();const P=UI.ps,S0=sxRec(P.exam).state.sec.S,d=S0.dr;if(d){P.fin=d.t;P.dur=d.dur;delete S0.dr;sxSpSave()}sxSpNext();break}
     case'sxs-retry':{const P=UI.ps;delete sxRec(P.exam).state.sec.S.dr;P.st='idle';P.fin='';P.cur='';sxSave(P.exam);psStart();break}
     case'pw-open':if(sxDoneRec(g('data-v'))){const ri=sxResetIn(g('data-v'));toast('Bu bölümü tamamladın; '+(ri>0?ri+' gün sonra sıfırlayıp tekrar çözebilirsin.':'listeden sıfırlayabilirsin.'));break}UI.pw={id:g('data-v'),done:!!(((S.pw||{})[g('data-v')]||{}).f)};render();window.scrollTo(0,0);if(UI.pw.done)pwSelfUpd();break;
+    case'pw-ai':pwAi();break;
+    case'ps-ai':psAi();break;
     case'pw-done':{S.pw=S.pw||{};const d=S.pw[UI.pw.id]||(S.pw[UI.pw.id]={});d.f=1;sxMarkDone(UI.pw.id);save();UI.pw.done=true;render();pwSelfUpd();break}
     case'pw-back':save();UI.pw=null;render();window.scrollTo(0,0);break;
     case'ps-open':{if(sxDoneRec(g('data-v'))){const ri=sxResetIn(g('data-v'));toast('Bu bölümü tamamladın; '+(ri>0?ri+' gün sonra sıfırlayıp tekrar çözebilirsin.':'listeden sıfırlayabilirsin.'));break}const r=sxPracAll().find(x=>x[1]==='S'&&x[2].id===g('data-v'));if(!r)break;UI.ps={T:r[2],qi:0,st:'idle'};render();window.scrollTo(0,0);ttsStop();break}
