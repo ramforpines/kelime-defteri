@@ -168,7 +168,7 @@ for lv in LV:
     if os.path.exists(mf):
         sp0=importlib.util.spec_from_file_location('more'+lv,mf);mm=importlib.util.module_from_spec(sp0);sp0.loader.exec_module(mm)
         for sk,L in mm.MORE.items():pr.setdefault(sk,[]).extend(L)
-    for fn_ in ('parts_fill.py','parts_fill2.py'):   # hocanın Part 1-5 düzeni için eksik kalan / takviye çalışma parçaları
+    for fn_ in ('parts_fill.py','parts_fill2.py','parts_fill3.py','parts_fill4.py'):   # hocanın Part 1-5 düzeni için eksik kalan / takviye çalışma parçaları
         ff=os.path.join(HERE,'src',fn_)
         if os.path.exists(ff):
             spf=importlib.util.spec_from_file_location('fill'+fn_[:-3],ff);mf_=importlib.util.module_from_spec(spf);spf.loader.exec_module(mf_)
@@ -198,6 +198,11 @@ for lv in LV:
     for w in pr.get('W',[]):wtask(w,P)
     for s in pr.get('S',[]):spart(s,P)
     prac[lv]=pr
+if not ONLY:   # fazla uzun okuma metinlerini seviyelere ve bölümlere dağıt
+    import okuma_dagit as _od
+    for lv_,p_ in _od.apply(prac):part(p_,'p'+lv_.lower(),'dagit-'+lv_)
+    _i=[x['id'] for l_ in prac for x in prac[l_]['R']]
+    if len(_i)!=len(set(_i)):E('okuma_dagit: kimlik tekrarı')
 XF=os.path.join(HERE,'src','extra_exam.py')   # sınav sonuç ekranı için ek örnek cevaplar
 if os.path.exists(XF):
     sp=importlib.util.spec_from_file_location('xexam',XF);xm=importlib.util.module_from_spec(sp);sp.loader.exec_module(xm)

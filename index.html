@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-eb87620750.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-7391e78661.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.207.3';
+const APP_VERSION = '4.207.5';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4112,7 +4112,7 @@ function sxItems(p,owner){
   const out=[],pass=sxPara(p.p),pau=p.au?sxAud(owner+'-'+p.au):p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
   const b=(n,o)=>Object.assign({k:p.k,nm:p.nm,ins:n===1?p.ins:'',n,pt:p.title||'Metin',au:pau,sc:psc,pass},o);
   if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,xs:q.xs,a:q.a,tg:q.tg,e:q.e})));
-  else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
+  else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[1]==='Paragraph '+o[0]?o[0]+'. '+o[2]:o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
     p.q.forEach((q,i)=>out.push(b(i+1,{pass:ps,pt:p.pl||p.title||'Metinler',q:q.q,o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(q.a),tg:q.tg,e:q.e})))}
   else if(p.ty==='gap'){const lab=p.opts.map(o=>o[0]);p.a.forEach((a,i)=>out.push(b(i+1,{q:'Boşluk ('+(i+1)+') için hangisi uygun?',o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(a),tg:p.tg[i],e:p.e[i]})))}
   else if(p.ty==='cloze')p.o.forEach(([o,a,t],i)=>out.push(b(i+1,{q:'Boşluk ('+(i+1)+') için doğru seçenek hangisi?',o,a,tg:t,e:p.e[i]})));
