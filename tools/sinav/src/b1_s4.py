@@ -89,7 +89,7 @@ TEST={'id':'pet-s4','t':'Sınav 4','parts':[
   'q':'How will they travel for the last part of the journey?','o':['by bus','by boat','by plane'],'a':1,'im':{'by bus':'s4-l1b-bus','by boat':'s4-l1b-boat','by plane':'s4-l1b-plane'},'tg':['detail','will-going-to'],
   'e':"\"we'll take the bus to the coast, and then it's forty minutes by boat\" – son bölüm tekneyle. Uçak yalnızca pazartesi."},
  {'id':'s4-l1c','sc':[('M3',"You missed a brilliant film last night. What happened? Were you working late?"),('IF',"No, I left the office on time, and the bus came straight away. But when I got to the cinema, every seat had been sold. I should have booked.")],
-  'q':"Why didn't the woman see the film?",'o':["There were no tickets left.","She had to work late.","Her bus did not arrive."],'a':0,'tg':['detail','passive-voice'],
+  'q':"Why didn't the woman see the film?",'o':["There were no tickets left.","She had to work late.","Her bus did not arrive."],'a':0,'im':{'There were no tickets left.':'s4-l1c-soldout','She had to work late.':'s4-l1c-work','Her bus did not arrive.':'s4-l1c-nobus'},'tg':['detail','passive-voice'],
   'e':"\"every seat had been sold\" – bilet kalmamış. İşten zamanında çıkmış, otobüs de hemen gelmiş."},
  {'id':'s4-l1d','sc':[('SF',"The charity's collecting things on Friday. Are you giving them your old books?"),('M',"I promised those to my cousin. And my little sister still plays with all her toys, so they're staying. But I've got two warm coats I never wear, and they can have those.")],
   'q':'What is the man going to donate?','o':['books','toys','coats'],'a':2,'im':{'books':'s4-l1d-books','toys':'s4-l1d-toys','coats':'s4-l1d-coats'},'tg':['detail','will-going-to'],
@@ -101,7 +101,7 @@ TEST={'id':'pet-s4','t':'Sınav 4','parts':[
   'q':'Which class is the woman going to take?','o':['photography','pottery','guitar'],'a':1,'im':{'photography':'s4-l1f-photography','pottery':'s4-l1f-pottery','guitar':'s4-l1f-guitar'},'tg':['detail','gerund-infinitive'],
   'e':"\"I'm going to learn how to make pots and bowls from clay\" – çömlekçilik. Fotoğraf yoga ile çakışıyor, gitar dolu."},
  {'id':'s4-l1g','sc':[('M2',"This message is for Mrs Lopez. It's about your son's school trip to the science centre. The price and the meeting place haven't changed, but because of work on the road, the coach will now leave at eight instead of half past eight. Please make sure he's on time.")],
-  'q':'What has changed about the school trip?','o':["the departure time","the price","the meeting place"],'a':0,'tg':['detail','present-perfect'],
+  'q':'What has changed about the school trip?','o':["the departure time","the price","the meeting place"],'a':0,'im':{'the departure time':'s4-l1g-time','the price':'s4-l1g-price','the meeting place':'s4-l1g-place'},'tg':['detail','present-perfect'],
   'e':"\"the coach will now leave at eight instead of half past eight\" – hareket saati değişti. \"The price and the meeting place haven't changed\"."},
 ]},
 

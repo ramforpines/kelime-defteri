@@ -57,4 +57,18 @@ svg('s3-phone',FLOOR+rect(70,95,260,110,'#8e5ea2',22)+person(140,74,skin='a',hai
  +rect(168,135,34,56,'#222',6)+rect(172,141,26,42,'#9fd3f0'),'#f3ebdd')
 svg('s3-beach',rect(0,110,400,60,'#5aa9d6')+rect(0,165,400,95,'#efd9a0')+circ(340,45,22,'#ffd34d')+person(170,62,skin='d',hair='cap',hc='#c0392b',top='#3e9962',legs='#3b4a63',arms='right')
  +path('M222 132 l45 70',s='#555',w=5)+path('M105 150 q-35 25 -25 70 q28 16 55 0 q8 -45 -20 -70z','#333')+rect(270,208,14,32,'#9fd3f0',5,'transform="rotate(60 277 224)"')+rect(320,190,24,18,'#e23b3b',3)+circ(60,235,9,'#bbb'),'#cfe9f6')
+# ---- l1c: filmi neden göremedi ----
+svg('l1c-soldout',TABLE+path('M80 70 H320 V110 q-22 0 -22 22 t22 22 V195 H80 V154 q22 0 22 -22 t-22 -22z','#f2c94c','#8d6e2f',4)+path('M130 80 L270 185 M270 80 L130 185',s='#c0392b',w=16))
+svg('l1c-work',rect(0,0,400,260,'#2b3550')+circ(330,55,28,'#f7e9a0')+circ(343,47,24,'#2b3550')+TABLE+rect(130,95,140,90,'#222',8)+rect(140,105,120,70,'#9fd3f0')+rect(115,185,170,14,'#888',4)+circ(75,80,38,'#fff')+path('M75 80 V55 M75 80 L93 90',s='#222',w=5))
+svg('l1c-nobus',rect(0,195,400,65,'#777')+rect(92,55,9,150,'#555')+circ(96,55,28,'#2f6690')+rect(80,48,32,14,'#fff',3)+rect(170,150,120,12,'#8d6e4c',3)+rect(182,162,9,38,'#555')+rect(268,162,9,38,'#555')+path('M305 75 q0 -28 28 -28 t28 26 q0 16 -26 30 v18',s='#c0392b',w=13)+circ(335,148,9,'#c0392b'),'#dbe9f1')
+# ---- l1g: gezide ne değişti ----
+svg('l1g-time',TABLE+circ(200,115,85,'#fff','stroke="#333" stroke-width="9"')+path('M200 115 L160 92 M200 115 V50',s='#222',w=10)+circ(200,115,8,'#c0392b'))
+svg('l1g-price',TABLE+''.join(f'<ellipse cx="150" cy="{y}" rx="55" ry="16" fill="#f2c94c" stroke="#a8842a" stroke-width="4"/>' for y in (190,168,146,124))+rect(215,90,130,75,'#8fc9a0',8,'stroke="#3e7a55" stroke-width="4"')+circ(280,128,22,'#3e7a55'))
+svg('l1g-place',rect(55,45,290,180,'#e5efd8',8,'stroke="#8d9a7a" stroke-width="4"')+path('M55 165 L160 130 L250 185 L345 140 M160 45 V130 L200 225',s='#fff',w=14)+path('M250 160 q-52 -60 -40 -90 q10 -32 40 -32 t40 32 q12 30 -40 90z','#c0392b')+circ(250,73,15,'#fff'))
+# ---- l1h: tekne gezisinde görülen ----
+svg('l1h-whale',path('M70 120 q10 -65 120 -55 q90 10 100 55 l50 -45 q-5 35 -20 50 q22 15 20 45 q-35 -5 -52 -32 q-30 42 -108 42 q-100 0 -110 -60z','#35618e')+circ(115,112,7,'#fff')+circ(115,112,3,'#222')+path('M150 62 v-18 q-4 -20 -26 -14 M150 44 q4 -20 26 -14',s='#5aa9d6',w=6)+SEA,'#cfe9f6')
+def dolphin(x,y):return f'<g transform="translate({x},{y})">'+path('M0 60 Q35 -5 115 20 L150 35 L112 40 Q70 45 35 62 L20 85 L18 62 Z','#7f93a8')+path('M55 14 L68 -16 L86 12z','#7f93a8')+circ(108,27,4,'#222')+'</g>'
+svg('l1h-dolphins',dolphin(45,95)+dolphin(205,55)+SEA,'#cfe9f6')
+def seal(x):return f'<g transform="translate({x},0)">'+path('M0 185 Q5 120 45 105 Q55 70 85 80 Q108 95 90 120 Q85 165 130 180 L150 165 L148 195 Z','#8a7a6c')+circ(78,97,4,'#222')+circ(94,108,5,'#222')+'</g>'
+svg('l1h-seals',SEA+path('M40 225 Q80 165 200 180 T370 225z','#9a9a92')+seal(60)+seal(200),'#cfe9f6')
 print('s4 img tamam')

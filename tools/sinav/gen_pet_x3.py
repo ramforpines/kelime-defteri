@@ -64,4 +64,12 @@ svg('p3-cooking',FLOOR+win(150,22,100,66)+person(110,62,skin='a',hair='bun',hc='
 svg('p3-volunteer',GROUND+circ(345,40,22,'#ffd34d')+person(110,108,skin='b',hair='cap',hc='#2f6690',top='#5fb38a',legs='#3b4a63',arms='right')+person(290,108,skin='c',hair='long',hc='#1f1610',top='#f2b134',legs='#3b4a63',arms='left')+rect(196,150,8,66,'#6f5338')+circ(200,138,28,'#4f9a4a')+path('M165 218 q35 -18 70 0',fill='#8d5a3b'),'#cfe9f6')
 faces=''.join(rect(x,y,48,40,'#fff',5)+circ(x+24,y+16,9,c)+path(f'M{x+10} {y+38} q14 -20 28 0',fill=c) for x,y,c in ((232,46,'#e0ac7e'),(286,46,'#8d5a3b'),(232,92,'#c98b5e'),(286,92,'#f0c9a0')))
 svg('p3-online',FLOOR+rect(215,32,135,114,'#3b3f45',8)+faces+rect(195,146,175,10,'#777',4)+person(100,64,skin='a',hair='short',hc='#c8862f',top='#4a7bd1',arms='right')+table(40,156,330))
+# ---- l1c: Nadia'nın istediği iş ----
+svg('l1c-photos',FLOOR+rect(165,55,70,30,'#333',6)+rect(95,75,210,125,'#444',14)+circ(200,138,48,'#222')+circ(200,138,28,'#4a7bd1')+circ(188,126,8,'#bfe3f7')+rect(262,86,28,18,'#f2c94c',3))
+svg('l1c-drawings',FLOOR+rect(95,35,160,190,'#fff',6,'stroke="#999" stroke-width="3"')+circ(150,95,30,'none','stroke="#2f6fd1" stroke-width="5"')+path('M115 195 L165 130 L200 175 L222 150 L240 195','#3e9962',5)+path('M265 190 L335 70','#f2b134',20)+path('M258 202 L265 190','#333',8))
+svg('l1c-results',FLOOR+rect(90,30,180,195,'#fff',6,'stroke="#999" stroke-width="3"')+''.join(path(f'M110 {y} h60 M190 {y} h55','#555',6) for y in (65,95,125,155,185))+circ(285,160,42,'none','stroke="#c0392b" stroke-width="10"')+path('M315 192 L350 230','#c0392b',14))
+# ---- l1h: atölyede yapılan şey ----
+svg('l1h-clock',FLOOR+circ(200,115,80,'#8d5a3b')+circ(200,115,66,'#fff')+path('M200 115 V68 M200 115 L232 132','#222',8)+circ(200,115,7,'#222'),'#f3ebdd')
+svg('l1h-kite',path('M200 25 L275 100 L200 190 L125 100 Z','#27457d',4,'#e8743b')+path('M200 25 V190 M125 100 H275','#27457d',4)+path('M200 190 q-30 25 0 40 q30 12 5 28','#555',3)+circ(70,55,22,'#fff')+circ(95,55,28,'#fff')+circ(122,58,20,'#fff'),'#bfe3f7')
+svg('l1h-birdhouse',FLOOR+rect(188,185,24,40,'#6f5338')+rect(135,95,130,95,'#c98b4a',4)+path('M118 100 L200 35 L282 100 Z',fill='#8d5a3b')+circ(200,135,24,'#3a2a1c')+rect(188,166,24,7,'#6f4a2a'),'#cfe9f6')
 print('s3 img tamam')

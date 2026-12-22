@@ -117,4 +117,9 @@ scene('s5-s3-books',FL+rect(20,20,110,80,'#8d6e4c',4)+''.join(rect(28+i*16,30+(i
 scene('s5-s3-nophone',FL+person(90,62,skin='d',hair='curly',top='#f2b134',arms='forward')+person(310,62,skin='a',hair='long',top='#5fb38a',arms='forward')+table(30,155,340)
     +''.join(f'<ellipse cx="{x}" cy="150" rx="32" ry="7" fill="#fff" stroke="#bbb"/>'+rect(x-14,138,28,10,'#e8b465',4) for x in (90,310))
     +rect(165,122,70,33,'#8d6e4c',4)+''.join(rect(172+i*20,108,16,30,'#2b2f36',3) for i in range(3))+rect(165,132,70,23,'#a5825f',3),'#eaf1f5')
+# ---- l1h: yemek kitabının fiyatı ----
+def cookbook(price):
+    return (rect(95,30,150,200,'#3e7a55',10)+rect(110,30,8,200,'#2c5a3f')+path('M145 125 h70 q-5 40 -35 40 t-35 -40z','#fff')+path('M165 110 q-8 -12 0 -24 M192 110 q-8 -12 0 -24','none','#fff',5)
+        +rect(225,150,130,70,'#fff',10,'stroke="#c0392b" stroke-width="6"')+f'<text x="290" y="200" font-size="42" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#222">{price}</text>')
+for _n,_p in (('6','£6'),('8','£8'),('12','£12')):svg('l1h-'+_n,cookbook(_p))
 print('pet s5 konuşma img tamam')

@@ -95,3 +95,9 @@ import fmt_b1_1
 fmt_b1_1.apply(next(x for x in EXAMS if x['id']=='b1-1'))
 import fmt_b1_2
 fmt_b1_2.apply(next(x for x in EXAMS if x['id']=='b1-2'))
+import fmt_b1_3
+fmt_b1_3.apply(next(x for x in EXAMS if x['id']=='b1-3'))
+import fmt_b1_4
+fmt_b1_4.apply(next(x for x in EXAMS if x['id']=='b1-4'))
+import fmt_b1_5
+fmt_b1_5.apply(next(x for x in EXAMS if x['id']=='b1-5'))
