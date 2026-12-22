@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["Excuse me for cutting in, but ..."]=[
  Q("Your manager is in the middle of a long explanation, and you urgently need to add one fact. You want to politely stop her mid-sentence. "+W,
@@ -13,10 +14,10 @@ QX["Excuse me for cutting in, but ..."]=[
    "Excuse me for cutting in, but ...",
    ["Would you mind repeating that?","I didn't quite catch that.","As far as I understand, ..."],
    "Kalıp konuşanı nazikçe kesmek içindir. Diğerleri tekrar isteme, duymadığını söyleme ve anladığını doğrulamadır."),
- Q(S("Excuse me for cutting in, but ..."),
-   "Excuse me for cutting in, but the fire alarm is ringing. We should leave now.",
-   ["Good morning, everybody. Excuse me for cutting in, but today's topic is sales.","Thanks for listening, that's my talk. Excuse me for cutting in, but any questions?"],
-   "Kalıp, birinin konuşmasını bölerken kullanılır. Yanlışlarda konuşmanın başında ya da sonunda, kimseyi kesmeden kullanılmış."),
+ Q(N("A: …so we'll paint the whole office on Friday— B: Excuse me for cutting in, but the painter has just cancelled."),
+   "I'm sorry to stop you, but there is news you need.",
+   ["I'm sorry, but I have to cut something with scissors.", 'Please let me know when you have finished speaking.', "I'm sorry to leave while you are still talking."],
+   "'cutting in' sözü kesmek demektir; bir şey kesmek ya da sıranın bitmesini beklemek değildir."),
 ]
 QX["May I just say something?"]=[
  Q("Two classmates are about to decide to cancel a trip. You disagree and want to get a chance to speak. "+W,
@@ -27,10 +28,10 @@ QX["May I just say something?"]=[
    "May I just say something?",
    ["I didn't quite catch that.","As far as I understand, ...","Let me make sure I've got this right."],
    "Kalıp söz isteme kalıbıdır. Diğerleri duymadığını söyleme ve anlayışı doğrulama kalıplarıdır."),
- Q(S("May I just say something?"),
-   "May I just say something? I've lived here for years, and this plan won't work.",
-   ["“Where is the bank?” “May I just say something? It's across the road.”","At the end of her speech she bowed and said, “May I just say something? Thank you and goodbye.”"],
-   "Doğru şıkta konuşan, tartışmaya söz isteyip görüşünü söylüyor. Yanlışlarda basit bir soruya cevap veriliyor ve konuşma bitirilirken kullanılıyor."),
+ Q(N('A: So we all agree on the red one? B: May I just say something?'),
+   "I'd like a chance to give my view first.",
+   ['I am asking if I am allowed to leave now.', 'I agree, and I have nothing more to add.', 'I want you to say something about the red one.'],
+   "'May I just say something?' söz istemektir; onay vermek anlamına gelmez."),
 ]
 QX["Could I come in here?"]=[
  Q("A colleague is listing the options in a meeting, and you want to join the discussion with some information. "+W,
@@ -41,10 +42,10 @@ QX["Could I come in here?"]=[
    "Could I come in here?",
    ["Would you mind repeating that?","As far as I understand, ...","Let me make sure I've got this right."],
    "Kalıp konuşmaya katılma isteğini bildirir. Diğerleri tekrar isteme ve doğrulama kalıplarıdır."),
- Q(S("Could I come in here?"),
-   "“...and the third problem is the roof.” “Could I come in here? The roof was repaired last week.”",
-   ["I finished my presentation. Could I come in here? Thank you all for coming.","“...and the third problem is the roof.” “Could you come in here? The roof was repaired last week.”"],
-   "Doğru şıkta konuşan, sürmekte olan bir konuşmaya bilgi eklemek için giriyor. Yanlışlarda sunum bitmiş ya da kişi değiştirilmiş."),
+ Q(N("A: The hall is free, the food is ordered… B: Could I come in here? There's a problem with the hall."),
+   "I'd like to join the talk at this point.",
+   ["I'd like to enter this room, if I may.", 'Could you come over to where I am?', "I'd like to talk to you after you finish."],
+   "'come in here' burada konuşmaya dahil olmak demektir; odaya girmek değildir."),
 ]
 QX["Could you clarify what you mean by ...?"]=[
  Q("A manager says, “We need a more dynamic approach.” You heard every word but do not know what “dynamic approach” refers to. "+W,
@@ -55,10 +56,10 @@ QX["Could you clarify what you mean by ...?"]=[
    "Could you clarify what you mean by ...?",
    ["Excuse me for cutting in, but ...","Would you mind repeating that?","Let me make sure I've got this right."],
    "Kalıp bir ifadenin anlamını açıklatmak içindir. Diğerleri sözü kesme, tekrar isteme ve doğrulamadır."),
- Q(S("Could you clarify what you mean by ...?"),
-   "Could you clarify what you mean by “urgent”? Is it today or this week?",
-   ["“Where is the station?” “Could you clarify what you mean by station? It's behind the park.”","I'd like to clarify what you mean by “urgent”: it needs to be done today."],
-   "Doğru şıkta bir kelimenin anlamı soruluyor. Yanlışlarda soruyu cevaplarken açıklama isteniyor ve açıklama soran yerine açıklayan kişi konuşuyor."),
+ Q(N('A: We want a greener office. B: Could you clarify what you mean by “greener”?'),
+   'Please explain how you are using that word.',
+   ['Please say that word again a bit more loudly.', 'Please tell me which green paint you will buy.', 'Please check how that word is spelled for me.'],
+   "'clarify what you mean' anlamı açıklatmaktır; tekrar ettirmek ya da heceletmek değildir."),
 ]
 QX["I didn't quite catch that."]=[
  Q("At a station, a train passes just as an announcer gives the platform number, so you do not hear it. You turn to the man next to you. "+W,
@@ -69,10 +70,10 @@ QX["I didn't quite catch that."]=[
    "I didn't quite catch that.",
    ["Could you clarify what you mean by ...?","Excuse me for cutting in, but ...","As far as I understand, ..."],
    "Kalıp tam duyamadığını söyler. Diğerleri açıklama isteme, sözü kesme ve anladığını doğrulamadır."),
- Q(S("I didn't quite catch that."),
-   "“The code is 4-7-2-9.” “Sorry, I didn't quite catch that.”",
-   ["“How are you today?” “I didn't quite catch that: fine, thanks!”","“Sorry, I didn't quite catch that,” said the teacher as she repeated her own sentence slowly."],
-   "Doğru şıkta karşıdaki kod duyulamamış. Yanlışlarda hem duymadığı söylenip hem de cevap veriliyor ve kişi kendi cümlesini tekrar ediyor."),
+ Q(N("A: The meeting is in room fifteen. B: Sorry, I didn't quite catch that."),
+   'I missed what you said, so please repeat it.',
+   ["I heard you, but I don't agree with you.", "I couldn't get there in time for the meeting.", 'I understood the words but not the reason.'],
+   "'catch' burada 'duyup anlamak' demektir; yakalamak ya da yetişmek değildir."),
 ]
 QX["Would you mind repeating that?"]=[
  Q("A hotel receptionist gives you a long room number and directions too quickly. You want to politely ask her to say it again. "+W,
@@ -83,10 +84,10 @@ QX["Would you mind repeating that?"]=[
    "Would you mind repeating that?",
    ["May I just say something?","Could I come in here?","As far as I understand, ..."],
    "Kalıp bir şeyin tekrar edilmesini rica eder. Diğerleri söz isteme, konuşmaya katılma ve doğrulamadır."),
- Q(S("Would you mind repeating that?"),
-   "The music is so loud that I can't hear you. Would you mind repeating that?",
-   ["The teacher said, “Would you mind repeating that? I'll say the rule again for you.”","Would you mind repeating that? I'm leaving now, so goodbye."],
-   "Doğru şıkta müzik yüzünden duyulmayan söz tekrar isteniyor. Yanlışlarda öğretmen kendisi tekrar ediyor ve veda ediliyor."),
+ Q(N("“There's a lot of noise on this line. Would you mind repeating that?”"),
+   'Could you say it once more, please?',
+   ['Are you angry about saying it again?', 'Would you like me to say it again for you?', 'Could you please stop saying the same thing?'],
+   "'Would you mind repeating that?' nazik bir tekrar ricasıdır; 'kızar mısın' diye sormaz."),
 ]
 QX["As far as I understand, ..."]=[
  Q("A colleague has told you the new rules. You want to say what you have understood, leaving room for correction. "+W,
@@ -97,10 +98,10 @@ QX["As far as I understand, ..."]=[
    "As far as I understand, ...",
    ["Could you clarify what you mean by ...?","I didn't quite catch that.","Excuse me for cutting in, but ..."],
    "Kalıp kişinin anladığını temkinli biçimde söylemesini sağlar. Diğerleri açıklama isteme, duymama ve sözü kesmedir."),
- Q(S("As far as I understand, ..."),
-   "As far as I understand, the museum is free on Sundays. Is that right?",
-   ["As far as I understand, my own name is Karl and I was born in Bonn.","As far as I understand, please close the door and sit down."],
-   "Kalıp, kesin olmayan bilgiyi temkinli söylemek için kullanılır. Yanlışlarda kişi kendi adını bilmiyormuş gibi konuşuyor ve emir veriyor."),
+ Q(N('“As far as I understand, the new timetable starts next week.”'),
+   'This is what I think is so, but correct me if not.',
+   ['I am the person who decided on this new timetable.', 'I understand the timetable only up to next week.', 'I am completely certain of this, with no doubt at all.'],
+   "'As far as I understand' 'anladığım kadarıyla' demektir; kesinlik ya da süre sınırı bildirmez."),
 ]
 QX["What you mean, then, is that ..."]=[
  Q("Your friend says he does not like parties, concerts or crowded places. You want to sum up his point to check it. "+W,
@@ -111,10 +112,10 @@ QX["What you mean, then, is that ..."]=[
    "What you mean, then, is that ...",
    ["May I just say something?","Would you mind repeating that?","Could I come in here?"],
    "Kalıp karşıdakinin sözlerini özetler. Diğerleri söz isteme, tekrar isteme ve katılma kalıplarıdır."),
- Q(S("What you mean, then, is that ..."),
-   "It's pricey and small. What you mean, then, is that we should look elsewhere.",
-   ["What you mean, then, is that I am very tired, so I'm going to bed now.","Hello, I'm Tim. What you mean, then, is that we are meeting for the first time."],
-   "Kalıp karşıdakinin söylediklerinin sonucunu çıkarır. Yanlışlarda konuşan kendi duygusunu anlatıyor ve önceden söylenmiş bir şey yok."),
+ Q(N("A: I've got work, then my sister's visit… B: What you mean, then, is that you can't come."),
+   'So, if I follow you, you are saying no.',
+   ['What I mean is that I will not be able to come.', "I don't know what you mean, so please explain.", 'You must not come, because you are too busy.'],
+   'Kalıp karşıdakinin söylediklerinden sonuç çıkarıp teyit eder; kendi durumunu anlatmaz, yasak koymaz.'),
 ]
 QX["Let me make sure I've got this right."]=[
  Q("A travel agent has told you the dates, price and hotel. Before you pay, you want to check that you have everything correct. "+W,
@@ -125,8 +126,8 @@ QX["Let me make sure I've got this right."]=[
    "Let me make sure I've got this right.",
    ["Excuse me for cutting in, but ...","Could I come in here?","Could you clarify what you mean by ...?"],
    "Kalıp anlaşılanı kontrol etmek içindir. Diğerleri sözü kesme, katılma ve anlam sormadır."),
- Q(S("Let me make sure I've got this right."),
-   "Let me make sure I've got this right: we meet at the station at eight.",
-   ["Let me make sure I've got this right. Hello, how are you today?","“Can you pass the salt?” “Let me make sure I've got this right. Here it is.”"],
-   "Doğru şıkta kişi planı tekrar ederek doğruluyor. Yanlışlarda selamlama ve basit bir rica için kullanılmış."),
+ Q(N("“Let me make sure I've got this right: two adults and one child, for Sunday?”"),
+   'I want to check the details before going on.',
+   ['I want to be sure that you have got it correct.', 'I want to show that you made a mistake.', 'I want to buy the right tickets for myself.'],
+   "Kalıp konuşanın kendi anladığını kontrol etmesidir; 'got' burada 'satın almak' değil 'anlamak'tır."),
 ]

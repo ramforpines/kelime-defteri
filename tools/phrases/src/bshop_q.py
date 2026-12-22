@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["Can I try this on?"]=[
  Q("In a clothes shop you like a jacket on the rail and want to wear it to see how it looks. You ask the assistant for permission. "+W,
@@ -13,10 +14,10 @@ QX["Can I try this on?"]=[
    "Can I try this on?",
    ["Do you have the receipt?","Can I have a refund?","Could I pay by card?"],
    "Kalıp bir giysiyi denemek için izin ister. Diğerleri fiş sorusu, para iadesi ve kartla ödemedir."),
- Q(S("Can I try this on?"),
-   "I like this shirt. Can I try this on before I buy it?",
-   ["I'm wearing it right now and I love it. Can I try this on?","I'd like these apples. Can I try this on?"],
-   "Doğru şıkta satın almadan önce gömlek deneniyor. Yanlışlarda zaten giyilen bir şey ve yiyecek için kullanılmış."),
+ Q(N('“I love this jacket. Can I try this on?”'),
+   'May I put it on to see how it looks?',
+   ['May I test whether it is able to be washed?', 'Could you wear it so that I can see it?', 'May I take it home and wear it for a week?'],
+   "'try on' kıyafeti denemek için giymektir; yıkanabilirliği test etmek değildir."),
 ]
 QX["Where are the fitting rooms?"]=[
  Q("You have three pairs of trousers to try. You enter a clothes shop and do not know where to change, so you ask a worker. "+W,
@@ -27,10 +28,10 @@ QX["Where are the fitting rooms?"]=[
    "Where are the fitting rooms?",
    ["It's too expensive.","I'm just looking, thanks.","It doesn't fit."],
    "Kalıp deneme kabinlerinin yerini sorar. Diğerleri pahalı bulma, göz atma ve olmama ifadeleridir."),
- Q(S("Where are the fitting rooms?"),
-   "I've chosen two dresses. Where are the fitting rooms?",
-   ["I've tried everything on. Where are the fitting rooms? I'd like to pay.","Where are the fitting rooms? I'd like to buy some milk."],
-   "Doğru şıkta seçilen elbiseler için kabin soruluyor. Yanlışlarda ödeme yapılacak yer ve süt alma isteği var."),
+ Q(N("“I've got three shirts here. Where are the fitting rooms?”"),
+   'Where can I go to put these clothes on?',
+   ['Which part of the shop has my size?', 'Where do people get their clothes repaired?', 'Are these three shirts the right size for me?'],
+   "'fitting room' deneme kabinidir; terzi ya da beden reyonu değildir."),
 ]
 QX["Have you got this in a bigger size?"]=[
  Q("You try on a shirt. It is too tight around the shoulders, and you want the same shirt in a larger size. You call the assistant. "+W,
@@ -41,10 +42,10 @@ QX["Have you got this in a bigger size?"]=[
    "Have you got this in a bigger size?",
    ["Where are the fitting rooms?","I'm just looking, thanks.","It suits you."],
    "Kalıp aynı ürünün daha büyük bedenini sorar. Diğerleri kabin yeri, göz atma ve iltifattır."),
- Q(S("Have you got this in a bigger size?"),
-   "This jumper is too small for me. Have you got this in a bigger size?",
-   ["This jumper is too big for me. Have you got this in a bigger size?","I'm the shop assistant. Have you got this in a bigger size? I'd like to buy it."],
-   "Küçük gelen ürün için daha büyük beden sorulur. Yanlışlarda ürün zaten büyük ya da konuşan satıcı rolünde."),
+ Q(N('“The sleeves are short. Have you got this in a bigger size?”'),
+   'Do you sell a larger one of the same item?',
+   ['Do you have a bigger shop that sells this?', 'Can you make the sleeves longer for me?', 'Do you have another style that is popular?'],
+   "'in a bigger size' aynı ürünün büyük bedenini sorar; farklı model ya da tadilat değildir."),
 ]
 QX["It doesn't fit."]=[
  Q("You try on a dress, but the zip won't close because it is too small. You come out of the fitting room and tell your friend. "+W,
@@ -55,10 +56,10 @@ QX["It doesn't fit."]=[
    "It doesn't fit.",
    ["It suits you.","It's too expensive.","Can I try this on?"],
    "Kalıp giysinin beden olarak uymadığını söyler. Diğerleri iltifat, pahalı bulma ve deneme isteğidir."),
- Q(S("It doesn't fit."),
-   "I love this skirt, but it doesn't fit. The waist is too tight.",
-   ["I love this skirt because it doesn't fit. It's just perfect.","My soup doesn't fit. It's too salty."],
-   "Doğru şıkta etek bele uymuyor. Yanlışlarda 'mükemmel' ile çelişiyor ve çorba için 'fit' kullanılmış."),
+ Q(N("“I wanted to wear it tonight, but it doesn't fit.”"),
+   'It is the wrong size for my body.',
+   ['The colour does not look good on me.', 'It does not go well with my shoes.', 'I am not healthy enough to wear it.'],
+   "'fit' beden uyumudur; renk/tarz uyumu 'suit' ya da 'match' ile anlatılır."),
 ]
 QX["It suits you."]=[
  Q("Your friend comes out of the fitting room in a green dress that looks great on her. "+W,
@@ -69,10 +70,10 @@ QX["It suits you."]=[
    "It suits you.",
    ["It doesn't fit.","It's too expensive.","Can I try this on?"],
    "Kalıp birine yakıştığını söyler. Diğerleri beden uymaması, pahalılık ve deneme isteğidir."),
- Q(S("It suits you."),
-   "That blue shirt suits you. It matches your eyes.",
-   ["I'm trying this jacket on. It suits you very well, so I think it looks great on me.","The jacket suits you, so I'd like to buy two of them for me; it doesn't look good."],
-   "Doğru şıkta karşıdaki kişiye iltifat ediliyor. Yanlışlarda 'you' ile 'me' karışmış ve iltifat çelişiyor."),
+ Q(N('“Buy that coat! It suits you.”'),
+   'You look really good in it.',
+   ['It is exactly your size.', 'It is a suit that is made for you.', 'It will be useful to you in winter.'],
+   "'suit' yakışmak demektir; beden uyumu (fit) ya da takım elbise değildir."),
 ]
 QX["I'd like to return this."]=[
  Q("You bought a toaster yesterday, but the plug is broken. You go back to the shop with the box and speak to the assistant. "+W,
@@ -83,10 +84,10 @@ QX["I'd like to return this."]=[
    "I'd like to return this.",
    ["Do you have the receipt?","I'm just looking, thanks.","Is there a discount?"],
    "Kalıp satın alınan ürünü iade etmeyi söyler. Diğerleri fiş sorusu, göz atma ve indirim sorusudur."),
- Q(S("I'd like to return this."),
-   "I bought these shoes on Friday, but they hurt. I'd like to return this pair.",
-   ["I'd like to return this. I'm going to buy it right now.","I'd like to return this. I haven't bought anything today and I'm just looking."],
-   "Doğru şıkta alınmış ayakkabı iade ediliyor. Yanlışlarda ürün henüz alınmamış."),
+ Q(N("“My aunt gave me this scarf, but I'd like to return this.”"),
+   'I want to give it back to the shop.',
+   ['I want to come back to the shop for it.', 'I want to give it back to my aunt today.', 'I want another one that is just like it.'],
+   "'return' burada iade etmektir; geri gelmek ya da bir tane daha almak değildir."),
 ]
 QX["Can I have a refund?"]=[
  Q("You bought a phone case, but it does not fit your phone, and the shop has no other model. You do not want a replacement; you want your money back. "+W,
@@ -97,10 +98,10 @@ QX["Can I have a refund?"]=[
    "Can I have a refund?",
    ["Do you have the receipt?","Is there a discount?","It suits you."],
    "Kalıp para iadesi ister. Diğerleri fiş sorusu, indirim ve iltifattır."),
- Q(S("Can I have a refund?"),
-   "The laptop stopped working after two days. Can I have a refund?",
-   ["I got the laptop for free and I love it. Can I have a refund?","Can I have a refund? I haven't bought anything here yet."],
-   "Doğru şıkta bozuk ürün için para iadesi isteniyor. Yanlışlarda ürün bedava ya da hiç alınmamış."),
+ Q(N('“The kettle broke on the first day. Can I have a refund?”'),
+   'Will you give me my money back?',
+   ['Will you give me a new one instead?', 'Can you repair it without a charge?', 'Can I pay less for it than I did?'],
+   "'refund' para iadesidir; değişim (exchange) ya da tamir değildir."),
 ]
 QX["Can I exchange it, please?"]=[
  Q("You bought a sweater, but it is too big. You want the same sweater in a smaller size. "+W,
@@ -111,10 +112,10 @@ QX["Can I exchange it, please?"]=[
    "Can I exchange it, please?",
    ["I'm just looking, thanks.","Do you have the receipt?","It's too expensive."],
    "Kalıp alınan ürünün değiştirilmesini ister. Diğerleri göz atma, fiş sorusu ve pahalı bulma ifadeleridir."),
- Q(S("Can I exchange it, please?"),
-   "I bought two jumpers, but the red one is too small. Can I exchange it, please?",
-   ["I paid by cash. Can I exchange it, please? I want my money back, not a new one.","Can I exchange it, please? I ate it already, and it was nice."],
-   "Doğru şıkta küçük gelen kazak değiştiriliyor. Yanlışlarda para geri istenirken değişim soruluyor ve yenmiş yemek var."),
+ Q(N("“I've already got these gloves. Can I exchange it, please?”"),
+   'May I swap them for something else?',
+   ['May I have my money back for them?', 'Could you change this note into coins?', 'May I keep them and also take a new pair?'],
+   "'exchange' ürünü başka ürünle değiştirmektir; para iadesi ya da döviz bozdurma değildir."),
 ]
 QX["Do you have the receipt?"]=[
  Q("You are a shop assistant. A customer wants to return a jumper, and you need proof of purchase first. "+W,
@@ -125,10 +126,10 @@ QX["Do you have the receipt?"]=[
    "Do you have the receipt?",
    ["Can I have a refund?","Can I try this on?","How much does it cost?"],
    "Kalıp fişi olup olmadığını sorar. Diğerleri iade, deneme ve fiyat sorularıdır."),
- Q(S("Do you have the receipt?"),
-   "I'm afraid I can't change it without proof. Do you have the receipt?",
-   ["I'd like to return this jumper. Do you have the receipt?","Do you have the receipt? Here is your receipt."],
-   "Fişi satıcı ister. Yanlışlarda müşteri satıcıdan fiş istiyor ve soru ile cevap çelişiyor."),
+ Q(N('“I can swap it for you. Do you have the receipt?”'),
+   'Have you got the paper that shows you bought it?',
+   ['Have you got the list that shows how to cook the dish?', 'Did you receive the thing that you ordered?', 'Have you got the box that the item came in?'],
+   "'receipt' fiştir; 'recipe' (yemek tarifi) ile karıştırmayın."),
 ]
 QX["How much does it cost?"]=[
  Q("You see a nice bag in the window, but there is no price on it. You ask the assistant. "+W,
@@ -139,10 +140,10 @@ QX["How much does it cost?"]=[
    "How much does it cost?",
    ["It's too expensive.","Is there a discount?","Could I pay by card?"],
    "Kalıp fiyatı sorar. Diğerleri pahalı bulma, indirim ve ödeme şeklidir."),
- Q(S("How much does it cost?"),
-   "I'd like to park here for two hours. How much does it cost?",
-   ["The assistant said to me, who had asked the price, “How much does it cost?”","How much does it cost? I'm 25 years old."],
-   "Doğru şıkta fiyat soruluyor. Yanlışlarda satıcı müşteriye soruyor ve soru yaşla cevaplanıyor."),
+ Q(N('“I like this lamp. How much does it cost?”'),
+   'What is its price?',
+   ['How much of it is there?', 'How much is it worth to you?', 'How many of them do you have?'],
+   "'How much does it cost?' fiyat sorar; miktar ya da stok sorusu değildir."),
 ]
 QX["It's too expensive."]=[
  Q("The assistant tells you a coat costs 300 euros, but your budget is 100. You say it is above your budget. "+W,
@@ -153,10 +154,10 @@ QX["It's too expensive."]=[
    "It's too expensive.",
    ["How much does it cost?","It suits you.","It doesn't fit."],
    "Kalıp fiyatı yüksek bulur. Diğerleri fiyat sorusu, iltifat ve beden uymamasıdır."),
- Q(S("It's too expensive."),
-   "This watch is nice, but it's too expensive. I only have 50 euros.",
-   ["It's too expensive, so I'll buy two more of them.","The soup is too expensive. It burned my tongue."],
-   "Doğru şıkta fiyat bütçeyi aşıyor. Yanlışlarda 'pahalı' olduğu halde iki tane daha alınıyor ve sıcak çorba için 'expensive' kullanılmış."),
+ Q(N("“Eighty euros for a T-shirt? It's too expensive.”"),
+   'The price is higher than I am willing to pay.',
+   ['It costs a lot, and I am happy to pay it.', 'It is also expensive, like the other things.', 'It is very cheap, so the quality must be bad.'],
+   "'too expensive' 'fazla pahalı, almam' demektir; 'too' burada 'de' anlamında değildir."),
 ]
 QX["Is there a discount?"]=[
  Q("You want to buy a laptop, and you have your student card with you. You ask about a price reduction. "+W,
@@ -167,10 +168,10 @@ QX["Is there a discount?"]=[
    "Is there a discount?",
    ["It's too expensive.","How much does it cost?","Could I pay by card?"],
    "Kalıp indirim olup olmadığını sorar. Diğerleri pahalı bulma, fiyat sorusu ve ödeme şeklidir."),
- Q(S("Is there a discount?"),
-   "Those boots are 120 euros. Is there a discount if I buy two pairs?",
-   ["Is there a discount? The boots are completely free today, you know.","Is there a discount? I'd really like to pay much more than the price."],
-   "Doğru şıkta iki çift için indirim soruluyor. Yanlışlarda ürün bedava ve kişi fazla ödemek istiyor."),
+ Q(N("“I'm a student. Is there a discount?”"),
+   'Can I pay a lower price?',
+   ['Is there a counter for students?', 'Do I have to pay any extra money?', 'Can I pay for it at a later date?'],
+   "'discount' indirimdir; taksit ya da ek ücret değildir."),
 ]
 QX["I'm just looking, thanks."]=[
  Q("An assistant asks, “Can I help you?”, but you only want to browse and do not plan to buy anything. "+W,
@@ -181,10 +182,10 @@ QX["I'm just looking, thanks."]=[
    "I'm just looking, thanks.",
    ["Can I try this on?","Is there a discount?","It's too expensive."],
    "Kalıp satıcıya yardım gerekmediğini söyler. Diğerleri deneme isteği, indirim sorusu ve pahalı bulmadır."),
- Q(S("I'm just looking, thanks."),
-   "“Can I help you?” “No, I'm just looking, thanks.”",
-   ["“That'll be 20 euros, please.” “I'm just looking, thanks.”","“Do you have the receipt?” “I'm just looking, thanks.”"],
-   "Doğru şıkta satıcının yardım teklifine cevap veriliyor. Yanlışlarda ödeme anında ve fiş sorusuna cevap olarak kullanılmış."),
+ Q(N("A: Do you need any help? B: I'm just looking, thanks."),
+   "I don't need anything from you right now.",
+   ['I am searching for something that I lost.', 'I have just seen what I want, so help me.', 'I am only looking because you asked me to.'],
+   "'I'm just looking' 'sadece bakıyorum' demektir; bir şey aradığını ya da yardım istediğini söylemez."),
 ]
 QX["Could I pay by card?"]=[
  Q("You are at the till. The assistant says the total is 45 euros, but you have no cash with you. "+W,
@@ -195,8 +196,8 @@ QX["Could I pay by card?"]=[
    "Could I pay by card?",
    ["How much does it cost?","Is there a discount?","Do you have the receipt?"],
    "Kalıp ödeme şeklini sorar. Diğerleri fiyat, indirim ve fiş sorusudur."),
- Q(S("Could I pay by card?"),
-   "I only have my credit card with me. Could I pay by card?",
-   ["The assistant looked at the customer and asked, “Could I pay by card?”","Could I pay by card? I'd like to pay with these 50-euro notes."],
-   "Doğru şıkta müşteri kartla ödeme izni istiyor. Yanlışlarda satıcı müşteriye soruyor ve nakitle çelişiyor."),
+ Q(N("“I haven't got enough cash. Could I pay by card?”"),
+   'May I use my bank card for this?',
+   ['May I pay the person who sells cards?', 'Could I send you a card with the money?', 'May I pay for it near the card section?'],
+   "'pay by card' kartla ödemektir; 'by' burada 'yanında' ya da kart postası değildir."),
 ]

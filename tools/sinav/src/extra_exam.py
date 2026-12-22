@@ -122,3 +122,6 @@ S={
 import os as _os,importlib.util as _iu
 _sp=_iu.spec_from_file_location('_b1s2',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'b1_s2.py'));_m=_iu.module_from_spec(_sp);_sp.loader.exec_module(_m)
 W.update(_m.EXTRA_W);S.update(_m.EXTRA_S)
+for _n in (3,4,5):   # B1 Sınav 3-5 ek örnekleri
+    _sp=_iu.spec_from_file_location('_b1s%d'%_n,_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'b1_s%d.py'%_n));_m=_iu.module_from_spec(_sp);_sp.loader.exec_module(_m)
+    W.update(getattr(_m,'EXTRA_W',{}));S.update(getattr(_m,'EXTRA_S',{}))

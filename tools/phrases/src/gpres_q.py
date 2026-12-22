@@ -1,4 +1,5 @@
 # Elle yazılmış sorular: Sunum yapma
+def N(ctx):return ctx+' What does the speaker mean?'
 def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
@@ -13,10 +14,10 @@ QX["I'd like to start by ..."]=[
    "I'd like to start by ...",
    ["In conclusion ...","Moving on to ...","As you can see from this chart, ..."],
    "'I'd like to start by ...' konuşmanın başında kullanılır. Diğerleri kapanış, geçiş ve grafik yorumu."),
- Q(S("I'd like to start by ..."),
-   "Good morning. I'd like to start by thanking our hosts for the invitation.",
-   ["Thank you for listening. I'd like to start by thanking our hosts for the invitation.","As you can see from the chart, I'd like to start by thanking our hosts."],
-   "Kalıp konuşmanın başında kullanılır. Diğerlerinde konuşma bitmiş ya da grafik anlatılıyor."),
+ Q(N("I'd like to start by thanking you all for coming."),
+   "The first thing I'll do is say thank you.",
+   ['I want you to thank me before I begin.', 'I started thanking people a while ago.'],
+   'Kalıp sunumun ilk adımını duyurur.'),
 ]
 QX["Today I'm going to talk about ..."]=[
  Q("You are a student giving a short class presentation. After greeting everyone, you tell them your topic. "+W,
@@ -27,10 +28,10 @@ QX["Today I'm going to talk about ..."]=[
    "Today I'm going to talk about ...",
    ["This brings me to ...","The aim of this talk is to ...","I'd be happy to answer ..."],
    "Kalıp konuyu açıklar. 'The aim of this talk is to ...' ise amacı söyler, diğerleri geçiş ve soru yanıtlama."),
- Q(S("Today I'm going to talk about ..."),
-   "Hello, everyone. Today I'm going to talk about healthy eating.",
-   ["Yesterday I'm going to talk about healthy eating.","Thank you, everyone. Today I'm going to talk about healthy eating, so goodbye."],
-   "Doğru cümlede konu duyuruluyor. Diğerlerinde zaman çelişiyor ya da konuşma bitmiş."),
+ Q(N("Today I'm going to talk about renewable energy."),
+   'This is the subject of my presentation.',
+   ['This is a subject I talked about before.', "This is a subject I'd like you to present."],
+   "'I'm going to talk about' konuyu tanıtır."),
 ]
 QX["The aim of this talk is to ..."]=[
  Q("You are presenting to a city council. In your introduction, you explain what you want to achieve with the talk. "+W,
@@ -41,10 +42,10 @@ QX["The aim of this talk is to ..."]=[
    "The aim of this talk is to ...",
    ["Today I'm going to talk about ...","I've divided my talk into ...","Let's turn to ..."],
    "Kalıp amacı bildirir. 'Today I'm going to talk about' konuyu, 'I've divided my talk' yapıyı söyler."),
- Q(S("The aim of this talk is to ..."),
-   "The aim of this talk is to explain how the new system works.",
-   ["The aim of this talk is to thank you for listening.","The aim of this talk is to look at the chart on the next slide."],
-   "Amaç, konuşmanın genel hedefi olmalı. Diğerlerinde amaç kapanış sözü ya da tek bir slayt."),
+ Q(N('The aim of this talk is to show how sleep affects memory.'),
+   'This is what I want my presentation to achieve.',
+   ["This is the result of a study I've just finished.", 'This is a question I want you to answer now.'],
+   "'aim' amaçtır; bulgu ya da dinleyiciye soru değil."),
 ]
 QX["I've divided my talk into ..."]=[
  Q("In your introduction, you tell the audience how many parts your presentation has. "+W,
@@ -55,10 +56,10 @@ QX["I've divided my talk into ..."]=[
    "I've divided my talk into ...",
    ["The aim of this talk is to ...","Moving on to ...","Feel free to interrupt if ..."],
    "Kalıp konuşmanın bölümlerini tanıtır. Diğerleri amaç, geçiş ve soru izni."),
- Q(S("I've divided my talk into ..."),
-   "I've divided my talk into two parts: the problem and the solution.",
-   ["I've divided my talk into two parts, and now it's over.","I've divided my talk into a chart, so please look at it."],
-   "Doğru cümlede bölümler sayılıyor. Diğerlerinde konuşma bitmiş ya da bölümler anlamsız."),
+ Q(N("I've divided my talk into three parts."),
+   'There will be three main sections.',
+   ['I will give the talk three times.', 'Three of us will share the speaking.'],
+   'Kalıp sunumun yapısını anlatır; konuşmacı sayısı ya da tekrar değil.'),
 ]
 QX["Feel free to interrupt if ..."]=[
  Q("At the start of your presentation, you want the audience to ask questions during the talk, not only at the end. "+W,
@@ -69,10 +70,10 @@ QX["Feel free to interrupt if ..."]=[
    "Feel free to interrupt if ...",
    ["I'd be happy to answer ...","To sum up ...","Let's turn to ..."],
    "Kalıp konuşma sırasında soru sormayı serbest bırakır. 'I'd be happy to answer' ise soruları yanıtlamaya hazır olduğunu söyler."),
- Q(S("Feel free to interrupt if ..."),
-   "I'll go quickly, so feel free to interrupt if you don't follow.",
-   ["Please be quiet, and feel free to interrupt if you don't follow.","The talk is over, so feel free to interrupt if you don't follow."],
-   "Doğru cümlede dinleyiciye söz kesme izni veriliyor. Diğerlerinde sessizlik isteği ya da bitmiş konuşma çelişiyor."),
+ Q(N("Feel free to interrupt if something isn't clear."),
+   'You may stop me with a question.',
+   ["You mustn't stop me until the end.", "You should leave if you're lost."],
+   "'Feel free' izin ve davettir; 'free' ücretsiz anlamında değil."),
 ]
 QX["Moving on to ..."]=[
  Q("You have finished the first part of your talk about sales. Now you pass to the second part, which is about costs. "+W,
@@ -83,10 +84,10 @@ QX["Moving on to ..."]=[
    "Moving on to ...",
    ["In conclusion ...","The aim of this talk is to ...","I'd like to start by ..."],
    "'Moving on to ...' bir sonraki konuya geçer. Diğerleri kapanış, amaç ve açılış."),
- Q(S("Moving on to ..."),
-   "That's all about prices. Moving on to the delivery times, please look here.",
-   ["Good morning. Moving on to the delivery times, this is my first slide.","Moving on to the delivery times, thank you all for coming."],
-   "Geçiş, önceki bölüm bittikten sonra yapılır. Diğerleri açılışta ya da kapanışta kullanılmış."),
+ Q(N("Moving on to our next point, let's look at costs."),
+   "I'm now changing to the next subject.",
+   ["I'm now walking to another part of the room.", "I'm now going back to the last subject."],
+   "'Moving on to' sıradaki konuya geçiştir; fiziksel hareket değil."),
 ]
 QX["Let's turn to ..."]=[
  Q("You finished the introduction of your talk. Now you ask the audience to follow you to the main findings. "+W,
@@ -97,10 +98,10 @@ QX["Let's turn to ..."]=[
    "Let's turn to ...",
    ["Thank you for listening to ...","I've divided my talk into ...","This brings me to ..."],
    "'Let's turn to ...' dinleyiciyi bir sonraki konuya yönlendirir. Diğerleri kapanış, yapı tanıtımı ve mantıksal geçiş."),
- Q(S("Let's turn to ..."),
-   "We've seen the problem, so let's turn to some possible solutions.",
-   ["Let's turn to the introduction, because the talk is over.","Let's turn to the end, as I haven't started yet."],
-   "Doğru cümlede sorundan çözümlere geçiliyor. Diğerlerinde konuşmanın aşaması ile geçiş çelişiyor."),
+ Q(N("That's the history. Now let's turn to the present."),
+   "Let's start discussing today's situation.",
+   ["Let's turn our chairs to face the screen.", "Let's change the situation we have today."],
+   "'turn to' konuya yönelmektir; dönmek ya da değiştirmek değil."),
 ]
 QX["This brings me to ..."]=[
  Q("You just explained how the project began. The next point follows logically, so you link them: the money. "+W,
@@ -111,10 +112,10 @@ QX["This brings me to ..."]=[
    "This brings me to ...",
    ["That brings me to the end of ...","Feel free to interrupt if ...","In conclusion ..."],
    "'This brings me to ...' bir sonraki noktaya mantıksal geçiştir. 'That brings me to the end of' ise bitişi bildirir."),
- Q(S("This brings me to ..."),
-   "Prices are rising fast. This brings me to my next point: wages.",
-   ["Prices are rising fast. This brings me to the end of the world.","Good morning. This brings me to my last point, as I'm starting."],
-   "Doğru cümlede bir noktadan diğerine geçiliyor. Diğerlerinde geçiş ya anlamsız ya da zamanı yanlış."),
+ Q(N('This brings me to my final point.'),
+   'This leads me to the next idea.',
+   ['Someone has just handed me a new document.', 'This is the reason why I came here today.'],
+   "'brings me to' geçiş ifadesidir; gerçek bir getirme yok."),
 ]
 QX["I'd now like to look at ..."]=[
  Q("In a formal talk, you finish the overview and want to start examining the figures closely. "+W,
@@ -125,10 +126,10 @@ QX["I'd now like to look at ..."]=[
    "I'd now like to look at ...",
    ["Today I'm going to talk about ...","To sum up ...","I'd be happy to answer ..."],
    "Kalıp o ana kadarki konudan sonra yeni bir konuya bakmayı bildirir. Diğerleri konu duyurma, özet ve soru yanıtlama."),
- Q(S("I'd now like to look at ..."),
-   "We've covered the history. I'd now like to look at the present situation.",
-   ["We haven't started yet. I'd now like to look at the end of my talk.","We've covered the history. I'd now like to look at it before we start."],
-   "'Now' kalıbı o ana kadar anlatılanın ardından kullanılır. Diğerlerinde zaman çelişkili."),
+ Q(N("I'd now like to look at the results."),
+   'Next, I want to discuss what we found.',
+   ['Next, I want you to check my results for errors.', 'Next, I want to search for the missing results.'],
+   "'look at' burada ele almaktır; 'look for' (aramak) değil."),
 ]
 QX["As you can see from this chart, ..."]=[
  Q("You show a bar chart of customer numbers. The bars go up every month and you point this out to the audience. "+W,
@@ -139,10 +140,10 @@ QX["As you can see from this chart, ..."]=[
    "As you can see from this chart, ...",
    ["I've divided my talk into ...","In conclusion ...","Feel free to interrupt if ..."],
    "Kalıp grafiğin gösterdiğini belirtir. Diğerleri yapı tanıtımı, kapanış ve soru izni."),
- Q(S("As you can see from this chart, ..."),
-   "As you can see from this chart, profits fell in March.",
-   ["As you can see from this chart, I haven't shown you anything yet.","As you can see from this chart, profits fell, but there is no chart."],
-   "Doğru cümlede grafikten çıkan bir sonuç var. Diğerlerinde grafik yok ya da gösterilmemiş."),
+ Q(N('As you can see from this chart, sales doubled.'),
+   'The graphic makes this fact clear.',
+   ['The graphic was made after you saw it.', 'If you can see the graphic, tell me.'],
+   "'As you can see' görseldeki kanıta dikkat çeker; soru değil."),
 ]
 QX["To sum up ..."]=[
  Q("You are near the end of a talk. You want to repeat your main message in one short sentence. "+W,
@@ -153,10 +154,10 @@ QX["To sum up ..."]=[
    "To sum up ...",
    ["Let's turn to ...","The aim of this talk is to ...","I'd like to start by ..."],
    "'To sum up ...' ana noktaları özetler. Diğerleri geçiş, amaç ve açılış."),
- Q(S("To sum up ..."),
-   "We looked at cost, time and quality. To sum up, quality matters most.",
-   ["We haven't looked at anything yet. To sum up, quality matters most.","To sum up, I'd like to start with a new topic."],
-   "Özet, anlatılanların ardından gelir. Diğerlerinde özetlenecek bir şey yok ya da yeni konu açılıyor."),
+ Q(N('To sum up, the plan is cheap and simple.'),
+   'Here are my main points in brief.',
+   ['Here is the total cost of my plan.', 'Here is one more new argument.'],
+   "'sum up' özetlemektir; para toplamı değil."),
 ]
 QX["In conclusion ..."]=[
  Q("You are giving a formal speech at a conference. You are about to give your final judgement on the project. "+W,
@@ -167,10 +168,10 @@ QX["In conclusion ..."]=[
    "In conclusion ...",
    ["This brings me to ...","I've divided my talk into ...","Let's turn to ..."],
    "'In conclusion ...' son değerlendirmeyi bildirir. Diğerleri geçiş ve yapı tanıtımı."),
- Q(S("In conclusion ..."),
-   "After all the evidence, in conclusion, the plan is too expensive.",
-   ["Hello and welcome. In conclusion, the plan is too expensive.","In conclusion, I'll now begin my talk with a joke."],
-   "Sonuç cümlesi konuşmanın sonunda gelir. Diğerlerinde konuşma henüz başlıyor."),
+ Q(N('In conclusion, we should act now.'),
+   'This is my final judgement at the end.',
+   ['This is the first thing I want to say.', 'This is just one example among many.'],
+   "'In conclusion' kapanışta son yargıyı verir."),
 ]
 QX["That brings me to the end of ..."]=[
  Q("You have covered every point and have nothing more to say. You tell the audience that your presentation is finished. "+W,
@@ -181,10 +182,10 @@ QX["That brings me to the end of ..."]=[
    "That brings me to the end of ...",
    ["This brings me to ...","I'd now like to look at ...","Moving on to ..."],
    "Kalıp bir bölümün ya da sunumun bittiğini söyler. Diğerleri yeni konuya geçişi bildirir."),
- Q(S("That brings me to the end of ..."),
-   "That brings me to the end of the first section.",
-   ["That brings me to the end of the talk, so let's begin.","That brings me to the end of the first section, which I haven't started."],
-   "Doğru cümlede bir bölümün bittiği söyleniyor. Diğerlerinde bitiş ile başlangıç çelişiyor."),
+ Q(N('That brings me to the end of my presentation.'),
+   'I have now finished what I planned to say.',
+   ['I have to stop early because time ran out.', 'I am about to start the last big section.'],
+   'Kalıp sunumun bittiğini duyurur; zorla kesilme anlatmaz.'),
 ]
 QX["Thank you for listening to ..."]=[
  Q("Your talk is over and you want to thank the audience. You say it with the name of your talk. "+W,
@@ -195,10 +196,10 @@ QX["Thank you for listening to ..."]=[
    "Thank you for listening to ...",
    ["I'd be happy to answer ...","That brings me to the end of ...","Feel free to interrupt if ..."],
    "Kalıp dinleyicilere teşekkür eder. Diğerleri soru yanıtlama, bitiş bildirme ve söz kesme izni."),
- Q(S("Thank you for listening to ..."),
-   "I'm done now. Thank you for listening to my ideas on teamwork.",
-   ["I'm just starting. Thank you for listening to my ideas on teamwork.","Thank you for listening to my ideas, so please be quiet now."],
-   "Teşekkür konuşma bittikten sonra edilir. Diğerlerinde konuşma başlıyor ya da sessizlik isteniyor."),
+ Q(N('Thank you for listening to my talk.'),
+   "I'm grateful for your attention.",
+   ['Please pay attention to me now.', 'Thank you for asking me questions.'],
+   'Kapanış teşekkürüdür; dikkat çağrısı değil.'),
 ]
 QX["I'd be happy to answer ..."]=[
  Q("You have finished your formal presentation and now you invite the audience to ask questions. "+W,
@@ -209,8 +210,8 @@ QX["I'd be happy to answer ..."]=[
    "I'd be happy to answer ...",
    ["Feel free to interrupt if ...","Thank you for listening to ...","In conclusion ..."],
    "Kalıp soruları yanıtlamaya hazır olduğunu söyler. 'Feel free to interrupt if' konuşma sırasında söz kesmeyi serbest bırakır."),
- Q(S("I'd be happy to answer ..."),
-   "That's all from me. I'd be happy to answer your questions now.",
-   ["I haven't begun yet. I'd be happy to answer your questions now.","I'd be happy to answer your questions, but please leave now."],
-   "Doğru cümlede konuşma bitmiş ve sorular alınıyor. Diğerlerinde konuşma başlamamış ya da çelişkili."),
+ Q(N("I'd be happy to answer any questions."),
+   "You're welcome to ask me things now.",
+   ['I was glad when you asked me things.', "I'd like to ask you some things now."],
+   "'I'd be happy to' davettir; soruları soran dinleyicidir."),
 ]

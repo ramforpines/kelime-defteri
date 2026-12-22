@@ -23,7 +23,9 @@ def b1(X,s,root,exam):
     """PET yapısındaki bir sınavı hocanın formatına çevirir. s: eklenecek içerik (fmt_b1_*.py)."""
     old={p['k']:copy.deepcopy(p) for k in 'LR' for p in X['sec'][k]['parts']}
     l1=old['L1'];l1['q'].append(s['l1'])
-    for q in l1['q']:pictures(q,[s['pic'][q['id']][o] for o in q['o']],root,exam)
+    for q in l1['q']:
+        if q.get('im') and q['id'] not in s.get('pic',{}):continue   # SVG resimli şıkları olan soru (Sınav 3-5) olduğu gibi kalır
+        pictures(q,[s['pic'][q['id']][o] for o in q['o']],root,exam)
     l1.update(nm=nm('Dinleme',1,'1–8'),ins='Kısa kayıtları dinle ve doğru resmi işaretle. Her kaydı iki kez dinleyebilirsin.')
     l2=old['L2'];l2['q']+=s['l2'];l2.update(nm=nm('Dinleme',2,'9–16'),ins='Sekiz kısa durum dinleyeceksin. Her biri için doğru seçeneği işaretle.')
     l3=old['L4'];l3['q'].append(s['l3'])

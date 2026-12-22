@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you write?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["Thanks for your email."]=[
  Q("Your pen friend Lena has just sent you a long email. You start your reply. "+W,
@@ -13,10 +14,10 @@ QX["Thanks for your email."]=[
    "Thanks for your email.",
    ["Write back soon.","Give my love to ...","I'm writing to ask ..."],
    "'Thanks for your email.' gelen e-postaya teşekkür eder. Diğerleri cevap isteme, selam iletme ve soru sorma."),
- Q(S("Thanks for your email."),
-   "Thanks for your email. I'm sending the photos you asked for.",
-   ["Thanks for your email. I haven't received anything from you.","Thanks for your email, which I'm sending to you now."],
-   "Doğru cümlede gelen e-postaya teşekkür edilip cevap veriliyor. Diğerlerinde e-posta gelmemiş ya da gönderen kişi kendisi."),
+ Q(N('“Thanks for your email. It was lovely to hear about your garden.”'),
+   'I am glad that you wrote to me.',
+   ['Please send me an email soon.', "I am sorry I didn't get your email.", 'Thank you for reading what I sent.'],
+   "'Thanks for your email' gelen e-postaya teşekkürdür; yanıtın açılışıdır."),
 ]
 QX["Sorry I haven't written for ages."]=[
  Q("You have not emailed your cousin for six months because you were busy. You begin your new email with an apology. "+W,
@@ -27,10 +28,10 @@ QX["Sorry I haven't written for ages."]=[
    "Sorry I haven't written for ages.",
    ["I'm writing to ask ...","It all started when ...","Give my love to ..."],
    "Kalıp uzun süre yazmama için özür diler. Diğerleri soru sorma, hikâye başlatma ve selam iletme."),
- Q(S("Sorry I haven't written for ages."),
-   "Sorry I haven't written for ages. I moved to a new city in May.",
-   ["Sorry I haven't written for ages. I wrote to you yesterday.","Sorry I haven't written for ages. We talked on the phone today."],
-   "Doğru cümlede uzun süredir yazılmadığı için özür var. Diğerlerinde yakın zamanda yazılmış, özür gereksiz."),
+ Q(N("“Sorry I haven't written for ages. Things have been busy.”"),
+   'I apologise for being silent for so long.',
+   ['I am sorry that I have never written to you.', "I am sorry that I can't write about our ages.", 'I will not be able to write for a long time.'],
+   "'for ages' uzun zamandır demektir; yaşla ilgisi yoktur ve 'hiç yazmadım' anlamına gelmez."),
 ]
 QX["I'm writing to ask ..."]=[
  Q("You are emailing a school office. You want to find out whether there are places left in the evening English course. "+W,
@@ -41,10 +42,10 @@ QX["I'm writing to ask ..."]=[
    "I'm writing to ask ...",
    ["Thanks for your email.","Sorry I haven't written for ages.","Give my love to ..."],
    "'I'm writing to ask ...' yazma amacını bildirir. Diğerleri teşekkür, özür ve selam."),
- Q(S("I'm writing to ask ..."),
-   "I'm writing to ask whether the library is open on Sundays.",
-   ["I'm writing to ask you yesterday that the library was closed.","I'm writing to ask that the library is the best in my opinion."],
-   "Doğru cümlede e-postanın amacı bir soru. Diğerlerinde soru yok, bilgi ya da görüş var."),
+ Q(N("“Dear Sir, I'm writing to ask about your evening classes.”"),
+   'The purpose of my letter is to get information.',
+   ['The purpose of my letter is to complain to you.', 'I was busy writing when someone asked about this.', 'The purpose of my letter is to sign up right now.'],
+   "'I'm writing to ask' resmî mektupta amacı belirtir; şikâyet ya da kayıt değildir."),
 ]
 QX["Write back soon."]=[
  Q("You are ending a friendly email to your friend Marco and you want him to answer quickly. "+W,
@@ -55,10 +56,10 @@ QX["Write back soon."]=[
    "Write back soon.",
    ["Thanks for your email.","Sorry I haven't written for ages.","Give my love to ..."],
    "Kalıp karşıdan çabuk cevap ister. Diğerleri teşekkür, özür ve selam iletme."),
- Q(S("Write back soon."),
-   "I'm off on holiday tomorrow, but I'll check my emails. Write back soon!",
-   ["Dear Sir, thank you for your application. Write back soon.","I've just got your reply, so I'm writing back soon."],
-   "'Write back soon.' arkadaşa yazılan samimi bir kapanıştır. Diğerleri resmî mektup ya da cevap gelmiş durumda."),
+ Q(N("“That's all my news. Write back soon!”"),
+   'I hope to get your reply before long.',
+   ['Please write on the back of the page.', 'I will write to you again very soon.', "You must reply today or I'll be upset."],
+   "'Write back' cevap yaz demektir; kâğıdın arkasına yazmak değildir."),
 ]
 QX["Give my love to ..."]=[
  Q("You are finishing a letter to a friend and you want her to say hello to her parents for you. "+W,
@@ -69,10 +70,10 @@ QX["Give my love to ..."]=[
    "Give my love to ...",
    ["Write back soon.","Thanks for your email.","Sorry I haven't written for ages."],
    "'Give my love to ...' selam iletir. Diğerleri cevap isteme, teşekkür ve özür."),
- Q(S("Give my love to ..."),
-   "Give my love to your grandmother when you see her.",
-   ["Give my love to your boss. I'm writing to complain about him.","Give my love to the shop manager. I want to complain about the bill."],
-   "Sevgi iletilen kişi sevilen biri olmalı. Diğerlerinde kişi şikâyet konusu."),
+ Q(N('“Give my love to Aunt Rosa and the twins.”'),
+   'Please send them my warm greetings.',
+   ['Please tell them that I am in love.', 'Please give them the present I love.', 'I want you to love them for my sake.'],
+   "'Give my love to' 'sevgilerimi ilet' demektir; romantik bir itiraf ya da hediye değildir."),
 ]
 QX["It all started when ..."]=[
  Q("You are writing a story about a funny holiday. You want to explain how the whole adventure began. "+W,
@@ -83,10 +84,10 @@ QX["It all started when ..."]=[
    "It all started when ...",
    ["In the end, ...","Suddenly, ...","I will never forget ..."],
    "'It all started when ...' olayın başlangıcını anlatır. 'In the end' sonu, 'Suddenly' ani bir olayı verir."),
- Q(S("It all started when ..."),
-   "It all started when my brother found a map in the garden.",
-   ["It all started when everything was over and we went home.","It all started when the story finished a long time ago."],
-   "Doğru cümle bir olayın başlangıcını anlatıyor. Diğerlerinde olay bitmiş, başlangıç anlamı yok."),
+ Q(N('“It all started when the lights went out.”'),
+   'That was the first event in my story.',
+   ['That was how everything came to an end.', 'The lights went out after it had all begun.', 'Everything began to work when the lights went out.'],
+   "'It all started when' hikâyenin başlangıç olayını verir."),
 ]
 QX["Suddenly, ..."]=[
  Q("You are writing a story. Everything is calm in the forest, then something unexpected happens. "+W,
@@ -97,10 +98,10 @@ QX["Suddenly, ..."]=[
    "Suddenly, ...",
    ["In the end, ...","To my surprise, ...","All the same, ..."],
    "'Suddenly, ...' ani gelişme bildirir. 'To my surprise' şaşkınlığı vurgular, diğerleri son ve karşıtlık."),
- Q(S("Suddenly, ..."),
-   "We were eating quietly. Suddenly, the phone rang.",
-   ["We were eating quietly. Suddenly, we finished eating slowly.","Every day at six, suddenly, the phone rings."],
-   "'Suddenly' beklenmedik tek bir olayı anlatır. Diğerlerinde ani bir olay yok."),
+ Q(N('“We were watching TV. Suddenly, a window broke.”'),
+   'It happened without any warning.',
+   ['It happened slowly over some time.', 'It happened just as we had planned.', 'It happened a short while afterwards.'],
+   "'Suddenly' beklenmedik ve ani olayı anlatır; 'soon' (biraz sonra) değildir."),
 ]
 QX["To my surprise, ..."]=[
  Q("You are telling a story. You expected the room to be empty, but a friend was inside. "+W,
@@ -111,10 +112,10 @@ QX["To my surprise, ..."]=[
    "To my surprise, ...",
    ["Suddenly, ...","In the end, ...","For example, ..."],
    "'To my surprise, ...' yazarın şaşkınlığını belirtir. 'Suddenly' sadece ani oluşu anlatır."),
- Q(S("To my surprise, ..."),
-   "I thought the test would be hard. To my surprise, it was easy.",
-   ["I knew the test would be easy. To my surprise, it was easy.","The test was hard, as usual. To my surprise, it was hard."],
-   "Doğru cümlede beklenti ile sonuç zıt. Diğerlerinde beklenen sonuç çıkmış, şaşkınlık yok."),
+ Q(N('“I rang the number. To my surprise, my old teacher answered.”'),
+   'I did not expect that person to answer.',
+   ['I had arranged for that person to answer.', 'I wanted to surprise my teacher by calling.', 'My teacher was surprised to hear my voice.'],
+   "'To my surprise' şaşıran konuşanın kendisidir; öğretmen değil."),
 ]
 QX["In the end, ..."]=[
  Q("You are finishing your story. After a long search, everything finally worked out. "+W,
@@ -125,10 +126,10 @@ QX["In the end, ..."]=[
    "In the end, ...",
    ["It all started when ...","Suddenly, ...","Another reason is that ..."],
    "'In the end, ...' sonucu bildirir. Diğerleri başlangıç, ani olay ve sebep ekleme."),
- Q(S("In the end, ..."),
-   "We argued for hours. In the end, we agreed on a plan.",
-   ["We argued for hours. In the end, we started to argue.","We met at nine. In the end, we said hello."],
-   "'In the end' uzun bir sürecin sonucunu anlatır. Diğerlerinde başlangıç ya da önemsiz bir an var."),
+ Q(N('“We tried three hotels. In the end, we slept in the car.”'),
+   'That was what finally happened.',
+   ['We slept at the back of the car.', 'That was our plan from the start.', 'We slept after the trip was over.'],
+   "'In the end' 'sonunda' demektir; 'at the end of' gibi bir yer bildirmez."),
 ]
 QX["It was a dark and stormy night."]=[
  Q("You open a mystery story with a scary scene setting: late hours, heavy rain and strong wind. "+W,
@@ -139,10 +140,10 @@ QX["It was a dark and stormy night."]=[
    "It was a dark and stormy night.",
    ["I couldn't believe my eyes.","In the end, ...","To my surprise, ..."],
    "Cümle sahneyi kurar. Diğerleri şaşkınlık, sonuç ve beklenmedik durum bildirir."),
- Q(S("It was a dark and stormy night."),
-   "It was a dark and stormy night, so everybody stayed inside.",
-   ["It was a dark and stormy night, so we had a picnic on the beach.","It was a dark and stormy night, and the sun was shining brightly."],
-   "Doğru cümlede fırtınalı gece ile uyumlu bir sonuç var. Diğerlerinde hava durumu çelişiyor."),
+ Q(N('“It was a dark and stormy night when the stranger knocked.”'),
+   'There was bad weather and no light outside.',
+   ['It was a sad time in the life of the stranger.', 'The night was dark, but the weather was calm.', 'It was a knight in dark clothes who came along.'],
+   "Klasik hikâye açılışıdır; 'night' geceyi anlatır ('knight' değil), 'stormy' fırtınalıdır."),
 ]
 QX["I couldn't believe my eyes."]=[
  Q("You are writing a story. You open a gift box and find something amazing you never expected. "+W,
@@ -153,10 +154,10 @@ QX["I couldn't believe my eyes."]=[
    "I couldn't believe my eyes.",
    ["It was a dark and stormy night.","I will never forget ...","Suddenly, ..."],
    "Kalıp görülen şeye şaşkınlığı anlatır. 'I will never forget ...' ise unutulmazlığı."),
- Q(S("I couldn't believe my eyes."),
-   "The empty street was full of children dancing. I couldn't believe my eyes.",
-   ["I looked at the clock as usual. I couldn't believe my eyes.","My eyes hurt a lot. I couldn't believe my eyes."],
-   "Doğru cümlede şaşırtıcı bir manzara var. Diğerlerinde şaşırtıcı bir şey yok."),
+ Q(N("“There was my lost dog at the door. I couldn't believe my eyes.”"),
+   'I was amazed by what I was seeing.',
+   ['I could not see anything clearly at all.', 'I thought that my glasses were broken.', 'I did not trust the person who told me.'],
+   'Deyim büyük şaşkınlık anlatır; gözlerde gerçek bir sorun olduğunu söylemez.'),
 ]
 QX["I will never forget ..."]=[
  Q("You are writing about your best school trip, which was an unforgettable day for you. "+W,
@@ -167,10 +168,10 @@ QX["I will never forget ..."]=[
    "I will never forget ...",
    ["I couldn't believe my eyes.","In the end, ...","Suddenly, ..."],
    "'I will never forget ...' unutulmaz bir anıyı belirtir. Diğerleri şaşkınlık, sonuç ve ani olay."),
- Q(S("I will never forget ..."),
-   "I will never forget my grandfather's kind words at the station.",
-   ["I will never forget the bill, so I forgot it yesterday.","I will never forget that day, and I don't remember it at all."],
-   "Doğru cümlede kalıcı bir anı anlatılıyor. Diğerlerinde 'unutmam' ile unutma çelişiyor."),
+ Q(N('“I will never forget the look on her face.”'),
+   'That memory is going to stay with me.',
+   ['I will always remember to look at her.', 'I did not remember how she looked then.', 'I must not forget to look at her face.'],
+   "'will never forget' kalıcı bir anıyı anlatır; 'forget to' (yapmayı unutmak) ile farklıdır."),
 ]
 QX["Personally, I feel that ..."]=[
  Q("In an opinion essay, you want to say your own view that cities need more parks. "+W,
@@ -181,10 +182,10 @@ QX["Personally, I feel that ..."]=[
    "Personally, I feel that ...",
    ["Another reason is that ...","For example, ...","There are several reasons for this."],
    "'Personally, I feel that ...' kişisel görüşü verir. Diğerleri başka sebep, örnek ve sebep sayma."),
- Q(S("Personally, I feel that ..."),
-   "Many say no, but personally, I feel that uniforms are useful.",
-   ["Many say no, but personally, I feel that the train leaves at six.","Many say no, but personally, I feel that two plus two is four."],
-   "Kalıp bir görüş bildirir. Diğerlerinde kişisel görüş değil, doğrulanabilir bilgi var."),
+ Q(N('“Personally, I feel that homework should be shorter.”'),
+   'In my own view, this is how it should be.',
+   ['As a person, I feel tired because of homework.', 'Everyone agrees that this is how it should be.', 'It is a proven fact that homework is too long.'],
+   "'Personally, I feel that' kişisel görüştür; 'feel' burada bedensel his değildir."),
 ]
 QX["Another reason is that ..."]=[
  Q("You are writing an essay. You already gave one reason why people should walk to work, and now you add a second one. "+W,
@@ -195,10 +196,10 @@ QX["Another reason is that ..."]=[
    "Another reason is that ...",
    ["That is why I agree.","All the same, ...","For example, ..."],
    "'Another reason is that ...' yeni bir sebep ekler. 'That is why I agree' ise sonuç cümlesidir."),
- Q(S("Another reason is that ..."),
-   "Cycling is cheap. Another reason is that it keeps you fit.",
-   ["Cycling is cheap. Another reason is that it costs a lot.","Cycling is dangerous. Another reason is that it is safe."],
-   "Doğru cümlede ikinci sebep birincisini destekliyor. Diğerlerinde sebep ters yönde."),
+ Q(N('“We need a new park. Another reason is that children have nowhere to play.”'),
+   'Here is one more argument for the same idea.',
+   ['Here is an argument against the idea of a park.', 'Here is the result of building the new park.', 'Here is an example of a park that children like.'],
+   "'Another reason is that' aynı görüşü destekleyen yeni bir gerekçe ekler."),
 ]
 QX["All the same, ..."]=[
  Q("You are writing an essay. You admit that online shopping is quick, but you want to point to a problem that still remains. "+W,
@@ -209,10 +210,10 @@ QX["All the same, ..."]=[
    "All the same, ...",
    ["For example, ...","That is why I agree.","Another reason is that ..."],
    "'All the same, ...' karşıtlık bildirir. Diğerleri örnek, sonuç ve ek sebep."),
- Q(S("All the same, ..."),
-   "The film was long. All the same, I enjoyed every minute.",
-   ["The film was great. All the same, I enjoyed every minute.","The film was long. All the same, I did not like it either."],
-   "Doğru cümlede 'uzun' ile 'keyif aldım' zıt. Diğerlerinde iki cümle aynı yönde."),
+ Q(N('“I know he meant well. All the same, he should have asked me first.”'),
+   'Even so, what he did was not quite right.',
+   ['In the same way, he ought to have asked me.', 'It is all one to me whether he asked or not.', 'So it was fine that he did not ask me first.'],
+   "'All the same' 'yine de' demektir; 'aynı şekilde' ya da 'fark etmez' değildir."),
 ]
 QX["For example, ..."]=[
  Q("In your essay you say that exercise is good for you, and then you give one specific case to show it. "+W,
@@ -223,10 +224,10 @@ QX["For example, ..."]=[
    "For example, ...",
    ["All the same, ...","That is why I agree.","I'd like to argue that ..."],
    "'For example, ...' örnek verir. Diğerleri karşıtlık, sonuç ve savunma."),
- Q(S("For example, ..."),
-   "Many fruits are healthy. For example, apples have lots of vitamins.",
-   ["Many fruits are healthy. For example, sweets are unhealthy.","Many fruits are healthy. For example, I think so."],
-   "Örnek, genel iddiayı desteklemeli. Diğerlerinde örnek iddiaya ters ya da örnek değil."),
+ Q(N('“Some animals sleep all winter. For example, bears do this.”'),
+   'Bears are one case of what I just said.',
+   ['Bears are the only animals that do this.', 'Bears do this as a good model for others.', 'Bears are different and do not do this.'],
+   "'For example' örneklerden birini verir; tek örnek olduğunu söylemez."),
 ]
 QX["There are several reasons for this."]=[
  Q("You write that more people are learning English, and next you plan to list a few causes. "+W,
@@ -237,10 +238,10 @@ QX["There are several reasons for this."]=[
    "There are several reasons for this.",
    ["That is why I agree.","For example, ...","Personally, I feel that ..."],
    "Cümle nedenleri sıralamaya hazırlar. 'That is why I agree' ise sonuç bildirir."),
- Q(S("There are several reasons for this."),
-   "Fewer people read newspapers now. There are several reasons for this.",
-   ["I have only one reason. There are several reasons for this.","Newspapers are cheap. There are several reasons for this price."],
-   "Doğru cümlede bir olgu ardından sebepleri sayma sözü veriliyor. Diğerlerinde tek sebep var ya da sözcük anlamı uymuyor."),
+ Q(N('“I am against the new road. There are several reasons for this.”'),
+   'I have a number of arguments that I will now give.',
+   ['I have one main argument, and it is a very big one.', 'I have severe reasons that make me very angry.', 'I have already given all the arguments that I have.'],
+   "'several' birkaç demektir; 'severe' (ciddi) ile karıştırmayın. Kalıp gerekçeleri haber verir."),
 ]
 QX["That is why I agree."]=[
  Q("You are ending a paragraph. You gave reasons why museums should be free, and now you state your opinion as a result. "+W,
@@ -251,10 +252,10 @@ QX["That is why I agree."]=[
    "That is why I agree.",
    ["All the same, ...","For example, ...","There are several reasons for this."],
    "'That is why I agree.' görüşü bir sonuç olarak verir. Diğerleri karşıtlık, örnek ve sebep duyurusu."),
- Q(S("That is why I agree."),
-   "Smoking harms health and costs money. That is why I agree with the ban.",
-   ["Smoking harms health and costs money. That is why I disagree with the ban.","I agree with the ban. That is why smoking harms health and costs money."],
-   "Doğru cümlede sebepler görüşü destekliyor. Diğerlerinde sonuç ters ya da sıra ters."),
+ Q(N('“Pets teach children to be kind. That is why I agree with having one.”'),
+   'The point above is my reason for agreeing.',
+   ['I agree, and for that reason pets are kind.', 'I am asking why I should agree with this.', 'That is the part with which I do not agree.'],
+   "'That is why' 'işte bu yüzden' demektir; soru değildir ve sonucu verir."),
 ]
 QX["I'd like to argue that ..."]=[
  Q("You are writing a formal essay and you want to introduce your main claim: young drivers should take more lessons. "+W,
@@ -265,8 +266,8 @@ QX["I'd like to argue that ..."]=[
    "I'd like to argue that ...",
    ["Personally, I feel that ...","For example, ...","There are several reasons for this."],
    "'I'd like to argue that ...' resmî bir iddia sunar. 'Personally, I feel that' daha kişisel bir görüş verir."),
- Q(S("I'd like to argue that ..."),
-   "In this essay, I'd like to argue that public libraries need more funding.",
-   ["Hi mate, I'd like to argue that you owe me a coffee, lol.","I'd like to argue that I'm hungry, so let's go to lunch."],
-   "Kalıp resmî, tartışmalı bir iddiaya uygundur. Diğerleri günlük ve önemsiz konular için fazla ağır."),
+ Q(N("“In this letter, I'd like to argue that the pool should open earlier.”"),
+   'I want to give reasons in support of this change.',
+   ['I want to have a fight with someone about the pool.', 'I want to ask you whether the pool opens early.', 'I want to say that I am against changing the hours.'],
+   "'argue that' yazıda bir görüşü gerekçelerle savunmaktır; kavga etmek değildir."),
 ]

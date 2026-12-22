@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["Could you explain that again, please?"]=[
  Q("Your teacher has just explained a grammar rule, but you did not understand all of it. You raise your hand. "+W,
@@ -13,10 +14,10 @@ QX["Could you explain that again, please?"]=[
    "Could you explain that again, please?",
    ["Would you mind checking my answers?","Could I hand it in tomorrow?","Could I borrow your notes?"],
    "Kalıp açıklamanın yeniden yapılmasını rica eder. Diğerleri kontrol rica etme, teslim erteleme ve not isteğidir."),
- Q(S("Could you explain that again, please?"),
-   "I didn't follow the last part. Could you explain that again, please?",
-   ["I understand everything perfectly. Could you explain that again, please?","Could you explain that again, please? I need to hand in my essay tomorrow."],
-   "Doğru şıkta son kısım anlaşılmadığı için tekrar isteniyor. Yanlışlarda tam anlama ile çelişiyor ve alakasız bir ödev konusu var."),
+ Q(N('“Could you explain that again, please? I got lost at step two.”'),
+   'Please help me understand it once more.',
+   ['Please repeat the same words a bit louder.', 'Please tell me where step two is on the map.', 'Could you complain about that one more time?'],
+   "'explain' anlaşılmayan konuyu yeniden anlatmayı ister; yalnızca aynı sözü tekrar değildir."),
 ]
 QX["What do you mean by ...?"]=[
  Q("Your teacher says, “Please submit the abstract by Friday.” You do not know what “abstract” means. "+W,
@@ -27,10 +28,10 @@ QX["What do you mean by ...?"]=[
    "What do you mean by ...?",
    ["How do you spell ...?","I'm running out of time.","Could I hand it in tomorrow?"],
    "Kalıp bir ifadenin anlamını sorar. Diğerleri yazılış sorusu, zaman azlığı ve yarın teslim isteğidir."),
- Q(S("What do you mean by ...?"),
-   "You said the topic is “broad”. What do you mean by “broad”?",
-   ["What do you mean by “broad”? I'll explain it to you: it means wide.","I know exactly what “broad” means. What do you mean by “broad”?"],
-   "Doğru şıkta anlamı belirsiz bir kelime soruluyor. Yanlışlarda soru soran kişi cevabı da veriyor ya da zaten biliyor."),
+ Q(N('“You wrote ‘weak argument’. What do you mean by ‘weak’?”'),
+   'How are you using this word here?',
+   ['Why are you being so unkind to me?', 'How do you spell the word you used?', 'What is the Turkish for feeling weak?'],
+   "'What do you mean by ...?' kelimenin bu bağlamdaki anlamını sorar; 'mean' kaba demek değildir."),
 ]
 QX["How do you spell ...?"]=[
  Q("Your teacher dictates the word “necessary”, but you do not know how to write it. "+W,
@@ -41,10 +42,10 @@ QX["How do you spell ...?"]=[
    "How do you spell ...?",
    ["What do you mean by ...?","I'm running out of time.","Could I borrow your notes?"],
    "Kalıp bir sözcüğün harflerini sorar. Diğerleri anlam sorusu, zaman azlığı ve not isteğidir."),
- Q(S("How do you spell ...?"),
-   "I heard the name Nguyen, but I can't write it. How do you spell Nguyen?",
-   ["I know exactly how to write it, so how do you spell it?","How do you spell “thank you”? I'd like to know what it means."],
-   "Doğru şıkta duyulan bir ismin yazılışı soruluyor. Yanlışlarda yazılışı bilmek ve anlam öğrenmek isteği kalıpla çelişiyor."),
+ Q(N('“I want to search for the author. How do you spell Siobhan?”'),
+   'Which letters are needed to write this name?',
+   ['How do you say this name out loud correctly?', 'What does this name mean in your language?', 'How do you do magic with a name like this?'],
+   "'spell' harf harf yazımdır; telaffuz, anlam ya da büyü değildir."),
 ]
 QX["Could you give us an example?"]=[
  Q("The teacher explains the passive voice with a rule only. You and your classmates still cannot see how it works in a real sentence. "+W,
@@ -55,10 +56,10 @@ QX["Could you give us an example?"]=[
    "Could you give us an example?",
    ["I'm running out of time.","Shall we do it together?","When is the deadline?"],
    "Kalıp bir kuralı örnekle göstermesini ister. Diğerleri zaman azlığı, birlikte yapma önerisi ve teslim tarihi sorusudur."),
- Q(S("Could you give us an example?"),
-   "I understand the rule, but it's hard to picture it. Could you give us an example?",
-   ["We know lots of examples already. Could you give us an example? I'll give you mine.","Could you give us an example? I'm leaving the classroom now, so goodbye."],
-   "Doğru şıkta kuralı anlamak için örnek isteniyor. Yanlışlarda zaten çok örnek bilindiği söyleniyor ve sonrası alakasız."),
+ Q(N('“‘Collocation’ is new to me. Could you give us an example?”'),
+   'Can you show us one case so that we understand?',
+   ['Can you give us a copy of the whole exam paper?', 'Can you be a good model of behaviour for us?', 'Can you tell us the definition one more time?'],
+   "'example' örnektir; tanımı tekrar etmekten ya da sınav örneği vermekten farklıdır."),
 ]
 QX["When is the deadline?"]=[
  Q("Your teacher gives you a long project but does not say when it must be finished. You ask. "+W,
@@ -69,10 +70,10 @@ QX["When is the deadline?"]=[
    "When is the deadline?",
    ["Could you give us an example?","Could I borrow your notes?","Shall we do it together?"],
    "Kalıp teslim tarihini sorar. Diğerleri örnek isteme, not isteme ve birlikte yapma önerisidir."),
- Q(S("When is the deadline?"),
-   "We have to finish the report. When is the deadline?",
-   ["When is the deadline? It's tomorrow at nine.","When is the deadline? I have never had any homework in my life."],
-   "Doğru şıkta bitirilecek rapor için tarih soruluyor. Yanlışlarda soran kişi kendi cevabını veriyor ve ödev hiç yokmuş gibi konuşuyor."),
+ Q(N("“I haven't started the essay yet. When is the deadline?”"),
+   'What is the last day I can hand it in?',
+   ['What day did the teacher first set the work?', "At what time does the dead writer's line begin?", 'How many lines long does the essay have to be?'],
+   "'deadline' son teslim tarihidir; 'line' satır sayısını anlatmaz."),
 ]
 QX["I'm running out of time."]=[
  Q("Your essay is due tomorrow morning, and it is already midnight. You have only written half. You tell your friend. "+W,
@@ -83,10 +84,10 @@ QX["I'm running out of time."]=[
    "I'm running out of time.",
    ["When is the deadline?","I'll send you the file.","Would you mind checking my answers?"],
    "Kalıp zamanın bitmek üzere olduğunu söyler. Diğerleri teslim tarihi sorusu, dosya sözü ve kontrol rica etmedir."),
- Q(S("I'm running out of time."),
-   "I'm running out of time, so I can't finish the exercise before the bell.",
-   ["I'm running out of time because I have all day and nothing to do.","I'm running out of time, so I'll walk around the room slowly and enjoy it."],
-   "Doğru şıkta zaman yetmiyor. Yanlışlarda bol zaman ve yavaş davranmak 'zamanım azalıyor' ile çelişiyor."),
+ Q(N("“Sorry, I can't chat. I'm running out of time.”"),
+   'I have very little time left to finish.',
+   ['I am going for a run when I have time.', 'I have no time, as it has already ended.', 'I am leaving the room to check the time.'],
+   "'running out of' tükenmekte demektir; henüz bitmemiştir ve koşmakla ilgisi yoktur."),
 ]
 QX["Could I hand it in tomorrow?"]=[
  Q("Your assignment is due today, but you were ill and have not finished it. You ask your teacher politely after class. "+W,
@@ -97,10 +98,10 @@ QX["Could I hand it in tomorrow?"]=[
    "Could I hand it in tomorrow?",
    ["When is the deadline?","Could I borrow your notes?","Do you know how to ...?"],
    "Kalıp ödevi ertesi gün teslim etmek için izin ister. Diğerleri teslim tarihi sorusu, not isteme ve yardım sorusudur."),
- Q(S("Could I hand it in tomorrow?"),
-   "Could I hand it in tomorrow? I need one more evening to finish.",
-   ["Could I hand it in tomorrow? I handed it in last week.","Could I hand it in tomorrow? I'm giving you my present. Happy birthday!"],
-   "Doğru şıkta ödev için ek süre isteniyor. Yanlışlarda ödev zaten teslim edilmiş ve 'hand in' hediye vermek için kullanılmış."),
+ Q(N('“My printer has broken. Could I hand it in tomorrow?”'),
+   'May I give you my work a day later?',
+   ['May I help you with it tomorrow?', 'Could you give it back to me tomorrow?', 'May I write it by hand tomorrow?'],
+   "'hand it in' ödevi teslim etmektir; yardım eli ya da elle yazmak değildir."),
 ]
 QX["I'll send you the file."]=[
  Q("A classmate asks to see your presentation slides, and you plan to email them tonight. "+W,
@@ -111,10 +112,10 @@ QX["I'll send you the file."]=[
    "I'll send you the file.",
    ["Could I borrow your notes?","Would you mind checking my answers?","Shall we do it together?"],
    "Kalıp dosya göndermeyi vaat eder. Diğerleri not isteme, kontrol rica etme ve birlikte yapma önerisidir."),
- Q(S("I'll send you the file."),
-   "You liked my slides? I'll send you the file after the lesson.",
-   ["I'll send you the file yesterday after the lesson.","I'll send you the file, so please send me the file."],
-   "Doğru şıkta gelecekte gönderilecek dosya söz veriliyor. Yanlışlarda geçmiş zaman ve karışık roller var."),
+ Q(N("“You missed the lesson? I'll send you the file.”"),
+   'I am going to share the document with you.',
+   ['I want you to send me the document.', 'I will put your papers in order for you.', 'I already sent you the document last week.'],
+   "'I'll send you' gelecekte benim göndereceğimi söyler; bilgisayar 'file'ı kastedilir, dosyalama değil."),
 ]
 QX["Could I borrow your notes?"]=[
  Q("You missed Monday's lecture because you were ill. After class you ask a classmate for help. "+W,
@@ -125,10 +126,10 @@ QX["Could I borrow your notes?"]=[
    "Could I borrow your notes?",
    ["I'll send you the file.","Would you mind checking my answers?","Could I hand it in tomorrow?"],
    "Kalıp not defterini ödünç istemek için kullanılır. Diğerleri dosya sözü, kontrol rica etme ve teslim erteleme isteğidir."),
- Q(S("Could I borrow your notes?"),
-   "I was ill yesterday, so could I borrow your notes? I'll give them back tomorrow.",
-   ["Could I borrow your notes? I'll keep them forever and never give them back.","Could I borrow your notes? I'll buy them from you for ten euros."],
-   "'Borrow' geri vermeyi içerir. Yanlışlarda geri verilmiyor ya da satın alınıyor."),
+ Q(N("“I missed Monday's class. Could I borrow your notes?”"),
+   'May I use them and give them back later?',
+   ['May I lend you all the things that I wrote?', 'May I have them to keep for myself?', 'Could I pay you to write them for me?'],
+   "'borrow' ödünç almaktır; 'lend' (ödünç vermek) ile karıştırmayın."),
 ]
 QX["Do you know how to ...?"]=[
  Q("You are stuck on a maths problem, and your classmate is good at maths. You ask whether he can solve it. "+W,
@@ -139,10 +140,10 @@ QX["Do you know how to ...?"]=[
    "Do you know how to ...?",
    ["Shall we do it together?","Would you mind checking my answers?","Could I borrow your notes?"],
    "Kalıp birinin bir işi yapmayı bilip bilmediğini sorar. Diğerleri birlikte yapma önerisi, kontrol rica etme ve not isteğidir."),
- Q(S("Do you know how to ...?"),
-   "Do you know how to use this program? I've never used it.",
-   ["Do you know how to use this program? I'll show you, because I use it every day.","Do you know how to solve it? — the teacher announced the exam results to the whole class."],
-   "Doğru şıkta bilmeyen biri yardım istiyor. Yanlışlarda soran kişi zaten biliyor ve soru bağlamla ilgisiz."),
+ Q(N('“The projector is off again. Do you know how to switch it on?”'),
+   'Can you tell me the way to do this?',
+   ['Do you know who is going to do this?', 'Have you heard why someone did this?', 'Would you like me to show you the way?'],
+   "'Do you know how to ...?' beceri/yöntem sorar; kimin ya da nedenin sorusu değildir."),
 ]
 QX["Shall we do it together?"]=[
  Q("The group project is huge, and you and your friend have both struggled alone. You propose working side by side. "+W,
@@ -153,10 +154,10 @@ QX["Shall we do it together?"]=[
    "Shall we do it together?",
    ["Would you mind checking my answers?","Could I hand it in tomorrow?","Could I borrow your notes?"],
    "Kalıp ortak çalışma önerir. Diğerleri kontrol rica etme, teslim erteleme ve not isteğidir."),
- Q(S("Shall we do it together?"),
-   "The poster is big. Shall we do it together after class?",
-   ["Shall we do it together? I'd prefer to work alone, so go away.","Shall we do it together? I've done it all by myself and handed it in."],
-   "Doğru şıkta ortak çalışma öneriliyor. Yanlışlarda yalnız çalışma isteği ve bitmiş iş öneriyle çelişiyor."),
+ Q(N("“We've both got the same exercise. Shall we do it together?”"),
+   'Would you like us to work on it as a pair?',
+   ['Have we already done this exercise as a pair?', 'Will you do the whole exercise for me today?', 'Must we hand in a single copy between us?'],
+   "'Shall we ...?' birlikte çalışma önerisidir; işi karşıdakine yaptırmak değildir."),
 ]
 QX["Would you mind checking my answers?"]=[
  Q("You have finished a grammar exercise and want a classmate to look for mistakes before you give it to the teacher. "+W,
@@ -167,10 +168,10 @@ QX["Would you mind checking my answers?"]=[
    "Would you mind checking my answers?",
    ["Shall we do it together?","Could I borrow your notes?","I'll send you the file."],
    "Kalıp cevapların kontrol edilmesini rica eder. Diğerleri birlikte yapma, not isteme ve dosya sözüdür."),
- Q(S("Would you mind checking my answers?"),
-   "Would you mind checking my answers? I'm not sure about numbers three and four.",
-   ["Would you mind checking my answers? I haven't written anything yet.","Would you mind checking my answers? I'd like to copy yours and not check anything."],
-   "Doğru şıkta yazılmış cevaplar kontrol ettiriliyor. Yanlışlarda hiç cevap yok ve amaç kopya çekmek."),
+ Q(N('“Would you mind checking my answers before I hand them in?”'),
+   'Could you look over them for me, please?',
+   ['Do you dislike the answers that I gave?', 'Would you like to copy my answers down?', 'Do you care if I check your answers now?'],
+   "'Would you mind -ing' nazik ricadır: 'bakar mısın?'. Başkasının cevaplarını beğenip beğenmediğini sormaz."),
 ]
 QX["I'm stuck on question ..."]=[
  Q("You are doing homework with a friend on the phone, and question five blocks you completely. "+W,
@@ -181,8 +182,8 @@ QX["I'm stuck on question ..."]=[
    "I'm stuck on question ...",
    ["I'm running out of time.","Do you know how to ...?","Shall we do it together?"],
    "Kalıp bir soruda ilerleyememeyi söyler. Diğerleri zaman azlığı, yardım sorusu ve birlikte yapma önerisidir."),
- Q(S("I'm stuck on question ..."),
-   "How is the homework going? I'm stuck on question five.",
-   ["I'm stuck on question five, so it was easy and I finished it in a minute.","I'm stuck on question five, so I'm happy: I've solved everything."],
-   "Doğru şıkta soruda takılma söyleniyor. Yanlışlarda 'kolaydı' ve 'hepsini çözdüm' takılmakla çelişiyor."),
+ Q(N("A: You look puzzled. B: I'm stuck on question seven."),
+   "I can't work out how to answer it.",
+   ['I have decided to stay on that one.', 'I find it so good that I keep reading it.', 'I have glued something on to that page.'],
+   "'stuck on' burada çözememek demektir; yapıştırmak ya da bayılmak değildir."),
 ]

@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["What awful weather!"]=[
  Q("You and a colleague run into the office, soaked by heavy rain and a strong wind. You comment on the weather. "+W,
@@ -13,10 +14,10 @@ QX["What awful weather!"]=[
    "What awful weather!",
    ["Did you have a good weekend?","How's your family?","Nothing special."],
    "Kalıp kötü havaya tepki verir. Diğerleri hafta sonu sorusu, aile sorusu ve 'özel bir şey yok' cevabıdır."),
- Q(S("What awful weather!"),
-   "What awful weather! It hasn't stopped raining all day.",
-   ["What awful weather! We can have a picnic and swim all day.","What awful weather the exam was! I hope I passed."],
-   "Doğru şıkta bütün gün yağan yağmur için kullanılmış. Yanlışlarda hoş hava ile çelişiyor ve 'hava' sınav için kullanılmış."),
+ Q(N('“What awful weather! My shoes are full of water.”'),
+   'It is really unpleasant outside today.',
+   ['Which kind of weather do you dislike?', 'The weather is better than I thought.', 'I wonder what the weather will be like.'],
+   "'What awful weather!' soru değil ünlemdir; küçük sohbet açar."),
 ]
 QX["It's supposed to ..."]=[
  Q("Your friend wonders whether to take an umbrella. You have read the forecast: rain this afternoon. "+W,
@@ -27,10 +28,10 @@ QX["It's supposed to ..."]=[
    "It's supposed to ...",
    ["What awful weather!","Nothing special.","I haven't seen you for ages."],
    "Kalıp tahmine ya da beklentiye göre bir şeyin olacağını söyler. Diğerleri hava yorumu, cevap kalıbı ve selamlaşmadır."),
- Q(S("It's supposed to ..."),
-   "The forecast says it's supposed to be sunny on Saturday, so let's go.",
-   ["It's supposed to snow last winter, so the children made a snowman.","My brother is supposed to be rainy at the weekend."],
-   "Doğru şıkta gelecek hava tahmini var. Yanlışlarda geçmiş zaman ve insan için hava durumu kullanılmış."),
+ Q(N("“Take a hat. It's supposed to get very hot this afternoon.”"),
+   'The forecast says that this will happen.',
+   ['It is certain to happen this afternoon.', 'It is not allowed to happen this afternoon.', 'It has a duty to get hot this afternoon.'],
+   "'It's supposed to' burada 'bekleniyor, öyle deniyor' demektir; kesinlik ya da zorunluluk değildir."),
 ]
 QX["It's freezing today."]=[
  Q("It is minus five degrees outside, and you are putting on your hat and gloves. You tell your flatmate. "+W,
@@ -41,10 +42,10 @@ QX["It's freezing today."]=[
    "It's freezing today.",
    ["Did you have a good weekend?","How's your family?","I haven't seen you for ages."],
    "Kalıp havanın çok soğuk olduğunu söyler. Diğerleri hafta sonu sorusu, aile sorusu ve selamlaşmadır."),
- Q(S("It's freezing today."),
-   "It's freezing today. Don't forget your gloves.",
-   ["It's freezing today, so let's have an ice cream on the beach in our swimsuits.","It's freezing today, so I took my sunglasses and sun cream."],
-   "Doğru şıkta soğuk hava için eldiven hatırlatılıyor. Yanlışlarda plaj ve güneş kremi donan hava ile çelişiyor."),
+ Q(N("“It's freezing today. Can we go inside?”"),
+   'The weather is extremely cold.',
+   ['The weather is a little bit cool.', 'The food is turning into ice today.', 'I have stopped moving completely.'],
+   "'freezing' günlük dilde 'buz gibi soğuk' demektir; dondurucu işlemi ya da hareketsizlik değildir."),
 ]
 QX["I hope it clears up."]=[
  Q("It has been cloudy and drizzly all morning, and you planned to play football in the park this afternoon. "+W,
@@ -55,10 +56,10 @@ QX["I hope it clears up."]=[
    "I hope it clears up.",
    ["What are you up to this weekend?","We should meet up some time.","How's your family?"],
    "Kalıp hava durumunun düzelmesini diler. Diğerleri hafta sonu planı, buluşma önerisi ve aile sorusudur."),
- Q(S("I hope it clears up."),
-   "The match starts at three, and the sky is grey. I hope it clears up.",
-   ["The sky is blue and the sun is shining. I hope it clears up.","I hope it clears up, so please bring me an umbrella because it's very sunny."],
-   "Doğru şıkta bulutlu gökyüzünün açılması umuluyor. Yanlışlarda gök zaten açık."),
+ Q(N("“We're having a picnic on Sunday, so I hope it clears up.”"),
+   'I would like the sky to become bright.',
+   ['I want someone to tidy the place for us.', 'I am sure that the rain will stop by then.', 'I want our plan to be explained more clearly.'],
+   "'clear up' havada 'açmak' demektir; temizlemek ya da açıklığa kavuşmak değildir."),
 ]
 QX["Did you have a good weekend?"]=[
  Q("It is Monday morning. You meet your neighbour in the lift and want to start friendly small talk about the two days she just had off. "+W,
@@ -69,10 +70,10 @@ QX["Did you have a good weekend?"]=[
    "Did you have a good weekend?",
    ["How's your family?","I hope it clears up.","Nothing special."],
    "Kalıp bitmiş hafta sonunu sorar. Diğerleri aile sorusu, hava dileği ve cevap kalıbıdır."),
- Q(S("Did you have a good weekend?"),
-   "It's Monday. Did you have a good weekend? What did you do?",
-   ["It's Friday afternoon. Did you have a good weekend? I'm leaving for the mountains tomorrow.","Did you have a good weekend? Yes, I will go to the cinema on Saturday."],
-   "Kalıp geçmiş hafta sonu için sorulur. Yanlışlarda hafta sonu henüz gelmemiş."),
+ Q(N('“Morning, Sam. Did you have a good weekend?”'),
+   'Did you enjoy your Saturday and Sunday?',
+   ['Do you have any plans for the next weekend?', "Did you get to the end of your week's work?", 'Do you usually like the weekends that you have?'],
+   'Pazartesi sohbet açma sorusudur; geçen hafta sonunu sorar, gelecek planı değil.'),
 ]
 QX["What are you up to this weekend?"]=[
  Q("It is Friday, and you casually ask your friend about her plans for the next two days. "+W,
@@ -83,10 +84,10 @@ QX["What are you up to this weekend?"]=[
    "What are you up to this weekend?",
    ["We should meet up some time.","I'm looking forward to ...","I haven't seen you for ages."],
    "Kalıp samimi biçimde hafta sonu planını sorar. Diğerleri buluşma önerisi, sabırsızlık ve selamlaşmadır."),
- Q(S("What are you up to this weekend?"),
-   "It's Thursday. What are you up to this weekend? Shall we go to the cinema?",
-   ["Dear Mr Wilson, what are you up to this weekend? Yours faithfully, Anna Roy","Last weekend, what are you up to? I was at the beach."],
-   "Samimi bir arkadaş sorusu olarak doğru kullanılmış. Yanlışlarda resmî mektupta ve geçmiş zamanla kullanılmış."),
+ Q(N("“It's nearly Friday. What are you up to this weekend?”"),
+   'What plans do you have for those days?',
+   ['What time do you get up on those days?', 'Are you feeling well enough this weekend?', 'How much can you spend over those two days?'],
+   "'What are you up to?' 'ne yapacaksın' demektir; 'get up' (kalkmak) ya da 'up to' (kadar) değildir."),
 ]
 QX["Nothing special."]=[
  Q("A colleague asks what you did on Sunday. You stayed at home and did the usual chores. "+W,
@@ -97,10 +98,10 @@ QX["Nothing special."]=[
    "Nothing special.",
    ["We should meet up some time.","How's your family?","It's freezing today."],
    "Kalıp 'sıradan, özel bir şey yok' cevabıdır. Diğerleri buluşma önerisi, aile sorusu ve hava yorumudur."),
- Q(S("Nothing special."),
-   "“Are you doing anything exciting?” “No, nothing special. I'm tired.”",
-   ["“Did you win the lottery?” “Nothing special. I'm a millionaire now.”","“Where's the station?” “Nothing special.”"],
-   "Doğru şıkta heyecanlı bir plan sorusuna sıradan bir cevap verilmiş. Yanlışlarda milyoner olma ve yön sorusu için kullanılmış."),
+ Q(N('A: Any plans for tonight? B: Nothing special.'),
+   'I have no particular plan.',
+   ["I have a plan, but it's a secret.", 'I will do nothing at all, not even eat.', "I don't like any of your special plans."],
+   "'Nothing special' 'kayda değer bir şey yok' demektir; sır saklamak ya da hiç hareket etmemek değildir."),
 ]
 QX["I'm looking forward to ..."]=[
  Q("Your summer holiday starts in a week, and you are excited. A colleague asks if you are happy about it. "+W,
@@ -111,10 +112,10 @@ QX["I'm looking forward to ..."]=[
    "I'm looking forward to ...",
    ["What are you up to this weekend?","Nothing special.","What awful weather!"],
    "Kalıp bir şeyi heyecanla beklemeyi söyler. Diğerleri plan sorusu, cevap kalıbı ve hava yorumudur."),
- Q(S("I'm looking forward to ..."),
-   "I'm looking forward to my holiday. Only two more weeks!",
-   ["I'm looking forward to my exam yesterday. It went well.","I'm looking forward to the dentist, because I'm scared and it will hurt."],
-   "Doğru şıkta gelecekteki tatil bekleniyor. Yanlışlarda geçmişteki sınav ve korkulan diş hekimi var."),
+ Q(N("“I'm looking forward to meeting your parents.”"),
+   'I feel happy and excited about it.',
+   ['I am rather nervous and not keen on it.', 'I am searching for your parents ahead of me.', 'I expect that I will meet them, like it or not.'],
+   "'looking forward to' olumlu bir beklenti bildirir; ileriye bakıp aramak değildir."),
 ]
 QX["How's your family?"]=[
  Q("You meet your old teacher, Mr Brown, in the street. You have not seen him for years and politely ask about his wife and children. "+W,
@@ -125,10 +126,10 @@ QX["How's your family?"]=[
    "How's your family?",
    ["What are you up to this weekend?","We should meet up some time.","It's freezing today."],
    "Kalıp karşıdakinin ailesinin durumunu sorar. Diğerleri hafta sonu planı, buluşma önerisi ve hava yorumudur."),
- Q(S("How's your family?"),
-   "I haven't seen your parents for a long time. How's your family?",
-   ["Hello, Ali! How's your family? I'm fine, thank you.","How's your family? I'm sorry, I don't have time to hear your answer."],
-   "Doğru şıkta karşıdakinin ailesi soruluyor. Yanlışlarda soru kendi cevabıyla karışmış ve cevap dinlenmiyor."),
+ Q(N("“Good to see you, Omar. How's your family?”"),
+   'Are your relatives doing all right?',
+   ['What kind of family do you come from?', 'How many people are there in your home?', 'Who is the head of your family these days?'],
+   "'How's your family?' hal hatır sorar; aile yapısı ya da sayısı değil."),
 ]
 QX["Give my regards to ..."]=[
  Q("You are saying goodbye to your friend's father, and you want to send respectful greetings to her mother, who is not there. "+W,
@@ -139,10 +140,10 @@ QX["Give my regards to ..."]=[
    "Give my regards to ...",
    ["We should meet up some time.","How's your family?","I haven't seen you for ages."],
    "Kalıp başkasına selam iletmeyi ister. Diğerleri buluşma önerisi, aile sorusu ve selamlaşmadır."),
- Q(S("Give my regards to ..."),
-   "It was lovely to meet you. Give my regards to your parents.",
-   ["I'm Anna, nice to meet you. Give my regards to you.","Give my regards to your sister: I'm so angry with her and never want to see her again."],
-   "Selam, orada olmayan birine gönderilir. Yanlışlarda karşıdaki kişiye ve kızılan birine selam gönderilmiş."),
+ Q(N('“I have to go now. Give my regards to your brother.”'),
+   'Please say a friendly hello to him for me.',
+   ['Please tell him what I think about him.', 'Please give him the thing that I looked at.', 'Please tell him that I am sorry for something.'],
+   "'Give my regards to' 'selam söyle' demektir; görüş ya da eşya iletmek değildir."),
 ]
 QX["I haven't seen you for ages."]=[
  Q("You bump into a school friend you have not seen for eight years. "+W,
@@ -153,10 +154,10 @@ QX["I haven't seen you for ages."]=[
    "I haven't seen you for ages.",
    ["Did you have a good weekend?","How's your family?","Nothing special."],
    "Kalıp uzun süredir görüşülmediğini söyler. Diğerleri hafta sonu sorusu, aile sorusu ve cevap kalıbıdır."),
- Q(S("I haven't seen you for ages."),
-   "Hi, Lena! I haven't seen you for ages! How are you?",
-   ["Hi, Lena! I haven't seen you for ages, because we had lunch together an hour ago.","We've been in the same room all week, so I haven't seen you for ages."],
-   "Doğru şıkta uzun süre sonra karşılaşma var. Yanlışlarda bir saat önce görüşme ve hafta boyu aynı oda ile çelişiyor."),
+ Q(N("“Dr. Kaya! I haven't seen you for ages.”"),
+   'It has been a very long time since we met.',
+   ['I have not been able to guess how old you are.', 'I did not see you because you were so far away.', 'We have never had the chance to meet before.'],
+   "'for ages' 'uzun zamandır' demektir; yaş (age) ile ilgisi yoktur ve tanışıklık vardır."),
 ]
 QX["We should meet up some time."]=[
  Q("After a nice chat with an old classmate at a wedding, you are about to leave. You hope to see her again, but you do not fix a date. "+W,
@@ -167,8 +168,8 @@ QX["We should meet up some time."]=[
    "We should meet up some time.",
    ["Nothing special.","Give my regards to ...","I hope it clears up."],
    "Kalıp belirsiz bir tarihte buluşma önerir. Diğerleri cevap kalıbı, selam iletme ve hava dileğidir."),
- Q(S("We should meet up some time."),
-   "It was good to see you again. We should meet up some time.",
-   ["We should meet up some time, so I'll never see you again.","We should meet up some time: tomorrow at ten, at the station, with tickets."],
-   "Doğru şıkta belirsiz bir buluşma önerisi var. Yanlışlarda 'bir daha görmem' ile çelişiyor ve belirli saat verilmiş."),
+ Q(N('“It was lovely bumping into you. We should meet up some time.”'),
+   'It would be nice to get together again.',
+   ['We have a duty to meet at a fixed time.', 'We ought to have met a long time ago.', "Let's meet tomorrow at the same time."],
+   "Bu 'should' zorunluluk değil, belirsiz ve dostça bir dilektir; kesin randevu da değildir."),
 ]

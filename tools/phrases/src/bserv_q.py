@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["It keeps crashing."]=[
  Q("A phone app closes by itself again and again while you use it. You explain the problem to the helpline. "+W,
@@ -13,10 +14,10 @@ QX["It keeps crashing."]=[
    "It keeps crashing.",
    ["It won't turn on.","I can't connect to the internet.","Where's my parcel?"],
    "Kalıp bir programın ya da cihazın tekrar tekrar çöktüğünü söyler. Diğerleri açılmama, bağlantı sorunu ve paket sorusudur."),
- Q(S("It keeps crashing."),
-   "My laptop is new, but it keeps crashing when I use the editing program.",
-   ["My laptop is brand new and it keeps crashing, so it works perfectly every time.","It keeps crashing, which is why I'm thrilled with my new printer."],
-   "Doğru şıkta bilgisayar sürekli çöküyor. Yanlışlarda 'mükemmel çalışıyor' ve 'memnunum' çelişiyor."),
+ Q(N("“I've had this phone a week, and it keeps crashing.”"),
+   'It stops working again and again.',
+   ['It has fallen on the floor many times.', 'It has stopped working once and for all.', 'It keeps making a very loud banging noise.'],
+   "'crash' cihazın çökmesi/donmasıdır; 'keeps' tekrarlandığını gösterir. Düşme ya da çarpma değildir."),
 ]
 QX["It won't turn on."]=[
  Q("You press the power button of your TV, but the screen stays black and no light comes on. You tell the shop assistant. "+W,
@@ -27,10 +28,10 @@ QX["It won't turn on."]=[
    "It won't turn on.",
    ["It keeps crashing.","I can't connect to the internet.","Where's my parcel?"],
    "Kalıp cihazın hiç çalışmadığını söyler. Diğerleri sürekli çökme, bağlantı sorunu ve paket sorusudur."),
- Q(S("It won't turn on."),
-   "I plugged in the kettle, but it won't turn on.",
-   ["The kettle is boiling nicely, but it won't turn on.","Don't worry, the radio won't turn on, so we can hear the news."],
-   "Doğru şıkta su ısıtıcı hiç çalışmıyor. Yanlışlarda kaynayan su ve radyodan haber dinleme açılmama ile çelişiyor."),
+ Q(N("“I've pressed every button, but it won't turn on.”"),
+   'The machine will not start at all.',
+   ['The machine will not turn around.', 'The machine will not stop running.', "I don't want to start the machine."],
+   "'won't turn on' açılmıyor demektir; 'won't' burada istemek değil, cihazın çalışmamasıdır."),
 ]
 QX["I can't connect to the internet."]=[
  Q("Your laptop works normally, but no website opens and the Wi-Fi icon shows a warning. You call your provider. "+W,
@@ -41,10 +42,10 @@ QX["I can't connect to the internet."]=[
    "I can't connect to the internet.",
    ["It won't turn on.","It keeps crashing.","I'd like to track my order."],
    "Kalıp bağlantı sorununu söyler. Diğerleri açılmama, çökme ve sipariş takibidir."),
- Q(S("I can't connect to the internet."),
-   "I can't connect to the internet, so I can't join the video call.",
-   ["I'm sitting in the cinema. I can't connect to the internet, so the film looks amazing.","I can't connect to the internet, so I'm reading my favourite e-book online."],
-   "Doğru şıkta bağlantı yok ve görüşmeye katılınamıyor. Yanlışlarda bağlantısız hâlde sinema keyfi ve çevrimiçi okuma çelişiyor."),
+ Q(N("“Sorry I'm using my phone. I can't connect to the internet at home.”"),
+   'I am not able to get online there.',
+   ['I am not allowed to use the web there.', "I don't understand how the web works.", "I can't stop using the web when I'm home."],
+   "'can't connect' bağlantı kurulamadığını anlatır; yasak ya da bilgisizlik değildir."),
 ]
 QX["I'm having trouble with ..."]=[
  Q("You call IT support. Your printer prints blank pages, and you begin by naming the problem in general terms. "+W,
@@ -55,10 +56,10 @@ QX["I'm having trouble with ..."]=[
    "I'm having trouble with ...",
    ["Is it covered by the warranty?","What's the estimated cost?","I'd like to track my order."],
    "Kalıp bir şeyle sorun yaşadığını söyler. Diğerleri garanti, fiyat ve sipariş takibi sorularıdır."),
- Q(S("I'm having trouble with ..."),
-   "I'm having trouble with my English homework. Can you help me?",
-   ["My birthday is next week, and I'm having trouble with it because I love it.","I'm having trouble with my friend, because we had a lovely holiday together."],
-   "Doğru şıkta ödevle ilgili bir zorluk var. Yanlışlarda sevilen doğum günü ve güzel tatil 'sorun' ile çelişiyor."),
+ Q(N("“I'm having trouble with my new printer. Can you take a look?”"),
+   'It is not working properly for me.',
+   ['I am in trouble because of what I printed.', 'I am causing problems for other people with it.', 'I am thinking about getting a different one.'],
+   "'having trouble with' sorun yaşamaktır; 'başım belada' (in trouble) değildir."),
 ]
 QX["Something seems to be wrong with ..."]=[
  Q("The washing machine is running, but it makes a strange noise and smells odd. You cannot say exactly what is wrong. "+W,
@@ -69,10 +70,10 @@ QX["Something seems to be wrong with ..."]=[
    "Something seems to be wrong with ...",
    ["It keeps crashing.","It won't turn on.","What's the estimated cost?"],
    "Kalıp belirsiz bir sorunu bildirir. Diğerleri çökme, açılmama ve fiyat sorusudur."),
- Q(S("Something seems to be wrong with ..."),
-   "Something seems to be wrong with the car. It's making a strange noise.",
-   ["Something seems to be wrong with the car, but it is working perfectly.","Something seems to be wrong with my birthday: it's on the fifth of May, as always."],
-   "Doğru şıkta araçta anormal ses var. Yanlışlarda mükemmel çalışma ve her zamanki doğum günü 'sorun' ile çelişiyor."),
+ Q(N('“Something seems to be wrong with the heating.”'),
+   "I think it has a fault, but I'm not sure what.",
+   ['I have found exactly which part of it is broken.', 'Somebody has done a bad thing near the heater.', 'I feel too warm, so please turn it down a little.'],
+   "'Something seems to be wrong' belirsiz bir arızayı temkinli anlatır; kesin teşhis değildir."),
 ]
 QX["Could you send someone to ...?"]=[
  Q("You phone a plumbing company. Your tap is leaking, and you want them to dispatch a plumber to your address. "+W,
@@ -83,10 +84,10 @@ QX["Could you send someone to ...?"]=[
    "Could you send someone to ...?",
    ["Where's my parcel?","Is it covered by the warranty?","It keeps crashing."],
    "Kalıp tamirci ya da görevli göndermelerini ister. Diğerleri paket sorusu, garanti sorusu ve çökme şikâyetidir."),
- Q(S("Could you send someone to ...?"),
-   "The boiler has stopped working. Could you send someone to take a look?",
-   ["Hello, this is Fix It. Could you send someone to look at our boiler?","Could you send someone to look at the boiler yesterday?"],
-   "Doğru şıkta müşteri tamirci istiyor. Yanlışlarda roller ters ve geçmiş zaman 'yesterday' kullanılmış."),
+ Q(N('“Water is coming through the ceiling. Could you send someone to check it?”'),
+   'Please arrange for a person to come and look.',
+   ['Please post me a list of things I should check.', 'Please tell me how I can check it on my own.', 'Could someone send me a cheque for the damage?'],
+   "Kalıp birinin gelmesini ister; 'check' burada çek değil, kontroldür."),
 ]
 QX["When can you come out?"]=[
  Q("A repair company says they can send an engineer to your flat. The problem is urgent, so you ask about timing. "+W,
@@ -97,10 +98,10 @@ QX["When can you come out?"]=[
    "When can you come out?",
    ["What's the estimated cost?","Is it covered by the warranty?","Where's my parcel?"],
    "Kalıp tamircinin ne zaman geleceğini sorar. Diğerleri maliyet, garanti ve paket sorularıdır."),
- Q(S("When can you come out?"),
-   "Our oven is broken and we have guests tomorrow. When can you come out?",
-   ["The plumber arrived and said, “When can you come out? The tap is fixed.”","When can you come out? I have already repaired it myself yesterday."],
-   "Doğru şıkta müşteri tamirciye geliş zamanını soruyor. Yanlışlarda tamirci gelmiş ve iş zaten bitmiş."),
+ Q(N("“We've had no hot water since Monday. When can you come out?”"),
+   'What is the earliest time you can visit us?',
+   ['When are you able to leave your house for fun?', 'What time will you finish coming to our area?', 'When did you last come to look at our boiler?'],
+   "'come out' burada servisin eve gelmesidir; dışarı eğlenmeye çıkmak değildir."),
 ]
 QX["What's the estimated cost?"]=[
  Q("A mechanic says he can repair your car's brakes tomorrow. Before you agree, you want to know roughly how much it will cost. "+W,
@@ -111,10 +112,10 @@ QX["What's the estimated cost?"]=[
    "What's the estimated cost?",
    ["Is it covered by the warranty?","When can you come out?","Where's my parcel?"],
    "Kalıp tamirin yaklaşık maliyetini sorar. Diğerleri garanti, zaman ve paket sorularıdır."),
- Q(S("What's the estimated cost?"),
-   "The roof needs repairs. What's the estimated cost for the whole job?",
-   ["The label says 1.50 euros. What's the estimated cost of this chocolate bar?","What's the estimated cost? It's about 200 euros, I think."],
-   "Doğru şıkta bir iş için tahmini fiyat isteniyor. Yanlışlarda fiyat etikette yazılı ve soran kişi kendi sorusunu cevaplıyor."),
+ Q(N("“Before you start work, what's the estimated cost?”"),
+   'About how much do you think I will pay?',
+   ['What is the final price that I have to pay?', 'How long do you think the job will take you?', 'How much did you charge for your last job?'],
+   "'estimated cost' tahmini maliyettir; kesin fiyat ya da süre değildir."),
 ]
 QX["Is it covered by the warranty?"]=[
  Q("Your two-year-old fridge has stopped cooling, and you want to know whether the manufacturer will pay for the repair. "+W,
@@ -125,10 +126,10 @@ QX["Is it covered by the warranty?"]=[
    "Is it covered by the warranty?",
    ["What's the estimated cost?","When can you come out?","I'd like to track my order."],
    "Kalıp garanti kapsamını sorar. Diğerleri maliyet, zaman ve sipariş takibidir."),
- Q(S("Is it covered by the warranty?"),
-   "The camera broke after six months. Is it covered by the warranty?",
-   ["The sandwich was stale. Is it covered by the warranty?","I want to see a doctor tomorrow. Is it covered by the warranty?"],
-   "Garanti cihazlar için geçerlidir; kamera buna uyar. Yanlışlarda sandviç ve doktor ziyareti garantiyle ilgili değildir."),
+ Q(N('“The screen went black after two months. Is it covered by the warranty?”'),
+   'Will the company repair it without charging me?',
+   ['Is there a protective cover for the screen?', 'Is the problem hidden under the guarantee card?', 'Do I have to pay extra to get a warranty now?'],
+   "'covered by the warranty' garanti kapsamında demektir; kılıf ya da örtü değildir."),
 ]
 QX["I'm getting in touch about ..."]=[
  Q("You phone a company for the first time about an invoice and open the call by saying why you are contacting them. "+W,
@@ -139,10 +140,10 @@ QX["I'm getting in touch about ..."]=[
    "I'm getting in touch about ...",
    ["Where's my parcel?","I'd like to send this by registered post.","It keeps crashing."],
    "Kalıp bir konuyla ilgili iletişim kurmayı söyler. Diğerleri paket sorusu, posta isteği ve çökme şikâyetidir."),
- Q(S("I'm getting in touch about ..."),
-   "Good afternoon, I'm getting in touch about the job advertised on your website.",
-   ["Hi, I'm standing right in front of you, and I'm getting in touch about the menu.","Thanks for your help! I'm getting in touch about our talk, which ended a minute ago."],
-   "Kalıp telefon ya da yazıyla iletişim başlatırken kullanılır. Yanlışlarda yüz yüze konuşma ve bitmiş bir konuşma var."),
+ Q(N("“Hello, I'm getting in touch about the room for rent.”"),
+   'I am contacting you on the subject of the room.',
+   ['I am going to touch all the walls of that room.', 'I have just arrived near the room you rent.', 'I am getting to know you through your room.'],
+   "'getting in touch' iletişime geçmektir; dokunmak değildir."),
 ]
 QX["Where's my parcel?"]=[
  Q("You ordered a jacket ten days ago, and it still has not arrived. You call the shop and are annoyed. "+W,
@@ -153,10 +154,10 @@ QX["Where's my parcel?"]=[
    "Where's my parcel?",
    ["Is it covered by the warranty?","When can you come out?","It won't turn on."],
    "Kalıp gelmeyen paketi sorar. Diğerleri garanti, tamirci zamanı ve açılmama şikâyetidir."),
- Q(S("Where's my parcel?"),
-   "I ordered it last week, but nothing has come. Where's my parcel?",
-   ["I'm the courier and I'm standing at your door. Where's my parcel?","The parcel arrived this morning and it's perfect. Where's my parcel?"],
-   "Doğru şıkta müşteri gelmeyen paketini soruyor. Yanlışlarda kurye konuşuyor ve paket zaten gelmiş."),
+ Q(N("“The website says ‘delivered’, but where's my parcel?”"),
+   "I haven't received it and want to find it.",
+   ['I want to know which shop it was bought from.', "I have got it, but I can't decide where to put it.", 'I wonder which address you would like me to use.'],
+   "Burada 'Where's my parcel?' teslim edilmeyen paketin peşine düşmektir; şikâyet tonu taşır."),
 ]
 QX["I'd like to track my order."]=[
  Q("You paid for headphones online and got a confirmation email with an order number. You want to see where the order is now. "+W,
@@ -167,10 +168,10 @@ QX["I'd like to track my order."]=[
    "I'd like to track my order.",
    ["I'd like to send this by registered post.","Is it covered by the warranty?","What's the estimated cost?"],
    "Kalıp siparişin durumunu izlemek içindir. Diğerleri posta, garanti ve fiyat ifadeleridir."),
- Q(S("I'd like to track my order."),
-   "I'd like to track my order. Here is the number from the email.",
-   ["I'd like to track my order. I'm at the checkout and I haven't bought anything yet.","I'd like to track my order, so please come to my house tomorrow to repair it."],
-   "Doğru şıkta takip edilecek bir sipariş ve numarası var. Yanlışlarda ortada sipariş yok ve tamir isteği karışmış."),
+ Q(N("“I ordered a lamp on Friday, and I'd like to track my order.”"),
+   'I want to see where it is on its way to me.',
+   ['I want to cancel the thing that I asked for.', 'I would like to change what I asked for.', 'I want you to follow the steps I give you.'],
+   "'track' kargoyu takip etmektir; iptal ya da değiştirme değildir."),
 ]
 QX["How long will it take to arrive?"]=[
  Q("At the post office you hand over a parcel for Canada and want to know the delivery time. "+W,
@@ -181,10 +182,10 @@ QX["How long will it take to arrive?"]=[
    "How long will it take to arrive?",
    ["What's the estimated cost?","Is it covered by the warranty?","I'd like to track my order."],
    "Kalıp varış süresini sorar. Diğerleri maliyet, garanti ve sipariş takibidir."),
- Q(S("How long will it take to arrive?"),
-   "I'm sending a gift to my aunt in Peru. How long will it take to arrive?",
-   ["The parcel arrived on Monday. How long will it take to arrive?","I'm the postman and I'm in front of your house. How long will it take to arrive?"],
-   "Doğru şıkta gönderilecek hediyenin süresi soruluyor. Yanlışlarda paket zaten gelmiş ve postacı kapıda."),
+ Q(N("“It's her birthday on the 10th. How long will it take to arrive?”"),
+   'When is it likely to get there?',
+   ['How long is the parcel going to be?', 'How long has it been since it arrived?', 'When must I be at the post office?'],
+   "'How long will it take' süreyi sorar; boyut (long) değildir."),
 ]
 QX["I'd like to send this by registered post."]=[
  Q("You must send an important contract to a client and want proof of delivery. At the post office counter you say: "+W,
@@ -195,8 +196,8 @@ QX["I'd like to send this by registered post."]=[
    "I'd like to send this by registered post.",
    ["I'd like to track my order.","Where's my parcel?","How long will it take to arrive?"],
    "Kalıp taahhütlü posta isteği bildirir. Diğerleri takip, paket sorusu ve süre sorusudur."),
- Q(S("I'd like to send this by registered post."),
-   "I'm posting my passport copies, so I'd like to send this by registered post.",
-   ["At the supermarket I told the cashier, “I'd like to send this by registered post.”","I'm calling about a broken oven. I'd like to send this by registered post."],
-   "Kalıp postanede kullanılır. Yanlışlarda süpermarket kasası ve bozuk fırın bağlamı var."),
+ Q(N("“These documents are important, so I'd like to send this by registered post.”"),
+   'I want a service that records that it arrives.',
+   ['I want the cheapest way of sending it there.', 'I want to sign my name on the thing inside.', 'I want to send it to people on your mailing list.'],
+   "'registered post' taahhütlü postadır; kayıt altında, teslimi imzayla belgelenir. En ucuz yol değildir."),
 ]

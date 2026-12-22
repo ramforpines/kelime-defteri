@@ -1,4 +1,5 @@
 # Elle yazılmış sorular: Plan yapma ve buluşma
+def N(ctx):return ctx+' What does the speaker mean?'
 def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
@@ -13,10 +14,10 @@ QX["Do you want to ...?"]=[
    "Do you want to ...?",
    ["Count me in!","Are you free on ...?","Where shall we meet?"],
    "'Do you want to ...?' basit bir davet sorusudur. 'Count me in!' kabul etmek, diğerleri müsaitlik ve yer sorar."),
- Q(S("Do you want to ..."),
-   "I made too much pasta. Do you want to have some?",
-   ["Do you want to have some pasta? Please don't touch it.","Yes, do you want to! I'm free all evening, thanks."],
-   "Doğru cümlede yemek ikram ediliyor. Birinde ikram ile 'dokunma' çelişiyor, diğerinde kalıp davete cevap olarak kullanılmış."),
+ Q(N('Do you want to see a film tonight?'),
+   "I'm inviting you to go with me.",
+   ["I'm asking what films you own.", "I'm telling you that you must go."],
+   'Samimi bir davettir; yalnızca istek sorusu ya da emir değil.'),
 ]
 QX["I was wondering if you'd like to ..."]=[
  Q("You hardly know your new neighbour, but you want to invite her for tea on Sunday. You want to sound polite and a little careful. "+W,
@@ -27,10 +28,10 @@ QX["I was wondering if you'd like to ..."]=[
    "I was wondering if you'd like to ...",
    ["I was thinking of ...","Could we postpone it to ...?","Have you got any plans for ...?"],
    "Kalıp karşıdakine nazikçe teklif götürür. 'I was thinking of ...' ise kendi planını söyler."),
- Q(S("I was wondering if you'd like to ..."),
-   "I was wondering if you'd like to see the new exhibition with me on Sunday.",
-   ["I was wondering if you'd like to know that I'm afraid I can't see you on Sunday.","Thanks, I was wondering if you'd like to, but I'm too tired to go."],
-   "Doğru cümle nazik bir davettir. Diğerlerinde kalıp davet işlevinde kullanılmamış."),
+ Q(N("I was wondering if you'd like to have dinner on Friday."),
+   "I'm carefully inviting you to eat with me.",
+   ['I was curious about your dinner last Friday.', "I'm asking you to cook for me on Friday."],
+   'Geçmiş biçim daveti yumuşatır; geçmişi sormaz.'),
 ]
 QX["Do you feel like ...?"]=[
  Q("It is a hot afternoon and you pass an ice cream stand with your friend. You ask whether she has an appetite for one. "+W,
@@ -41,10 +42,10 @@ QX["Do you feel like ...?"]=[
    "Do you feel like ...?",
    ["I'm running late.","Where shall we meet?","I'll see you at ..."],
    "'Do you feel like ...?' canın bir şeyi çekip çekmediğini sorar. Diğerleri geç kalma, yer ve buluşma ifadeleridir."),
- Q(S("Do you feel like ..."),
-   "It's cold outside. Do you feel like staying in and watching a film?",
-   ["Do you feel like a film? Please leave now, I hate films.","Yes, do you feel like it! A film sounds great to me."],
-   "Doğru cümle bir etkinlik için canının isteyip istemediğini soruyor. Diğerlerinde çelişki var ya da kalıp cevap olarak kullanılmış."),
+ Q(N('Do you feel like a walk?'),
+   'Would you enjoy going for one now?',
+   ['Are your legs hurting after one?', 'Do you walk in the same way as me?'],
+   "'feel like' canı istemektir; dokunma ya da benzeme değil."),
 ]
 QX["We should get together ..."]=[
  Q("You have not seen your old friend Deniz for a year. You tell him, without asking a question, that you ought to meet up soon. "+W,
@@ -55,10 +56,10 @@ QX["We should get together ..."]=[
    "We should get together ...",
    ["Could we postpone it to ...?","Sorry to keep you waiting.","Are you doing anything ...?"],
    "'We should get together ...' buluşmayı önerir. Diğerleri erteleme, özür ve plan sorma."),
- Q(S("We should get together ..."),
-   "We both work a lot, but we should get together next month.",
-   ["We met this morning, so we should get together for the first time.","We should get together, so I won't see you at all this month."],
-   "Doğru cümlede buluşma önerisi mantıklı. Diğerlerinde anlam çelişiyor."),
+ Q(N("It's been ages! We should get together soon."),
+   "Let's meet and spend some time.",
+   ["Let's collect our things soon.", "Let's become a couple soon."],
+   "'get together' buluşmaktır; toplamak ya da sevgili olmak değil."),
 ]
 QX["Would you like to ...?"]=[
  Q("You are organising a leaving party for your teacher. You want to invite a colleague politely. "+W,
@@ -69,10 +70,10 @@ QX["Would you like to ...?"]=[
    "Would you like to ...?",
    ["I'd love to!","What are you up to ...?","I'm running late."],
    "'Would you like to ...?' nazik davet sorusudur. 'I'd love to!' bu soruya verilen cevaptır."),
- Q(S("Would you like to ..."),
-   "We have a spare ticket. Would you like to come to the match?",
-   ["Would you like to come? Sorry, I have another plan, thanks.","Yes, would you like to! I'll bring some snacks."],
-   "Doğru cümlede biri maça davet ediliyor. Diğerlerinde kalıp reddetme ya da kabul cümlesine karışmış."),
+ Q(N('Would you like to join us for lunch?'),
+   "You're invited to eat with us.",
+   ['Do you enjoy the way we eat?', 'You have to eat with us today.'],
+   "'Would you like to' kibar davettir; genel beğeni sorusu değil."),
 ]
 QX["Do you fancy ...?"]=[
  Q("You and your flatmate are both hungry. In a relaxed British way, you suggest ordering a curry. "+W,
@@ -83,10 +84,10 @@ QX["Do you fancy ...?"]=[
    "Do you fancy ...?",
    ["Shall we say ...?","I'll see you at ...","I'm running late."],
    "'Do you fancy ...?' samimi biçimde canının isteyip istemediğini sorar. Diğerleri saat, yer ve gecikme ile ilgili."),
- Q(S("Do you fancy ..."),
-   "It's a lovely evening. Do you fancy a walk by the sea?",
-   ["Dear Professor Kaya, do you fancy a meeting with the dean?","Yes, do you fancy! A walk by the sea sounds great."],
-   "Samimi kalıp arkadaşa uygundur. Profesöre yazılan resmî cümlede fazla rahat kalır, diğeri davete cevap olarak kullanılmış."),
+ Q(N('Do you fancy a coffee?'),
+   'Would you enjoy one now?',
+   ["Do you think it's too fancy?", 'Can you imagine how it tastes?'],
+   "İngiliz İngilizcesinde 'fancy' canı istemektir; süslü ya da hayal etmek değil."),
 ]
 QX["I was thinking of ..."]=[
  Q("A friend asks what you plan to do this summer. You have an idea, but it is not fixed yet. "+W,
@@ -97,10 +98,10 @@ QX["I was thinking of ..."]=[
    "I was thinking of ...",
    ["Are you doing anything ...?","I'd love to, but ...","Sorry to keep you waiting."],
    "Kalıp henüz kesin olmayan kendi planını anlatır. Diğerleri plan sorma, reddetme ve özür."),
- Q(S("I was thinking of ..."),
-   "I was thinking of buying a bike, but they are very expensive.",
-   ["I was thinking of moving, so tomorrow I'm leaving for good.","I was thinking of the cinema, so please give me the tickets now."],
-   "'I was thinking of ...' henüz karar verilmemiş bir fikri anlatır. Diğerlerinde kesin karar ya da emir var, bu yüzden uymuyor."),
+ Q(N('I was thinking of going to the beach on Sunday.'),
+   "It's an idea I have, and it isn't fixed.",
+   ["It's a place I remembered from my childhood.", "It's a plan that I have definitely booked."],
+   "'I was thinking of' henüz kesinleşmemiş niyettir."),
 ]
 QX["Are you up for ...?"]=[
  Q("At a party, your friends are choosing something to do. You challenge one friend to play cards, in a casual way. "+W,
@@ -111,10 +112,10 @@ QX["Are you up for ...?"]=[
    "Are you up for ...?",
    ["Where shall we meet?","I'm afraid I'm busy ...","Can we reschedule?"],
    "'Are you up for ...?' samimi biçimde 'var mısın?' demektir. Diğerleri yer sorma, meşgul olma ve erteleme."),
- Q(S("Are you up for ..."),
-   "We're short of players. Are you up for joining our team tonight?",
-   ["Dear Madam, are you up for signing the court papers?","Yes, are you up for! I love basketball."],
-   "Doğru cümlede arkadaşça bir teklif var. Diğerleri resmî bir yazıda fazla rahat kalıyor ya da cevap olarak kullanılmış."),
+ Q(N("We're playing football at six. Are you up for it?"),
+   'Would you like to join in?',
+   ['Are you out of bed yet?', 'Is it your turn to play?'],
+   "'up for' istekli olmaktır; ayakta/uyanık olmak değil."),
 ]
 QX["Are you free on ...?"]=[
  Q("You want to ask a colleague whether he has no other commitments next Tuesday evening, because you want to invite him. "+W,
@@ -125,10 +126,10 @@ QX["Are you free on ...?"]=[
    "Are you free on ...?",
    ["Let's meet at ...","Could we postpone it to ...?","I'll see you at ..."],
    "'Are you free on ...?' müsaitliği sorar. Diğerleri buluşma yeri/saati ve erteleme ile ilgili."),
- Q(S("Are you free on ..."),
-   "I'd like to show you the flat. Are you free on Saturday morning?",
-   ["Sorry, I have a class. Are you free on Saturday morning?","I'm so busy today. Are you free on the bus, please?"],
-   "Doğru cümlede müsaitlik soruluyor. Diğerlerinde ya özür ardından soru anlamsız kalıyor ya da gün yerine yer/ulaşım geliyor."),
+ Q(N('Are you free on Saturday?'),
+   'Do you have time that day?',
+   ['Is it free of charge that day?', 'Are you allowed out of prison then?'],
+   "'free' burada müsait demektir; ücretsiz ya da özgür değil."),
 ]
 QX["What are you up to ...?"]=[
  Q("You call a friend and want to know, in a friendly way, what he is doing on Saturday. "+W,
@@ -139,10 +140,10 @@ QX["What are you up to ...?"]=[
    "What are you up to ...?",
    ["Sorry to keep you waiting.","What time suits you?","I'd love to!"],
    "'What are you up to ...?' ne yaptığını sorar. Diğerleri özür, saat uyumu ve kabul."),
- Q(S("What are you up to ..."),
-   "Hi Ayşe! What are you up to this weekend? Shall we go out?",
-   ["Hello, sir. What are you up to this weekend, please? I am your new boss.","What are you up to? Yes, I'm free on Friday, thanks."],
-   "Doğru cümle samimi bir arkadaş sohbeti. Diğerleri resmî ortama uymuyor ya da soruya cevap karışmış."),
+ Q(N('Hi Ali, what are you up to this evening?'),
+   'What are your plans?',
+   ['How tall have you grown?', 'What are you able to do?'],
+   "'be up to' ne yaptığını/planladığını sormaktır."),
 ]
 QX["Have you got any plans for ...?"]=[
  Q("It is December and the winter break starts soon. You ask a friend whether he has arranged anything for it. "+W,
@@ -153,10 +154,10 @@ QX["Have you got any plans for ...?"]=[
    "Have you got any plans for ...?",
    ["Shall we say ...?","Not this time, thanks.","I'll text you when I get there."],
    "'Have you got any plans for ...?' plan sorar. Diğerleri saat önerme, reddetme ve haber verme."),
- Q(S("Have you got any plans for ..."),
-   "Have you got any plans for your birthday next week?",
-   ["Have you got any plans for the rain, so I'm not hungry?","Yes, have you got any plans for me? I'll be at home."],
-   "Doğru cümlede biri bir olay için plan soruluyor. Diğerlerinde kalıp anlamsız bağlama oturmuş."),
+ Q(N('Have you got any plans for the weekend?'),
+   'Are you already doing something then?',
+   ['Do you own any maps for that trip?', 'Can you plan the weekend for me, please?'],
+   'Genellikle davetten önce müsaitlik yoklar; harita ya da rica değil.'),
 ]
 QX["Are you doing anything ...?"]=[
  Q("It is Friday afternoon. You want to find out whether your friend is already busy tonight before you suggest something. "+W,
@@ -167,10 +168,10 @@ QX["Are you doing anything ...?"]=[
    "Are you doing anything ...?",
    ["I'm free on ...","Can we reschedule?","We should get together ..."],
    "'Are you doing anything ...?' bir sorudur. 'I'm free on ...' ise 'müsaitim' diye cevap verir."),
- Q(S("Are you doing anything ..."),
-   "Are you doing anything on Sunday morning? I need some help.",
-   ["Are you doing anything? Yes, I'm cooking, so please don't call.","Are you doing anything on Sunday morning? I'm not free, sorry."],
-   "Doğru cümlede yardım için müsaitlik soruluyor. Diğerlerinde soru ile devamındaki cümle uyumsuz."),
+ Q(N('Are you doing anything on Friday night?'),
+   'Are you busy, or could we meet?',
+   ['Are you able to do anything at all?', 'Why are you never doing your work?'],
+   'Davet öncesi müsaitlik sorusudur; yetenek ya da sitem değil.'),
 ]
 QX["I'm free on ..."]=[
  Q("Your teacher asks when you can meet to practise for the exam. You have nothing planned on Wednesday afternoon. "+W,
@@ -181,10 +182,10 @@ QX["I'm free on ..."]=[
    "I'm free on ...",
    ["Something has come up.","I'm sorry, I'll have to cancel.","I'll have to give it a miss."],
    "'I'm free on ...' müsait olduğunu bildirir. Diğerleri engel çıkması, iptal ve pas geçme."),
- Q(S("I'm free on ..."),
-   "I'm free on Monday and Thursday, so choose one.",
-   ["I'm free on Monday, so I have too much work to do.","I'm free on my exams, so I will study all night."],
-   "Doğru cümlede müsait olunan günler veriliyor. Diğerlerinde 'free' ile bağlam çelişiyor."),
+ Q(N("I'm free on Monday afternoon."),
+   'I have no other plans then.',
+   ["I don't charge money then.", "I'd like to be left alone then."],
+   "'free' müsait demektir; ücretsiz değil."),
 ]
 QX["I'd love to!"]=[
  Q("A friend invites you to a concert on Saturday. You are very happy to accept. "+W,
@@ -195,10 +196,10 @@ QX["I'd love to!"]=[
    "I'd love to!",
    ["Can I take a rain check?","Where shall we meet?","Not this time, thanks."],
    "'I'd love to!' daveti kabul eder. Diğerleri erteleme, yer sorma ve reddetme."),
- Q(S("I'd love to!"),
-   "A: Would you like to come over for dinner? B: I'd love to! What can I bring?",
-   ["A: Would you like to come over for dinner? B: I'd love to! I'm too busy tonight.","A: I'd love to! B: Would you like to come over for dinner?"],
-   "Kalıp bir davete olumlu cevaptır. Diğerinde olumlu cevap ile 'meşgulüm' çelişiyor, sonuncuda ise sıra ters."),
+ Q(N("A: Come to our party! B: I'd love to!"),
+   "Yes, I'd really like to come.",
+   ['I used to love your parties.', "I would, but I'm not able to."],
+   "Daveti coşkuyla kabul eder; 'but' gelmediği için ret değil."),
 ]
 QX["That suits me fine."]=[
  Q("Your friend says, 'Let's meet at six outside the library.' Six is a good time for you, and you answer casually. "+W,
@@ -209,10 +210,10 @@ QX["That suits me fine."]=[
    "That suits me fine.",
    ["What time suits you?","I'm running late.","Shall we say ...?"],
    "'That suits me fine.' teklifin uygun olduğunu söyler. 'What time suits you?' ise soru sorar."),
- Q(S("That suits me fine."),
-   "Let's meet at seven? That suits me fine, I finish work at six.",
-   ["Let's meet at seven? That suits me fine, I'm in class until eight.","Let's meet at seven? That suits me fine, but I can't come."],
-   "Doğru cümlede saat uygun ve gerekçe tutarlı. Diğerlerinde 'uyar' ile gerekçe çelişiyor."),
+ Q(N('A: Shall we meet at seven? B: That suits me fine.'),
+   'That time works well for me.',
+   ['Those clothes look good on me.', 'That would cost me a small fee.'],
+   "'suit' burada uymaktır; takım elbise ya da 'fine' (ceza) değil."),
 ]
 QX["That would be lovely."]=[
  Q("A neighbour kindly offers to bring you a cake on Sunday. You are pleased and accept warmly. "+W,
@@ -223,10 +224,10 @@ QX["That would be lovely."]=[
    "That would be lovely.",
    ["I'm afraid I'm busy ...","Something has come up.","I'll see you at ..."],
    "'That would be lovely.' öneriyi nazikçe kabul eder. Diğerleri meşgul olma, engel çıkması ve buluşma."),
- Q(S("That would be lovely."),
-   "A picnic by the lake on Sunday? That would be lovely, I'll bring fruit.",
-   ["A picnic by the lake on Sunday? That would be lovely, but I won't come.","A picnic? That would be lovely, I'm sorry I'm late."],
-   "Doğru cümlede teklif kabul edilip katkı sunuluyor. Diğerlerinde kabul ile devamı çelişiyor."),
+ Q(N('A: Why not have a picnic? B: That would be lovely.'),
+   'I like that idea very much.',
+   ['I think you are very sweet.', "I'd do it if the weather changed."],
+   'Teklifi nazikçe kabul eder; koşul öne sürmez.'),
 ]
 QX["Yes, I'd be glad to."]=[
  Q("Your manager asks formally, 'Could you present the report to the board?' You are happy to do it. "+W,
@@ -237,10 +238,10 @@ QX["Yes, I'd be glad to."]=[
    "Yes, I'd be glad to.",
    ["I'll have to give it a miss.","Not this time, thanks.","I'm afraid I can't make it."],
    "Kalıp teklifi resmî ve nazik biçimde kabul eder. Diğerleri reddetme sözleri."),
- Q(S("Yes, I'd be glad to."),
-   "A: Would you help me with the boxes? B: Yes, I'd be glad to.",
-   ["A: Would you help me with the boxes? B: Yes, I'd be glad to. I'm busy now.","A: Yes, I'd be glad to. B: Would you help me with the boxes?"],
-   "Kalıp bir istek ya da davete verilen olumlu cevaptır. Diğerlerinde cevap devamıyla çelişiyor ya da sıra ters."),
+ Q(N("A: Could you join the committee? B: Yes, I'd be glad to."),
+   "I'm happy to accept.",
+   ['I was happy before that.', "I'd rather not, to be honest."],
+   "'I'd be glad to' memnuniyetle kabuldür."),
 ]
 QX["Count me in!"]=[
  Q("Your classmates are planning a day trip to the mountains, and you want to join immediately, in a friendly way. "+W,
@@ -251,10 +252,10 @@ QX["Count me in!"]=[
    "Count me in!",
    ["Can we reschedule?","Where shall we meet?","I'm afraid I'm busy ..."],
    "'Count me in!' etkinliğe katılmak istediğini söyler. Diğerleri erteleme, yer sorma ve meşgul olma."),
- Q(S("Count me in!"),
-   "A: We're having a barbecue. B: Count me in! I'll buy the drinks.",
-   ["A: We're having a barbecue. B: Count me in! I hate barbecues.","A: Count me in! B: We're having a barbecue, and I'll come."],
-   "Doğru cümlede katılım ve katkı var. Diğerlerinde katılma ile hoşlanmama çelişiyor, sıra da ters."),
+ Q(N("A: We're ordering pizza. B: Count me in!"),
+   'Include me too.',
+   ['Tell me the number.', 'Leave me out this time.'],
+   "'Count me in' beni de say demektir; sayı saymak değil, 'count me out' tersidir."),
 ]
 QX["I'm game."]=[
  Q("A friend says, 'What about a night swim in the lake?' The idea sounds fun and you agree in a casual way. "+W,
@@ -265,10 +266,10 @@ QX["I'm game."]=[
    "I'm game.",
    ["Something has come up.","What time suits you?","I'll see you at ..."],
    "'I'm game.' teklife 'varım' demektir. Diğerleri engel çıkması, saat sorma ve buluşma."),
- Q(S("I'm game."),
-   "A: Let's try the new climbing wall. B: I'm game. I've always wanted to.",
-   ["A: Let's try the new climbing wall. B: I'm game. I'm scared of heights, so no.","A: I'm game. B: Let's try the new climbing wall."],
-   "Doğru cümlede teklife isteyerek katılınıyor. Diğerlerinde cevap çelişiyor ya da sıra ters."),
+ Q(N("A: Fancy a game of cards? B: I'm game."),
+   "I'm willing to play.",
+   ["I'm the one who wins.", "I'm a kind of toy."],
+   "'I'm game' varım demektir; 'game' oyun değil."),
 ]
 QX["I'd love to, but ..."]=[
  Q("A friend asks you to a party tonight. You would like to go, but you must look after your little brother. "+W,
@@ -279,10 +280,10 @@ QX["I'd love to, but ..."]=[
    "I'd love to, but ...",
    ["That suits me fine.","Count me in!","I'll see you at ..."],
    "'I'd love to, but ...' nazik bir reddetme girişidir. Diğerleri kabul ve buluşma."),
- Q(S("I'd love to, but ..."),
-   "I'd love to, but I'm working late tonight.",
-   ["I'd love to, but I'm free all night, so I'll come.","I'd love to, but see you there at seven."],
-   "Doğru cümlede 'ama' sonrası gerçek bir engel var. Diğerlerinde 'ama' sonrası engel yok."),
+ Q(N("I'd love to, but I have to work."),
+   "I can't accept, though I wish I could.",
+   ["I'll come after I finish my work today.", "I don't like the idea, so I'm staying away."],
+   "'but' daveti kibarca reddeder; sonra geleceğini söylemiyor."),
 ]
 QX["I'm afraid I can't make it."]=[
  Q("Ece asks if you are coming to her party on Saturday, but you have a family wedding that day. "+W,
@@ -293,10 +294,10 @@ QX["I'm afraid I can't make it."]=[
    "I'm afraid I can't make it.",
    ["I'm free on ...","Count me in!","That would be lovely."],
    "Kalıp bir etkinliğe gelemeyeceğini söyler. Diğerleri müsaitlik ve kabul ifadeleri."),
- Q(S("I'm afraid I can't make it."),
-   "I'm afraid I can't make it to the meeting, my train is delayed.",
-   ["I'm afraid I can't make it, so I'll see you at the meeting.","I'm afraid I can't make it to the meeting, and I'm very happy to come."],
-   "Doğru cümlede gelememe sebebi var. Diğerlerinde 'gelemem' ile 'geliyorum' çelişiyor."),
+ Q(N("I'm afraid I can't make it on Saturday."),
+   "Sorry, I won't be able to come.",
+   ["I'm scared I can't cook it that day.", 'I might be a little late that day.'],
+   "'make it' burada gelebilmektir; bir şey yapmak/pişirmek değil."),
 ]
 QX["I'm afraid I'm busy ..."]=[
  Q("A client asks you for a meeting on Thursday morning, but you have a training session then. Speak formally. "+W,
@@ -307,10 +308,10 @@ QX["I'm afraid I'm busy ..."]=[
    "I'm afraid I'm busy ...",
    ["I'm free on ...","Yes, I'd be glad to.","Where shall we meet?"],
    "Kalıp o zaman meşgul olduğunu resmî biçimde söyler. Diğerleri müsait olma, kabul ve yer sorma."),
- Q(S("I'm afraid I'm busy ..."),
-   "I'm afraid I'm busy on Friday afternoon, as I have a dentist appointment.",
-   ["I'm afraid I'm busy on Friday afternoon, so I'll be there.","I'm afraid I'm busy on Friday afternoon, but I have nothing to do."],
-   "Doğru cümlede meşgul olma sebebi var. Diğerlerinde 'meşgulüm' ile devamı çelişiyor."),
+ Q(N("A: Lunch today? B: I'm afraid I'm busy."),
+   'Sorry, I have other things to do.',
+   ["I'm worried about how hard I work.", "I'm not sure whether I'm working."],
+   "'I'm afraid' kibar 'maalesef'tir."),
 ]
 QX["Not this time, thanks."]=[
  Q("A colleague asks you to join him for a late coffee. You are tired and want to say no politely, leaving the door open for another day. "+W,
@@ -321,10 +322,10 @@ QX["Not this time, thanks."]=[
    "Not this time, thanks.",
    ["I'd love to!","Yes, I'd be glad to.","Count me in!"],
    "'Not this time, thanks.' daveti bu sefer reddeder. Diğerleri kabul ifadeleri."),
- Q(S("Not this time, thanks."),
-   "A: Shall we go to the gym? B: Not this time, thanks. My knee hurts.",
-   ["A: Shall we go to the gym? B: Not this time, thanks. I'm ready!","A: Not this time, thanks. B: Shall we go to the gym?"],
-   "Doğru cümlede ret ve sebep var. Diğerlerinde ret ile 'hazırım' çelişiyor, sıra da ters."),
+ Q(N('A: Coming for a drink? B: Not this time, thanks.'),
+   'No today, but perhaps another day.',
+   ['No, and please never ask me again.', 'Yes, but only for a short time.'],
+   'Kibar ve açık kapı bırakan bir rettir.'),
 ]
 QX["I'll have to give it a miss."]=[
  Q("Your friends are going to a concert tonight. You have a bad cold and decide not to go. "+W,
@@ -335,10 +336,10 @@ QX["I'll have to give it a miss."]=[
    "I'll have to give it a miss.",
    ["Count me in!","I'm game.","Yes, I'd be glad to."],
    "Kalıp bir etkinliği pas geçeceğini söyler. Diğerleri katılma ifadeleri."),
- Q(S("I'll have to give it a miss."),
-   "The match starts at nine, so I'll have to give it a miss. I work late.",
-   ["The match starts at nine, so I'll have to give it a miss. I can't wait!","The match starts at nine, so I'll have to give it a miss. Let's go together."],
-   "Doğru cümlede etkinlik pas geçiliyor ve sebep var. Diğerlerinde pas geçme ile heyecan/birlikte gitme çelişiyor."),
+ Q(N("Sorry, I'll have to give the trip a miss."),
+   "I'm not going to join it.",
+   ["I'm going to arrive late for it.", "I'm going to feel sad without it."],
+   "'give something a miss' katılmamaktır; 'miss' (özlemek, kaçırmak) değil."),
 ]
 QX["Can I take a rain check?"]=[
  Q("A friend invites you to dinner tonight, but you feel unwell. You would like to do it another time instead. "+W,
@@ -349,10 +350,10 @@ QX["Can I take a rain check?"]=[
    "Can I take a rain check?",
    ["Where shall we meet?","I'm game.","I'll text you when I get there."],
    "'Can I take a rain check?' daveti başka zamana bırakır. Diğerleri yer sorma, kabul ve haber verme."),
- Q(S("Can I take a rain check?"),
-   "Thanks for the invitation. Can I take a rain check? I have a deadline.",
-   ["Thanks for the invitation. Can I take a rain check? I'll be there at six.","Can I take a rain check? Yes, I'd love to come tonight."],
-   "Doğru cümlede davet başka güne bırakılıyor. Diğerlerinde aynı anda gelmeyi söylemek çelişkili."),
+ Q(N("I'm exhausted tonight. Can I take a rain check?"),
+   'Could we do it another day instead?',
+   ["Could I see if it's raining first?", 'Can you pay for me this time?'],
+   "Deyim 'sonraya erteleyelim' demektir; hava ya da çek ile ilgisi yok."),
 ]
 QX["Where shall we meet?"]=[
  Q("You and a friend decided to go to the match together, but you have not chosen a meeting point yet. "+W,
@@ -363,10 +364,10 @@ QX["Where shall we meet?"]=[
    "Where shall we meet?",
    ["What time suits you?","I'll see you at ...","Shall we say ...?"],
    "'Where shall we meet?' yeri sorar. 'What time suits you?' saat sorar, diğerleri buluşma bildirir."),
- Q(S("Where shall we meet?"),
-   "We're both free tomorrow. Where shall we meet?",
-   ["We're already at the cafe together. Where shall we meet now?","Where shall we meet? Six o'clock suits me fine."],
-   "Doğru cümlede buluşma yeri soruluyor. Diğerlerinde kalıp anlamsız ya da kendi içinde çelişkili."),
+ Q(N('Great, lunch on Friday. Where shall we meet?'),
+   'Which place is good for both of us?',
+   ['Which person are we going to meet?', 'Where did we first get to know each other?'],
+   "Buluşma yerini kararlaştırma sorusudur; 'tanışmak' değil."),
 ]
 QX["What time suits you?"]=[
  Q("You and your teacher agree to meet on Friday. You ask which hour is convenient for her. "+W,
@@ -377,10 +378,10 @@ QX["What time suits you?"]=[
    "What time suits you?",
    ["That suits me fine.","Where shall we meet?","I'm running late."],
    "'What time suits you?' uygun saati sorar. 'That suits me fine.' ise cevap verir."),
- Q(S("What time suits you?"),
-   "I can see you any day this week. What time suits you?",
-   ["What time suits you? Yes, six suits me fine.","What time suits you? I live behind the library."],
-   "Doğru cümlede esnek biri uygun saati soruyor. Diğerlerinde soru cevapla karışmış ya da anlamsız."),
+ Q(N('What time suits you?'),
+   'Which hour is good for you?',
+   ['Which clock looks best on you?', 'How long will you be there?'],
+   "'suit' uymak demektir; yakışmak ya da süre değil."),
 ]
 QX["Let's meet at ..."]=[
  Q("You and a friend want to catch the seven o'clock train together. You suggest the place and time. "+W,
@@ -391,10 +392,10 @@ QX["Let's meet at ..."]=[
    "Let's meet at ...",
    ["Where shall we meet?","What time suits you?","Can we reschedule?"],
    "'Let's meet at ...' yer/saat önerir. Diğerleri sorular."),
- Q(S("Let's meet at ..."),
-   "Let's meet at the park gate at five, then walk together.",
-   ["Let's meet at the park gate at five, I'm running very late.","Let's meet at the park gate at five, but I won't come."],
-   "Doğru cümlede net buluşma önerisi var. Diğerlerinde öneri ile devamı çelişiyor."),
+ Q(N("Let's meet at the station at eight."),
+   'I suggest that place and hour.',
+   ['I remember meeting you there.', 'Let me introduce you there.'],
+   "'Let's meet at' buluşma önerisidir."),
 ]
 QX["Shall we say ...?"]=[
  Q("You and a friend agree to meet tomorrow evening. You suggest a time and wait for his agreement. "+W,
@@ -405,10 +406,10 @@ QX["Shall we say ...?"]=[
    "Shall we say ...?",
    ["Something has come up.","I'd love to!","Sorry to keep you waiting."],
    "'Shall we say ...?' saat ya da miktar önerir. Diğerleri engel çıkması, kabul ve özür."),
- Q(S("Shall we say ...?"),
-   "The class ends at four, so shall we say half past four?",
-   ["I can't come at four. Shall we say I'm sorry?","Shall we say half past four? No, I think it's half past two."],
-   "Doğru cümlede bir saat önerisi var. Diğerlerinde kalıp cevap olarak kullanılmış ya da bağlam bozuk."),
+ Q(N('Shall we say half past seven?'),
+   'Do you agree to that time?',
+   ['Do you want to repeat those words?', 'Is that the time right now?'],
+   "'Shall we say' saat/yer önerir; 'say' söylemek diye okunmaz."),
 ]
 QX["I'll see you at ..."]=[
  Q("You and your friend have agreed to meet at the cafe at four. Before hanging up, you confirm it. "+W,
@@ -419,10 +420,10 @@ QX["I'll see you at ..."]=[
    "I'll see you at ...",
    ["Where shall we meet?","What time suits you?","Shall we say ...?"],
    "'I'll see you at ...' buluşmayı kesinleştirir. Diğerleri soru ya da öneri."),
- Q(S("I'll see you at ..."),
-   "Great, I'll see you at the library at nine.",
-   ["I'll see you at the library at nine. Where shall we meet?","I'll see you at the library, so I'm not coming."],
-   "Doğru cümlede buluşma onaylanıyor. Diğerlerinde onay ile soru ya da vazgeçme çelişiyor."),
+ Q(N("Right, I'll see you at the cinema."),
+   "We'll meet there, as agreed.",
+   ["I'll watch you on the screen.", "I'll check the place for you."],
+   'Vedalaşırken buluşmayı teyit eder.'),
 ]
 QX["I'll text you when I get there."]=[
  Q("You are travelling to your friend's town by bus. She worries about you, and you promise to send a message once you arrive. "+W,
@@ -433,10 +434,10 @@ QX["I'll text you when I get there."]=[
    "I'll text you when I get there.",
    ["I'm afraid I'm busy ...","Could we postpone it to ...?","Can I take a rain check?"],
    "Kalıp varınca mesaj atacağını söyler. Diğerleri meşgul olma, erteleme ve rain check."),
- Q(S("I'll text you when I get there."),
-   "The train leaves now, but I'll text you when I get there.",
-   ["I'm at the station now, so I'll text you when I get there.","I arrived an hour ago, and I'll text you when I get there."],
-   "Doğru cümlede henüz varılmadığı için gelecekte haber veriliyor. Diğerlerinde zaman uyumsuz."),
+ Q(N("I'll text you when I get there."),
+   "I'll send a message once I arrive.",
+   ["I'll phone you while I'm travelling.", "I'll write a book about the place."],
+   "'text' mesaj atmaktır; 'get there' varmaktır."),
 ]
 QX["Something has come up."]=[
  Q("You promised to meet a friend at six, but a family problem has just happened and you cannot go. "+W,
@@ -447,10 +448,10 @@ QX["Something has come up."]=[
    "Something has come up.",
    ["I'm game.","I'd love to!","That suits me fine."],
    "'Something has come up.' beklenmedik bir işin çıktığını söyler. Diğerleri kabul ifadeleri."),
- Q(S("Something has come up."),
-   "Something has come up at work, so I can't come to dinner.",
-   ["Something has come up, so I can come to dinner earlier.","Something has come up at work, so I'm free for dinner."],
-   "Doğru cümlede çıkan iş yüzünden gelinemiyor. Diğerlerinde 'bir şey çıktı' ile sonuç çelişiyor."),
+ Q(N("Sorry, I can't come. Something has come up."),
+   'An unexpected matter needs my attention.',
+   ['Something is floating up to the top.', 'Something I expected has been cancelled.'],
+   "'come up' beklenmedik bir durum çıkmasıdır."),
 ]
 QX["Can we reschedule?"]=[
  Q("You are ill and cannot attend tomorrow's meeting with your tutor. Write politely and ask for a new date. "+W,
@@ -461,10 +462,10 @@ QX["Can we reschedule?"]=[
    "Can we reschedule?",
    ["I'd love to!","What are you up to ...?","I'll see you at ..."],
    "'Can we reschedule?' randevuyu yeni bir zamana almayı ister. Diğerleri kabul, plan sorma ve buluşma."),
- Q(S("Can we reschedule?"),
-   "I have a conflict on Tuesday. Can we reschedule our meeting?",
-   ["Can we reschedule? Yes, Tuesday is perfect for me.","Can we reschedule? I'd love to, see you on Tuesday."],
-   "Doğru cümlede çakışma yüzünden toplantı başka güne alınmak isteniyor. Diğerlerinde soru kabul cevabıyla karışmış."),
+ Q(N('Can we reschedule?'),
+   'Could we choose a new time?',
+   ['Could we cancel it for good?', 'Could we write out the timetable again?'],
+   "'reschedule' yeni zamana almaktır; tamamen iptal değil."),
 ]
 QX["Could we postpone it to ...?"]=[
  Q("A client's meeting is on Wednesday, but you need more time to prepare the documents. You politely suggest next Monday instead. "+W,
@@ -475,10 +476,10 @@ QX["Could we postpone it to ...?"]=[
    "Could we postpone it to ...?",
    ["Are you free on ...?","I'm free on ...","I'd love to, but ..."],
    "Kalıp bir şeyi başka bir güne ertelemeyi ister. Diğerleri müsaitlik sorma, müsaitlik bildirme ve reddetme."),
- Q(S("Could we postpone it to ..."),
-   "The exam room is closed. Could we postpone it to Friday?",
-   ["Could we postpone it to yesterday?","Could we postpone it to Friday, so we do it now?"],
-   "Ertelemek geleceğe ait bir tarihe gider. Diğerlerinde geçmiş tarih ya da 'şimdi yapalım' çelişkisi var."),
+ Q(N('Could we postpone it to next week?'),
+   'Can we move it to a later date?',
+   ['Can we move it to an earlier date?', 'Can we send it by post next week?'],
+   "'postpone' ileri tarihe ertelemektir; postalamak değil."),
 ]
 QX["I'm running late."]=[
  Q("You are on the bus and you will arrive twenty minutes after the agreed time. You call your friend. "+W,
@@ -489,10 +490,10 @@ QX["I'm running late."]=[
    "I'm running late.",
    ["Sorry to keep you waiting.","I'll see you at ...","Something has come up."],
    "'I'm running late.' hâlâ yoldayken geç kalacağını söyler. 'Sorry to keep you waiting.' ise bekletmiş olduktan sonra söylenir."),
- Q(S("I'm running late."),
-   "I'm running late, so please start without me.",
-   ["I'm running late, so I've been here for an hour.","I'm running late, so I'll be there before you."],
-   "Doğru cümlede gecikme ve sebep var. Diğerlerinde 'geç kalma' ile sonuç çelişiyor."),
+ Q(N("Don't wait for me, I'm running late."),
+   "I'll arrive after the agreed time.",
+   ["I'm jogging in the evening.", "I'm in a race that starts late."],
+   "'running late' gecikiyorum demektir; koşmak değil."),
 ]
 QX["Sorry to keep you waiting."]=[
  Q("You arrive at the cafe and your friend has been waiting for fifteen minutes. You apologise as you sit down. "+W,
@@ -503,10 +504,10 @@ QX["Sorry to keep you waiting."]=[
    "Sorry to keep you waiting.",
    ["I'm running late.","Can we reschedule?","I'll text you when I get there."],
    "Bu söz beklemiş birine geldiğimizde söylenir. 'I'm running late.' hâlâ yoldayken söylenir."),
- Q(S("Sorry to keep you waiting."),
-   "Sorry to keep you waiting, Mr. Aydın. Please come in.",
-   ["Sorry to keep you waiting, I'll be there in ten minutes.","Sorry to keep you waiting. See you tomorrow."],
-   "Doğru cümlede bekleten kişi karşısındakine kapıdan hitap ediyor. Diğerlerinde kişi henüz gelmemiş ya da anlam kopuk."),
+ Q(N('Sorry to keep you waiting. Please come in.'),
+   'I apologise for the delay.',
+   ["I'm sorry you must wait longer.", "I regret that I can't see you."],
+   'Bekletme bitince söylenir; daha da bekleteceğini anlatmaz.'),
 ]
 QX["I'm sorry, I'll have to cancel."]=[
  Q("You are writing formally to a teacher. Your child is ill, so you can no longer attend tomorrow's parents' meeting. "+W,
@@ -517,8 +518,8 @@ QX["I'm sorry, I'll have to cancel."]=[
    "I'm sorry, I'll have to cancel.",
    ["I'm sorry, I'll have to attend.","Yes, I'd be glad to.","I'll see you at ..."],
    "Kalıp bir planı iptal etmeyi bildirir. Diğerleri katılma, kabul ve buluşma."),
- Q(S("I'm sorry, I'll have to cancel."),
-   "I'm sorry, I'll have to cancel our lunch, as my flight is delayed.",
-   ["I'm sorry, I'll have to cancel our lunch, so see you at noon.","I'm sorry, I'll have to cancel our lunch, I'm free all day."],
-   "Doğru cümlede iptal ve sebep var. Diğerlerinde iptal ile buluşma/müsaitlik çelişiyor."),
+ Q(N("I'm sorry, I'll have to cancel our lunch."),
+   "I'm afraid it won't happen as planned.",
+   ["I'm afraid it must start a bit later.", "I'm sorry, you'll need to call it off."],
+   "'cancel' iptaldir; ertelemek değil ve iptal eden konuşandır."),
 ]
