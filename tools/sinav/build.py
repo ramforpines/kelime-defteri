@@ -198,6 +198,11 @@ for lv in LV:
     for w in pr.get('W',[]):wtask(w,P)
     for s in pr.get('S',[]):spart(s,P)
     prac[lv]=pr
+if not ONLY:   # fazla uzun okuma metinlerini seviyelere ve bölümlere dağıt
+    import okuma_dagit as _od
+    for lv_,p_ in _od.apply(prac):part(p_,'p'+lv_.lower(),'dagit-'+lv_)
+    _i=[x['id'] for l_ in prac for x in prac[l_]['R']]
+    if len(_i)!=len(set(_i)):E('okuma_dagit: kimlik tekrarı')
 XF=os.path.join(HERE,'src','extra_exam.py')   # sınav sonuç ekranı için ek örnek cevaplar
 if os.path.exists(XF):
     sp=importlib.util.spec_from_file_location('xexam',XF);xm=importlib.util.module_from_spec(sp);sp.loader.exec_module(xm)
