@@ -233,22 +233,14 @@ if '--no-audio' not in sys.argv:
     k=None;todo=[]
     for name,sc in audio:
         sc=diversify(name,sc)
-        sig=hashlib.sha1(json.dumps(sc,ensure_ascii=False).encode()).hexdigest()[:16]
+        sig=hashlib.sha1(json.dumps([sc,'n2'],ensure_ascii=False).encode()).hexdigest()[:16]
         mp3=os.path.join(AD,name+'.mp3');sg=mp3+'.sig'
         if os.path.exists(mp3) and os.path.exists(sg) and open(sg).read()==sig:continue
         todo.append((name,sc,mp3,sg,sig))
     for name,sc,mp3,sg,sig in todo:
         if k is None:
-            from kokoro_onnx import Kokoro
-            import numpy as np,soundfile as sf
-            k=Kokoro(os.path.join(TTS,'kokoro-v1.0.int8.onnx'),os.path.join(TTS,'voices-v1.0.bin'))
-        parts=[];sr=24000
-        for sp,line in sc:
-            if line.startswith('#'):  # '#2' gibi: sessizlik (saniye)
-                parts.append(np.zeros(int(sr*float(line[1:])),dtype=np.float32));continue
-            _v,_l=vlang(sp);s,sr=k.create(line,voice=_v,speed=0.85 if name[:2] in('a2','b1') or name[1:3] in('a2','b1') else 0.92,lang=_l);parts.append(s);parts.append(np.zeros(int(sr*0.45),dtype=s.dtype))
-        wav=tempfile.mktemp(suffix='.wav');sf.write(wav,np.concatenate(parts),sr)
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-ac','1','-ar','22050','-b:a','40k',mp3],check=True);os.remove(wav)
+            sys.path.insert(0,os.path.join(HERE,'..','tts'));import natural as N;k=1
+        N.dialog(sc,{x:vlang(x) for x in VOICE},0.92 if name[:2] in('a2','b1') or name[1:3] in('a2','b1') else 0.98,name,mp3)
         open(sg,'w').write(sig);print('ses:',name,flush=True)
     keep=set(n+'.mp3' for n in names)|set(n+'.mp3.sig' for n in names)
     for f in ([] if ONLY else os.listdir(AD)):
