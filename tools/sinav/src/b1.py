@@ -65,7 +65,7 @@ EXAMS=[{'id':'b1-1','t':'Sınav 1','sec':{
  'S':{'parts':S2}}}]
 
 _D=os.path.dirname(os.path.abspath(__file__))
-for _n in (3,4,5):   # Sınav 3-5: hocanın üniteleri (1-4, 5-8, 9-12) + Odak kelimeleri
+for _n in (3,4,5,6,7,8):   # Sınav 3-8: hocanın üniteleri (1-4, 5-8, 9-12) + Odak kelimeleri
     _f=os.path.join(_D,'b1_s%d.py'%_n);_X=load(_f);_W=load(_f,'W%d'%_n);_S=load(_f,'S%d'%_n)
     _bal(_X['parts'],'b1-%d'%_n);_P={p['k']:p for p in _X['parts']}
     EXAMS.append({'id':'b1-%d'%_n,'t':'Sınav %d'%_n,'sec':{
@@ -101,3 +101,5 @@ import fmt_b1_4
 fmt_b1_4.apply(next(x for x in EXAMS if x['id']=='b1-4'))
 import fmt_b1_5
 fmt_b1_5.apply(next(x for x in EXAMS if x['id']=='b1-5'))
+for _n in (6,7,8):
+    __import__("fmt_b1_%d"%_n).apply(next(x for x in EXAMS if x["id"]=="b1-%d"%_n))
