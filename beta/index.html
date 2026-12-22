@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.206.12';
+const APP_VERSION = '4.206.13';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -3613,7 +3613,7 @@ const trType=g=>TYPE_TR[g]||g;
 function dictFiltered(){
   const D=UI.dict,q=D.q.trim().toLowerCase(),fo=focusOn();coreInit();
   const r=W.filter(w=>{
-    if(!kindOK(D.kind||'w',w))return false;   // Kelimeler / İfadeler sekmesi
+    if(!kindOK(D.kind||'h',w))return false;   // Kelimeler / İfadeler sekmesi
     if(D.fx==='out'){if(CORESET.has(w.word)&&w.word!==D.open)return false}   // Odak dışı: listede olmayanlar (eklemek için)
     else if(fo&&!CORESET.has(w.word)&&w.word!==D.open)return false;   // aileden/bağlantıdan açılan kelime odakta olmasa da görünür
     if(!lvOk(D.level,w.level))return false;
@@ -3659,8 +3659,8 @@ function entryHtml(w,fixed){   // fixed: vize kelime listesi, sözlükteki açı
 function dictList(){
   const f=dictFiltered(),D=UI.dict;
   const shown=f.slice(0,D.limit);
-  let oth='';if(D.q.trim()){const k0=D.kind||'w',k1=k0==='i'?'w':'i';D.kind=k1;const n=dictFiltered().length;D.kind=k0;if(n)oth=`<button class="btn block" data-act="dk" data-v="${k1}" style="min-height:36px">${k1==='i'?'💬 İfadeler':'📖 Kelimeler'}'de ${nf(n)} sonuç daha →</button>`}   // aranan şey öbür sekmede de varsa
-  return`<div class="muted small" style="margin:2px 2px 0">${nf(f.length)} ${(D.kind||'w')==='i'?'ifade':'kelime'}</div>`+
+  let oth='';if(D.q.trim()&&(D.kind||'h')!=='h'){const k0=D.kind||'h',k1=k0==='i'?'w':'i';D.kind=k1;const n=dictFiltered().length;D.kind=k0;if(n)oth=`<button class="btn block" data-act="dk" data-v="${k1}" style="min-height:36px">${k1==='i'?'💬 İfadeler':'📖 Kelimeler'}'de ${nf(n)} sonuç daha →</button>`}   // aranan şey öbür sekmede de varsa
+  return`<div class="muted small" style="margin:2px 2px 0">${nf(f.length)} ${(D.kind||'h')==='i'?'ifade':(D.kind||'h')==='h'?'giriş':'kelime'}</div>`+
     (shown.length?shown.map(w=>entryHtml(w)).join(''):'<div class="empty">Bu filtrelerle sonuç bulunamadı.</div>')+oth+
     (f.length>shown.length?`<button class="btn block" data-act="more">Daha fazla göster (${nf(f.length-shown.length)})</button>`:'');
 }
@@ -3676,21 +3676,21 @@ function vSaved(){
   <div class="stack"><div class="card small muted">Testte ya da Sözlük'te "Kaydet" dediğin kelimeler burada, sözlükteki gibi tüm bilgileriyle durur. Kelimeye dokunup açabilirsin. Kaydettiklerin hesabına eşitlenir.</div>${savedWords().length?`<div class="row"><button class="btn primary" data-act="start-saved">Rastgele ${S.set.count} soru çöz</button><button class="btn" data-act="start-saved-all">Hepsini çöz</button></div><div class="small muted">Kelimenin tüm soruları sorulur. Daha önce doğru çözdüğün sorular puan vermez, henüz doğru çözmediklerin normal puan verir.</div>`:''}<div class="stack" id="dlist">${savedList()}</div></div>`;
 }
 let DKC=null;function DKN(){if(!DKC){DKC={w:0,i:0,gw:new Set(),gi:new Set()};W.forEach(w=>{if(isPhr(w)){DKC.i++;DKC.gi.add(posGroup(w))}else{DKC.w++;DKC.gw.add(posGroup(w))}})}return DKC}
-const DKG=()=>({w:DKN().gw,i:DKN().gi});
-function dFltSum(D){const b=(D.kind==='i'?'İfadeler':'Kelimeler')+' · ';const t=(D.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(D.level).split(',').join(', ');const st=D.status&&D.status!=='Hepsi'?' · '+D.status:'';const p=D.pos&&D.pos!=='Hepsi'?' · '+String(D.pos).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return b+t+st+p}
+const DKG=()=>({w:DKN().gw,i:DKN().gi,h:new Set([...DKN().gw,...DKN().gi])});
+function dFltSum(D){const b=(D.kind==='i'?'İfadeler':D.kind==='w'?'Kelimeler':'Hepsi')+' · ';const t=(D.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(D.level).split(',').join(', ');const st=D.status&&D.status!=='Hepsi'?' · '+D.status:'';const p=D.pos&&D.pos!=='Hepsi'?' · '+String(D.pos).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return b+t+st+p}
 function qFltSum(s){const k0={w:'Kelimeler · ',i:'İfadeler · '}[s.kind]||'';const t=(s.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(s.level).split(',').join(', ');const p=s.type&&s.type!=='Hepsi'?' · '+String(s.type).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return k0+t+p}
 function vDict(){
   const D=UI.dict;
   return`<div class="top"><h1>Sözlük</h1><span class="muted small">${nf(W.length)} kayıt</span></div>
   <div class="stack">
   ${CLOUD.admin?`<div class="card small row" style="justify-content:space-between;align-items:center;gap:8px;padding:8px 12px"><span>🛡 Seviye ayarı: <b>${nf(Object.keys(WLV.ov).length)}</b> · Odak düzenlemesi: <b>${nf(Object.keys(GCORE).length)}</b></span><button class="btn" data-act="wlv-copy" style="min-height:32px;padding:3px 12px;font-size:.82rem">📋 Kopyala</button></div>${UI.wlvTxt?`<textarea readonly style="width:100%;min-height:80px;font-size:.75rem" onclick="this.select()">${esc(UI.wlvTxt)}</textarea>`:''}`:''}
-  <input id="q" class="search" type="search" placeholder="${D.kind==='i'?'İfade, Türkçe karşılık veya tanım ara':'Kelime, Türkçe karşılık veya tanım ara'}" value="${esc(D.q)}" autocomplete="off">
+  <input id="q" class="search" type="search" placeholder="${D.kind==='i'?'İfade, Türkçe karşılık veya tanım ara':D.kind==='w'?'Kelime, Türkçe karşılık veya tanım ara':'Kelime, ifade, Türkçe karşılık veya tanım ara'}" value="${esc(D.q)}" autocomplete="off">
   ${(window.CORE||[]).length?`<div class="fbox"><div class="fbt">Kelime havuzu</div><div class="seg" role="group" aria-label="Kelime havuzu"><button class="chip" aria-pressed="${!focusOn()&&D.fx!=='out'}" data-act="focus-set" data-v="0">Tüm sözlük</button><button class="chip" aria-pressed="${focusOn()&&D.fx!=='out'}" data-act="focus-set" data-v="1">🎯 Odak (${nf(coreSize())})</button><button class="chip" aria-pressed="${D.fx==='out'}" data-act="dfx-out">➕ Odak dışı</button></div>${D.fx==='out'?'<div class="small muted" style="margin:5px 2px 0">Listende olmayanlar; 🎯 ile ekle.</div>':''}</div>`:''}
   <div class="fbox"><button class="fsum" data-act="dflt" aria-expanded="${!!D.fo}"><span class="fbt">Filtreler</span><span class="small muted" style="text-align:right">${esc(dFltSum(D))} ${D.fo?'▴':'▾'}</span></button>${D.fo?`<div class="stack" style="gap:8px;margin-top:8px">
-  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Bölüm</div><div class="seg" role="tablist" aria-label="Sözlük bölümü"><button class="chip" role="tab" aria-pressed="${(D.kind||'w')==='w'}" data-act="dk" data-v="w">📖 Kelimeler (${nf(DKN().w)})</button><button class="chip" role="tab" aria-pressed="${D.kind==='i'}" data-act="dk" data-v="i">💬 İfadeler (${nf(DKN().i)})</button></div></div>
+  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Bölüm</div><div class="seg" role="tablist" aria-label="Sözlük bölümü"><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='h'}" data-act="dk" data-v="h">🗂️ Hepsi (${nf(DKN().w+DKN().i)})</button><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='w'}" data-act="dk" data-v="w">📖 Kelimeler (${nf(DKN().w)})</button><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='i'}" data-act="dk" data-v="i">💬 İfadeler (${nf(DKN().i)})</button></div></div>
   <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Seviye <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Seviye (birden fazla seçilebilir)">${['Hepsi'].concat(LEVELS).map(v=>`<button class="chip" aria-pressed="${lvOn(D.level,v)}" data-f="level" data-v="${v}">${v}</button>`).join('')}</div></div>
   <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Durum</div>${chips('status',['Hepsi','Öğrenilmeyen','Öğrenilen','Tekrarda'],D.status)}</div>
-  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Tür <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Tür">${['Hepsi'].concat(POSG.filter(p=>DKG()[D.kind||'w'].has(p))).map(p=>`<button class="chip" aria-pressed="${lvOn(D.pos,p)}" data-f="pos" data-v="${esc(p)}">${esc(p==='Hepsi'?p:trType(p))}</button>`).join('')}</div></div></div>`:''}</div>
+  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Tür <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Tür">${['Hepsi'].concat(POSG.filter(p=>DKG()[D.kind||'h'].has(p))).map(p=>`<button class="chip" aria-pressed="${lvOn(D.pos,p)}" data-f="pos" data-v="${esc(p)}">${esc(p==='Hepsi'?p:trType(p))}</button>`).join('')}</div></div></div>`:''}</div>
   <div class="stack" id="dlist">${dictList()}</div></div>`;
 }
 /* ---------- sınav (ders kelimeleri) ---------- */
