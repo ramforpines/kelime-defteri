@@ -64,6 +64,15 @@ EXAMS=[{'id':'b1-1','t':'Sınav 1','sec':{
  'W':{'min':45,'tasks':W2},
  'S':{'parts':S2}}}]
 
+_D=os.path.dirname(os.path.abspath(__file__))
+for _n in (3,4,5):   # Sınav 3-5: hocanın üniteleri (1-4, 5-8, 9-12) + Odak kelimeleri
+    _f=os.path.join(_D,'b1_s%d.py'%_n);_X=load(_f);_W=load(_f,'W%d'%_n);_S=load(_f,'S%d'%_n)
+    _bal(_X['parts'],'b1-%d'%_n);_P={p['k']:p for p in _X['parts']}
+    EXAMS.append({'id':'b1-%d'%_n,'t':'Sınav %d'%_n,'sec':{
+     'R':{'min':45,'parts':[pet(_P[k]) for k in('R1','R2','R3','R4','R5','R6')]},
+     'L':{'min':30,'parts':[pet(_P[k]) for k in('L1','L2','L3','L4')]},
+     'W':{'min':45,'tasks':_W},'S':{'parts':_S}}})
+
 def tt(p,t,pid):p=pet(p,pid);p['t']=t;return p
 L_EXTRA={'k':'L3','id':'b1l5','t':'Not tamamlama: Yemek kursu','nm':'Dinleme 3 · Not tamamlama','ti':'Listening Part 3','ty':'open','title':'Notlar',
  'ins':'Bir yemek kursu tanıtımını dinle. Her boşluğa bir kelime, sayı ya da tarih yaz.',

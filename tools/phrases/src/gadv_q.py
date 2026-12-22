@@ -1,4 +1,5 @@
 # Elle yazılmış sorular: Tavsiye ve uyarı
+def N(ctx):return ctx+' What does the speaker mean?'
 def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
@@ -13,10 +14,10 @@ QX["Do you have any advice on ..."]=[
    "Do you have any advice on ...",
    ["Watch out for ...","You had better ...","I must warn you that ..."],
    "Kalıp karşıdan tavsiye ister. Diğerleri uyarı ve tavsiye verme kalıplarıdır."),
- Q(S("Do you have any advice on ..."),
-   "I'm nervous about my interview. Do you have any advice on what to wear?",
-   ["I'm nervous about my interview. Do you have any advice on the weather? It's sunny.","Do you have any advice on this? Yes, wear a suit and be on time."],
-   "Doğru cümlede biri kendi sorunu için tavsiye istiyor. Diğerlerinde konu alakasız ya da kalıp cevap olarak kullanılmış."),
+ Q(N("I'm buying my first bike next week. Do you have any advice on choosing one?"),
+   "I'd like you to help me pick well.",
+   ["I'd like you to pick one and buy it for me.", "I'd like to tell you how to pick a good one."],
+   "'Do you have any advice on' yardım ve fikir ister; işi karşıdakine yaptırmak ya da öğüt vermek değildir."),
 ]
 QX["What would you recommend for ..."]=[
  Q("You are at a restaurant and want the waiter to suggest a good main dish for someone who likes fish. "+W,
@@ -27,10 +28,10 @@ QX["What would you recommend for ..."]=[
    "What would you recommend for ...",
    ["Watch out for ...","You'd better not ...","The best thing to do is to ..."],
    "'What would you recommend for ...?' bir öneri ister. Diğerleri uyarı ve tavsiye verir."),
- Q(S("What would you recommend for ..."),
-   "It's my first time in Rome. What would you recommend for a short visit?",
-   ["I know Rome well. What would you recommend for a short visit? I'll plan it.","What would you recommend for a short visit? I recommend the museum."],
-   "Doğru cümlede ilk kez giden biri öneri istiyor. Diğerlerinde zaten bilen kişi soruyor ya da kalıp cevap olmuş."),
+ Q(N("We're going to Izmir tomorrow. What would you recommend for dinner there?"),
+   'Which food or place do you think I should try?',
+   ['Which food are you going to cook for us there?', 'Which food do you usually dislike there?'],
+   "'What would you recommend' öneri ister; 'ne pişireceksin' anlamı yoktur."),
 ]
 QX["I could use some advice about ..."]=[
  Q("You have a serious problem and you want to tell your older sister, in a slightly formal and honest way, that you need guidance about changing your university. "+W,
@@ -41,10 +42,10 @@ QX["I could use some advice about ..."]=[
    "I could use some advice about ...",
    ["My advice would be to ...","I'd strongly advise you to ...","It would be wise to ..."],
    "Kalıp tavsiyeye ihtiyaç duyulduğunu bildirir. Diğerleri tavsiye vermek için kullanılır."),
- Q(S("I could use some advice about ..."),
-   "I could use some advice about my taxes. Do you know a good accountant?",
-   ["I could use some advice about your taxes. Here is my advice: pay them.","I could use some advice about my taxes. I'll give you mine."],
-   "Doğru cümlede konuşan kişi tavsiye istiyor. Diğerlerinde konuşan kişi tavsiye veriyor."),
+ Q(N('My interview is on Monday and I could use some advice about what to wear.'),
+   "I'd be glad if you helped me decide on my clothes.",
+   ['I have some ideas about clothes that you can use.', 'I used your ideas about clothes and they worked.'],
+   "'I could use' burada 'ihtiyacım var' demektir; 'kullanabilirim/kullandım' diye kelime kelime okunmamalı."),
 ]
 QX["What do you think I should do about ..."]=[
  Q("Your landlord has not repaired the heating for a month. You ask a friend what action you should take. "+W,
@@ -55,10 +56,10 @@ QX["What do you think I should do about ..."]=[
    "What do you think I should do about ...",
    ["Make sure you don't ...","I must warn you that ...","I'd strongly advise you to ..."],
    "Kalıp ne yapılması gerektiğini sorar. Diğerleri uyarı kalıplarıdır."),
- Q(S("What do you think I should do about ..."),
-   "My team keeps missing deadlines. What do you think I should do about it?",
-   ["My team keeps missing deadlines. What do you think you should do about it, boss?","What do you think I should do about it? You should call the police."],
-   "Doğru cümlede konuşan kişi kendi yapacağı şeyi soruyor. Diğerlerinde özne karışmış ya da cevap eklenmiş."),
+ Q(N('My flatmate never cleans. What do you think I should do about it?'),
+   'I want your opinion on how to handle this.',
+   ['I want you to deal with this problem for me.', "I want to know if you think it's my fault."],
+   "'What do you think I should do' fikir ister; sorunu devretmez."),
 ]
 QX["Any tips for ..."]=[
  Q("A friend runs marathons. You are going to run your first one and you ask casually for a few helpful hints. "+W,
@@ -69,10 +70,10 @@ QX["Any tips for ..."]=[
    "Any tips for ...",
    ["It would be wise to ...","My advice would be to ...","Be careful not to ..."],
    "'Any tips for ...?' ipucu ister. Diğerleri tavsiye ya da uyarı verir."),
- Q(S("Any tips for ..."),
-   "I'm cooking for ten people tonight. Any tips for a big dinner?",
-   ["Dear Sir, any tips for a big dinner? I must warn you, it is late.","Any tips for a big dinner? Yes, plan the menu in advance."],
-   "Doğru cümle arkadaşça bir soru. Diğerleri resmî bir hitapla garip kalıyor ya da cevapla karışıyor."),
+ Q(N('I start university in September. Any tips for making friends?'),
+   'Can you give me some helpful ideas?',
+   ['Can you give me some extra money?', 'Can you give me the names of your friends?'],
+   "'tip' burada küçük öğüttür; bahşiş anlamı (para) tuzaktır."),
 ]
 QX["I'd strongly advise you to ..."]=[
  Q("Your friend is about to lend a large sum of money to a stranger without any paper. You are a lawyer and you give very firm, formal advice. "+W,
@@ -83,10 +84,10 @@ QX["I'd strongly advise you to ..."]=[
    "I'd strongly advise you to ...",
    ["Do you have any advice on ...","Any tips for ...","I could use some advice about ..."],
    "Kalıp güçlü bir tavsiye verir. Diğerleri tavsiye ister."),
- Q(S("I'd strongly advise you to ..."),
-   "The road is flooded. I'd strongly advise you to stay at home.",
-   ["The road is flooded. I'd strongly advise you to have a nice day.","I'd strongly advise you to try the cake, it's just a snack."],
-   "Doğru cümlede ciddi bir durumda güçlü tavsiye var. Diğerlerinde durum ciddi değil, kalıp fazla ağır kalıyor."),
+ Q(N("The roads are icy. I'd strongly advise you to stay at home."),
+   "You really shouldn't go out today.",
+   ['You may go out today if you want to.', 'You are not allowed to leave the house today.'],
+   "'strongly advise' güçlü bir tavsiyedir ama yasak değildir."),
 ]
 QX["It would be wise to ..."]=[
  Q("A friend is planning a beach holiday in August. You gently suggest that booking early is sensible, because prices go up. "+W,
@@ -97,10 +98,10 @@ QX["It would be wise to ..."]=[
    "It would be wise to ...",
    ["Watch out for ...","I must warn you that ...","Any tips for ..."],
    "Kalıp yumuşak bir tavsiye verir. Diğerleri uyarı ve ipucu isteme."),
- Q(S("It would be wise to ..."),
-   "The sky is dark, so it would be wise to take an umbrella.",
-   ["The sky is dark, so it would be wise to leave the umbrella at home.","The sun is shining, so it would be wise to take an umbrella."],
-   "Doğru cümlede tavsiye ile durum uyumlu. Diğerlerinde öneri duruma ters."),
+ Q(N("You're tired and the drive is long. It would be wise to take a break."),
+   'Stopping to rest is a sensible idea.',
+   ['Stopping to rest shows how clever you are.', 'Stopping to rest is something you must do.'],
+   "'It would be wise' yumuşak bir tavsiyedir; kişiyi övmez, zorunlu da kılmaz."),
 ]
 QX["My advice would be to ..."]=[
  Q("A student asks her tutor what to do after failing an exam. The tutor answers politely. "+W,
@@ -111,10 +112,10 @@ QX["My advice would be to ..."]=[
    "My advice would be to ...",
    ["What do you think I should do about ...","I could use some advice about ...","What would you recommend for ..."],
    "Kalıp tavsiye verir. Diğerleri tavsiye ya da öneri ister."),
- Q(S("My advice would be to ..."),
-   "You are tired, so my advice would be to rest for a few days.",
-   ["You are healthy, so my advice would be to see a surgeon at once.","My advice would be to leave early. Do you have any advice for me?"],
-   "Doğru cümlede tavsiye durumla uyumlu. Diğerlerinde durumla çelişiyor ya da tavsiye isteniyor."),
+ Q(N("You've had that cough for weeks. My advice would be to see a doctor."),
+   'I think you should get it checked.',
+   ['I will take you to get it checked.', 'I have already had it checked myself.'],
+   "'My advice would be' tavsiyenin kibar biçimidir; konuşan bir şey yapacağını söylemiyor."),
 ]
 QX["You had better ..."]=[
  Q("Your friend has had a terrible toothache for a week. You firmly tell him to see a dentist soon. "+W,
@@ -125,10 +126,10 @@ QX["You had better ..."]=[
    "You had better ...",
    ["Be careful not to ...","Any tips for ...","What would you recommend for ..."],
    "'You had better ...' bir şeyi yapmanın iyi olacağını söyler. Diğerleri uyarı ya da öneri isteme."),
- Q(S("You had better ..."),
-   "It's late and you have an exam tomorrow. You had better go to bed.",
-   ["It's early and you have a free day tomorrow. You had better go to bed.","You are fully rested. You had better go to bed at once."],
-   "Doğru cümlede durum tavsiyeyi destekliyor. Diğerinde durum çelişiyor."),
+ Q(N('The bus leaves in five minutes. You had better hurry.'),
+   "If you don't move fast, you'll miss it.",
+   ['You moved faster and better than before.', "It would be nice to hurry, but it doesn't matter."],
+   "'had better' geçmiş değil, şimdiye yönelik uyarılı tavsiyedir; uymazsan sorun olur."),
 ]
 QX["The best thing to do is to ..."]=[
  Q("Your friend has lost his wallet in the park. You tell him the most sensible action to take is to inform the bank. "+W,
@@ -139,10 +140,10 @@ QX["The best thing to do is to ..."]=[
    "The best thing to do is to ...",
    ["I could use some advice about ...","Be careful not to ...","What would you recommend for ..."],
    "Kalıp en iyi çözümü bildirir. Diğerleri tavsiye ister ya da uyarır."),
- Q(S("The best thing to do is to ..."),
-   "If you feel lost, the best thing to do is to ask a local.",
-   ["If you feel lost, the best thing to do is to be more lost.","If you feel lost, the best thing to do is to ask yourself why you ask."],
-   "Doğru cümlede mantıklı bir çözüm var. Diğerlerinde öneri çözüm değil."),
+ Q(N('Your laptop is making strange noises. The best thing to do is to turn it off.'),
+   'Switching it off is your wisest choice now.',
+   ['Switching it off is the thing you do best.', 'Switching it off is your one legal choice.'],
+   "'The best thing to do' en uygun seçeneği gösterir; yetenek ('en iyi yaptığın') anlamı değildir."),
 ]
 QX["Watch out for ..."]=[
  Q("Your friend is cycling at night on a road full of holes, and you want to warn her about the danger ahead. "+W,
@@ -153,10 +154,10 @@ QX["Watch out for ..."]=[
    "Watch out for ...",
    ["Any tips for ...","My advice would be to ...","What would you recommend for ..."],
    "'Watch out for ...' bir tehlikeye karşı uyarır. Diğerleri ipucu isteme, tavsiye verme ve öneri isteme."),
- Q(S("Watch out for ..."),
-   "Watch out for pickpockets in the crowded market.",
-   ["Watch out for the sunshine, it is a beautiful day.","Watch out for your birthday present, it is lovely."],
-   "Kalıp bir tehlikeyi bildirir. Diğerlerinde tehlike yok."),
+ Q(N('Watch out for pickpockets on the metro.'),
+   'Be alert, because thieves may steal from you.',
+   ['Look outside the window to see the thieves.', 'Help the police find the thieves on the train.'],
+   "'watch out for' tehlikeye karşı uyanık olmaktır; 'dışarıya bakmak' değildir."),
 ]
 QX["Be careful not to ..."]=[
  Q("Your friend is carrying a full bowl of soup to the table. You warn him not to do something clumsy. "+W,
@@ -167,10 +168,10 @@ QX["Be careful not to ..."]=[
    "Be careful not to ...",
    ["Watch out for ...","You had better ...","I could use some advice about ..."],
    "'Be careful not to ...' bir eylemi yapmamaya dikkat ettirir. 'Watch out for' dış tehlikeyi gösterir."),
- Q(S("Be careful not to ..."),
-   "The glass is very thin, so be careful not to break it.",
-   ["The glass is very thin, so be careful not to touch it a lot.","The glass is empty, so be careful not to drink it."],
-   "Doğru cümlede kırılma riski nedeniyle dikkat isteniyor. Diğerlerinde dikkat gerekçesi anlamsız."),
+ Q(N('The floor is wet, so be careful not to slip.'),
+   "Walk with care so you don't fall.",
+   ['Walk with care after you fall.', "Don't worry, because you can't fall."],
+   "'be careful not to' olabilecek bir kazayı önlemek için uyarır."),
 ]
 QX["Make sure you don't ..."]=[
  Q("Your sister is going on a trip. You remind her to be sure she does not forget her passport at home. "+W,
@@ -181,10 +182,10 @@ QX["Make sure you don't ..."]=[
    "Make sure you don't ...",
    ["I must warn you that ...","You had better ...","The best thing to do is to ..."],
    "Kalıp bir şeyi yapmadığından emin olmayı söyler. Diğerleri ciddi uyarı ve tavsiye."),
- Q(S("Make sure you don't ..."),
-   "It's an important exam, so make sure you don't arrive late.",
-   ["It's an important exam, so make sure you don't arrive on time.","It's an important exam, so make sure you don't prepare well."],
-   "Doğru cümlede istenmeyen şey (geç kalmak) önleniyor. Diğerlerinde istenen şey yasaklanıyor."),
+ Q(N("It's an important exam. Make sure you don't forget your ID."),
+   'Check that you have your card with you.',
+   ["I'm certain that you have your card with you.", "Don't worry if you leave your card at home."],
+   "'Make sure' burada 'kontrol et' demektir; konuşanın emin olduğu anlamına gelmez."),
 ]
 QX["You'd better not ..."]=[
  Q("A child is about to touch a very hot pan on the cooker. You sharply tell him not to do that. "+W,
@@ -195,10 +196,10 @@ QX["You'd better not ..."]=[
    "You'd better not ...",
    ["You had better ...","Be careful not to ...","Any tips for ..."],
    "'You'd better not ...' bir şeyi yapmamanın iyi olacağını söyler. 'You had better' yapmayı önerir."),
- Q(S("You'd better not ..."),
-   "The boss is in a bad mood, so you'd better not ask for a day off.",
-   ["The boss is in a good mood, so you'd better not ask for a day off.","You'd better not ask for a day off? Yes, thanks, I'll take one."],
-   "Doğru cümlede tehlikeli bir durumda yapmamak öneriliyor. Diğerlerinde durum uyarıyı desteklemiyor ya da kalıp bozuk."),
+ Q(N("You'd better not touch that wire."),
+   'Leave it alone, or you could get hurt.',
+   ["It's better than the other wire to touch.", "You didn't touch it, and that was good."],
+   "'You'd better not' uyarıdır; 'better' karşılaştırma ya da geçmiş anlamı taşımaz."),
 ]
 QX["I must warn you that ..."]=[
  Q("You are a tour guide. Before a long climb, you officially inform the group that the path is dangerous. "+W,
@@ -209,8 +210,8 @@ QX["I must warn you that ..."]=[
    "I must warn you that ...",
    ["Any tips for ...","It would be wise to ...","My advice would be to ..."],
    "Kalıp ciddi bir uyarı yapar. Diğerleri ipucu isteme ve tavsiye verme."),
- Q(S("I must warn you that ..."),
-   "I must warn you that the exam is very long and the rules are strict.",
-   ["I must warn you that the cake is a bit sweet, but it's tasty.","I must warn you that I'm happy to see you today."],
-   "Kalıp ciddi bir durumda uyarmak için kullanılır. Diğerlerinde ciddi bir uyarı gerektiren bir şey yok."),
+ Q(N('I must warn you that the sea is dangerous here.'),
+   'I need you to know there is a risk in swimming here.',
+   ["I'm forced to stop you from swimming here.", 'I suggest you try swimming here for some excitement.'],
+   "'I must warn you' riski haber verir; engellemiyor, teşvik de etmiyor."),
 ]

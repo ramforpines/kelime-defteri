@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["I'm afraid there's a problem with ..."]=[
  Q("You are at a hotel reception desk. The air conditioning in your room is not working, and you start politely and indirectly. "+W,
@@ -13,10 +14,10 @@ QX["I'm afraid there's a problem with ..."]=[
    "I'm afraid there's a problem with ...",
    ["I'm sorry for the inconvenience.","I'd like a refund, please.","Could you look into it?"],
    "Kalıp sorunu nazikçe duyurur. Diğerleri özür, para iadesi ve araştırma isteği."),
- Q(S("I'm afraid there's a problem with ..."),
-   "I'm afraid there's a problem with my bill. It includes a meal I didn't have.",
-   ["I'm afraid there's a problem with my bill. We'll replace it for free.","I'm afraid there's a problem with my bill. Thank you, it is perfect."],
-   "Doğru cümlede müşteri bir sorunu bildiriyor. Diğerlerinde firmanın cevabı ya da sorunun olmadığı bir cümle var."),
+ Q(N("“Excuse me, I'm afraid there's a problem with the shower.”"),
+   "I'm sorry to tell you that something is wrong.",
+   ["I'm scared because the hot shower might hurt me.", 'I have a question about how the shower works.', "I'm worried there may be a problem one day."],
+   "'I'm afraid' burada korku değil, kötü haberi nazikçe vermektir: 'maalesef'."),
 ]
 QX["I'd like to make a complaint."]=[
  Q("A customer service worker asks how she can help. You want to say formally and clearly that you are unhappy with the service. "+W,
@@ -27,10 +28,10 @@ QX["I'd like to make a complaint."]=[
    "I'd like to make a complaint.",
    ["I've been waiting for over an hour.","The food was cold when it arrived.","It stopped working after ..."],
    "Kalıp şikâyet etme niyetini açıkça bildirir. Diğerleri belirli sorunları anlatır."),
- Q(S("I'd like to make a complaint."),
-   "I'd like to make a complaint about the noise in the next room.",
-   ["I'd like to make a complaint, so thank you for the great service.","I'd like to make a complaint. We're sorry about it, sir."],
-   "Doğru cümlede şikâyet konusu belli. Diğerlerinde teşekkür ya da firmanın özrü var."),
+ Q(N("“Could I speak to the manager? I'd like to make a complaint.”"),
+   'I want to report that I am not happy.',
+   ['I want to say something nice about you.', 'I want to ask a question about the menu.', 'I want to fill in a form to get a job.'],
+   "'make a complaint' şikâyette bulunmaktır; 'compliment' (iltifat) ile karıştırmayın."),
 ]
 QX["I'm writing to complain about ..."]=[
  Q("You are starting a formal email to a shop. Your parcel arrived two weeks late. "+W,
@@ -41,10 +42,10 @@ QX["I'm writing to complain about ..."]=[
    "I'm writing to complain about ...",
    ["I'd like a refund, please.","I'm sorry for the inconvenience.","Could you look into it?"],
    "Kalıp yazılı şikâyetin amacını belirtir. Diğerleri iade isteme, özür ve araştırma isteği."),
- Q(S("I'm writing to complain about ..."),
-   "Dear Sir or Madam, I'm writing to complain about the poor quality of my laptop.",
-   ["Dear Sir or Madam, I'm writing to complain about it, so thank you for the laptop.","Hi mate, I'm writing to complain about, you know, the nice weather."],
-   "Doğru cümlede resmî bir yazıda şikâyet konusu belirtiliyor. Diğerlerinde teşekkür ya da önemsiz konu var."),
+ Q(N("“Dear Sir, I'm writing to complain about the service on your train.”"),
+   'The reason for my letter is that I am unhappy.',
+   ['The reason for my letter is to praise your staff.', 'I was writing something while I was on the train.', 'I want to ask for details about your train service.'],
+   "'I'm writing to complain about' resmî şikâyet mektubunun açılışıdır; bilgi isteme değildir."),
 ]
 QX["This is not what I ordered."]=[
  Q("A waiter brings you grilled fish, but you ordered chicken. You tell him politely. "+W,
@@ -55,10 +56,10 @@ QX["This is not what I ordered."]=[
    "This is not what I ordered.",
    ["I'd like to make a complaint.","It stopped working after ...","I've been waiting for over an hour."],
    "Kalıp gelen ürünün sipariş edilenden farklı olduğunu söyler. Diğerleri genel şikâyet, bozulma ve bekleme."),
- Q(S("This is not what I ordered."),
-   "I wanted a blue jacket, but this is not what I ordered. It's red.",
-   ["I wanted a blue jacket, and this is not what I ordered. It's blue.","This is not what I ordered, so thank you for the correct jacket."],
-   "Doğru cümlede gelen ürün ile istenen farklı. Diğerlerinde ürün aynı ya da teşekkür var."),
+ Q(N('“Excuse me, I asked for soup, and this is not what I ordered.”'),
+   'You have brought me the wrong thing.',
+   ['I have changed my mind about the soup.', 'I did not order anything from you today.', 'The soup is here, but it tastes rather bad.'],
+   'Kalıp yanlış ürünün geldiğini söyler; beğenmemek ya da fikir değiştirmek değildir.'),
 ]
 QX["It stopped working after ..."]=[
  Q("You bought a toaster last week. Today it will not turn on at all, and you describe the problem to the shop. "+W,
@@ -69,10 +70,10 @@ QX["It stopped working after ..."]=[
    "It stopped working after ...",
    ["This is not what I ordered.","I've been waiting for over an hour.","The food was cold when it arrived."],
    "Kalıp cihazın bozulduğunu söyler. Diğerleri yanlış ürün, bekleme ve soğuk yemek."),
- Q(S("It stopped working after ..."),
-   "I charged the phone all night, but it stopped working after ten minutes.",
-   ["I wore the shirt twice, but it stopped working after ten minutes.","The soup was great, but it stopped working after ten minutes."],
-   "'Stopped working' çalışan bir cihaz için kullanılır. Diğerleri gömlek ve çorba için anlamsız."),
+ Q(N('“I bought this fan on Monday, and it stopped working after one day.”'),
+   'It broke down very soon after I got it.',
+   ['It was turned off after a day to save power.', 'It has not worked at all since I bought it.', 'I gave up using it at work after one day.'],
+   "'stopped working' bozuldu demektir; 'after one day' başta çalıştığını gösterir."),
 ]
 QX["The food was cold when it arrived."]=[
  Q("You order a hot pizza by delivery. When the rider gives it to you, it is already cold. You describe this to the restaurant. "+W,
@@ -83,10 +84,10 @@ QX["The food was cold when it arrived."]=[
    "The food was cold when it arrived.",
    ["It stopped working after ...","This is not what I ordered.","I've been waiting for over an hour."],
    "Kalıp yemeğin soğuk geldiğini söyler. Diğerleri bozulma, yanlış sipariş ve bekleme."),
- Q(S("The food was cold when it arrived."),
-   "The food was cold when it arrived, so I asked them to heat it up.",
-   ["The food was cold when it arrived, so I asked them to cool it down.","The food was cold when it arrived, but it was too hot to eat."],
-   "Doğru cümlede soğuk yemek için mantıklı bir istek var. Diğerlerinde çelişki var."),
+ Q(N("“I'm not happy. The food was cold when it arrived.”"),
+   'It was no longer hot by the time I got it.',
+   ['It went cold because I waited before eating it.', 'It was a cold dish, as I had asked for.', 'The person who brought it was not very friendly.'],
+   'Kalıp yemeğin teslimde zaten soğuk olduğunu söyler; bekleten müşteri değildir.'),
 ]
 QX["I've been waiting for over an hour."]=[
  Q("You are at a clinic reception. Your appointment was at ten and it is now past eleven, but nobody has called you. "+W,
@@ -97,10 +98,10 @@ QX["I've been waiting for over an hour."]=[
    "I've been waiting for over an hour.",
    ["The food was cold when it arrived.","This is not what I ordered.","It's not as described on the website."],
    "Kalıp uzun bekleme şikâyetidir. Diğerleri soğuk yemek, yanlış sipariş ve yanlış anlatım."),
- Q(S("I've been waiting for over an hour."),
-   "I've been waiting for over an hour, and the waiter hasn't even come to my table.",
-   ["I've been waiting for over an hour, and I just got here a minute ago.","I've been waiting for over an hour, and the waiter has served me twice."],
-   "Doğru cümlede uzun bekleme ve devam eden sorun var. Diğerlerinde bekleme süresi ile bağlam çelişiyor."),
+ Q(N("“Excuse me, I've been waiting for over an hour.”"),
+   "I came more than an hour ago and I'm still here.",
+   ['I waited there for one hour and then I went back home.', 'I will have to wait for about an hour more.', 'I have worked as a waiter for over an hour.'],
+   "'have been waiting' bekleyişin hâlâ sürdüğünü gösterir; bitmiş ya da gelecekteki bekleme değildir."),
 ]
 QX["It's not as described on the website."]=[
  Q("You booked a flat online because the photos showed a big balcony, but the flat has no balcony at all. You complain. "+W,
@@ -111,10 +112,10 @@ QX["It's not as described on the website."]=[
    "It's not as described on the website.",
    ["This is not what I ordered.","It stopped working after ...","I'm writing to complain about ..."],
    "Kalıp ürün ya da hizmetin reklamdaki tanıma uymadığını söyler. 'This is not what I ordered' yanlış gelen ürünü anlatır."),
- Q(S("It's not as described on the website."),
-   "The website said the hotel was near the beach, but it's not as described on the website.",
-   ["The website said the hotel was near the beach, and it's not as described on the website.","The hotel was perfect, but it's not as described on the website."],
-   "Doğru cümlede 'but' ile fark söyleniyor. Diğerlerinde aynı yönde cümle ya da çelişki var."),
+ Q(N("“This room has no view at all. It's not as described on the website.”"),
+   'What I got does not match what you promised.',
+   ['The website does not give any details about it.', 'It is even better than the website said it was.', 'I could not find a picture of it on the website.'],
+   "'not as described' 'anlatıldığı gibi değil' demektir; sitede bilgi olmadığı anlamına gelmez."),
 ]
 QX["I'd like a refund, please."]=[
  Q("You bought a damaged lamp. You do not want a new one; you want your money back. Say it politely. "+W,
@@ -125,10 +126,10 @@ QX["I'd like a refund, please."]=[
    "I'd like a refund, please.",
    ["Could you look into it?","I'd like to make a complaint.","I expect a reply by ..."],
    "Kalıp parayı geri istemektir. Diğerleri araştırma, şikâyet ve cevap bekleme."),
- Q(S("I'd like a refund, please."),
-   "This blender is broken. I'd like a refund, please. Here's the receipt.",
-   ["This blender is perfect. I'd like a refund, please. Here's a gift.","I'd like a refund, please. I'd like to buy it too, please."],
-   "Doğru cümlede sorunlu ürün için iade isteniyor. Diğerlerinde iade ile gerekçe çelişiyor."),
+ Q(N("“This kettle leaks. I'd like a refund, please.”"),
+   'I want you to give me my money back.',
+   ['I want a new one of the same kind.', 'I want you to repair it for me today.', 'I want a lower price on the next one.'],
+   "'refund' para iadesidir; değiştirme ya da tamir değildir."),
 ]
 QX["Could you look into it?"]=[
  Q("You notice two payments for the same item on your bank statement. You ask the shop to investigate, politely. "+W,
@@ -139,10 +140,10 @@ QX["Could you look into it?"]=[
    "Could you look into it?",
    ["I'd like a refund, please.","I expect a reply by ...","This is not what I ordered."],
    "Kalıp konunun incelenmesini ister. Diğerleri para iadesi, cevap tarihi ve yanlış sipariş."),
- Q(S("Could you look into it?"),
-   "My parcel hasn't arrived yet. Could you look into it?",
-   ["My parcel has arrived and it's fine. Could you look into it?","My parcel is on the table. Could you look into it, I've done it."],
-   "Doğru cümlede sorun var ve inceleme isteniyor. Diğerlerinde sorun yok ya da iş bitmiş."),
+ Q(N("“I've been charged twice. Could you look into it?”"),
+   'Can you check what has gone wrong?',
+   ['Can you look inside the box for me?', 'Can you pay it for me this one time?', 'Can you look at me while I explain it?'],
+   "'look into' 'araştırmak' demektir; 'içine bakmak' değildir."),
 ]
 QX["I expect a reply by ..."]=[
  Q("You are writing a formal complaint email. You want an answer from the company before the end of the week. "+W,
@@ -153,10 +154,10 @@ QX["I expect a reply by ..."]=[
    "I expect a reply by ...",
    ["Could you look into it?","I'd like a refund, please.","I'm sorry for the inconvenience."],
    "Kalıp cevap için bir son tarih belirler. Diğerleri araştırma, iade ve özür."),
- Q(S("I expect a reply by ..."),
-   "I sent my first email last week, so I expect a reply by Monday.",
-   ["I sent my first email last week, so I expect a reply by last Monday.","I haven't written yet, so I expect a reply by Monday, I'm sorry."],
-   "Doğru cümlede gelecekteki bir tarih belirtiliyor. Diğerlerinde geçmiş tarih ya da mantık hatası var."),
+ Q(N('“I have attached the photos. I expect a reply by Friday.”'),
+   'You should answer me no later than Friday.',
+   ['I will probably send you my answer on Friday.', 'I hope you might write at some time after Friday.', 'I want the answer to be brought by a man called Friday.'],
+   "'by Friday' 'en geç cuma' demektir; 'expect' burada resmî ve kararlı bir beklentidir."),
 ]
 QX["I'm sorry for the inconvenience."]=[
  Q("You work at a shop. A customer brought back a broken vacuum cleaner, and you apologise formally and offer a replacement. "+W,
@@ -167,8 +168,8 @@ QX["I'm sorry for the inconvenience."]=[
    "I'm sorry for the inconvenience.",
    ["I'd like a refund, please.","Could you look into it?","I expect a reply by ..."],
    "Kalıp rahatsızlık için resmî özür dilemektir. Diğerleri müşterinin talepleridir."),
- Q(S("I'm sorry for the inconvenience."),
-   "Your flight was cancelled, and we are sorry. I'm sorry for the inconvenience.",
-   ["Your flight was on time. I'm sorry for the inconvenience, and thank you.","I'm sorry for the inconvenience. I'd like a refund for my broken phone."],
-   "Doğru cümlede sorun için özür dileniyor. Diğerlerinde özür gereksiz ya da rol karışmış."),
+ Q(N("“The lift is out of order today. I'm sorry for the inconvenience.”"),
+   'We apologise that this makes things harder for you.',
+   ['We are sorry that you have done something wrong.', 'It is not very convenient for me to say sorry now.', 'We feel bad that someone has been hurt by the lift.'],
+   "'inconvenience' rahatsızlık, zahmet demektir; yaralanma ya da müşterinin hatası değildir."),
 ]

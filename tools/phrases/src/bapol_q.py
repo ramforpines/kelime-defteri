@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["I'm really sorry about ..."]=[
  Q("Last night you shouted at your sister during dinner. This morning you want to apologise to her. "+W,
@@ -13,10 +14,10 @@ QX["I'm really sorry about ..."]=[
    "I'm really sorry about ...",
    ["Don't worry about it.","It was a misunderstanding.","Apology accepted."],
    "Kalıp özür dileme kalıbıdır. Diğerleri özre cevap verme ya da açıklama kalıplarıdır."),
- Q(S("I'm really sorry about ..."),
-   "Tom broke Ana's phone, so Tom said, “I'm really sorry about breaking your phone.”",
-   ["Tom broke Ana's phone, so Ana said, “I'm really sorry about breaking your phone.”","Tom broke Ana's phone, so Ana said, “I'm really sorry about Tom's mistake.”"],
-   "Özrü telefonu kıran kişi dilemeli. Yanlış şıklarda telefonu kırmayan Ana özür diliyor."),
+ Q(N("A: I waited outside for an hour. B: I'm really sorry about that."),
+   'I feel bad that this happened to you.',
+   ['I feel sad because someone in your family died.', "I don't think that it was a very big problem.", "I'd like you to tell me that you are sorry too."],
+   "'I'm really sorry about ...' burada içten bir özürdür; yalnızca başsağlığı için kullanılmaz."),
 ]
 QX["I owe you an apology."]=[
  Q("You told your friend Lena's secret to another person. You realise it was wrong and want to begin a sincere apology. "+W,
@@ -27,10 +28,10 @@ QX["I owe you an apology."]=[
    "I owe you an apology.",
    ["It was all my fault.","I didn't mean to ...","I never realised that ..."],
    "Kalıp açıkça özür borcunu kabul eder. Diğerleri suçu üstlenme, kasıt olmadığını söyleme ve bilmediğini belirtme kalıplarıdır."),
- Q(S("I owe you an apology."),
-   "The teacher gave us the wrong exam date, so she said, “I owe you an apology.”",
-   ["The teacher gave us the wrong exam date, so we said, “I owe you an apology.”","The teacher gave us the wrong exam date, so she said, “Apology accepted.”"],
-   "Yanlış tarihi veren öğretmen öğrencilere özür borçludur. Yanlış şıklarda roller ters ya da özür kabul ediliyor."),
+ Q(N('“I owe you an apology. I blamed you, and you had done nothing wrong.”'),
+   'I need to say sorry to you for what I did.',
+   ['I need to pay back the money I took from you.', 'I am waiting for you to say sorry to me.', 'I might say sorry one day, but not just now.'],
+   "'I owe you' burada para borcu değil, 'sana bir özür borçluyum' demektir."),
 ]
 QX["It was all my fault."]=[
  Q("Your group missed the bus because you forgot to check the timetable. A friend asks what went wrong, and you take the blame. "+W,
@@ -41,10 +42,10 @@ QX["It was all my fault."]=[
    "It was all my fault.",
    ["It was a misunderstanding.","I owe you an apology.","What happened was that ..."],
    "Kalıp tüm suçu üstlenmek demektir. Diğerleri yanlış anlaşılma, özür borcu ve olayı anlatmadır."),
- Q(S("It was all my fault."),
-   "Dan lost the team's tickets, so he told them, “It was all my fault.”",
-   ["Dan lost the team's tickets, so the team told him, “It was all my fault.”","Dan lost the team's tickets, so he told them, “It was all their fault.”"],
-   "Suçu üstlenen kişi biletleri kaybeden Dan olmalı. Yanlış şıklarda roller ters ya da suç başkalarına yükleniyor."),
+ Q(N("A: Don't blame Sam for the burnt dinner. It was all my fault."),
+   'I alone am the person responsible for it.',
+   ['All of us made a mistake with the dinner.', 'Sam is the one who caused the whole problem.', 'I had a small part in it, but so did Sam.'],
+   "'It was all my fault' sorumluluğun tamamını üstlenir; suçu paylaşmaz."),
 ]
 QX["I didn't mean to ..."]=[
  Q("On a crowded bus you step on your friend's foot and he cries “Ouch!”. You want to say it was an accident. "+W,
@@ -55,10 +56,10 @@ QX["I didn't mean to ..."]=[
    "I didn't mean to ...",
    ["I owe you an apology.","It was all my fault.","What happened was that ..."],
    "Kalıp bir şeyi kasıtlı yapmadığını söyler. Diğerleri özür borcu, suçu üstlenme ve olayı anlatma kalıplarıdır."),
- Q(S("I didn't mean to ..."),
-   "Lisa knocked over Ken's coffee by accident, so she said, “I didn't mean to spill it.”",
-   ["Lisa knocked over Ken's coffee by accident, so Ken said, “I didn't mean to spill it.”","Ken asked Lisa why she was angry, and she said, “I didn't mean to spill it.”"],
-   "Kahveyi devirip kasıt olmadığını söyleyecek kişi Lisa. Yanlış şıklarda kahveyi dökmeyen Ken konuşuyor ya da ortada dökülme yok."),
+ Q(N("“I didn't mean to wake you. I thought you were already up.”"),
+   'Waking you was an accident, not my plan.',
+   ["I did not wake you, so it wasn't me.", 'I am not being unkind to you this morning.', 'Waking you had no meaning or value to me.'],
+   "'I didn't mean to' 'isteyerek yapmadım' demektir; 'mean' burada 'kaba' ya da 'anlam' değildir."),
 ]
 QX["It was a misunderstanding."]=[
  Q("You and your friend each thought the other was booking a table, so none was booked. Your friend is annoyed, and you want to say that neither of you was really to blame. "+W,
@@ -69,10 +70,10 @@ QX["It was a misunderstanding."]=[
    "It was a misunderstanding.",
    ["It was all my fault.","Forget about it.","Apology accepted."],
    "Kalıp olayın bir yanlış anlaşılmadan çıktığını söyler. Diğerleri suçu üstlenme, boş verme ve özrü kabul etmedir."),
- Q(S("It was a misunderstanding."),
-   "Ali thought the meeting was at noon, but Sara meant midnight. It was a misunderstanding.",
-   ["“Thank you for the lovely dinner, Aunt Rose.” “It was a misunderstanding.”","“Who ate my sandwich?” “I did. It was a misunderstanding, I was hungry.”"],
-   "İki kişinin saat konusunda birbirini yanlış anlaması doğru kullanım. Yanlışlarda teşekküre cevap verilmiş ve açlık bir 'yanlış anlaşılma' sayılmış."),
+ Q(N("A: You told me not to come! B: No, I said you didn't have to. It was a misunderstanding."),
+   "One of us took the other's words the wrong way.",
+   ['We both knew exactly what was said at the time.', 'We had a serious fight because we do not agree.', 'I am saying that you did not listen to me on purpose.'],
+   "'misunderstanding' yanlış anlaşılmadır; kasıt ya da kavga anlamı içermez."),
 ]
 QX["I never realised that ..."]=[
  Q("Your flatmate says your loud music kept her awake every night this week. You had no idea. "+W,
@@ -83,10 +84,10 @@ QX["I never realised that ..."]=[
    "I never realised that ...",
    ["What happened was that ...","I owe you an apology.","I didn't mean to ..."],
    "Kalıp 'bunu fark etmemiştim' demektir. Diğerleri olayı anlatma, özür borcu ve kasıt olmadığını söylemedir."),
- Q(S("I never realised that ..."),
-   "Sorry about the mess. I never realised that you were coming today.",
-   ["I never realised that the exam was today, so I studied hard all week for it.","I never realised that my keys are in my bag, so I knew where to look."],
-   "Doğru şıkta konuşan, ziyareti bilmediği için dağınıklığı özür diliyor. Yanlışlarda 'bilmiyordum' ile sonraki cümle (hazırlandım, nerede olduğunu biliyordum) çelişiyor."),
+ Q(N("“I never realised that you couldn't eat nuts.”"),
+   'I did not know this about you until now.',
+   ['I never believed that this was really true.', 'I knew about it, but I simply forgot today.', 'I never made a dish with nuts in it for you.'],
+   "'I never realised' 'farkında değildim' demektir; 'inanmadım' ya da 'unuttum' değildir."),
 ]
 QX["What happened was that ..."]=[
  Q("Your teacher asks why your homework is not on her desk. Your dog really did chew it, and you begin to explain. "+W,
@@ -97,10 +98,10 @@ QX["What happened was that ..."]=[
    "What happened was that ...",
    ["I never realised that ...","It was all my fault.","I didn't mean to ..."],
    "Kalıp olayın nasıl geliştiğini anlatmaya başlar. Diğerleri fark etmeme, suçu üstlenme ve kasıt olmadığını söylemedir."),
- Q(S("What happened was that ..."),
-   "What happened was that the bus broke down, so I walked home.",
-   ["What happened was that I'll go to the cinema tomorrow.","What happened was that — please open the window, it's hot in here."],
-   "Kalıp geçmişte olan bir olayı anlatır. Yanlışlarda gelecek plan ve bir rica bu kalıpla verilmiş."),
+ Q(N('A: Why are you so late? B: What happened was that I got on the wrong train.'),
+   'Let me explain the reason for this.',
+   ['I am asking you what has happened.', "I don't really know what went wrong.", 'It was something that happened to you.'],
+   "'What happened was that' bir açıklamayı başlatır; soru sormaz."),
 ]
 QX["Don't worry about it."]=[
  Q("In a café, a waiter spills a few drops of water on your sleeve and says sorry. You don't mind at all. "+W,
@@ -111,10 +112,10 @@ QX["Don't worry about it."]=[
    "Don't worry about it.",
    ["I owe you an apology.","It was all my fault.","I'm really sorry about ..."],
    "Kalıp karşıdakini rahatlatır. Diğerleri özür dilemek ya da suçu üstlenmektir."),
- Q(S("Don't worry about it."),
-   "Leo crashed Mia's bike by accident and apologised, so Mia said, “Don't worry about it.”",
-   ["Leo crashed Mia's bike by accident and apologised, so Leo said, “Don't worry about it.”","Leo crashed Mia's bike by accident and apologised, so Mia said, “I owe you an apology.”"],
-   "Özre cevap veren bisikleti kazadan sonra bozulan Mia olmalı. Diğerlerinde roller ters ya da Mia özür borcu duyuyor."),
+ Q(N("A: I've spilt water on your notes! B: Don't worry about it. They're only copies."),
+   "It is no problem, so you needn't feel bad.",
+   ['You should not think about the notes while working.', 'You ought to be careful, because this worries me.', 'Please stop talking about it, as I am still angry.'],
+   "'Don't worry about it' özrü rahatça geçiştirir: 'önemli değil'. Kızgınlık ifade etmez."),
 ]
 QX["Forget about it."]=[
  Q("Your close friend apologises for being ten minutes late to a casual meet-up. It is no problem, and you answer casually. "+W,
@@ -125,10 +126,10 @@ QX["Forget about it."]=[
    "Forget about it.",
    ["It was a misunderstanding.","I owe you an apology.","I didn't mean to ..."],
    "Kalıp olayı yok saymayı söyler. Diğerleri yanlış anlaşılma, özür borcu ve kasıt olmadığını söylemedir."),
- Q(S("Forget about it."),
-   "“I broke your pen, sorry.” “Forget about it, mate. I've got loads.”",
-   ["“Could you tell me where the station is?” “Forget about it, it's on the left.”","Dear Professor Hall, thank you for your letter. Forget about it. Yours sincerely, Eva Roy"],
-   "Samimi bir özre karşılık kullanılmış. Yanlışlarda soruya cevap olarak ve resmî mektupta kullanılmış."),
+ Q(N('A: I still owe you for lunch. B: Oh, forget about it. It was my treat.'),
+   "You don't need to pay me back at all.",
+   ['You have failed to remember the money again.', 'You should pay me later, when you remember.', "I can't remember which lunch you are talking about."],
+   "'Forget about it' burada 'boş ver, gerek yok' demektir; gerçekten unutmayı kastetmez."),
 ]
 QX["Apology accepted."]=[
  Q("Your sister says sorry for reading your diary and promises not to do it again. You decide to forgive her. "+W,
@@ -139,8 +140,8 @@ QX["Apology accepted."]=[
    "Apology accepted.",
    ["I owe you an apology.","It was all my fault.","I'm really sorry about ..."],
    "Kalıp özrü kabul etmektir. Diğerleri özür borcu, suçu üstlenme ve özür dilemektir."),
- Q(S("Apology accepted."),
-   "“I'm sorry I shouted at you yesterday.” “Apology accepted. Let's start again.”",
-   ["“Thanks for helping me move.” “Apology accepted.”","Tina forgot to reply to Joe's email, so she wrote, “Apology accepted. Sorry for the delay.”"],
-   "Özre cevap olarak kullanılmış. Yanlışlarda teşekküre cevap verilmiş ve özür dileyen kişi kendi özrünü kabul ediyor."),
+ Q(N("A: I'm so sorry for what I said. B: Apology accepted."),
+   "I forgive you, so let's move on.",
+   ['I hear you, but I am still upset.', 'I agree that you should say sorry.', 'I am also sorry for what I said.'],
+   "'Apology accepted' özrün kabul edildiğini, affedildiğini bildirir; 'duydum ama hâlâ kızgınım' değildir."),
 ]

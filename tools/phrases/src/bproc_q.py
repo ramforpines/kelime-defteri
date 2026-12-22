@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["The first step is to ..."]=[
  Q("A friend asks how to set up a new email account. You are starting your explanation from the very beginning; nothing has been done yet. "+W,
@@ -13,10 +14,10 @@ QX["The first step is to ..."]=[
    "The first step is to ...",
    ["Finally, make sure that ...","Please note that ...","That's all for now."],
    "Kalıp sürecin ilk adımını söyler. Diğerleri son hatırlatma, duyuru ve konuşmayı bitirme kalıplarıdır."),
- Q(S("The first step is to ..."),
-   "I'll show you how to register. The first step is to open an account.",
-   ["We have already registered and logged in. The first step is to open an account.","I've finished the whole process. The first step is to log out at the end."],
-   "Doğru şıkta anlatım başlıyor ve ilk adım veriliyor. Yanlışlarda adım zaten yapılmış ya da sürecin sonunda."),
+ Q(N('“The first step is to switch off the power.”'),
+   'This is what you must do before anything else.',
+   ['This is the stair that is nearest to the power.', 'This is the most difficult part of the whole job.', 'This is the only thing that you need to do.'],
+   "'The first step' sürecin ilk aşamasıdır; merdiven basamağı ya da tek adım değildir."),
 ]
 QX["Once you have done that, ..."]=[
  Q("You are explaining how to book a ticket online. Your listener has just chosen the date, and there are still three more steps. You tell her the next one. "+W,
@@ -27,10 +28,10 @@ QX["Once you have done that, ..."]=[
    "Once you have done that, ...",
    ["The first step is to ...","Finally, make sure that ...","It only takes a few minutes."],
    "Kalıp önceki adımdan sonra gelecek adımı bağlar. Diğerleri ilk adım, son hatırlatma ve süre bildirmedir."),
- Q(S("Once you have done that, ..."),
-   "Save the document. Once you have done that, you can close the window.",
-   ["“Where is the library?” “Once you have done that, it's on the left.”","Welcome to the course. Once you have done that, I'm pleased to see you all here."],
-   "Kalıp önceden yapılan bir işe bağlanır. Yanlışlarda 'that' hiçbir işi göstermiyor."),
+ Q(N('“Wash the brushes. Once you have done that, leave them to dry.”'),
+   'Dry them after you have finished washing.',
+   ['Dry them one time before you wash them.', "If you have washed them once, don't do it again.", 'Leave them to dry while you are washing them.'],
+   "'Once you have done that' 'bunu yapınca' demektir; 'once' burada 'bir kez' değildir."),
 ]
 QX["After that, you need to ..."]=[
  Q("A friend asks how to apply for a library card. You have just explained how to fill in the form and now give the next step: handing it to the desk. "+W,
@@ -41,10 +42,10 @@ QX["After that, you need to ..."]=[
    "After that, you need to ...",
    ["The first step is to ...","Finally, make sure that ...","That's all for now."],
    "Kalıp bir sonraki adımı söyler. Diğerleri ilk adım, son hatırlatma ve konuşmayı bitirmedir."),
- Q(S("After that, you need to ..."),
-   "Fill in the form. After that, you need to attach a photo.",
-   ["“How do I start?” “After that, you need to open the app.”","I woke up at seven. After that, you need to eat breakfast."],
-   "Doğru şıkta bir önceki adım var. Yanlışlarda 'ondan sonra' diyecek önceki bir adım yok ya da anlatım geçmişle karışıyor."),
+ Q(N('“You choose a seat. After that, you need to pay within ten minutes.”'),
+   'The next thing you must do is pay.',
+   ['You may pay later if you feel like it.', 'You had to pay before picking a seat.', 'Because of that seat, you will need money.'],
+   "'After that, you need to' sıradaki zorunlu adımı verir; isteğe bağlı değildir."),
 ]
 QX["Finally, make sure that ..."]=[
  Q("You have explained all the steps of installing a program. Now you give one last reminder. "+W,
@@ -55,10 +56,10 @@ QX["Finally, make sure that ..."]=[
    "Finally, make sure that ...",
    ["It only takes a few minutes.","That's all for now.","The first step is to ..."],
    "Kalıp sürecin sonunda son bir kontrol hatırlatır. Diğerleri süre, konuşmayı bitirme ve ilk adımdır."),
- Q(S("Finally, make sure that ..."),
-   "Finally, make sure that you save your work before you close the program.",
-   ["Let's begin the lesson. Finally, make sure that you open your books.","Finally, make sure that you were at home last night."],
-   "'Finally' son adımı bildirir. Yanlışlarda dersin başında kullanılmış ve 'make sure' geçmiş zamanla karışmış."),
+ Q(N('“Finally, make sure that the gas is off.”'),
+   'As the last step, check this carefully.',
+   ['At last you can be certain about the gas.', 'As the first step, turn the gas on and check.', 'In the end, someone else will check the gas.'],
+   "'make sure that' 'mutlaka kontrol et' demektir; 'Finally' burada son adımdır."),
 ]
 QX["It only takes a few minutes."]=[
  Q("A friend is worried that the online registration will be long and boring. You want to reassure him that it is quick. "+W,
@@ -69,10 +70,10 @@ QX["It only takes a few minutes."]=[
    "It only takes a few minutes.",
    ["Prices have risen sharply.","Everything is more expensive now.","That's all for now."],
    "Kalıp bir işin kısa sürdüğünü söyler. Diğerleri fiyat artışı ve konuşmayı bitirmedir."),
- Q(S("It only takes a few minutes."),
-   "Don't panic. It only takes a few minutes to change a tyre if you have the tools.",
-   ["It only takes a few minutes to cross the Atlantic by boat.","Building a new house is a huge job. It only takes a few minutes."],
-   "Doğru şıkta lastik değiştirmek gerçekten kısa sürer. Yanlışlarda okyanus geçmek ve ev yapmak birkaç dakikada yapılamaz."),
+ Q(N('“Why not register today? It only takes a few minutes.”'),
+   'You can do it very quickly.',
+   ['You can only do it for a few minutes.', 'It will take up most of your morning.', 'You must wait some minutes before you start.'],
+   "'It only takes' gereken sürenin azlığını vurgular; süre sınırı ya da bekleme değildir."),
 ]
 QX["Prices have risen sharply."]=[
  Q("An economics teacher shows a chart where food prices jump a lot in one year. "+W,
@@ -83,10 +84,10 @@ QX["Prices have risen sharply."]=[
    "Prices have risen sharply.",
    ["It only takes a few minutes.","It's getting harder and harder to ...","May I have your attention, please?"],
    "Kalıp fiyatlardaki ani artışı söyler. Diğerleri süre, zorlaşma ve dikkat çekme kalıplarıdır."),
- Q(S("Prices have risen sharply."),
-   "Rent in this city has doubled in two years. Prices have risen sharply.",
-   ["The shop had a big sale yesterday. Prices have risen sharply.","Prices have risen sharply, so the bus ticket costs two euros less."],
-   "Doğru şıkta kira ikiye katlanmış, yani fiyatlar keskin yükselmiş. Yanlışlarda indirim ve ucuzlayan bilet fiyat artışıyla çelişiyor."),
+ Q(N("“I can't believe this bill. Prices have risen sharply.”"),
+   'Things cost a lot more than not long ago.',
+   ['Things cost a little more than they did long ago.', 'Prices have been cut with a sharp knife.', 'Prices have dropped very fast recently.'],
+   "'risen sharply' hızlı ve büyük artıştır; 'sharply' keskin alet ya da yavaş artış anlamında değildir."),
 ]
 QX["Everything is more expensive now."]=[
  Q("Your grandmother remembers how cheap things were when she was young and compares then with today. "+W,
@@ -97,10 +98,10 @@ QX["Everything is more expensive now."]=[
    "Everything is more expensive now.",
    ["It only takes a few minutes.","That's all for now.","Please note that ..."],
    "Kalıp güncel pahalılığı söyler. Diğerleri süre, konuşmayı bitirme ve uyarı kalıplarıdır."),
- Q(S("Everything is more expensive now."),
-   "I remember when a coffee cost one euro. Everything is more expensive now.",
-   ["It's the summer sale and I'm so happy. Everything is more expensive now.","We moved to a cheaper city last month. Everything is more expensive now."],
-   "Doğru şıkta eski kahve fiyatı ile bugün kıyaslanıyor. Yanlışlarda indirim ve ucuz şehir pahalılıkla çelişiyor."),
+ Q(N('“I spent sixty euros on very little. Everything is more expensive now.”'),
+   'Things cost more than they used to.',
+   ['Things are of better quality than before.', 'Everything I buy now is too expensive for me.', 'Some things cost more, but most cost the same.'],
+   "'more expensive' daha pahalı demektir; kalite ya da karşılayamama bildirmez."),
 ]
 QX["It's getting harder and harder to ..."]=[
  Q("You have lived in a big city for years, and every year it becomes more difficult to find a parking space. "+W,
@@ -111,10 +112,10 @@ QX["It's getting harder and harder to ..."]=[
    "It's getting harder and harder to ...",
    ["It only takes a few minutes.","That's all for now.","May I have your attention, please?"],
    "Kalıp bir şeyin giderek zorlaştığını söyler. Diğerleri kısa süre, konuşmayı bitirme ve dikkat çekmedir."),
- Q(S("It's getting harder and harder to ..."),
-   "It's getting harder and harder to keep up with all the new apps.",
-   ["It's getting harder and harder to pass my test, because each lesson is easier.","My English improves every month, so it's getting harder and harder to understand films."],
-   "Doğru şıkta zorluk artıyor. Yanlışlarda kolaylaşan dersler ve gelişen İngilizce 'gittikçe zorlaşma' ile çelişiyor."),
+ Q(N("“It's getting harder and harder to find a cheap flat.”"),
+   'This is becoming more difficult over time.',
+   ['This has always been very hard to do.', 'It is hard now, but it is getting easier.', 'Cheap flats are being built with harder walls.'],
+   "'harder and harder' giderek artan zorluğu anlatır; 'hard' burada sert değildir."),
 ]
 QX["There has been a steady increase in ..."]=[
  Q("A chart shows the number of cyclists in a city rising a little every year for ten years. "+W,
@@ -125,10 +126,10 @@ QX["There has been a steady increase in ..."]=[
    "There has been a steady increase in ...",
    ["It only takes a few minutes.","Things have changed a lot since ...","That's all for now."],
    "Kalıp düzenli bir artışı anlatır. Diğerleri kısa süre, genel değişim ve konuşmayı bitirmedir."),
- Q(S("There has been a steady increase in ..."),
-   "There has been a steady increase in the number of students since 2015.",
-   ["The factory closed, and there has been a steady increase in jobs there.","The population stayed the same for decades. There has been a steady increase in it."],
-   "Doğru şıkta öğrenci sayısı yıllardır artıyor. Yanlışlarda fabrika kapanması ve sabit nüfus 'artış' ile çelişiyor."),
+ Q(N('“There has been a steady increase in cycling in our town.”'),
+   'The number of cyclists has kept going up bit by bit.',
+   ['The number of cyclists went up very suddenly one day.', 'The number of cyclists has stayed the same for years.', 'The town has made cycling much safer than before.'],
+   "'steady increase' düzenli ve sürekli artıştır; ani sıçrama ya da sabit kalma değildir."),
 ]
 QX["Things have changed a lot since ..."]=[
  Q("You return to your home town after twenty years and tell an old friend how different everything is compared with when you left. "+W,
@@ -139,10 +140,10 @@ QX["Things have changed a lot since ..."]=[
    "Things have changed a lot since ...",
    ["It only takes a few minutes.","Prices have risen sharply.","May I have your attention, please?"],
    "Kalıp belirli bir zamandan beri büyük değişimi anlatır. Diğerleri kısa süre, fiyat artışı ve dikkat çekmedir."),
- Q(S("Things have changed a lot since ..."),
-   "Things have changed a lot since the new mayor arrived.",
-   ["Things have changed a lot since next year.","Things have changed a lot since the town was built, but nothing is different."],
-   "Kalıp geçmişteki bir başlangıçtan beri olan değişimi söyler. Yanlışlarda gelecek zaman ve 'hiçbir şey farklı değil' çelişkisi var."),
+ Q(N('“Things have changed a lot since the factory closed.”'),
+   'Life has been very different after that event.',
+   ['Life changed a lot, and so the factory closed.', 'Life was very different before it was built.', 'The things inside the factory have been moved.'],
+   "'since' burada '-den beri'dir; neden-sonuç yönü ya da eşya taşıma değildir."),
 ]
 QX["May I have your attention, please?"]=[
  Q("You are a teacher in a noisy school hall full of students. You want everyone to stop talking and listen to an announcement. "+W,
@@ -153,10 +154,10 @@ QX["May I have your attention, please?"]=[
    "May I have your attention, please?",
    ["It only takes a few minutes.","Please note that ...","The first step is to ..."],
    "Kalıp bir duyuru öncesi dinleyicilerin dikkatini toplar. Diğerleri süre bildirme, uyarı ve ilk adımdır."),
- Q(S("May I have your attention, please?"),
-   "May I have your attention, please? The show is about to start.",
-   ["Hey mate, may I have your attention, please? Pass me the salt.","I've finished my talk. May I have your attention, please? Goodbye, everyone."],
-   "Resmî bir duyuru öncesi kullanılmış. Yanlışlarda arkadaşa sofrada ve konuşma bittikten sonra kullanılmış."),
+ Q(N('“May I have your attention, please? The bus will leave in five minutes.”'),
+   'Please listen, because I have something to say.',
+   ['May I ask you to look after me for a moment?', 'Would you like to tell me what you are thinking?', 'Please be careful, because the bus is dangerous.'],
+   "Bu duyuru açılışıdır: 'dikkatinizi rica ederim'. İlgi ya da bakım istemez."),
 ]
 QX["I'm pleased to announce that ..."]=[
  Q("As company director, you stand in front of the staff to share the good news that the company has won an award. "+W,
@@ -167,10 +168,10 @@ QX["I'm pleased to announce that ..."]=[
    "I'm pleased to announce that ...",
    ["That's all for now.","It only takes a few minutes.","Prices have risen sharply."],
    "Kalıp iyi bir haberi resmî biçimde duyurur. Diğerleri konuşmayı bitirme, süre ve fiyat artışıdır."),
- Q(S("I'm pleased to announce that ..."),
-   "I'm pleased to announce that the new library will open in May.",
-   ["I'm pleased to announce that the factory will close and 300 people will lose their jobs.","I'm pleased to announce that I'm hungry. Pass me the bread, mate."],
-   "Kalıp iyi ve resmî bir haber için kullanılır. Yanlışlarda üzücü haber ve gündelik bir istek var."),
+ Q(N("“I'm pleased to announce that we have reached our goal.”"),
+   'I am happy to share this good news officially.',
+   ['I am happy to hear the news you have just given.', 'I hope to be able to tell you this one day.', 'I am sorry to have to report this to everyone.'],
+   "'I'm pleased to announce' iyi haberi resmî olarak duyurur; henüz olmamış bir dilek değildir."),
 ]
 QX["Please note that ..."]=[
  Q("You work at a swimming pool. You want to remind visitors of a rule: no food is allowed in the pool area. "+W,
@@ -181,10 +182,10 @@ QX["Please note that ..."]=[
    "Please note that ...",
    ["That's all for now.","The first step is to ...","It only takes a few minutes."],
    "Kalıp önemli bir bilgiyi hatırlatır. Diğerleri konuşmayı bitirme, ilk adım ve süre bildirmedir."),
- Q(S("Please note that ..."),
-   "Please note that the office is closed on Monday.",
-   ["Hey buddy, please note that I love your new shoes.","Please note that it was the best party ever, and thank you!"],
-   "Kalıp resmî bir uyarı ya da bilgi için kullanılır. Yanlışlarda iltifat ve teşekkür cümlesi bu kalıpla verilmiş."),
+ Q(N('“Please note that the café now closes at five.”'),
+   'Be aware of this information.',
+   ['Please write this down for me.', 'Please send us a short message.', 'You may ignore this if you wish.'],
+   "'note that' 'dikkat edin, bilginize' demektir; not yazıp vermek değildir."),
 ]
 QX["That's all for now."]=[
  Q("You are finishing a short presentation to your team, and there is nothing more to add. "+W,
@@ -195,8 +196,8 @@ QX["That's all for now."]=[
    "That's all for now.",
    ["May I have your attention, please?","The first step is to ...","Once you have done that, ..."],
    "Kalıp konuşmanın bittiğini söyler. Diğerleri dikkat çekme, ilk adım ve sonraki adımdır."),
- Q(S("That's all for now."),
-   "I've explained the three changes. That's all for now. Any questions?",
-   ["Good morning! That's all for now. Let me start the meeting.","That's all for now: first, open your books to page ten, and then we'll do the whole unit."],
-   "Doğru şıkta anlatım bitiyor. Yanlışlarda toplantının başında kullanılmış ve devam eden bir ders anlatılıyor."),
+ Q(N("“We've seen all the slides. That's all for now.”"),
+   'I have finished what I had to say at this point.',
+   ['This is everything that you will ever need to know.', 'Now it is time for all of you to start speaking.', 'This is all for you to take away with you now.'],
+   "'That's all for now' konuşmayı şimdilik bitirir; sonrasında devam edebilir, 'for now' 'sonsuza dek' değildir."),
 ]

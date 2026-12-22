@@ -3,6 +3,7 @@ def Q(q,c,w,e):return {'q':q,'c':c,'w':w,'e':e}
 def S(k):return 'Which sentence uses “%s” correctly?'%k
 def M(t):return 'Which phrase means “%s”?'%t
 W='What could you say?'
+def N(ctx):return ctx+' What does the speaker mean?'
 QX={}
 QX["I can't wait to ..."]=[
  Q("Next week you will see your favourite band live, and you are very excited about it. You tell a friend. "+W,
@@ -13,10 +14,10 @@ QX["I can't wait to ..."]=[
    "I can't wait to ...",
    ["I've had enough of ...","What a pity!","I'm so sorry to hear that."],
    "Kalıp heyecanla beklemeyi anlatır. Diğerleri bıkkınlık, acıma ve üzüntü tepkisidir."),
- Q(S("I can't wait to ..."),
-   "We leave on Monday, and I can't wait to see the sea again.",
-   ["The exam finished yesterday, and I can't wait to start it.","I'm sorry I'm late. I can't wait to apologise to the whole class."],
-   "Kalıp gelecekteki, istenen bir şey için kullanılır. Yanlışlarda bitmiş bir sınav ve özür bağlamı var."),
+ Q(N("“My sister is flying home tonight. I can't wait to hug her.”"),
+   'I am very excited about doing this soon.',
+   ['I am not able to stay here for her any longer.', 'I am not allowed to delay hugging her.', 'I would rather not wait at the airport for her.'],
+   "'can't wait to' 'sabırsızlanıyorum' demektir; 'bekleyemeyeceğim' değildir."),
 ]
 QX["I'm thrilled that ..."]=[
  Q("Your cousin tells you she has just got into the university she wanted. You want to show strong joy about her success. "+W,
@@ -27,10 +28,10 @@ QX["I'm thrilled that ..."]=[
    "I'm thrilled that ...",
    ["I can't wait to ...","I've had enough of ...","I was really disappointed with ..."],
    "Kalıp olmuş bir iyi şeye büyük sevinç bildirir. Diğerleri sabırsızlık, bıkkınlık ve hayal kırıklığıdır."),
- Q(S("I'm thrilled that ..."),
-   "I'm thrilled that you're coming to my wedding next month.",
-   ["I'm thrilled that your grandfather is in hospital this week.","I'm thrilled that I lost my job this morning."],
-   "Kalıp sevindirici bir durum için kullanılır. Yanlışlarda hastalık ve işini kaybetme gibi üzücü olaylar için kullanılmış."),
+ Q(N("“I'm thrilled that you got into medical school!”"),
+   'I am extremely happy about your news.',
+   ['I am rather frightened by your news.', 'I am quite surprised you were able to.', 'I am a little pleased, but not too much.'],
+   "'thrilled' çok sevinmiş, heyecanlı demektir; korku filmi 'thriller'ı gibi korkmak değil."),
 ]
 QX["That's the best news I've heard all week."]=[
  Q("Your flatmate tells you that the noisy neighbours are moving out next month. You are delighted. "+W,
@@ -41,10 +42,10 @@ QX["That's the best news I've heard all week."]=[
    "That's the best news I've heard all week.",
    ["I was really disappointed with ...","I'm so sorry to hear that.","That must have been awful."],
    "Kalıp çok iyi bir habere verilen tepkidir. Diğerleri korku/üzüntü ve bıkkınlıktır."),
- Q(S("That's the best news I've heard all week."),
-   "“We got the funding!” “That's the best news I've heard all week.”",
-   ["“My grandfather is in hospital.” “That's the best news I've heard all week.”","Hello, I'm Anna. That's the best news I've heard all week."],
-   "Doğru şıkta iyi bir habere sevinç gösteriliyor. Yanlışlarda üzücü habere verilmiş ve ortada hiç haber yok."),
+ Q(N("A: The doctor says Dad is fine. B: That's the best news I've heard all week."),
+   'I am very glad and relieved to hear this.',
+   ['That was the best news programme this week.', 'It is the only thing I have heard all week.', 'I think that I heard this news last week.'],
+   "'the best news I've heard all week' güçlü sevinç ifadesidir; haber programı değildir."),
 ]
 QX["I've had enough of ..."]=[
  Q("Your neighbour plays loud drums every night, and after a month you cannot take it any more. "+W,
@@ -55,10 +56,10 @@ QX["I've had enough of ..."]=[
    "I've had enough of ...",
    ["I can't wait to ...","What a pity!","Good for you!"],
    "Kalıp bir şeye daha katlanamadığını söyler. Diğerleri sabırsızlık, acıma ve övgüdür."),
- Q(S("I've had enough of ..."),
-   "The queue is so long. I've had enough of waiting, so let's go to another restaurant.",
-   ["I've had enough of my wonderful teacher. She is the best I've ever had.","I've had enough of you. Thank you for your lovely present."],
-   "Kalıp bıkkınlık bildirir; sıkıcı beklemeye uyar. Yanlışlarda sevilen öğretmen ve güzel hediye için bıkkınlık söyleniyor."),
+ Q(N("“I've had enough of this noise. I'm going to speak to them.”"),
+   "I can't put up with it any longer.",
+   ["I have heard a fair amount, and it's fine.", 'I have already got plenty of noise at home.', 'I have just finished making all that noise.'],
+   "'I've had enough of' 'bıktım' demektir; olumlu bir 'yeterli' değildir."),
 ]
 QX["It's so annoying when ..."]=[
  Q("A friend asks what you dislike about your commute. The worst thing is people playing loud music on their phones on the train. "+W,
@@ -69,10 +70,10 @@ QX["It's so annoying when ..."]=[
    "It's so annoying when ...",
    ["I can't wait to ...","What a pity!","I'm so sorry to hear that."],
    "Kalıp tekrar eden bir durumun sinir bozucu olduğunu söyler. Diğerleri sabırsızlık ve üzüntü tepkisidir."),
- Q(S("It's so annoying when ..."),
-   "It's so annoying when the Wi-Fi stops during a video call.",
-   ["It's so annoying when my friends give me a surprise party. I love it!","It's so annoying when I forgive you, because you are so kind."],
-   "Doğru şıkta sinir bozucu bir durum anlatılıyor. Yanlışlarda hoşlanılan durumlar için sinir bildiriliyor."),
+ Q(N("“It's so annoying when people talk loudly on the train.”"),
+   'This is a habit that really bothers me.',
+   ['This happened to me once and it was funny.', 'I feel bad because I often talk loudly myself.', 'This is a habit that worries and scares me.'],
+   "'annoying' sinir bozucu demektir; korku ya da suçluluk bildirmez."),
 ]
 QX["What a pity!"]=[
  Q("A friend says she cannot come to your birthday party because she has to work. You feel sad about it. "+W,
@@ -83,10 +84,10 @@ QX["What a pity!"]=[
    "What a pity!",
    ["Good for you!","I'm thrilled that ...","I can't wait to ..."],
    "Kalıp bir şeye üzülmeyi anlatır. Diğerleri övgü, sevinç ve sabırsızlıktır."),
- Q(S("What a pity!"),
-   "“The shop is closed on Sundays.” “What a pity! I wanted to buy some bread.”",
-   ["“I won the lottery and bought a new car!” “What a pity!”","“We're flying to Spain on holiday tomorrow!” “What a pity!”"],
-   "Doğru şıkta kapalı dükkân için üzüntü gösteriliyor. Yanlışlarda sevindirici haberlere 'Ne yazık' deniyor."),
+ Q(N("A: I can't come to your party. B: What a pity!"),
+   "That is sad news, and I'm sorry to hear it.",
+   ['That is good news, and I am glad to hear it.', 'You should feel sorry for what you have done.', 'That makes me very angry with you indeed.'],
+   "'What a pity!' 'ne yazık' demektir; hafif bir üzüntüdür, kızgınlık ya da suçlama değildir."),
 ]
 QX["I was really disappointed with ..."]=[
  Q("You went to a concert, but the sound was poor and the show was short. Afterwards a friend asks what you thought. "+W,
@@ -97,10 +98,10 @@ QX["I was really disappointed with ..."]=[
    "I was really disappointed with ...",
    ["That's the best news I've heard all week.","It's so annoying when ...","Really? How awful!"],
    "Kalıp beklentinin karşılanmadığını söyler. Diğerleri sevinç, sinir ve şok tepkisidir."),
- Q(S("I was really disappointed with ..."),
-   "I was really disappointed with the hotel. The room was dirty and noisy.",
-   ["I was really disappointed with the hotel. It was the best week of my life.","Thank you for the lovely meal. I was really disappointed with it all."],
-   "Kalıp hayal kırıklığı için kullanılır; kirli otel buna uyar. Yanlışlarda güzel bir hafta ve teşekkür cümlesi çelişiyor."),
+ Q(N('“I was really disappointed with the film after all those good reviews.”'),
+   'It was much worse than I had hoped.',
+   ['It was much better than I had hoped.', 'I was very angry with the people who wrote about it.', 'I missed my appointment to go and see the film.'],
+   "'disappointed' hayal kırıklığına uğramış demektir; 'appointment' ile ilgisi yoktur."),
 ]
 QX["Really? How awful!"]=[
  Q("A friend tells you he missed his train and then found that his bag had been stolen at the station. You react with shock. "+W,
@@ -111,10 +112,10 @@ QX["Really? How awful!"]=[
    "Really? How awful!",
    ["Good for you!","I can't wait to ...","I'm thrilled that ..."],
    "Kalıp kötü bir habere şaşkınlık ve üzüntüyle tepki verir. Diğerleri övgü, sabırsızlık ve sevinçtir."),
- Q(S("Really? How awful!"),
-   "“My flat was flooded last night.” “Really? How awful! Is everything ruined?”",
-   ["“I won a free holiday!” “Really? How awful!”","“My flat was flooded last night.” “Really? How wonderful!”"],
-   "Doğru şıkta sel haberine uygun tepki var. Yanlışlarda iyi habere 'korkunç' deniyor ya da kötü habere 'harika' deniyor."),
+ Q(N('A: Someone stole my bike outside school. B: Really? How awful!'),
+   'I am shocked, and I feel for you.',
+   ["I don't believe that you are telling the truth.", 'I think you behaved very badly there.', 'I am surprised, and also rather pleased.'],
+   "Buradaki 'Really?' inanmamak değil, şaşkınlık bildirir; 'How awful!' da üzüntü gösterir."),
 ]
 QX["That must have been awful."]=[
  Q("A colleague tells you she sat on a delayed plane for six hours with a crying baby next to her. You show understanding of what she went through. "+W,
@@ -125,10 +126,10 @@ QX["That must have been awful."]=[
    "That must have been awful.",
    ["Good for you!","I've had enough of ...","It's so annoying when ..."],
    "Kalıp başkasının yaşadığı kötü deneyime anlayış gösterir. Diğerleri övgü, bıkkınlık ve sinirdir."),
- Q(S("That must have been awful."),
-   "You waited three hours in the rain? That must have been awful.",
-   ["You won a holiday in Spain? That must have been awful.","Your exam is tomorrow? That must have been awful."],
-   "Doğru şıkta geçmişte yaşanmış kötü bir olay var. Yanlışlarda iyi bir olaya ve henüz olmamış bir olaya kullanılmış."),
+ Q(N('A: We were stuck in the lift for five hours. B: That must have been awful.'),
+   'I imagine it was a very unpleasant time.',
+   ['You had to have a bad time in that lift.', 'It was certainly your fault that it happened.', 'It will surely be very unpleasant next time.'],
+   "'must have been' geçmişe dair güçlü tahmindir; zorunluluk ya da gelecek değildir."),
 ]
 QX["I'm so sorry to hear that."]=[
  Q("Your neighbour tells you her cat died yesterday. "+W,
@@ -139,10 +140,10 @@ QX["I'm so sorry to hear that."]=[
    "I'm so sorry to hear that.",
    ["Good for you!","I'm thrilled that ...","It's so annoying when ..."],
    "Kalıp üzücü bir habere duyulan üzüntüyü söyler. Diğerleri övgü, sevinç ve sinirdir."),
- Q(S("I'm so sorry to hear that."),
-   "Your grandmother is ill? I'm so sorry to hear that.",
-   ["You passed your driving test? I'm so sorry to hear that.","I'm so sorry to hear that I forgot your birthday."],
-   "Doğru şıkta hastalık haberine üzüntü gösteriliyor. Yanlışlarda iyi habere kullanılmış ve özür kalıbı gibi kullanılmış."),
+ Q(N("A: My mum's in hospital again. B: I'm so sorry to hear that."),
+   'I feel sad about your news.',
+   ['I want to say sorry for causing it.', "I am sorry, but I couldn't hear you.", 'I wish you had not told me about it.'],
+   "Buradaki 'sorry' özür değil üzüntüdür: 'duyduğuma üzüldüm'."),
 ]
 QX["Good for you!"]=[
  Q("Your friend tells you proudly that she has finally started going to the gym three times a week. You answer casually. "+W,
@@ -153,8 +154,8 @@ QX["Good for you!"]=[
    "Good for you!",
    ["What a pity!","I'm so sorry to hear that.","That must have been awful."],
    "Kalıp birinin başarısını takdir eder. Diğerleri acıma ve üzüntü tepkileridir."),
- Q(S("Good for you!"),
-   "You ran your first marathon? Good for you!",
-   ["My dog is very ill and I'm worried sick. Good for you!","Dear Mr Black, thank you for your application. Good for you!"],
-   "Doğru şıkta başarı övülüyor. Yanlışlarda hasta köpek haberine ve resmî mektupta kullanılmış."),
+ Q(N('A: I finally passed my exam! B: Good for you!'),
+   "Well done, I'm pleased for you.",
+   ['That exam will be useful to you.', 'It is healthy for you to study so much.', "That is nice, but I don't really care."],
+   "'Good for you!' tebrik ifadesidir; 'sana faydalı' demek değildir."),
 ]
