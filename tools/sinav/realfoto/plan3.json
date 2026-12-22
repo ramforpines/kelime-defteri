@@ -126,7 +126,7 @@
     "opt": "at the station"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 4,
@@ -169,7 +169,7 @@
     "opt": "some soup"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 5,
@@ -208,7 +208,7 @@
     "opt": "The appointment has been moved to Thursday."
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 6,
