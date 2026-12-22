@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-b5c8ff2a45.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.207.1';
+const APP_VERSION = '4.207.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -3406,7 +3406,7 @@ function vGram(){
 function studySeg(){
   if(UI.quiz)return'';
   if(UI.tab==='fin'&&(UI.spk||UI.sq&&UI.sq.mode==='f'&&!UI.sq.done))return'';
-  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
+  if(UI.tab==='pet'&&(UI.spk||(UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
   if(UI.tab==='quiz'&&UI.qmode==='duel')return'';   // düello ortadaki ana menüden açılır, çalışma sekmeleri görünmez
   if(UI.tab==='quiz'&&UI.qmode==='duel'&&['count','play','wait'].includes(DUEL.phase))return'';
   return`<div class="seg" style="margin-bottom:12px">${STUDY.filter(x=>x[0]!=='duel').map(([k,l])=>k==='quiz'||k==='duel'?`<button class="chip" aria-pressed="${UI.tab==='quiz'&&(k==='duel')===(UI.qmode==='duel')}" data-act="qmode" data-v="${k==='duel'?'duel':'solo'}">${l}</button>`:`<button class="chip" aria-pressed="${UI.tab===k||(k==='gram'&&UI.tab==='phr')}" data-tab="${k}"${k==='exam'?` style="background:#6b1f3a;border-color:#6b1f3a;color:#fff;${UI.tab===k?'box-shadow:0 0 0 2px #c05a7d;font-weight:700':'opacity:.9'}"`:''}>${l}${nwIs(k)||(k==='gram'&&nwIs('phr'))?'<span class="nw">Yeni</span>':''}</button>`).join('')}</div>`;
@@ -4287,7 +4287,7 @@ function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,
 
 /* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
 let FIN_LOADING=false;
-function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
+function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin'||UI.tab==='pet')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
 const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · best '+r.b:''}</span>`:''};
 const finBtn=(key,id,t,sub)=>`<button class="btn block" style="text-align:left" data-act="fin-go" data-v="${esc(key)}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(t)}</b>${sub?`<div class="small muted">${esc(sub)}</div>`:''}</span>${finBadge(id)}</div></button>`;
 function finPick(key){const F=window.FINAL;if(!F)return null;const[k,id]=key.split('|'),all=[...F.units,...F.exams];
@@ -4969,12 +4969,14 @@ function sxReset(id){sxpMig();if(sxResetIn(id)>0)return;S.sxp[id]={x:Date.now(),
 /* Çalışma: parçalar hocanın sınavındaki 5 dinleme + 5 okuma bölümüne göre sınıflanır (0 = ek alıştırma) */
 function sxTP(lv,k,x,L){
   const t=x.ty,ky=x.k;
-  if(k==='L'){if(t==='open')return 4;if(t==='match')return 5;if(t!=='mc')return 0;const ks=[...new Set(L.filter(y=>y.ty==='mc').map(y=>y.k))].sort(),i=ks.indexOf(ky);return ks.length>=3?[1,2,3][Math.min(i,2)]:[1,3][Math.min(i,1)]}
-  if(k==='R'){if(t==='cloze')return 2;if(t==='match')return 4;if(t==='gap')return 5;if(t==='mc')return(ky==='R1'&&(lv==='A2'||lv==='B1'))?1:3;return 0}
+  if(x.tp!=null)return x.tp;   // parça kendi hoca bölümünü belirtiyorsa
+  if(k==='L'){if(t==='open')return 4;if(t==='match')return 5;if(t!=='mc')return 0;const ks=[...new Set(L.filter(y=>y.ty==='mc'&&y.tp==null).map(y=>y.k))].sort(),i=ks.indexOf(ky);return ks.length>=3?[1,2,3][Math.min(i,2)]:[1,3][Math.min(i,1)]}
+  if(k==='R'){if(t==='cloze')return 2;if(t==='match')return 4;if(t==='gap')return 5;if(t==='mc')return((x.q&&x.q[0]&&x.q[0].x)?1:3);return 0}
   return 0}
 const sxPN=(k,n)=>n?(k==='L'?'Listening':'Reading')+' Part '+n:'Extra';
 function vSx(){
   if(!window.SINAV){sxLoad();return`<div class="card"><div class="muted">Sınavlar yükleniyor…</div></div>`}
+  if(UI.spk&&window.FINAL)return vSpk();   // Çalışma → Konuşma: hocanın formatındaki konuşma (İngilizce Final ile aynı akış)
   if(UI.sq&&UI.sq.mode!=='f')return vSxRun();
   if(UI.sxw)return vSxW();
   if(UI.sxmic)return vSxMic();
@@ -5000,6 +5002,7 @@ function vSx(){
   <div class="seg">${SX_LV.filter(x=>SN.prac[x]).map(x=>`<button class="chip" aria-pressed="${x===lv}" data-act="sx-l" data-v="${x}">${x}</button>`).join('')}</div>
   <div class="seg">${['R','L','W','S'].map(x=>`<button class="chip" aria-pressed="${x===k}" data-act="sx-k" data-v="${x}">${SX_IC[x]} ${esc(sxSkName(lv,x))}</button>`).join('')}</div>
   <div class="card small muted">${k==='R'||k==='L'?'Sınavdaki bölüm türlerinden örnekler. Süre yok; sonunda açıklamalar ve çalışman gereken konular çıkar. Çözdüğün bölüm sonucuyla listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden çözebilirsin.':k==='W'?'Yazarken kelime sayısı, maddeler, bağlaçlar ve yapılar canlı kontrol edilir. Bitirince öz değerlendirme ve örnek cevap açılır. Tamamladığın bölüm listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden yazabilirsin.':'Soru sesli okunur, sen İngilizce konuşursun; konuşman yazıya dökülür, süre, kelime sayısı ve kalıplar gösterilir, sonra örnek cevapla karşılaştırırsın. Son soruyu bitirdiğin bölüm listenin sonuna iner, 15 gün sonra sıfırlanabilir.'}</div>
+  ${k==='S'?(window.FINAL?`<div class="card small">Hocanın konuşma sınavıyla aynı: <b>3 bölüm, 30 puan</b>. Part 1 kendini tanıt, Part 2 iki resmi anlat ve seç, Part 3 görüşünü savun. Süre, hazırlık, kılavuz ve örnek cevaplar sınavdaki gibi; yapay zekâ <b>görev başarısı ve akıcılık, telaffuz, kelime, dilbilgisi</b> ölçütleriyle puanlar. Bu bölüm tüm seviyelerde aynıdır.</div>${spParts()}<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3><div class="small muted" style="margin:0 2px">${esc(lv)} seviyesine özel kısa soru çalışmaları.</div>`:(finLoad(),'<div class="card"><div class="muted">Konuşma görevleri yükleniyor…</div></div>')):''}
   ${(k==='R'||k==='L')&&L.length?`<div class="seg" style="flex-wrap:wrap">${[[-1,'Hepsi'],[1,'Part 1'],[2,'Part 2'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[0,'Ek']].filter(([n])=>n<0||L.some(x=>sxTP(lv,k,x,L)===n)).map(([n,l])=>`<button class="chip" aria-pressed="${(UI.sxp??-1)===n}" data-act="sx-p" data-v="${n}">${l}</button>`).join('')}</div>`:''}
   ${L.length?L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>!sxDone(k,x)).concat(L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);const pn=`<span class="badge" lang="en" style="margin-right:6px">${sxPN(k,sxTP(lv,k,x,L))}</span>`;
       if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${pn}${esc(x.t)}</b></button>`;

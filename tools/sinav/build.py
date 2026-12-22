@@ -168,6 +168,10 @@ for lv in LV:
     if os.path.exists(mf):
         sp0=importlib.util.spec_from_file_location('more'+lv,mf);mm=importlib.util.module_from_spec(sp0);sp0.loader.exec_module(mm)
         for sk,L in mm.MORE.items():pr.setdefault(sk,[]).extend(L)
+    ff=os.path.join(HERE,'src','parts_fill.py')   # hocanın Part 1-5 düzeni için eksik kalan çalışma parçaları
+    if os.path.exists(ff):
+        spf=importlib.util.spec_from_file_location('fill',ff);mf_=importlib.util.module_from_spec(spf);spf.loader.exec_module(mf_)
+        for sk,L in mf_.FILL.get(lv,{}).items():pr.setdefault(sk,[]).extend(L)
     try:
         import importlib;_of=importlib.import_module('opt_fix') if True else None
     except Exception:_of=None
