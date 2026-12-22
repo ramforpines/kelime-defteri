@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.207.0';
+const APP_VERSION = '4.207.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4966,6 +4966,13 @@ const sxResetIn=id=>{const r=sxDoneRec(id);if(!r)return null;const d=Math.round(
 function sxMarkDone(id){sxpMig();const r=S.sxp[id];if(r&&(r.n||r.f))return;S.sxp[id]={f:1,d:today(),u:Date.now()};save()}   // yazma/konuşma: puansız tamamlama
 const sxDoneRec=id=>{sxpMig();const r=S.sxp[id];return r&&(r.n||r.f)?r:null};
 function sxReset(id){sxpMig();if(sxResetIn(id)>0)return;S.sxp[id]={x:Date.now(),u:Date.now()};if(S.pw&&S.pw[id])delete S.pw[id].f;save();render()}
+/* Çalışma: parçalar hocanın sınavındaki 5 dinleme + 5 okuma bölümüne göre sınıflanır (0 = ek alıştırma) */
+function sxTP(lv,k,x,L){
+  const t=x.ty,ky=x.k;
+  if(k==='L'){if(t==='open')return 4;if(t==='match')return 5;if(t!=='mc')return 0;const ks=[...new Set(L.filter(y=>y.ty==='mc').map(y=>y.k))].sort(),i=ks.indexOf(ky);return ks.length>=3?[1,2,3][Math.min(i,2)]:[1,3][Math.min(i,1)]}
+  if(k==='R'){if(t==='cloze')return 2;if(t==='match')return 4;if(t==='gap')return 5;if(t==='mc')return(ky==='R1'&&(lv==='A2'||lv==='B1'))?1:3;return 0}
+  return 0}
+const sxPN=(k,n)=>n?(k==='L'?'Listening':'Reading')+' Part '+n:'Extra';
 function vSx(){
   if(!window.SINAV){sxLoad();return`<div class="card"><div class="muted">Sınavlar yükleniyor…</div></div>`}
   if(UI.sq&&UI.sq.mode!=='f')return vSxRun();
@@ -4993,10 +5000,11 @@ function vSx(){
   <div class="seg">${SX_LV.filter(x=>SN.prac[x]).map(x=>`<button class="chip" aria-pressed="${x===lv}" data-act="sx-l" data-v="${x}">${x}</button>`).join('')}</div>
   <div class="seg">${['R','L','W','S'].map(x=>`<button class="chip" aria-pressed="${x===k}" data-act="sx-k" data-v="${x}">${SX_IC[x]} ${esc(sxSkName(lv,x))}</button>`).join('')}</div>
   <div class="card small muted">${k==='R'||k==='L'?'Sınavdaki bölüm türlerinden örnekler. Süre yok; sonunda açıklamalar ve çalışman gereken konular çıkar. Çözdüğün bölüm sonucuyla listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden çözebilirsin.':k==='W'?'Yazarken kelime sayısı, maddeler, bağlaçlar ve yapılar canlı kontrol edilir. Bitirince öz değerlendirme ve örnek cevap açılır. Tamamladığın bölüm listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden yazabilirsin.':'Soru sesli okunur, sen İngilizce konuşursun; konuşman yazıya dökülür, süre, kelime sayısı ve kalıplar gösterilir, sonra örnek cevapla karşılaştırırsın. Son soruyu bitirdiğin bölüm listenin sonuna iner, 15 gün sonra sıfırlanabilir.'}</div>
-  ${L.length?L.filter(x=>!sxDone(k,x)).concat(L.filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);
-      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`;
+  ${(k==='R'||k==='L')&&L.length?`<div class="seg" style="flex-wrap:wrap">${[[-1,'Hepsi'],[1,'Part 1'],[2,'Part 2'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[0,'Ek']].filter(([n])=>n<0||L.some(x=>sxTP(lv,k,x,L)===n)).map(([n,l])=>`<button class="chip" aria-pressed="${(UI.sxp??-1)===n}" data-act="sx-p" data-v="${n}">${l}</button>`).join('')}</div>`:''}
+  ${L.length?L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>!sxDone(k,x)).concat(L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);const pn=`<span class="badge" lang="en" style="margin-right:6px">${sxPN(k,sxTP(lv,k,x,L))}</span>`;
+      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${pn}${esc(x.t)}</b></button>`;
       const ri=sxResetIn(x.id),full=b[0]===b[1];
-      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
+      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${pn}${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
     const dr=sxDoneRec(x.id);
     if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ok" style="flex:0 0 auto" lang="tr">✓ Tamamlandı</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${dr.u===1?'Tamamlandı':'Tamamlandı · '+esc(fmt(dr.d))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
     return`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}).join(''):'<div class="empty card">Bu seviye için çalışma yakında.</div>'}</div>`;
@@ -6851,6 +6859,7 @@ document.addEventListener('click',async e=>{
     case'phr-next':UI.phq.i++;render();window.scrollTo(0,0);break;
     case'phr-qx':UI.phq=null;render();window.scrollTo(0,0);break;
     case'phr-open':ttsStop();psStop();UI.ps=null;UI.tab='phr';UI.phg=g('data-v');UI.phq=null;UI.phl='all';lastStudy='phr';render();window.scrollTo(0,0);break;
+    case'sx-p':UI.sxp=+g('data-v');render();break;
     case'sx-m':UI.sxm=g('data-v');render();break;
     case'pl-start':plStart();break;
     case'pl-go':plGo();break;
@@ -6881,8 +6890,8 @@ document.addEventListener('click',async e=>{
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
     case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
-    case'sx-l':UI.sxl=g('data-v');render();break;
-    case'sx-k':UI.sxk=g('data-v');render();break;
+    case'sx-l':UI.sxp=-1;UI.sxl=g('data-v');render();break;
+    case'sx-k':UI.sxp=-1;UI.sxk=g('data-v');render();break;
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
     case'fin-go':finGo(g('data-v'));break;
     case'sp-open':spOpen([g('data-v')]);break;
