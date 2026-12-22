@@ -109,20 +109,12 @@ if '--no-audio' not in sys.argv:
         r=rng(name);vm=r.sample(M,len(M));vf=r.sample(F,len(F));V={}
         for sp,_ in sc:
             if sp not in V:V[sp]=(vm if sp.startswith('M') else vf).pop()
-        sig=hashlib.sha1(json.dumps([sc,V],ensure_ascii=False).encode()).hexdigest()[:16]
+        sig=hashlib.sha1(json.dumps([sc,V,'n2'],ensure_ascii=False).encode()).hexdigest()[:16]
         mp3=os.path.join(AD,name+'.mp3');sg=mp3+'.sig'
         if os.path.exists(mp3) and os.path.exists(sg) and open(sg).read()==sig:continue
         if k is None:
-            from kokoro_onnx import Kokoro
-            import numpy as np
-            k=Kokoro(os.path.join(TTS,'kokoro-v1.0.int8.onnx'),os.path.join(TTS,'voices-v1.0.bin'))
-        out=[];sr=24000
-        for sp,line in sc:
-            v=V[sp];s,sr=k.create(line,voice=v,speed=0.88,lang='en-gb' if v[0]=='b' else 'en-us');out+=[s,np.zeros(int(sr*0.45),dtype=s.dtype)]
-        wav=tempfile.mktemp(suffix='.wav')
-        with wave.open(wav,'wb') as w:
-            w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(np.concatenate(out),-1,1)*32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',wav,'-ac','1','-ar','22050','-b:a','40k',mp3],check=True);os.remove(wav)
+            sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tts'));import natural as N;k=1
+        N.dialog(sc,{x:(V[x],'en-gb' if V[x][0]=='b' else 'en-us') for x in V},0.95,name,mp3)
         open(sg,'w').write(sig);print('ses:',name,flush=True)
     keep={n+'.mp3' for n in audio}|{n+'.mp3.sig' for n in audio}
     for f in os.listdir(AD):

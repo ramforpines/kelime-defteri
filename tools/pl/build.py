@@ -133,20 +133,20 @@ def audio(items):
     AD = os.path.join(ROOT, 'audio', 'pl'); os.makedirs(AD, exist_ok=True)
     VOICE = {'M': 'bm_george', 'F': 'bf_emma', 'M2': 'bm_lewis', 'F2': 'bf_isabella'}
     TTS = os.environ.get('KD_TTS', '/tmp/claude-0/tts'); k = None; keep = set()
-    for it in items:
+    for ii, it in enumerate(items):
+        _sh = os.environ.get('KD_SHARD')
         name = it['id']; mp3 = os.path.join(AD, name + '.mp3'); sg = mp3 + '.sig'; keep |= {name + '.mp3', name + '.mp3.sig'}
-        sig = H.sha1(json.dumps([it['lv'], it['sc']], ensure_ascii=False).encode()).hexdigest()[:16]
+        sig = H.sha1(json.dumps([it['lv'], it['sc'], 'n2'], ensure_ascii=False).encode()).hexdigest()[:16]
         if os.path.exists(mp3) and os.path.exists(sg) and open(sg).read() == sig: continue
+        if _sh and ii % int(_sh.split('/')[1]) != int(_sh.split('/')[0]): continue
         if '--no-audio' in sys.argv: print('SES EKSİK:', name); continue
         if k is None:
-            from kokoro_onnx import Kokoro
-            import numpy as np, soundfile as sf
-            k = Kokoro(os.path.join(TTS, 'kokoro-v1.0.int8.onnx'), os.path.join(TTS, 'voices-v1.0.bin'))
-        parts = []; sr = 24000; sp_ = 0.85 if it['lv'] in ('A1', 'A2', 'B1') else 0.95
-        for sp, line in it['sc']:
-            s, sr = k.create(line, voice=VOICE[sp], speed=sp_, lang='en-gb'); parts.append(s); parts.append(np.zeros(int(sr * 0.5), dtype=s.dtype))
-        wav = tempfile.mktemp(suffix='.wav'); sf.write(wav, np.concatenate(parts), sr)
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '22050', '-b:a', '40k', mp3], check=True); os.remove(wav)
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tts')); import natural as N; k = 1
+        PM = ['bm_george', 'am_michael', 'bm_lewis', 'am_adam', 'bm_daniel', 'am_eric']; PF = ['bf_emma', 'af_heart', 'bf_isabella', 'af_sarah', 'bf_lily', 'af_bella']
+        rr = int(H.sha1(name.encode()).hexdigest()[:6], 16); V = {}
+        for sp, _ in it['sc']:
+            if sp not in V: V[sp] = (PM if sp.startswith('M') else PF)[(rr + len(V)) % 6]
+        N.dialog(it['sc'], {x: (V[x], 'en-gb' if V[x][0] == 'b' else 'en-us') for x in V}, 0.92 if it['lv'] in ('A1', 'A2', 'B1') else 0.98, name, mp3)
         open(sg, 'w').write(sig); print('ses:', name, it['t'], flush=True)
     for f in os.listdir(AD):
         if f not in keep: os.remove(os.path.join(AD, f)); print('silindi:', f)

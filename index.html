@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-eb87620750.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.206.15';
+const APP_VERSION = '4.207.3';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -3406,7 +3406,7 @@ function vGram(){
 function studySeg(){
   if(UI.quiz)return'';
   if(UI.tab==='fin'&&(UI.spk||UI.sq&&UI.sq.mode==='f'&&!UI.sq.done))return'';
-  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
+  if(UI.tab==='pet'&&(UI.spk||(UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
   if(UI.tab==='quiz'&&UI.qmode==='duel')return'';   // düello ortadaki ana menüden açılır, çalışma sekmeleri görünmez
   if(UI.tab==='quiz'&&UI.qmode==='duel'&&['count','play','wait'].includes(DUEL.phase))return'';
   return`<div class="seg" style="margin-bottom:12px">${STUDY.filter(x=>x[0]!=='duel').map(([k,l])=>k==='quiz'||k==='duel'?`<button class="chip" aria-pressed="${UI.tab==='quiz'&&(k==='duel')===(UI.qmode==='duel')}" data-act="qmode" data-v="${k==='duel'?'duel':'solo'}">${l}</button>`:`<button class="chip" aria-pressed="${UI.tab===k||(k==='gram'&&UI.tab==='phr')}" data-tab="${k}"${k==='exam'?` style="background:#6b1f3a;border-color:#6b1f3a;color:#fff;${UI.tab===k?'box-shadow:0 0 0 2px #c05a7d;font-weight:700':'opacity:.9'}"`:''}>${l}${nwIs(k)||(k==='gram'&&nwIs('phr'))?'<span class="nw">Yeni</span>':''}</button>`).join('')}</div>`;
@@ -4287,7 +4287,7 @@ function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,
 
 /* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
 let FIN_LOADING=false;
-function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
+function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin'||UI.tab==='pet')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
 const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · best '+r.b:''}</span>`:''};
 const finBtn=(key,id,t,sub)=>`<button class="btn block" style="text-align:left" data-act="fin-go" data-v="${esc(key)}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(t)}</b>${sub?`<div class="small muted">${esc(sub)}</div>`:''}</span>${finBadge(id)}</div></button>`;
 function finPick(key){const F=window.FINAL;if(!F)return null;const[k,id]=key.split('|'),all=[...F.units,...F.exams];
@@ -4966,8 +4966,17 @@ const sxResetIn=id=>{const r=sxDoneRec(id);if(!r)return null;const d=Math.round(
 function sxMarkDone(id){sxpMig();const r=S.sxp[id];if(r&&(r.n||r.f))return;S.sxp[id]={f:1,d:today(),u:Date.now()};save()}   // yazma/konuşma: puansız tamamlama
 const sxDoneRec=id=>{sxpMig();const r=S.sxp[id];return r&&(r.n||r.f)?r:null};
 function sxReset(id){sxpMig();if(sxResetIn(id)>0)return;S.sxp[id]={x:Date.now(),u:Date.now()};if(S.pw&&S.pw[id])delete S.pw[id].f;save();render()}
+/* Çalışma: parçalar hocanın sınavındaki 5 dinleme + 5 okuma bölümüne göre sınıflanır (0 = ek alıştırma) */
+function sxTP(lv,k,x,L){
+  const t=x.ty,ky=x.k;
+  if(x.tp!=null)return x.tp;   // parça kendi hoca bölümünü belirtiyorsa
+  if(k==='L'){if(t==='open')return 4;if(t==='match')return 5;if(t!=='mc')return 0;const ks=[...new Set(L.filter(y=>y.ty==='mc'&&y.tp==null).map(y=>y.k))].sort(),i=ks.indexOf(ky);return ks.length>=3?[1,2,3][Math.min(i,2)]:[1,3][Math.min(i,1)]}
+  if(k==='R'){if(t==='cloze')return 2;if(t==='match')return 4;if(t==='gap')return 5;if(t==='mc')return((x.q&&x.q[0]&&x.q[0].x)?1:3);return 0}
+  return 0}
+const sxPN=(k,n)=>n?(k==='L'?'Listening':'Reading')+' Part '+n:'Extra';
 function vSx(){
   if(!window.SINAV){sxLoad();return`<div class="card"><div class="muted">Sınavlar yükleniyor…</div></div>`}
+  if(UI.spk&&window.FINAL)return vSpk();   // Çalışma → Konuşma: hocanın formatındaki konuşma (İngilizce Final ile aynı akış)
   if(UI.sq&&UI.sq.mode!=='f')return vSxRun();
   if(UI.sxw)return vSxW();
   if(UI.sxmic)return vSxMic();
@@ -4993,10 +5002,12 @@ function vSx(){
   <div class="seg">${SX_LV.filter(x=>SN.prac[x]).map(x=>`<button class="chip" aria-pressed="${x===lv}" data-act="sx-l" data-v="${x}">${x}</button>`).join('')}</div>
   <div class="seg">${['R','L','W','S'].map(x=>`<button class="chip" aria-pressed="${x===k}" data-act="sx-k" data-v="${x}">${SX_IC[x]} ${esc(sxSkName(lv,x))}</button>`).join('')}</div>
   <div class="card small muted">${k==='R'||k==='L'?'Sınavdaki bölüm türlerinden örnekler. Süre yok; sonunda açıklamalar ve çalışman gereken konular çıkar. Çözdüğün bölüm sonucuyla listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden çözebilirsin.':k==='W'?'Yazarken kelime sayısı, maddeler, bağlaçlar ve yapılar canlı kontrol edilir. Bitirince öz değerlendirme ve örnek cevap açılır. Tamamladığın bölüm listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden yazabilirsin.':'Soru sesli okunur, sen İngilizce konuşursun; konuşman yazıya dökülür, süre, kelime sayısı ve kalıplar gösterilir, sonra örnek cevapla karşılaştırırsın. Son soruyu bitirdiğin bölüm listenin sonuna iner, 15 gün sonra sıfırlanabilir.'}</div>
-  ${L.length?L.filter(x=>!sxDone(k,x)).concat(L.filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);
-      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`;
+  ${k==='S'?(window.FINAL?`<div class="card small">Hocanın konuşma sınavıyla aynı: <b>3 bölüm, 30 puan</b>. Part 1 kendini tanıt, Part 2 iki resmi anlat ve seç, Part 3 görüşünü savun. Süre, hazırlık, kılavuz ve örnek cevaplar sınavdaki gibi; yapay zekâ <b>görev başarısı ve akıcılık, telaffuz, kelime, dilbilgisi</b> ölçütleriyle puanlar. Bu bölüm tüm seviyelerde aynıdır.</div>${spParts()}<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3><div class="small muted" style="margin:0 2px">${esc(lv)} seviyesine özel kısa soru çalışmaları.</div>`:(finLoad(),'<div class="card"><div class="muted">Konuşma görevleri yükleniyor…</div></div>')):''}
+  ${(k==='R'||k==='L')&&L.length?`<div class="seg" style="flex-wrap:wrap">${[[-1,'Hepsi'],[1,'Part 1'],[2,'Part 2'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[0,'Ek']].filter(([n])=>n<0||L.some(x=>sxTP(lv,k,x,L)===n)).map(([n,l])=>`<button class="chip" aria-pressed="${(UI.sxp??-1)===n}" data-act="sx-p" data-v="${n}">${l}</button>`).join('')}</div>`:''}
+  ${L.length?L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>!sxDone(k,x)).concat(L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);const pn=`<span class="badge" lang="en" style="margin-right:6px">${sxPN(k,sxTP(lv,k,x,L))}</span>`;
+      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${pn}${esc(x.t)}</b></button>`;
       const ri=sxResetIn(x.id),full=b[0]===b[1];
-      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
+      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${pn}${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
     const dr=sxDoneRec(x.id);
     if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ok" style="flex:0 0 auto" lang="tr">✓ Tamamlandı</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${dr.u===1?'Tamamlandı':'Tamamlandı · '+esc(fmt(dr.d))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
     return`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}).join(''):'<div class="empty card">Bu seviye için çalışma yakında.</div>'}</div>`;
@@ -5069,6 +5080,28 @@ const PW_SELF=[['İçerik','Tüm maddelere değindim.','Okuyucu ne demek istedi�
   ['İletişim','E-posta / makale / hikâye biçimine uygun yazdım (hitap, başlık, kapanış).','Okuyucuya uygun bir ton kullandım (arkadaş / öğretmen).','Okuyucunun ilgisini çekecek ayrıntılar verdim.'],
   ['Düzen','Paragraflara ayırdım.','Bağlaçlarla cümleleri bağladım (because, however, so...).','Fikirler mantıklı bir sırada.'],
   ['Dil','Farklı zamanlar ve yapılar kullandım.','Kelime seçimim çeşitli, aynı kelimeyi tekrar etmedim.','Yazım ve dilbilgisi hatalarımı kontrol ettim.']];
+/* Çalışma: yazma ve konuşma alıştırmaları da sınavlardaki gibi yapay zekâyla puanlanır (hak sınavlarla ortak) */
+async function pwAi(){
+  const P=UI.pw,T=P&&sxWTask(P.id);if(!T||UI.aiBusy)return;const d=((S.pw||{})[T.id])||{},txt=(d.t||'').trim(),wc=sxWc(txt);
+  if(wc<20){toast('Önce en az 20 kelimelik cevap yaz.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Yapay zekâ puanı için giriş yapmalısın.',3000);return}
+  UI.aiBusy=true;UI.aiErr=UI.aiErr||{};delete UI.aiErr['pw'];render();let res=null,err=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'w',id:'pw-'+T.id,lv:sxLvOfTask(T.id),part:T.part,genre:T.kind||'email',task:T.in+'\n\n'+T.mail,points:(T.pts||[]).map(p=>'- '+p[0]).join('\n'),text:txt,words:wc,min:T.min,max:T.max,topics:(window.GRAMMAR||[]).map(t=>({id:t.id,t:t.title}))}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;UI.aiLeft=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  UI.aiBusy=false;if(err){UI.aiErr['pw']=err;aiErrLog('pw',err,'');render();return}
+  S.pw=S.pw||{};const dd=S.pw[T.id]||(S.pw[T.id]={});dd.ai=res;dd.aiT=txt;save();render()}
+async function psAi(){
+  const P=UI.ps,T=P&&P.T;if(!T||P.exam||UI.aiBusy)return;const q=T.q[P.qi],tr=(P.fin||'').trim();
+  if(sxWc(tr)<5){toast('Önce en az 5 kelime konuş.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Yapay zekâ puanı için giriş yapmalısın.',3000);return}
+  UI.aiBusy=true;UI.aiErr=UI.aiErr||{};delete UI.aiErr['ps'];render();let res=null,err=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'s',id:'ps-'+T.id,lv:sxLvOfTask(T.id),part:T.p||1,task:q[0],limit:q[1],dur:Math.round(P.dur||0),text:tr,topics:[]}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;UI.aiLeft=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  UI.aiBusy=false;if(UI.ps!==P)return;if(err){UI.aiErr['ps']=err;aiErrLog('ps',err,'');render();return}
+  P.ai=res;P.aiT=tr;render()}
+const aiBox=(res,kind,act,busy,err,ok)=>res?`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3>${aiHtml(res,kind)}</div>`:`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3><div class="small muted">Sınavlardakiyle aynı değerlendirme: puan, düzeltmeler ve geliştirilmiş hâli. Hak, sınavlarla ortak.${UI.aiLeft!=null?' Kalan: <b>'+UI.aiLeft+'</b>':''}</div><button class="btn primary block" data-act="${act}" ${busy||!ok?'disabled':''}>${busy?'Puanlanıyor…':'Yapay zekâyla puanla'}</button>${err?`<div class="small" style="color:#b35a00">${esc(AI_ERR[err]||AI_ERR.ai)}</div>`:''}</div>`;
 function vPetW(){
   const P=UI.pw,T=sxWTask(P.id);if(!T){UI.pw=null;return vSx()}
   const d=(S.pw||{})[T.id]||{},txt=d.t||'';
@@ -5076,6 +5109,7 @@ function vPetW(){
   <div class="card stack"><b>${esc(T.t)}</b><div class="small muted" lang="en">${esc(T.in)}</div><div class="card small" lang="en" style="white-space:pre-line">${esc(T.mail)}</div></div>
   <div class="card stack"><textarea id="petw" lang="en" spellcheck="false" autocapitalize="sentences" rows="11" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit" placeholder="Cevabını İngilizce yaz…">${esc(txt)}</textarea><div id="petwck">${pwCkHtml(T,txt)}</div>
   ${P.done?'':`<button class="btn primary block" data-act="pw-done">Bitir: örnek cevap ve değerlendirme</button>`}</div>
+  ${P.done?aiBox(d.ai,'w','pw-ai',UI.aiBusy,(UI.aiErr||{}).pw,sxWc(txt)>=20):''}
   ${P.done?`<div class="card stack"><h3 style="margin:0">Öz değerlendirme</h3><div class="small muted">Cambridge yazma bölümü 4 ölçütle puanlanır (her biri 0–5). Doğru olanları işaretle.</div>
     ${PW_SELF.map((c,ci)=>`<div><b>${c[0]}</b> <span class="small muted" id="pws${ci}"></span>${c.slice(1).map((x,i)=>`<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:4px"><input type="checkbox" data-pwc="${ci}-${i}" ${(d.c||{})[ci+'-'+i]?'checked':''}> <span>${esc(x)}</span></label>`).join('')}</div>`).join('')}
     <div id="pwsum" class="small"></div></div>
@@ -5127,6 +5161,7 @@ function vPetS(){
       <div class="small">Süre: <b>${Math.round(dur)}</b>/${q[1]} sn · Kelime: <b>${wn}</b> · Hız: <b>${wpm}</b> kelime/dk${P.pz>=3?` · En uzun duraklama: <b>${Math.round(P.pz)}</b> sn`:''}${fill?` · Dolgu sesi (um, er): ${fill}`:''}</div>
       <div class="small muted">${wn<q[1]*0.9?'Biraz daha uzun konuş: sınavda sessiz kalmak ya da çok kısa cevap vermek puan kaybettirir.':wpm<70?'Akıcılığı artırmak için cümleleri önceden düşünmeden, kısa ve bağlantılı söylemeye çalış.':'Güzel uzunluk. Şimdi cümleleri because, so, however ile bağlamaya ve farklı zamanlar kullanmaya odaklan.'}</div>
       <div class="small"><b>Kullanışlı kalıplar:</b> ${kw.map(([k,ok])=>`<span class="badge" style="${ok?'background:rgba(46,158,91,.15);color:#2e9e5b':''}">${ok?'✓ ':''}${esc(k)}</span>`).join(' ')}</div></div>
+      ${P.exam?'':aiBox(P.ai&&P.aiT===tr?P.ai:null,'s','ps-ai',UI.aiBusy,(UI.aiErr||{}).ps,wn>=5)}
       <div class="card stack"><h3 style="margin:0">Örnek cevaplar</h3><div class="small muted">Aynı soruya iki farklı bakış açısıyla, süreyi dolduracak uzunlukta örnekler. Dinleyip kendi cevabınla karşılaştır.</div>${(Array.isArray(q[3])?q[3]:[q[3]]).map((m,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;gap:8px"><b class="small">Örnek ${i+1} <span class="muted">· ${(m.match(/\S+/g)||[]).length} kelime</span></b><button class="btn" style="padding:4px 10px" data-act="ps-say" data-v="m${i}">🔊 Dinle</button></div><div class="small" lang="en" style="line-height:1.6;margin-top:4px">${esc(m)}</div></div>`).join('')}</div>`;
   }
   return`<div class="top"><h1>${esc(T.t)}</h1><span class="muted small">${esc(sxLvOfTask(T.id))}</span></div><div class="stack">
@@ -6827,6 +6862,7 @@ document.addEventListener('click',async e=>{
     case'phr-next':UI.phq.i++;render();window.scrollTo(0,0);break;
     case'phr-qx':UI.phq=null;render();window.scrollTo(0,0);break;
     case'phr-open':ttsStop();psStop();UI.ps=null;UI.tab='phr';UI.phg=g('data-v');UI.phq=null;UI.phl='all';lastStudy='phr';render();window.scrollTo(0,0);break;
+    case'sx-p':UI.sxp=+g('data-v');render();break;
     case'sx-m':UI.sxm=g('data-v');render();break;
     case'pl-start':plStart();break;
     case'pl-go':plGo();break;
@@ -6857,8 +6893,8 @@ document.addEventListener('click',async e=>{
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
     case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
-    case'sx-l':UI.sxl=g('data-v');render();break;
-    case'sx-k':UI.sxk=g('data-v');render();break;
+    case'sx-l':UI.sxp=-1;UI.sxl=g('data-v');render();break;
+    case'sx-k':UI.sxp=-1;UI.sxk=g('data-v');render();break;
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
     case'fin-go':finGo(g('data-v'));break;
     case'sp-open':spOpen([g('data-v')]);break;
@@ -6898,6 +6934,8 @@ document.addEventListener('click',async e=>{
     case'sxs-ok':{ttsStop();const P=UI.ps,S0=sxRec(P.exam).state.sec.S,d=S0.dr;if(d){P.fin=d.t;P.dur=d.dur;delete S0.dr;sxSpSave()}sxSpNext();break}
     case'sxs-retry':{const P=UI.ps;delete sxRec(P.exam).state.sec.S.dr;P.st='idle';P.fin='';P.cur='';sxSave(P.exam);psStart();break}
     case'pw-open':if(sxDoneRec(g('data-v'))){const ri=sxResetIn(g('data-v'));toast('Bu bölümü tamamladın; '+(ri>0?ri+' gün sonra sıfırlayıp tekrar çözebilirsin.':'listeden sıfırlayabilirsin.'));break}UI.pw={id:g('data-v'),done:!!(((S.pw||{})[g('data-v')]||{}).f)};render();window.scrollTo(0,0);if(UI.pw.done)pwSelfUpd();break;
+    case'pw-ai':pwAi();break;
+    case'ps-ai':psAi();break;
     case'pw-done':{S.pw=S.pw||{};const d=S.pw[UI.pw.id]||(S.pw[UI.pw.id]={});d.f=1;sxMarkDone(UI.pw.id);save();UI.pw.done=true;render();pwSelfUpd();break}
     case'pw-back':save();UI.pw=null;render();window.scrollTo(0,0);break;
     case'ps-open':{if(sxDoneRec(g('data-v'))){const ri=sxResetIn(g('data-v'));toast('Bu bölümü tamamladın; '+(ri>0?ri+' gün sonra sıfırlayıp tekrar çözebilirsin.':'listeden sıfırlayabilirsin.'));break}const r=sxPracAll().find(x=>x[1]==='S'&&x[2].id===g('data-v'));if(!r)break;UI.ps={T:r[2],qi:0,st:'idle'};render();window.scrollTo(0,0);ttsStop();break}
