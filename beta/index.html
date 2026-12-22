@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.206.11';
+const APP_VERSION = '4.206.12';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -3014,7 +3014,7 @@ const isPhr=w=>/\s/.test(String(w.word||w).trim());   // birden fazla kelimeli k
 const kindOK=(k,w)=>!k||k==='h'||(k==='i')===isPhr(w);
 const typeOK=w=>kindOK(S.set.kind,w)&&lvOk(S.set.type,posGroup(w));
 /* ---------- Odak modu: çekirdek liste (core.js, tools/core/build.py) ---------- */
-let CORESET=null,COREIX=null,CORESIG='';
+let CORESET=null,COREIX=null,CORESIG='';const FOVMIN=Date.parse('2026-12-22T07:50:00Z');
 /* yöneticinin herkes için yaptığı Odak ekle/çıkar (Supabase core_edits): GCORE {kelime: 1|-1} */
 let GCORE={},GCORESIG=0;
 try{GCORE=JSON.parse(localStorage.getItem('kd-gcore')||'{}')}catch(e){}
@@ -3034,7 +3034,8 @@ async function gcoreSet(w,op){
   try{localStorage.setItem('kd-gcore',JSON.stringify(GCORE))}catch(e){}GCORESIG++;CORESET=null;return true;
 }
 function coreInit(){   // çekirdek = dağıtılan liste + yönetici düzenlemeleri + kullanıcının kendi ekle/çıkarı (S.fov: >0 eklendi, <0 çıkarıldı)
-  const F=S.fov||{},ks=Object.keys(F),sig=GCORESIG+'#'+ks.length+'|'+ks.reduce((a,k)=>a+F[k],0);
+  const F0=S.fov||{},F={};Object.keys(F0).forEach(k=>{if(Math.abs(F0[k])>=FOVMIN)F[k]=F0[k]});   // 22 Ara 2026 10:50 öncesi kişisel ekle/çıkarlar yok sayılır: Odak = yalnız kitap listesi
+  const ks=Object.keys(F),sig=GCORESIG+'#'+ks.length+'|'+ks.reduce((a,k)=>a+F[k],0);
   if(CORESET&&sig===CORESIG)return;CORESIG=sig;
   const C=gcoreBase(),add=ks.filter(k=>F[k]>0&&BYWORD.has(k)&&C.indexOf(k)===-1).sort((a,b)=>F[a]-F[b]);
   const L=add.concat(C.filter(k=>!(F[k]<0)));   // kendi eklediklerin listenin başına gelir
