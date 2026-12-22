@@ -168,7 +168,7 @@ for lv in LV:
     if os.path.exists(mf):
         sp0=importlib.util.spec_from_file_location('more'+lv,mf);mm=importlib.util.module_from_spec(sp0);sp0.loader.exec_module(mm)
         for sk,L in mm.MORE.items():pr.setdefault(sk,[]).extend(L)
-    for fn_ in ('parts_fill.py','parts_fill2.py'):   # hocanın Part 1-5 düzeni için eksik kalan / takviye çalışma parçaları
+    for fn_ in ('parts_fill.py','parts_fill2.py','parts_fill3.py','parts_fill4.py'):   # hocanın Part 1-5 düzeni için eksik kalan / takviye çalışma parçaları
         ff=os.path.join(HERE,'src',fn_)
         if os.path.exists(ff):
             spf=importlib.util.spec_from_file_location('fill'+fn_[:-3],ff);mf_=importlib.util.module_from_spec(spf);spf.loader.exec_module(mf_)
