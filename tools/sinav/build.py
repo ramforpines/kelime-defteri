@@ -84,7 +84,7 @@ def part(p,owner,P):
             if q.get('im') is not None:
                 if set(q['im'])!=set(q['o']):E(P+'[%d]: im anahtarları şıklarla aynı olmalı'%i)
                 for f in q['im'].values():
-                    if not os.path.exists(os.path.join(ROOT,'img','pet',f+('' if f.endswith('.jpg') else '.svg'))):E(P+'[%d]: resim yok '%i+f)
+                    if not os.path.exists(os.path.join(ROOT,'img','pet',f+('' if f.endswith(('.jpg','.png')) else '.svg'))):E(P+'[%d]: resim yok '%i+f)
     elif ty=='match':
         L=[o[0] for o in p['opts']]
         if len(set(L))!=len(L):E(P+': harf tekrarı')
@@ -227,7 +227,7 @@ def _imgcap(parts):
     for t in parts:
         for im in t.get('img',[]):
             if len(im)==4 and im[2].startswith('pet/'):
-                if not os.path.exists(os.path.join(ROOT,'img',im[2]+('' if im[2].endswith('.jpg') else '.svg'))):E('resim yok: '+im[2])
+                if not os.path.exists(os.path.join(ROOT,'img',im[2]+('' if im[2].endswith(('.jpg','.png')) else '.svg'))):E('resim yok: '+im[2])
             elif len(im)>=3:
                 if im[2] not in _tm.IMG:E('İngilizce resim açıklaması yok: '+im[2])
                 else:im[:]=im[:3]+[_tm.IMG[im[2]]]

@@ -87,7 +87,10 @@ for X in petx.build():
             if pc:
                 q['im']={}
                 for i,(o,s) in enumerate(zip(q['o'],pc)):
-                    f='fin-%s-%d'%(q['id'],i);pic(f,s);q['im'][o]=f
+                    f='fin-%s-%d'%(q['id'],i)
+                    _x=[e for e in ('.png','.jpg') if os.path.exists(os.path.join(ROOT,'img','pet',f+e))]
+                    if _x:q['im'][o]=f+_x[0]   # çizim/fotoğraf varsa onu kullan
+                    else:pic(f,s);q['im'][o]=f
         mix(p);check(p)
     exams.append(X)
     n={k:0 for k in 'RL'}
