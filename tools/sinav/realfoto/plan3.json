@@ -1,0 +1,1092 @@
+[
+ {
+  "sheet": 1,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) headphones; 2) some new CDs; 3) a T-shirt; 4) on foot; 5) in his car; 6) by bus; 7) in his bag; 8) on the sofa; 9) on the kitchen table",
+  "items": [
+   {
+    "id": "fmt-a21-l1b-0",
+    "opt": "headphones"
+   },
+   {
+    "id": "fmt-a21-l1b-1",
+    "opt": "some new CDs"
+   },
+   {
+    "id": "fmt-a21-l1b-2",
+    "opt": "a T-shirt"
+   },
+   {
+    "id": "fmt-a21-l1c-0",
+    "opt": "on foot"
+   },
+   {
+    "id": "fmt-a21-l1c-1",
+    "opt": "in his car"
+   },
+   {
+    "id": "fmt-a21-l1c-2",
+    "opt": "by bus"
+   },
+   {
+    "id": "fmt-a21-l1d-0",
+    "opt": "in his bag"
+   },
+   {
+    "id": "fmt-a21-l1d-1",
+    "opt": "on the sofa"
+   },
+   {
+    "id": "fmt-a21-l1d-2",
+    "opt": "on the kitchen table"
+   }
+  ],
+  "done": true
+ },
+ {
+  "sheet": 2,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) rainy; 2) sunny; 3) cloudy; 4) a banana; 5) an orange; 6) an apple; 7) running; 8) swimming; 9) cycling",
+  "items": [
+   {
+    "id": "fmt-a21-l1e-0",
+    "opt": "rainy"
+   },
+   {
+    "id": "fmt-a21-l1e-1",
+    "opt": "sunny"
+   },
+   {
+    "id": "fmt-a21-l1e-2",
+    "opt": "cloudy"
+   },
+   {
+    "id": "fmt-a21-l1f-0",
+    "opt": "a banana"
+   },
+   {
+    "id": "fmt-a21-l1f-1",
+    "opt": "an orange"
+   },
+   {
+    "id": "fmt-a21-l1f-2",
+    "opt": "an apple"
+   },
+   {
+    "id": "fmt-a21-l1h-0",
+    "opt": "running"
+   },
+   {
+    "id": "fmt-a21-l1h-1",
+    "opt": "swimming"
+   },
+   {
+    "id": "fmt-a21-l1h-2",
+    "opt": "cycling"
+   }
+  ],
+  "done": true
+ },
+ {
+  "sheet": 3,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a scarf; 2) a book; 3) some flowers; 4) sunny; 5) windy; 6) rainy; 7) outside the café; 8) in the park; 9) at the station",
+  "items": [
+   {
+    "id": "fmt-b11-l1b-0",
+    "opt": "a scarf"
+   },
+   {
+    "id": "fmt-b11-l1b-1",
+    "opt": "a book"
+   },
+   {
+    "id": "fmt-b11-l1b-2",
+    "opt": "some flowers"
+   },
+   {
+    "id": "fmt-b11-l1d-0",
+    "opt": "sunny"
+   },
+   {
+    "id": "fmt-b11-l1d-1",
+    "opt": "windy"
+   },
+   {
+    "id": "fmt-b11-l1d-2",
+    "opt": "rainy"
+   },
+   {
+    "id": "fmt-b11-l1e-0",
+    "opt": "outside the café"
+   },
+   {
+    "id": "fmt-b11-l1e-1",
+    "opt": "in the park"
+   },
+   {
+    "id": "fmt-b11-l1e-2",
+    "opt": "at the station"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 4,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) print the project; 2) finish writing the text; 3) find some photos; 4) the guitar; 5) the piano; 6) the violin; 7) a salad; 8) a sandwich; 9) some soup",
+  "items": [
+   {
+    "id": "fmt-b11-l1f-0",
+    "opt": "print the project"
+   },
+   {
+    "id": "fmt-b11-l1f-1",
+    "opt": "finish writing the text"
+   },
+   {
+    "id": "fmt-b11-l1f-2",
+    "opt": "find some photos"
+   },
+   {
+    "id": "fmt-b11-l1g-0",
+    "opt": "the guitar"
+   },
+   {
+    "id": "fmt-b11-l1g-1",
+    "opt": "the piano"
+   },
+   {
+    "id": "fmt-b11-l1g-2",
+    "opt": "the violin"
+   },
+   {
+    "id": "fmt-b11-l1h-0",
+    "opt": "a salad"
+   },
+   {
+    "id": "fmt-b11-l1h-1",
+    "opt": "a sandwich"
+   },
+   {
+    "id": "fmt-b11-l1h-2",
+    "opt": "some soup"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 5,
+  "prompt": "Create an image: a square sheet with a clean grid of 8 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) an aisle seat; 2) a window seat; 3) in the kitchen; 4) on a chair; 5) in her coat; 6) The surgery is closed on Wednesday.; 7) The doctor is not available in the morning.; 8) The appointment has been moved to Thursday.",
+  "items": [
+   {
+    "id": "fmt-b12-l1a-0",
+    "opt": "an aisle seat"
+   },
+   {
+    "id": "fmt-b12-l1a-1",
+    "opt": "a window seat"
+   },
+   {
+    "id": "fmt-b12-l1b-0",
+    "opt": "in the kitchen"
+   },
+   {
+    "id": "fmt-b12-l1b-1",
+    "opt": "on a chair"
+   },
+   {
+    "id": "fmt-b12-l1b-2",
+    "opt": "in her coat"
+   },
+   {
+    "id": "fmt-b12-l1c-0",
+    "opt": "The surgery is closed on Wednesday."
+   },
+   {
+    "id": "fmt-b12-l1c-1",
+    "opt": "The doctor is not available in the morning."
+   },
+   {
+    "id": "fmt-b12-l1c-2",
+    "opt": "The appointment has been moved to Thursday."
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 6,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) the heating; 2) the landlord; 3) a leak; 4) rainy; 5) windy; 6) sunny; 7) curry; 8) fish; 9) pasta",
+  "items": [
+   {
+    "id": "fmt-b12-l1d-0",
+    "opt": "the heating"
+   },
+   {
+    "id": "fmt-b12-l1d-1",
+    "opt": "the landlord"
+   },
+   {
+    "id": "fmt-b12-l1d-2",
+    "opt": "a leak"
+   },
+   {
+    "id": "fmt-b12-l1e-0",
+    "opt": "rainy"
+   },
+   {
+    "id": "fmt-b12-l1e-1",
+    "opt": "windy"
+   },
+   {
+    "id": "fmt-b12-l1e-2",
+    "opt": "sunny"
+   },
+   {
+    "id": "fmt-b12-l1f-0",
+    "opt": "curry"
+   },
+   {
+    "id": "fmt-b12-l1f-1",
+    "opt": "fish"
+   },
+   {
+    "id": "fmt-b12-l1f-2",
+    "opt": "pasta"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 7,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) by bike; 2) by bus; 3) on foot; 4) a robot; 5) a lamp; 6) a phone stand; 7) by train; 8) by bus; 9) by bike",
+  "items": [
+   {
+    "id": "fmt-b12-l1h-0",
+    "opt": "by bike"
+   },
+   {
+    "id": "fmt-b12-l1h-1",
+    "opt": "by bus"
+   },
+   {
+    "id": "fmt-b12-l1h-2",
+    "opt": "on foot"
+   },
+   {
+    "id": "s3-l1a-robot",
+    "opt": "a robot"
+   },
+   {
+    "id": "s3-l1a-lamp",
+    "opt": "a lamp"
+   },
+   {
+    "id": "s3-l1a-stand",
+    "opt": "a phone stand"
+   },
+   {
+    "id": "s3-l1b-train",
+    "opt": "by train"
+   },
+   {
+    "id": "s3-l1b-bus",
+    "opt": "by bus"
+   },
+   {
+    "id": "s3-l1b-bike",
+    "opt": "by bike"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 8,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) take some more photos; 2) finish some drawings; 3) check some results; 4) go cycling; 5) bake bread; 6) watch films; 7) his phone charger; 8) his torch; 9) his water bottle",
+  "items": [
+   {
+    "id": "s3-l1c-photos",
+    "opt": "take some more photos"
+   },
+   {
+    "id": "s3-l1c-drawings",
+    "opt": "finish some drawings"
+   },
+   {
+    "id": "s3-l1c-results",
+    "opt": "check some results"
+   },
+   {
+    "id": "s3-l1d-cycle",
+    "opt": "go cycling"
+   },
+   {
+    "id": "s3-l1d-bread",
+    "opt": "bake bread"
+   },
+   {
+    "id": "s3-l1d-film",
+    "opt": "watch films"
+   },
+   {
+    "id": "s3-l1f-charger",
+    "opt": "his phone charger"
+   },
+   {
+    "id": "s3-l1f-torch",
+    "opt": "his torch"
+   },
+   {
+    "id": "s3-l1f-bottle",
+    "opt": "his water bottle"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 9,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) solar panels; 2) a garden; 3) a wind turbine; 4) a birdhouse; 5) a clock; 6) a kite; 7) a plate; 8) a hat; 9) a wooden boat",
+  "items": [
+   {
+    "id": "s3-l1g-panels",
+    "opt": "solar panels"
+   },
+   {
+    "id": "s3-l1g-garden",
+    "opt": "a garden"
+   },
+   {
+    "id": "s3-l1g-turbine",
+    "opt": "a wind turbine"
+   },
+   {
+    "id": "s3-l1h-birdhouse",
+    "opt": "a birdhouse"
+   },
+   {
+    "id": "s3-l1h-clock",
+    "opt": "a clock"
+   },
+   {
+    "id": "s3-l1h-kite",
+    "opt": "a kite"
+   },
+   {
+    "id": "s4-l1a-plate",
+    "opt": "a plate"
+   },
+   {
+    "id": "s4-l1a-hat",
+    "opt": "a hat"
+   },
+   {
+    "id": "s4-l1a-boat",
+    "opt": "a wooden boat"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 10,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) by bus; 2) by boat; 3) by plane; 4) There were no tickets left.; 5) She had to work late.; 6) Her bus did not arrive.; 7) books; 8) toys; 9) coats",
+  "items": [
+   {
+    "id": "s4-l1b-bus",
+    "opt": "by bus"
+   },
+   {
+    "id": "s4-l1b-boat",
+    "opt": "by boat"
+   },
+   {
+    "id": "s4-l1b-plane",
+    "opt": "by plane"
+   },
+   {
+    "id": "s4-l1c-soldout",
+    "opt": "There were no tickets left."
+   },
+   {
+    "id": "s4-l1c-work",
+    "opt": "She had to work late."
+   },
+   {
+    "id": "s4-l1c-nobus",
+    "opt": "Her bus did not arrive."
+   },
+   {
+    "id": "s4-l1d-books",
+    "opt": "books"
+   },
+   {
+    "id": "s4-l1d-toys",
+    "opt": "toys"
+   },
+   {
+    "id": "s4-l1d-coats",
+    "opt": "coats"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 11,
+  "prompt": "Create an image: a square sheet with a clean grid of 7 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a tree; 2) a bird; 3) a whale; 4) pottery; 5) guitar; 6) the departure time; 7) the meeting place",
+  "items": [
+   {
+    "id": "s4-l1e-tree",
+    "opt": "a tree"
+   },
+   {
+    "id": "s4-l1e-bird",
+    "opt": "a bird"
+   },
+   {
+    "id": "s4-l1e-whale",
+    "opt": "a whale"
+   },
+   {
+    "id": "s4-l1f-pottery",
+    "opt": "pottery"
+   },
+   {
+    "id": "s4-l1f-guitar",
+    "opt": "guitar"
+   },
+   {
+    "id": "s4-l1g-time",
+    "opt": "the departure time"
+   },
+   {
+    "id": "s4-l1g-place",
+    "opt": "the meeting place"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 12,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) dolphins; 2) a whale; 3) seals; 4) some boots; 5) a jacket; 6) a backpack; 7) soup; 8) pizza; 9) salad",
+  "items": [
+   {
+    "id": "s4-l1h-dolphins",
+    "opt": "dolphins"
+   },
+   {
+    "id": "s4-l1h-whale",
+    "opt": "a whale"
+   },
+   {
+    "id": "s4-l1h-seals",
+    "opt": "seals"
+   },
+   {
+    "id": "s5-l1a-boots",
+    "opt": "some boots"
+   },
+   {
+    "id": "s5-l1a-jacket",
+    "opt": "a jacket"
+   },
+   {
+    "id": "s5-l1a-backpack",
+    "opt": "a backpack"
+   },
+   {
+    "id": "s5-l1b-soup",
+    "opt": "soup"
+   },
+   {
+    "id": "s5-l1b-pizza",
+    "opt": "pizza"
+   },
+   {
+    "id": "s5-l1b-salad",
+    "opt": "salad"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 13,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) with cash; 2) with a card; 3) with his phone; 4) She watches a series.; 5) She reads.; 6) She listens to music.; 7) in a café; 8) in an office; 9) at home",
+  "items": [
+   {
+    "id": "s5-l1c-cash",
+    "opt": "with cash"
+   },
+   {
+    "id": "s5-l1c-card",
+    "opt": "with a card"
+   },
+   {
+    "id": "s5-l1c-phone",
+    "opt": "with his phone"
+   },
+   {
+    "id": "s5-l1d-series",
+    "opt": "She watches a series."
+   },
+   {
+    "id": "s5-l1d-read",
+    "opt": "She reads."
+   },
+   {
+    "id": "s5-l1d-music",
+    "opt": "She listens to music."
+   },
+   {
+    "id": "s5-l1e-cafe",
+    "opt": "in a café"
+   },
+   {
+    "id": "s5-l1e-office",
+    "opt": "in an office"
+   },
+   {
+    "id": "s5-l1e-home",
+    "opt": "at home"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 14,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a film set in space; 2) a horror film; 3) a comedy; 4) by car; 5) by coach; 6) by train; 7) a top-floor flat; 8) a riverside cottage; 9) a flat by the station",
+  "items": [
+   {
+    "id": "s5-l1f-space",
+    "opt": "a film set in space"
+   },
+   {
+    "id": "s5-l1f-horror",
+    "opt": "a horror film"
+   },
+   {
+    "id": "s5-l1f-comedy",
+    "opt": "a comedy"
+   },
+   {
+    "id": "fmt-b21-l1p1-0",
+    "opt": "by car"
+   },
+   {
+    "id": "fmt-b21-l1p1-1",
+    "opt": "by coach"
+   },
+   {
+    "id": "fmt-b21-l1p1-2",
+    "opt": "by train"
+   },
+   {
+    "id": "fmt-b21-l1p2-0",
+    "opt": "a top-floor flat"
+   },
+   {
+    "id": "fmt-b21-l1p2-1",
+    "opt": "a riverside cottage"
+   },
+   {
+    "id": "fmt-b21-l1p2-2",
+    "opt": "a flat by the station"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 15,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) the violin; 2) the drums; 3) the piano; 4) snowy; 5) foggy; 6) sunny; 7) a scarf; 8) theatre tickets; 9) a necklace",
+  "items": [
+   {
+    "id": "fmt-b21-l1p3-0",
+    "opt": "the violin"
+   },
+   {
+    "id": "fmt-b21-l1p3-1",
+    "opt": "the drums"
+   },
+   {
+    "id": "fmt-b21-l1p3-2",
+    "opt": "the piano"
+   },
+   {
+    "id": "fmt-b21-l1p4-0",
+    "opt": "snowy"
+   },
+   {
+    "id": "fmt-b21-l1p4-1",
+    "opt": "foggy"
+   },
+   {
+    "id": "fmt-b21-l1p4-2",
+    "opt": "sunny"
+   },
+   {
+    "id": "fmt-b21-l1p5-0",
+    "opt": "a scarf"
+   },
+   {
+    "id": "fmt-b21-l1p5-1",
+    "opt": "theatre tickets"
+   },
+   {
+    "id": "fmt-b21-l1p5-2",
+    "opt": "a necklace"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 16,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) painted a room; 2) did some gardening; 3) exercised at a gym; 4) by the window; 5) in the garden; 6) by the fireplace; 7) his laptop; 8) his keys; 9) his wallet",
+  "items": [
+   {
+    "id": "fmt-b21-l1p6-0",
+    "opt": "painted a room"
+   },
+   {
+    "id": "fmt-b21-l1p6-1",
+    "opt": "did some gardening"
+   },
+   {
+    "id": "fmt-b21-l1p6-2",
+    "opt": "exercised at a gym"
+   },
+   {
+    "id": "fmt-b21-l1p7-0",
+    "opt": "by the window"
+   },
+   {
+    "id": "fmt-b21-l1p7-1",
+    "opt": "in the garden"
+   },
+   {
+    "id": "fmt-b21-l1p7-2",
+    "opt": "by the fireplace"
+   },
+   {
+    "id": "fmt-b21-l1p8-0",
+    "opt": "his laptop"
+   },
+   {
+    "id": "fmt-b21-l1p8-1",
+    "opt": "his keys"
+   },
+   {
+    "id": "fmt-b21-l1p8-2",
+    "opt": "his wallet"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 17,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) at a hotel; 2) at a boathouse; 3) at a converted barn; 4) a memory card; 5) a tripod; 6) a spare battery; 7) bad weather; 8) a problem with an engine; 9) a baggage system fault",
+  "items": [
+   {
+    "id": "fmt-c11-l1p1-0",
+    "opt": "at a hotel"
+   },
+   {
+    "id": "fmt-c11-l1p1-1",
+    "opt": "at a boathouse"
+   },
+   {
+    "id": "fmt-c11-l1p1-2",
+    "opt": "at a converted barn"
+   },
+   {
+    "id": "fmt-c11-l1p2-0",
+    "opt": "a memory card"
+   },
+   {
+    "id": "fmt-c11-l1p2-1",
+    "opt": "a tripod"
+   },
+   {
+    "id": "fmt-c11-l1p2-2",
+    "opt": "a spare battery"
+   },
+   {
+    "id": "fmt-c11-l1p3-0",
+    "opt": "bad weather"
+   },
+   {
+    "id": "fmt-c11-l1p3-1",
+    "opt": "a problem with an engine"
+   },
+   {
+    "id": "fmt-c11-l1p3-2",
+    "opt": "a baggage system fault"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 18,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) swimming; 2) rowing; 3) cycling; 4) next to the bookshelves; 5) in a greenhouse; 6) in the corner office; 7) a painting; 8) a vase; 9) a film society membership",
+  "items": [
+   {
+    "id": "fmt-c11-l1p4-0",
+    "opt": "swimming"
+   },
+   {
+    "id": "fmt-c11-l1p4-1",
+    "opt": "rowing"
+   },
+   {
+    "id": "fmt-c11-l1p4-2",
+    "opt": "cycling"
+   },
+   {
+    "id": "fmt-c11-l1p6-0",
+    "opt": "next to the bookshelves"
+   },
+   {
+    "id": "fmt-c11-l1p6-1",
+    "opt": "in a greenhouse"
+   },
+   {
+    "id": "fmt-c11-l1p6-2",
+    "opt": "in the corner office"
+   },
+   {
+    "id": "fmt-c11-l1p7-0",
+    "opt": "a painting"
+   },
+   {
+    "id": "fmt-c11-l1p7-1",
+    "opt": "a vase"
+   },
+   {
+    "id": "fmt-c11-l1p7-2",
+    "opt": "a film society membership"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 19,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) because of poor light; 2) because of heavy rain; 3) because of strong wind; 4) go for a walk without her phone; 5) study for her exams all weekend; 6) watch a film at the cinema; 7) a box that helped him water plants; 8) a charger that used power from the sun; 9) a lamp that switched itself on",
+  "items": [
+   {
+    "id": "fmt-c11-l1p8-0",
+    "opt": "because of poor light"
+   },
+   {
+    "id": "fmt-c11-l1p8-1",
+    "opt": "because of heavy rain"
+   },
+   {
+    "id": "fmt-c11-l1p8-2",
+    "opt": "because of strong wind"
+   },
+   {
+    "id": "fin-pet1-l1-1-0",
+    "opt": "go for a walk without her phone"
+   },
+   {
+    "id": "fin-pet1-l1-1-1",
+    "opt": "study for her exams all weekend"
+   },
+   {
+    "id": "fin-pet1-l1-1-2",
+    "opt": "watch a film at the cinema"
+   },
+   {
+    "id": "fin-pet1-l1-2-0",
+    "opt": "a box that helped him water plants"
+   },
+   {
+    "id": "fin-pet1-l1-2-1",
+    "opt": "a charger that used power from the sun"
+   },
+   {
+    "id": "fin-pet1-l1-2-2",
+    "opt": "a lamp that switched itself on"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 20,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) She spent too long looking at her phone.; 2) She had to wait a long time for the bus.; 3) She got up later than she had planned.; 4) look at your mistakes before planning; 5) start revising again the same evening; 6) ask other students about their marks; 7) the meal times; 8) the lessons; 9) her roommate",
+  "items": [
+   {
+    "id": "fin-pet1-l1-3-0",
+    "opt": "She spent too long looking at her phone."
+   },
+   {
+    "id": "fin-pet1-l1-3-1",
+    "opt": "She had to wait a long time for the bus."
+   },
+   {
+    "id": "fin-pet1-l1-3-2",
+    "opt": "She got up later than she had planned."
+   },
+   {
+    "id": "fin-pet1-l1-4-0",
+    "opt": "look at your mistakes before planning"
+   },
+   {
+    "id": "fin-pet1-l1-4-1",
+    "opt": "start revising again the same evening"
+   },
+   {
+    "id": "fin-pet1-l1-4-2",
+    "opt": "ask other students about their marks"
+   },
+   {
+    "id": "fin-pet1-l1-5-0",
+    "opt": "the meal times"
+   },
+   {
+    "id": "fin-pet1-l1-5-1",
+    "opt": "the lessons"
+   },
+   {
+    "id": "fin-pet1-l1-5-2",
+    "opt": "her roommate"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 21,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) safety glasses; 2) a hammer; 3) paint; 4) reading a book; 5) going running; 6) playing video games; 7) a small village by the sea; 8) a famous city on the water; 9) a quiet place in the mountains",
+  "items": [
+   {
+    "id": "fin-pet1-l1-n1-0",
+    "opt": "safety glasses"
+   },
+   {
+    "id": "fin-pet1-l1-n1-1",
+    "opt": "a hammer"
+   },
+   {
+    "id": "fin-pet1-l1-n1-2",
+    "opt": "paint"
+   },
+   {
+    "id": "fin-pet1-l1-n2-0",
+    "opt": "reading a book"
+   },
+   {
+    "id": "fin-pet1-l1-n2-1",
+    "opt": "going running"
+   },
+   {
+    "id": "fin-pet1-l1-n2-2",
+    "opt": "playing video games"
+   },
+   {
+    "id": "fin-pet2-l1-1-0",
+    "opt": "a small village by the sea"
+   },
+   {
+    "id": "fin-pet2-l1-1-1",
+    "opt": "a famous city on the water"
+   },
+   {
+    "id": "fin-pet2-l1-1-2",
+    "opt": "a quiet place in the mountains"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 22,
+  "prompt": "Create an image: a square sheet with a clean grid of 8 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) his boots; 2) his passport; 3) his charger; 4) give it to a charity; 5) sell it the following day; 6) put it in the rubbish; 7) how fast his heart was beating; 8) how far he had walked",
+  "items": [
+   {
+    "id": "fin-pet2-l1-2-0",
+    "opt": "his boots"
+   },
+   {
+    "id": "fin-pet2-l1-2-1",
+    "opt": "his passport"
+   },
+   {
+    "id": "fin-pet2-l1-2-2",
+    "opt": "his charger"
+   },
+   {
+    "id": "fin-pet2-l1-3-0",
+    "opt": "give it to a charity"
+   },
+   {
+    "id": "fin-pet2-l1-3-1",
+    "opt": "sell it the following day"
+   },
+   {
+    "id": "fin-pet2-l1-3-2",
+    "opt": "put it in the rubbish"
+   },
+   {
+    "id": "fin-pet2-l1-4-0",
+    "opt": "how fast his heart was beating"
+   },
+   {
+    "id": "fin-pet2-l1-4-2",
+    "opt": "how far he had walked"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 23,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) by train; 2) by plane; 3) by bus; 4) gloves; 5) bags; 6) drinks; 7) her camera; 8) her keys; 9) her wallet",
+  "items": [
+   {
+    "id": "fin-pet2-l1-5-0",
+    "opt": "by train"
+   },
+   {
+    "id": "fin-pet2-l1-5-1",
+    "opt": "by plane"
+   },
+   {
+    "id": "fin-pet2-l1-5-2",
+    "opt": "by bus"
+   },
+   {
+    "id": "fin-pet2-l1-6-0",
+    "opt": "gloves"
+   },
+   {
+    "id": "fin-pet2-l1-6-1",
+    "opt": "bags"
+   },
+   {
+    "id": "fin-pet2-l1-6-2",
+    "opt": "drinks"
+   },
+   {
+    "id": "fin-pet2-l1-n1-0",
+    "opt": "her camera"
+   },
+   {
+    "id": "fin-pet2-l1-n1-1",
+    "opt": "her keys"
+   },
+   {
+    "id": "fin-pet2-l1-n1-2",
+    "opt": "her wallet"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 24,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) give away old clothes; 2) have a picnic; 3) visit a museum; 4) science fiction; 5) horror; 6) comedy; 7) local birds; 8) well-known people; 9) the old harbour",
+  "items": [
+   {
+    "id": "fin-pet2-l1-n2-0",
+    "opt": "give away old clothes"
+   },
+   {
+    "id": "fin-pet2-l1-n2-1",
+    "opt": "have a picnic"
+   },
+   {
+    "id": "fin-pet2-l1-n2-2",
+    "opt": "visit a museum"
+   },
+   {
+    "id": "fin-pet3-l1-1-0",
+    "opt": "science fiction"
+   },
+   {
+    "id": "fin-pet3-l1-1-1",
+    "opt": "horror"
+   },
+   {
+    "id": "fin-pet3-l1-1-2",
+    "opt": "comedy"
+   },
+   {
+    "id": "fin-pet3-l1-2-0",
+    "opt": "local birds"
+   },
+   {
+    "id": "fin-pet3-l1-2-1",
+    "opt": "well-known people"
+   },
+   {
+    "id": "fin-pet3-l1-2-2",
+    "opt": "the old harbour"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 25,
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) by watching videos; 2) by going to classes; 3) by helping her mother; 4) He no longer has to travel to work.; 5) He receives a higher salary now.; 6) He sees his colleagues more often.; 7) the sports subscription; 8) the film subscription; 9) the music subscription",
+  "items": [
+   {
+    "id": "fin-pet3-l1-3-0",
+    "opt": "by watching videos"
+   },
+   {
+    "id": "fin-pet3-l1-3-1",
+    "opt": "by going to classes"
+   },
+   {
+    "id": "fin-pet3-l1-3-2",
+    "opt": "by helping her mother"
+   },
+   {
+    "id": "fin-pet3-l1-6-0",
+    "opt": "He no longer has to travel to work."
+   },
+   {
+    "id": "fin-pet3-l1-6-1",
+    "opt": "He receives a higher salary now."
+   },
+   {
+    "id": "fin-pet3-l1-6-2",
+    "opt": "He sees his colleagues more often."
+   },
+   {
+    "id": "fin-pet3-l1-7-0",
+    "opt": "the sports subscription"
+   },
+   {
+    "id": "fin-pet3-l1-7-1",
+    "opt": "the film subscription"
+   },
+   {
+    "id": "fin-pet3-l1-7-2",
+    "opt": "the music subscription"
+   }
+  ],
+  "done": false
+ },
+ {
+  "sheet": 26,
+  "prompt": "Create an image: a square sheet with a clean grid of 6 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) outside the library; 2) outside the cinema; 3) in the café; 4) computer coding; 5) history; 6) maths",
+  "items": [
+   {
+    "id": "fin-pet3-l1-n1-0",
+    "opt": "outside the library"
+   },
+   {
+    "id": "fin-pet3-l1-n1-1",
+    "opt": "outside the cinema"
+   },
+   {
+    "id": "fin-pet3-l1-n1-2",
+    "opt": "in the café"
+   },
+   {
+    "id": "fin-pet3-l1-n2-0",
+    "opt": "computer coding"
+   },
+   {
+    "id": "fin-pet3-l1-n2-1",
+    "opt": "history"
+   },
+   {
+    "id": "fin-pet3-l1-n2-2",
+    "opt": "maths"
+   }
+  ],
+  "done": false
+ }
+]

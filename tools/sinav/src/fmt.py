@@ -17,7 +17,11 @@ def pictures(q,pics,root,exam):
     """pics: q['o'] sırasıyla emoji sahneleri"""
     q['im']={}
     for i,(o,s) in enumerate(zip(q['o'],pics)):
-        f='fmt-%s-%s-%d'%(exam,q['id'],i);emo(f,s,root);q['im'][o]=f
+        f='fmt-%s-%s-%d'%(exam,q['id'],i)
+        import os
+        _x=[e for e in ('.png','.jpg') if os.path.exists(os.path.join(root,'img','pet',f+e))]
+        if _x:q['im'][o]=f+_x[0]   # çizim/fotoğraf varsa onu kullan
+        else:emo(f,s,root);q['im'][o]=f
 
 def b1(X,s,root,exam):
     """PET yapısındaki bir sınavı hocanın formatına çevirir. s: eklenecek içerik (fmt_b1_*.py)."""
