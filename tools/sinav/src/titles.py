@@ -37,8 +37,8 @@ IMG={'b1-rain':'Two girls are walking in the rain with colourful umbrellas. A bu
 'b2-birthday.jpg':'A family is celebrating a birthday at home. There is a cake with candles on the table and balloons in the room.',
 'b2-fireworks.jpg':'A big crowd is watching fireworks over a city at night.',
 'c1-fire.jpg':'Two firefighters are using a hose to put out a fire in a building.',
-'c1-rescue.jpg':'Two mountain rescuers are carrying an injured person on a stretcher in the snow.',
-'c1-doctor.jpg':'A doctor is checking on a patient in a hospital at night. A heart monitor is on the wall.',
+'c1-rescue.jpg':'A rescue team is moving people to safety in a boat along a flooded street, with a helicopter overhead.',
+'c1-doctor.jpg':'A doctor is talking to an older patient in a consulting room.',
 'c1-phone.jpg':'A teenage boy is showing his grandmother how to use a smartphone on the sofa.',
 'c1-mechanic.jpg':'An experienced mechanic is showing a young apprentice how to repair a car in a garage.',
 'c1-globe.jpg':'A teacher is showing a globe to a group of young children in a classroom.'}

@@ -222,3 +222,6 @@ PS=[
   ['Is it better to live in a city or in the countryside? Why?',30,['I think','better','because'],"I think it's better to live in a city, because there are more things to do. But the countryside is cleaner and quieter."]]}]
 
 PRAC={'R':PR,'L':PL,'W':PW,'S':PS}
+
+import fmt_a2_1
+fmt_a2_1.apply(EXAMS[0])

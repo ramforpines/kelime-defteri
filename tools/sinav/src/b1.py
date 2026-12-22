@@ -81,3 +81,8 @@ LT3={'L1':'Kısa kayıtlar 2 (7 soru)','L2':'Kısa konuşmalar: okul, iş, tatil
 PRAC={'R':[tt(PP2[k],RT[k],'b1r'+k[1]) for k in RT]+[tt(PP3[k],RT3[k],'b1r'+k[1]+'b') for k in RT3],
  'L':[tt(PP2[k],LT[k],'b1l'+k[1]) for k in LT]+[L_EXTRA]+[tt(PP3[k],LT3[k],'b1l'+k[1]+'b') for k in LT3],
  'W':[wid(w) for w in WS],'S':[sid(s) for s in SS]}
+
+import fmt_b1_1
+fmt_b1_1.apply(next(x for x in EXAMS if x['id']=='b1-1'))
+import fmt_b1_2
+fmt_b1_2.apply(next(x for x in EXAMS if x['id']=='b1-2'))

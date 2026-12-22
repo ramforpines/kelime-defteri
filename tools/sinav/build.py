@@ -152,10 +152,14 @@ for lv in LV:
     spec=importlib.util.spec_from_file_location(lv.lower(),f);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     for X in m.EXAMS:
         X.setdefault('lv',lv);X.setdefault('name',NAME[lv]);P=X['id']
-        for sk in('R','L','W','S'):
+        for sk in(('R','L','S') if X.get('v')==2 else ('R','L','W','S')):
             if sk not in X['sec']:E(P+': bölüm yok '+sk)
+        if X.get('v')==2:
+            for sk in 'LR':
+                n=sum(len(p.get('q') or p.get('a') or p.get('o')) for p in X['sec'][sk]['parts'])
+                if n!=35:E(P+': %s %d soru (35 olmalı)'%(sk,n))
         for p in X['sec']['R']['parts']+X['sec']['L']['parts']:part(p,X['id'],P)
-        for t in X['sec']['W']['tasks']:
+        for t in X['sec'].get('W',{}).get('tasks',[]):
             for w in (t['choice'] if 'choice' in t else [t]):wtask(w,P)
         for s in X['sec']['S']['parts']:spart(s,P)
         exams.append(X)
@@ -193,11 +197,12 @@ XF=os.path.join(HERE,'src','extra_exam.py')   # sınav sonuç ekranı için ek �
 if os.path.exists(XF):
     sp=importlib.util.spec_from_file_location('xexam',XF);xm=importlib.util.module_from_spec(sp);sp.loader.exec_module(xm)
     for X in exams:
-        for t in X['sec']['W']['tasks']:
+        for t in X['sec'].get('W',{}).get('tasks',[]):
             for w in (t['choice'] if 'choice' in t else [t]):
                 if w['id'] in xm.W:w['more']=[list(x) for x in xm.W[w['id']]];wtask(w,X['id'])
                 else:warn.append(X['id']+': ek yazma örneği yok '+w['id'])
         for sp_ in X['sec']['S']['parts']:
+            if X.get('v')==2:continue
             if sp_['id'] not in xm.S:warn.append(X['id']+': ek konuşma örneği yok '+sp_['id']);continue
             ms=xm.S[sp_['id']]
             if len(ms)!=len(sp_['q']):E(X['id']+'.'+sp_['id']+': ek örnek sayısı');continue

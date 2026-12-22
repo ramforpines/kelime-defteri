@@ -313,6 +313,11 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 .kv{--surface:#2a0610;--surface2:#3d0c1b;--line:rgba(243,210,122,.4);--muted:#e6c46a;--ink:#f3d27a;--accent:#f3d27a;--accent-ink:#3a0814;--accent-soft:rgba(243,210,122,.16);--ok:#9af0b4;--bad:#ff9d9d;--ok-bg:rgba(60,170,110,.25);--bad-bg:rgba(230,70,70,.28);color:#f3d27a;background:radial-gradient(120% 90% at 50% 0%,#8a1830 0%,#5e0f22 45%,#3a0814 100%),#4a0a18!important;border:1px solid #d6aa5a!important;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
 .kv .nm,.kv .pos,.kv .val,.kv .pn b,.kv h2{color:#ffe08a}
 .kv .muted,.kv .small{color:#e6c46a!important}
+.finkv{border-radius:18px;padding:14px 12px;margin-top:10px;min-height:70vh;color-scheme:dark}
+.finkv h1,.finkv h3{color:#ffe08a}
+.seg .chip[data-tab="fin"]{background:#5e0f22;border-color:#d6aa5a;color:#f3d27a}
+.seg .chip[data-tab="fin"][aria-pressed="true"]{background:#8a1830;color:#ffe08a;box-shadow:0 0 0 2px #d6aa5a}
+.finkv .card,.finkv .btn:not(.primary),.finkv .opt,.finkv input,.finkv textarea{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .rk.king,.pbar.king{overflow:visible}.pbar.king{margin-top:26px}.rk.king{margin-top:0}
 .kfl{position:absolute;top:-2px;right:14px;width:38px;height:84px;z-index:6;pointer-events:auto;cursor:default;outline:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
 .kfl::after{content:attr(data-tip);position:absolute;right:calc(100% + 6px);top:14px;white-space:nowrap;background:#3a0814;color:#f3d27a;border:1px solid #f3d27a;border-radius:6px;padding:3px 8px;font:800 .72rem var(--font-body);opacity:0;transform:translateX(4px);transition:opacity .15s,transform .15s;pointer-events:none}.kfl:hover::after,.kfl:focus::after{opacity:1;transform:none}
@@ -441,7 +446,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/w13-3fcab16893.js"></script>
 <script src="d/w14-b6b4de384e.js"></script>
 <script src="d/w15-ad998d3917.js"></script>
-<script src="d/w16-0c742062ba.js"></script>
+<script src="d/w16-5de2b2add9.js"></script>
+<script src="d/w17-359e9bf365.js"></script>
 <script src="d/x00-f86d17b433.js"></script>
 <script src="d/x01-ef03f3761c.js"></script>
 <script src="d/x02-0d852bcdbe.js"></script>
@@ -491,7 +497,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/s14-9e51e48750.js"></script>
 <script src="d/s15-7d54860c38.js"></script>
 <script src="d/gloss-6e4fa53eb6.js"></script>
-<script src="d/core-b047e58f70.js"></script>
+<script src="d/core-9cb73546b1.js"></script>
 <script src="d/afx-efd193255c.js"></script>
 <script src="d/fam-0ef1775da1.js"></script>
 <script src="d/pat-036daf5dcf.js"></script>
@@ -501,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-cb77afec57.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-2f08febb57.js", "sinav.js": "d/sinav-3d150295c8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d4b19e2286.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -510,8 +516,8 @@ const DATA=window.WORDS||[];
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const FEAT=['Türkçe','Tanım','Tür','Örnek','Yakın anlam','Karşıt anlam','Hal','Atasözü','Eksik kelime','Edat','Ek','İfade','Boşluk doldurma','Tanım → kelime','Okuma','Kim söyledi','Doğru / Yanlış / Verilmemiş','Dinleme','Kalıp ifade','Yazılı boşluk doldurma','Kişi–metin eşleştirme','Paragraf boşluğu','2. anlam','3. anlam','Cümlede anlam','Türkçe cümle → İngilizce','Cümlede yakın anlam','Cümlede karşıt anlam','Kelime türetme','Kullanım kalıbı','Karıştırılan kelime','Yalancı eşdeğer','Sayılamaz isim'];
 const REVERSE_RATE=0.4, STREAK_GOAL=3, INTERVALS=[3,7,14];   // yanlıştan 3 gün sonra ilk tekrar; 1. doğrudan 7, 2. doğrudan 14 gün sonra; 3. doğruda listeden çıkar
-const RMX=new Set(["academic", "academy", "actor", "alarm", "algorithm", "amateur", "ambulance", "ancestors", "animation", "anthropology", "antibiotic", "arena", "assistant", "astronomer", "astronomy", "automobile", "bacteria", "bipolar", "bravo", "cameraman", "capitalism", "captain", "carbon", "cartel", "category", "cement", "ceramic", "chances", "cholesterol", "cinema", "courts", "crater", "crystal", "cultural", "culture", "decorative", "delta", "democratic", "descendants", "diagram", "digital", "diploma", "diplomacy", "diplomat", "dollar", "drama", "dramatic", "dynamic", "economic", "economist", "economy", "ecosystem", "editor", "electron", "electronic", "emissions", "employees", "expenses", "federal", "federation", "fees", "festival", "figures", "formula", "fossil", "funds", "gallery", "gallon", "garments", "genetic", "genome", "geometry", "germs", "graffiti", "hormone", "ideal", "industrial", "industry", "inhabitants", "insults", "jewels", "leftovers", "legends", "lemon", "liberalism", "litre", "machine", "manifesto", "mathematics", "maximum", "media", "median", "melody", "metabolism", "metal", "metre", "microscope", "milligram", "millimetre", "mineral", "minibus", "minimum", "mittens", "module", "molecule", "motivation", "motor", "musical", "mutation", "normally", "nuclear", "obesity", "opera", "orchestra", "organic", "organism", "organizer", "origins", "panel", "panic", "parliament", "patent", "pedal", "piano", "pilot", "placebo", "plastic", "platform", "pollen", "polyester", "principles", "professional", "professor", "profile", "program", "programme", "programmer", "propaganda", "quarantine", "records", "referendum", "reform", "repairs", "reservation", "robot", "robotics", "romantic", "roots", "rotor", "routine", "scenario", "sector", "seminar", "senate", "senator", "sensor", "slogan", "spectrum", "spiral", "standards", "statistics", "strategic", "strategy", "studio", "symbol", "symbolic", "symbolism", "syndrome", "talks", "telescope", "therapist", "therapy", "tourist", "tractor", "traffic", "trauma", "trillion", "tsunami", "tunes", "tunnel", "turbine", "uniform", "virus", "voltage", "weapons", "writings"]);
-const RMW=new Set(["Internet", "TRUE", "a few", "a little", "a lot", "a lot of", "aeroplane", "airplane", "app", "banana", "basketball", "be", "black", "blog", "blue", "brown", "burger", "cafe", "camera", "can't", "centimetre", "championship", "computer", "cop", "curry", "dad", "diesel", "do", "doctor", "donut", "download", "earlier", "eighth", "eightieth", "eighty", "email", "farm animals", "farmers", "ferry", "fifteenth", "fifth", "fiftieth", "fifty", "filled", "film", "fireman", "football", "for", "fortieth", "forty", "fourteenth", "fourth", "from", "giraffe", "go", "golf", "goodbye", "granddad", "grandma", "grandpa", "granny", "gray", "greatest", "green", "grey", "guitar", "hacker", "hamburger", "hashtag", "have", "helicopter", "hello", "hi", "highest", "hotel", "how are you", "how's it going", "in", "ketchup", "kick a ball", "kilogram", "kilometre", "laptop", "lemonade", "like this", "lips", "mango", "marathon", "menu", "metro", "million", "mister", "mom", "motorbike", "movie theater", "muffin", "mum", "must", "nearer", "nearest", "newest", "next day", "ninetieth", "ninety", "ninth", "no thanks", "noodles", "novels", "of", "okay", "on", "one more", "one time", "online", "ow", "paid", "parents", "password", "pasta", "pc", "penguin", "pink", "pizza", "plants", "please", "podcast", "policeman", "pony", "protein", "purple", "puzzle", "radio", "red", "relatives", "ride a bus", "rules", "sandwich", "seen", "selfie", "seventh", "seventieth", "seventy", "shampoo", "should", "singers", "sir", "sixth", "sixtieth", "sixty", "ski", "sleeping", "small child", "small group", "small lake", "smartphone", "so", "soda", "soldiers", "spaghetti", "spam", "stadium", "started", "steps", "stories", "subway", "sushi", "sweets", "taco", "taken", "taxi", "telephone", "television", "tell me", "tennis", "tenth", "thank you", "thanks", "things", "third", "thirteenth", "thirtieth", "thirty", "time of year", "to", "tomato sauce", "tournament", "tram", "tuna", "tv", "twelfth", "twelve months", "twentieth", "two times", "understood", "up", "upload", "username", "vegan", "very healthy", "very much", "very thankful", "video", "visa", "vitamin", "waffle", "watching", "what number", "what price", "what's the price", "what's your job", "white", "why", "with", "woods", "written", "yeah", "years", "yellow", "yes", "yoga", "yogurt", "you", "yummy", "zebra", "zero"]);
+const RMX=new Set(["actor", "algorithm", "amateur", "ancestors", "animation", "assistant", "astronomer", "bacteria", "bipolar", "bravo", "cameraman", "cartel", "category", "cement", "ceramic", "chances", "courts", "crater", "crystal", "cultural", "decorative", "delta", "democratic", "descendants", "diplomacy", "dollar", "drama", "dramatic", "economic", "economist", "economy", "ecosystem", "editor", "emissions", "employees", "expenses", "fees", "figures", "formula", "funds", "gallon", "garments", "germs", "hormone", "industrial", "inhabitants", "insults", "jewels", "leftovers", "legends", "lemon", "liberalism", "litre", "manifesto", "mathematics", "median", "metre", "milligram", "millimetre", "minibus", "mittens", "module", "motivation", "motor", "musical", "mutation", "normally", "obesity", "opera", "orchestra", "organizer", "origins", "panel", "parliament", "patent", "pedal", "piano", "pilot", "placebo", "pollen", "polyester", "principles", "program", "programme", "programmer", "propaganda", "quarantine", "records", "referendum", "reform", "repairs", "reservation", "robotics", "roots", "rotor", "scenario", "seminar", "sensor", "slogan", "standards", "statistics", "strategic", "studio", "symbolic", "symbolism", "syndrome", "talks", "therapist", "tourist", "tractor", "traffic", "trauma", "trillion", "tsunami", "tunes", "turbine", "virus", "voltage", "weapons", "writings"]);
+const RMW=new Set(["Internet", "TRUE", "a few", "a little", "a lot", "a lot of", "aeroplane", "airplane", "app", "basketball", "be", "blog", "blue", "brown", "burger", "can't", "centimetre", "championship", "computer", "cop", "curry", "dad", "diesel", "do", "donut", "download", "earlier", "eighth", "eightieth", "eighty", "email", "farm animals", "farmers", "fifteenth", "fifth", "fiftieth", "fifty", "filled", "film", "fireman", "for", "fortieth", "forty", "fourteenth", "fourth", "giraffe", "go", "goodbye", "granddad", "grandma", "grandpa", "granny", "gray", "greatest", "grey", "guitar", "hacker", "hamburger", "hashtag", "have", "helicopter", "hello", "hi", "highest", "how are you", "how's it going", "in", "ketchup", "kick a ball", "kilogram", "kilometre", "laptop", "lemonade", "like this", "lips", "mango", "marathon", "menu", "metro", "mister", "mom", "motorbike", "movie theater", "muffin", "mum", "must", "nearer", "nearest", "newest", "next day", "ninetieth", "ninety", "ninth", "no thanks", "noodles", "novels", "of", "okay", "on", "one more", "one time", "online", "ow", "paid", "parents", "password", "pasta", "pc", "penguin", "pizza", "plants", "please", "podcast", "policeman", "pony", "purple", "radio", "relatives", "ride a bus", "rules", "sandwich", "seen", "selfie", "seventh", "seventieth", "seventy", "shampoo", "should", "singers", "sir", "sixth", "sixtieth", "sixty", "sleeping", "small child", "small group", "small lake", "smartphone", "so", "soda", "soldiers", "spaghetti", "spam", "stadium", "started", "steps", "stories", "subway", "sushi", "sweets", "taco", "taken", "telephone", "television", "tell me", "tennis", "tenth", "thank you", "thanks", "things", "third", "thirteenth", "thirtieth", "thirty", "time of year", "to", "tomato sauce", "tuna", "tv", "twelfth", "twelve months", "twentieth", "two times", "understood", "up", "upload", "username", "vegan", "very healthy", "very much", "very thankful", "video", "visa", "vitamin", "waffle", "watching", "what number", "what price", "what's the price", "what's your job", "white", "why", "with", "woods", "written", "yeah", "years", "yellow", "yes", "yoga", "yogurt", "you", "yummy", "zebra", "zero"]);
 /* Çok basit A1/A2 kelimeleri sözlük ve sorulardan çıkarıldı (veri words.js'te duruyor) */
 const W=DATA.map((r,i)=>({id:i,word:r[0],def:r[1],tr:r[2],pos:r[3],ex:r[4],syn:r[5],ant:r[6],level:(r[7]||'').toUpperCase(),pron:r[8],v2:r[9],v3:r[10],sn:(window.SENSES&&window.SENSES[r[0]])||[],exs:(window.EXS&&window.EXS[r[0]])||[]})).filter(w=>!(((w.level==='A1'||w.level==='A2')&&RMW.has(w.word))||(RMX.has(w.word)&&/^(B1|B2|C1)$/.test(w.level))));
 const BYWORD=new Map(W.map(w=>[w.word,w]));
@@ -606,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.198.7';
+const APP_VERSION = '4.206.15';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1143,6 +1149,8 @@ function mergeStates(a,b){
   {const q=Object.assign({},ot.exq||{});Object.keys(m.exq||{}).forEach(k=>{q[k]=(q[k]|0)|(m.exq[k]|0)});m.exq=q}
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
+  {const x={};[ot.fin||{},m.fin||{}].forEach(o=>Object.keys(o).forEach(k=>{const a=x[k];if(!a)x[k]=o[k];else{const n=(o[k].u||0)>(a.u||0)?o[k]:a;x[k]=Object.assign({},n,{b:Math.max(a.b||0,o[k].b||0)})}}));if(ot.fin||m.fin)m.fin=x}   // İngilizce Final sonuçları
+  ['tt','finU'].forEach(k=>{if((ot[k]||'')>(m[k]||''))m[k]=ot[k]});   // bugünün testi çözüldü / İngilizce Final kilidi açıldı
   {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
   if(ot.plr||m.plr)m.plr=Object.assign({},ot.plr||{},m.plr||{});   // seviye tespiti sonuçları: birleşir
   {const x=m.plc,y=ot.plc;if(y&&(!x||(y.u||0)>(x.u||0)))m.plc=y;if(m.plc&&m.plr&&m.plr[m.plc.id])delete m.plc}   // yarım kalan seviye tespiti: en son ilerleyen kazanır
@@ -1431,7 +1439,25 @@ ${sp(30,150,9,0)}${sp(330,95,8,.6)}${sp(188,150,7,1.1)}${sp(52,330,8,.3)}${sp(32
 const PL_AD={from:'2026-12-03',to:'2026-12-09'};   // Seviye tespiti afişi: 1 hafta her girişte (seviye tespiti açık olanlara)
 ADS.unshift({id:'pl-duyuru',name:'Seviye tespiti',once:true,cls:'oda',due:()=>{const t=today();return PL_ON()&&t>=PL_AD.from&&t<=PL_AD.to},
   html:()=>`<img src="img/ann/pl-4184.jpg" alt="Yeni: Seviye tespiti, Sınav bölümünde. A1'den C2'ye İngilizcede tam olarak nerede olduğunu öğren. 12 bölüm: kelime, gramer, okuma, dinleme, dikte, yazma. Yazını yapay zekâ değerlendirir; sonucuna göre çalışma planı, gelişim grafiği ve seviye sıralaması. Yaklaşık 75 dakika; ara verip sonra devam edebilirsin, 21 günde bir yeniden ölçebilirsin." style="display:block;width:100%;height:auto"><button class="adgo" type="button" data-adgo="pl">🧭 Seviyeni ölç</button>`});
+/* İngilizce Final afişi (kadife kırmızı): final dönemi boyunca her girişte */
+const FIN_AD={from:'2026-12-21',to:'2026-12-31'};
+ADS.unshift({id:'fin-duyuru',name:'İngilizce Final',once:true,cls:'fina',due:()=>{const t=today();return t>=FIN_AD.from&&t<=FIN_AD.to},
+  html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(y,size,fill,txt,w=800,extra='')=>`<text x="180" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
+    row=(y,ic,a,b,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="34" y="${y}" width="292" height="56" rx="14" fill="#2a0610" stroke="#d6aa5a" stroke-opacity=".55"/><text x="64" y="${y+37}" text-anchor="middle" font-size="24">${ic}</text><text x="92" y="${y+25}" font-family="${F}" font-weight="800" font-size="15" fill="#ffe08a">${a}</text><text x="92" y="${y+43}" font-family="${F}" font-size="11.5" fill="#e6c46a">${b}</text></g>`,
+    st=(x,y,r,d)=>`<path class="ad-tw" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#ffe9a8"/>`;
+    return`<svg viewBox="0 0 360 460" role="img" aria-label="İngilizce Final bölümü açıldı: üniteler ve kelimeler, sınav formatında denemeler, yapay zekâ puanlı konuşma sınavı. Çalışma menüsünden İngilizce Final'e dokun.">
+<defs><radialGradient id="finBg" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#9c1c38"/><stop offset=".5" stop-color="#5e0f22"/><stop offset="1" stop-color="#2c050f"/></radialGradient></defs>
+<rect width="360" height="460" fill="url(#finBg)"/><rect x="12" y="12" width="336" height="436" rx="14" fill="none" stroke="#d6aa5a" stroke-width="1.5"/><rect x="18" y="18" width="324" height="424" rx="10" fill="none" stroke="#d6aa5a" stroke-opacity=".4"/>
+<g class="ad-in" style="--d:.05s">${T(58,13,'#e6c46a','FİNAL HAFTASI',800,'letter-spacing="5"')}${T(106,44,'#ffe08a','İNGİLİZCE')}${T(152,44,'#ffe08a','FİNAL')}<path d="M110 168h58M192 168h58" stroke="#d6aa5a" stroke-width="1.5"/><path d="M180 161l7 7-7 7-7-7Z" fill="#ffe08a"/></g>
+<g class="ad-in" style="--d:.3s">${T(198,15,'#f3d27a','Finale uygulamada hazırlan',600)}</g>
+${row(214,'📚','Üniteler ve kelimeler','Derste işlenen konularla alıştırmalar',.5)}
+${row(280,'📝','Sınav formatında denemeler','35 dinleme + 35 okuma sorusu',.75)}
+${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalarını söyler',1)}
+<g class="ad-in" style="--d:1.3s">${T(428,11.5,'#e6c46a','🔒 Açmak için: bugünün testi + günlük hedef + bildirimler',600)}</g>
+${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
+</svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
 function adCss(){return`
+#adov .adb.fina{overflow:auto;border-color:#d6aa5a;background:#2c050f}#adov .adb.fina .adt{display:none}#adov .adb.fina svg{max-height:none}#adov .adb.fina .adgo{background:linear-gradient(#ffe08a,#d6aa5a);color:#3a0814}#adov .adb.fina .adc{background:#3a0814;color:#f3d27a}
 #adov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.62);backdrop-filter:blur(3px);animation:adfade .25s ease both}
 #adov .adb{position:relative;width:min(92vw,400px);max-height:92vh;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #ffe29a;background:#fff;animation:adbox .45s cubic-bezier(.2,1.3,.4,1) both}
 #adov svg{display:block;width:100%;height:auto;max-height:80vh}
@@ -1467,7 +1493,7 @@ function adShow(){
   if(!document.getElementById('adcss')){const s=document.createElement('style');s.id='adcss';s.textContent=adCss();document.head.appendChild(s)}
   const o=document.createElement('div');o.id='adov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reklam: '+a.name);
   o.innerHTML=`<div class="adb${a.once?' rka':''}${a.cls?' '+a.cls:''}"><span class="adt">${a.once?'Duyuru':'Reklam'}</span><button class="adx" aria-label="Kapat" type="button">×</button>${a.svg?a.svg():a.html()}<button class="adc" type="button">Kapat ve devam et</button></div>`;
-  o.addEventListener('click',e=>{if(e.target.closest('[data-adgo]')){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
+  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
   document.addEventListener('keydown',adKey);
   document.body.appendChild(o);
 }
@@ -1908,8 +1934,8 @@ function vHelp(){
     '<b>Kalıplar</b>: Gramer ekranının üstündeki seçimle Kalıplar\'a geçersin. Gramer konusunun altındaki "İlgili kalıplar" ve kalıp grubunun altındaki "İlgili gramer konuları" satırlarındaki mavi <b>Git →</b> düğmeleriyle ikisi arasında doğrudan gidersin.']))}
   ${sec('🗣 Kalıplar ve Sınav',li([
     '<b>Kalıplar</b> (Gramer menüsünde): günlük ve akademik ifade kalıpları, '+(window.PHRASES?window.PHRASES.length+' grup halinde':'gruplar halinde')+' (selamlaşma, fikir belirtme, öneri, rica, telefon ve e-posta, phrasal verb, deyim, kolokasyon vb.). Kalıba dokununca Türkçesi ve örnek cümlesi açılır; ▶ ile sesli duyabilir, ☆ ile kaydedebilirsin. Her grubun sonundaki sorular kalıbı diyalogda ve boşlukta kullanmanı ister. Kaydettiğin kalıplar Kaydedilenler\'de görünür; kalıp soruları Bugünün testinde de çıkar.',
-    '<b>Sınav</b>: Cambridge sınavlarının formatında A2, B1, B2 ve C1 sınavları; her sınavda <b>okuma, dinleme, yazma ve konuşma</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
-    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Bir seviyenin Sınav 2\'si, o seviyenin Sınav 1\'i bitince hemen açılır. Dört bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Yazma ve konuşma, sınavı bitirince yapay zekâ ile değerlendirilir (günde 1 sınav değerlendirmesi; hak dolarsa ertesi gün sonuç sayfasını açınca otomatik değerlendirilir). Resmî Cambridge sınavı değildir.',
+    '<b>Sınav</b>: Cambridge sınavlarının formatında A2, B1, B2 ve C1 sınavları; her sınavda <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
+    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. Sınav 1\'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Bir seviyenin Sınav 2\'si, o seviyenin Sınav 1\'i bitince hemen açılır. Üç bölüm de bitince bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Konuşma, sınavı bitirince yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonrasında günde 1 değerlendirme hakkı; hak dolarsa ertesi gün sonuç sayfasını açınca otomatik değerlendirilir). Resmî Cambridge sınavı değildir.',
     '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez. Yazmada kelime sayısı, maddeler ve bağlaçlar canlı kontrol edilir, bitirince öz değerlendirme ve örnek cevap açılır; konuşmada konuşman yazıya dökülür ve örnek cevapla karşılaştırırsın. Çalışmalarda yapay zekâ değerlendirmesi yoktur.',
     '<b>Çalışmada tamamlanan bölüm</b>: listenin sonuna iner, sonucu yanında yazar ("✓ 5/5" ya da "✓ Tamamlandı"). <b>15 gün sonra</b> "↺ Sıfırla" ile yeniden çözebilirsin.',
     '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → 📝 Sınavlar sekmesinden görürsün.']))}
@@ -2988,14 +3014,14 @@ const isPhr=w=>/\s/.test(String(w.word||w).trim());   // birden fazla kelimeli k
 const kindOK=(k,w)=>!k||k==='h'||(k==='i')===isPhr(w);
 const typeOK=w=>kindOK(S.set.kind,w)&&lvOk(S.set.type,posGroup(w));
 /* ---------- Odak modu: çekirdek liste (core.js, tools/core/build.py) ---------- */
-let CORESET=null,COREIX=null,CORESIG='';
+let CORESET=null,COREIX=null,CORESIG='';const FOVMIN=Date.parse('2026-12-22T07:50:00Z');
 /* yöneticinin herkes için yaptığı Odak ekle/çıkar (Supabase core_edits): GCORE {kelime: 1|-1} */
 let GCORE={},GCORESIG=0;
 try{GCORE=JSON.parse(localStorage.getItem('kd-gcore')||'{}')}catch(e){}
 function gcoreBase(){   // dağıtılan liste + yönetici düzenlemeleri; eklenen kelime kendi seviyesinde sıklığına göre yerine girer
-  const C=(window.CORE||[]).filter(k=>GCORE[k]!==-1),F=window.FREQ||{},LI=w=>Math.max(0,['B1','B2','C1'].indexOf((BYWORD.get(w)||{}).level));
+  const C=(window.CORE||[]).slice(),F=window.FREQ||{},LI=w=>Math.max(0,['B1','B2','C1'].indexOf((BYWORD.get(w)||{}).level));
   const set=new Set(C);
-  Object.keys(GCORE).filter(k=>GCORE[k]===1&&BYWORD.has(k)&&!set.has(k)).sort((a,b)=>(F[b]||0)-(F[a]||0)).forEach(k=>{
+  [].filter(k=>0).sort((a,b)=>(F[b]||0)-(F[a]||0)).forEach(k=>{
     const l=LI(k),f=F[k]||0;let i=C.findIndex(x=>{const lx=LI(x);return lx>l||(lx===l&&(F[x]||0)<f)});if(i<0)i=C.length;C.splice(i,0,k);set.add(k)});
   return C;
 }
@@ -3008,7 +3034,8 @@ async function gcoreSet(w,op){
   try{localStorage.setItem('kd-gcore',JSON.stringify(GCORE))}catch(e){}GCORESIG++;CORESET=null;return true;
 }
 function coreInit(){   // çekirdek = dağıtılan liste + yönetici düzenlemeleri + kullanıcının kendi ekle/çıkarı (S.fov: >0 eklendi, <0 çıkarıldı)
-  const F=S.fov||{},ks=Object.keys(F),sig=GCORESIG+'#'+ks.length+'|'+ks.reduce((a,k)=>a+F[k],0);
+  const F0=S.fov||{},F={};Object.keys(F0).forEach(k=>{if(Math.abs(F0[k])>=FOVMIN)F[k]=F0[k]});   // 22 Ara 2026 10:50 öncesi kişisel ekle/çıkarlar yok sayılır: Odak = yalnız kitap listesi
+  const ks=Object.keys(F),sig=GCORESIG+'#'+ks.length+'|'+ks.reduce((a,k)=>a+F[k],0);
   if(CORESET&&sig===CORESIG)return;CORESIG=sig;
   const C=gcoreBase(),add=ks.filter(k=>F[k]>0&&BYWORD.has(k)&&C.indexOf(k)===-1).sort((a,b)=>F[a]-F[b]);
   const L=add.concat(C.filter(k=>!(F[k]<0)));   // kendi eklediklerin listenin başına gelir
@@ -3249,7 +3276,7 @@ function answerText(){
 }
 function next(){
   const qz=UI.quiz;
-  if(qz.i+1>=qz.items.length){qz.done=true;if(qz.mode==='exam')examSave(qz)}else qz.i++;
+  if(qz.i+1>=qz.items.length){qz.done=true;if(qz.mode==='exam')examSave(qz);if(qz.mode==='today'){S.tt=today();save()}}else qz.i++;
   render();window.scrollTo(0,0);
 }
 
@@ -3286,7 +3313,7 @@ const GRAM_ON=true;   // Gramer: herkese açık (A1–C2)
 const GRAM_BETA=true;   // C1 gramer, Kalıplar ve Sınav artık herkese açık
 const GRAM_HIDE=['C1','C2'];
 const gramList=()=>(window.GRAMMAR||[]).filter(t=>GRAM_BETA||!GRAM_HIDE.includes(t.lv));
-const NEWF_D={pet:'2026-11-10'};   // yeni menüler (eklenme tarihi): ilk açılışta ya da NEW_DAYS gün sonra 'Yeni' işareti kalkar
+const NEWF_D={pet:'2026-11-10',fin:'2026-12-21'};   // yeni menüler (eklenme tarihi): ilk açılışta ya da NEW_DAYS gün sonra 'Yeni' işareti kalkar
 const nwSeen=()=>{try{return JSON.parse(localStorage.getItem('kd-new1')||'{}')}catch(e){return{}}};
 const NEWT_D={'p:bcomp':'2026-11-21','p:bhosp':'2026-11-21','p:bserv':'2026-11-21','p:bproc':'2026-11-21','p:bmedia':'2026-11-21','p:bhotel':'2026-11-20','p:bhealth':'2026-11-20','p:bshop':'2026-11-20','p:bspeak':'2026-11-20','p:bwrite':'2026-11-20','p:bjob':'2026-11-20','p:bdebate':'2026-11-20','p:bstudy':'2026-11-20','p:btrans':'2026-11-20','p:binvite':'2026-11-20','p:bsmall':'2026-11-20','p:bnarr':'2026-11-20','p:binstr':'2026-11-20','p:bfeel':'2026-11-20','p:bempath':'2026-11-21','p:bapol':'2026-11-21','p:bclar':'2026-11-21'};   // yeni eklenen konu/gruplar ('g:<gramer id>' / 'p:<kalıp grubu id>'): eklenme tarihi; kullanıcı açana kadar ya da NEW_DAYS gün dolana kadar 'Yeni' işareti durur
 const NEW_DAYS=14;
@@ -3297,8 +3324,8 @@ const NT={gram:'g:',phr:'p:'};
 const nwIs=k=>NT[k]?(NEWT.some(x=>x.startsWith(NT[k])&&!nwSeen()[x])||(!!NEWF[k]&&!nwSeen()[k])):((NEWT.includes(k)||!!NEWF[k])&&!nwSeen()[k]);
 const nwBd=k=>nwIs(k)?' <span class="nw">Yeni</span>':'';
 const nwMark=k=>{if(!nwIs(k))return;try{const o=nwSeen();o[k]=1;localStorage.setItem('kd-new1',JSON.stringify(o))}catch(e){}};
-const STUDY=[['dict','Sözlük'],['quiz','Test'],['review','Tekrar'],['saved','Kaydedilenler']].concat(GRAM_ON?[['gram','Gramer']]:[]).concat(GRAM_BETA?[['pet','Sınav']]:[]);   // Kalıplar ve Sınav: herkese açık
-const isStudy=t=>(t==='gram'&&GRAM_ON)||((t==='pet'||t==='phr')&&GRAM_BETA)||t==='dict'||t==='quiz'||t==='review'||t==='exam'||t==='saved';
+const STUDY=[['dict','Sözlük'],['quiz','Test'],['review','Tekrar'],['saved','Kaydedilenler']].concat(GRAM_ON?[['gram','Gramer']]:[]).concat(GRAM_BETA?[['pet','Sınav']]:[]).concat([['fin','İngilizce Final']]);   // Kalıplar ve Sınav: herkese açık
+const isStudy=t=>(t==='gram'&&GRAM_ON)||((t==='pet'||t==='phr')&&GRAM_BETA)||t==='dict'||t==='quiz'||t==='review'||t==='exam'||t==='saved'||t==='fin';
 const isSaved=w=>!!(S.sav&&S.sav[w]>0);
 function toggleSaved(w){S.sav=S.sav||{};S.sav[w]=isSaved(w)?-Date.now():Date.now();save()}
 const savedWords=()=>Object.keys(S.sav||{}).filter(k=>S.sav[k]>0&&BYWORD.has(k)).sort((a,b)=>S.sav[b]-S.sav[a]).map(k=>BYWORD.get(k));
@@ -3378,7 +3405,8 @@ function vGram(){
 }
 function studySeg(){
   if(UI.quiz)return'';
-  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done)||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
+  if(UI.tab==='fin'&&(UI.spk||UI.sq&&UI.sq.mode==='f'&&!UI.sq.done))return'';
+  if(UI.tab==='pet'&&((UI.sq&&!UI.sq.done&&UI.sq.mode!=='f')||UI.sxw||(UI.ps&&(UI.ps.st==='rec'||UI.ps.exam))))return'';
   if(UI.tab==='quiz'&&UI.qmode==='duel')return'';   // düello ortadaki ana menüden açılır, çalışma sekmeleri görünmez
   if(UI.tab==='quiz'&&UI.qmode==='duel'&&['count','play','wait'].includes(DUEL.phase))return'';
   return`<div class="seg" style="margin-bottom:12px">${STUDY.filter(x=>x[0]!=='duel').map(([k,l])=>k==='quiz'||k==='duel'?`<button class="chip" aria-pressed="${UI.tab==='quiz'&&(k==='duel')===(UI.qmode==='duel')}" data-act="qmode" data-v="${k==='duel'?'duel':'solo'}">${l}</button>`:`<button class="chip" aria-pressed="${UI.tab===k||(k==='gram'&&UI.tab==='phr')}" data-tab="${k}"${k==='exam'?` style="background:#6b1f3a;border-color:#6b1f3a;color:#fff;${UI.tab===k?'box-shadow:0 0 0 2px #c05a7d;font-weight:700':'opacity:.9'}"`:''}>${l}${nwIs(k)||(k==='gram'&&nwIs('phr'))?'<span class="nw">Yeni</span>':''}</button>`).join('')}</div>`;
@@ -3386,7 +3414,7 @@ function studySeg(){
 function renderNav(){
   const adm=true,inDuel=UI.tab==='quiz'&&UI.qmode==='duel';   // ortadaki düello butonu herkeste
   const nv=$('#nav');nv.classList.toggle('adm5',adm);
-  const btn=([k,l])=>`<button data-tab="${k}" ${(k==='study'?isStudy(UI.tab)&&!(adm&&inDuel):UI.tab===k)?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${k==='study'&&!isStudy(UI.tab)&&['phr','pet','gram'].some(nwIs)?'<i class="nbd">Yeni</i>':''}</button>`;
+  const btn=([k,l])=>`<button data-tab="${k}" ${(k==='study'?isStudy(UI.tab)&&!(adm&&inDuel):UI.tab===k)?'aria-current="page"':''}>${ICON[k]}<span>${l}</span>${k==='study'&&!isStudy(UI.tab)&&['phr','pet','gram','fin'].some(nwIs)?'<i class="nbd">Yeni</i>':''}</button>`;
   const duel=`<button class="duelb" data-act="qmode" data-v="duel" aria-label="Düello" ${inDuel?'aria-current="page"':''}><img src="duel-nav.svg" alt="" width="92" height="120"><span>Düello</span></button>`;
   nv.innerHTML=adm?TABS.slice(0,2).map(btn).join('')+duel+TABS.slice(2).map(btn).join(''):TABS.map(btn).join('');
   fabUpdate();
@@ -3482,6 +3510,7 @@ function render(){
   else if(UI.tab==='saved')h=vSaved();
   else if(UI.tab==='gram'&&GRAM_ON)h=vGram();
   else if(UI.tab==='pet'&&GRAM_BETA)h=vSx();
+  else if(UI.tab==='fin')h='<div class="kv finkv">'+vFin()+'</div>';
   else if(UI.tab==='phr'&&GRAM_BETA)h=vPhr();
   else if(UI.tab==='rank')h=vRank();
   else if(UI.tab==='chat')h=vChat();
@@ -3528,7 +3557,7 @@ function focusCard(){
   if(!(window.CORE||[]).length)return'';
   const on=focusOn(),c=coreStat(),p=c.t?c.n/c.t:0;
   return`<div class="card stack" style="${on?'border-color:var(--accent)':''}"><div class="row" style="justify-content:space-between;align-items:center;gap:10px">
-    <div><b>🎯 Odak modu</b> ${on?'<span class="badge ok">Açık</span>':'<span class="badge">Kapalı</span>'}<div class="muted small">B1, B2, C1 ve C2'den seçilmiş ${nf(c.t)} kelimelik liste. <b>Listeyi sen düzenleyebilirsin</b>: sözlükte kelimenin altındaki 🎯 düğmesiyle ekle ya da çıkar. Açıkken yeni kelimeler yalnız bu listeden gelir.</div></div>
+    <div><b>🎯 Odak modu</b> ${on?'<span class="badge ok">Açık</span>':'<span class="badge">Kapalı</span>'}<div class="muted small">İngilizce hocalarının belirttiği kaynaklardaki ${nf(c.t)} kelimelik liste. <b>Listeyi sen düzenleyebilirsin</b>: sözlükte kelimenin altındaki 🎯 düğmesiyle ekle ya da çıkar. Açıkken yeni kelimeler yalnız bu listeden gelir.</div></div>
     <button class="btn ${on?'':'primary'}" data-act="focus-tg" style="flex:0 0 auto">${on?'Kapat':'Aç'}</button></div>
     <div><div class="row small" style="justify-content:space-between"><span>Çekirdekten öğrendiğin</span><b>${nf(c.n)} / ${nf(c.t)}</b></div>
     <div style="height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(p*1000)/10}%;background:var(--accent)"></div></div></div></div>`;
@@ -3584,7 +3613,7 @@ const trType=g=>TYPE_TR[g]||g;
 function dictFiltered(){
   const D=UI.dict,q=D.q.trim().toLowerCase(),fo=focusOn();coreInit();
   const r=W.filter(w=>{
-    if(!kindOK(D.kind||'w',w))return false;   // Kelimeler / İfadeler sekmesi
+    if(!kindOK(D.kind||'h',w))return false;   // Kelimeler / İfadeler sekmesi
     if(D.fx==='out'){if(CORESET.has(w.word)&&w.word!==D.open)return false}   // Odak dışı: listede olmayanlar (eklemek için)
     else if(fo&&!CORESET.has(w.word)&&w.word!==D.open)return false;   // aileden/bağlantıdan açılan kelime odakta olmasa da görünür
     if(!lvOk(D.level,w.level))return false;
@@ -3620,18 +3649,17 @@ function entryHtml(w,fixed){   // fixed: vize kelime listesi, sözlükteki açı
   return`<div class="entry"><button class="head" ${fixed?'':`data-act="toggle" data-w="${esc(w.word)}" `}aria-expanded="${open}">
     <span><span class="w">${esc(w.word)}</span> <span class="mono muted">${esc(w.pron)}</span><br><span class="tr">${esc(w.def||(w.phr?w.tr:''))}</span></span>
     <span class="row" style="justify-content:flex-end;gap:6px">${st}${(window.CORE||[]).length&&!w.phr&&!w.gram&&inFocus(w.word)?'<span title="Odak listende" aria-label="Odak listende">🎯</span>':''}${lvTag(w.level)}</span></button>
-    ${CLOUD.admin&&!fixed&&!w.phr&&!w.gram?admQuick(w):''}
     ${open?`<dl><dt>Türkçe</dt><dd>${esc(w.tr)}</dd><dt>Tür</dt><dd>${esc(w.pos)}</dd><dt>Örnek</dt><dd><i>${esc(w.ex)}</i>${w.phr?'<br><span class="extr">('+esc(w.phr.ex[1])+')</span>':exTr(w)}</dd>${exMore(w)}${labHtml(w)}${confHtml(w)}${patHtml(w)}${afxHtml(w)}${famHtml(w)}${mwHtml(w)}
       ${has(w.syn)?`<dt>Eş anlam</dt><dd>${esc(w.syn)}</dd>`:''}${has(w.ant)?`<dt>Zıt anlam</dt><dd>${esc(w.ant)}</dd>`:''}
       ${senseHtml(w)}
       ${w.v2?`<dt>V2 - V3</dt><dd class="mono">${esc(w.v2)} - ${esc(w.v3)}</dd>`:''}
-      <dt></dt><dd class="row" style="gap:8px"><button class="say" data-say="${esc(w.word)}" data-pron="${esc(w.pron)}">Dinle</button><button class="say" data-act="sv-w" data-w="${esc(w.word)}" aria-pressed="${isSaved(w.word)}">${isSaved(w.word)?'★ Kaydedildi':'☆ Kaydet'}</button>${(window.CORE||[]).length?`<button class="say" data-act="fo-w" data-w="${esc(w.word)}" aria-pressed="${inFocus(w.word)}">${inFocus(w.word)?'🎯 Odakta · çıkar':'🎯 Odağa ekle'}${CLOUD.admin?' (herkes)':''}</button>`:''}</dd>${CLOUD.admin&&!w.phr&&!w.gram?`<dt>🛡 Seviye</dt><dd><div class="row" style="gap:4px;flex-wrap:wrap">${LEVELS.map(l=>`<button class="chip" style="padding:3px 10px;min-height:30px" aria-pressed="${w.level===l}" data-act="adm-lv" data-w="${esc(w.word)}" data-v="${l}">${l}</button>`).join('')}${WLV.ov[w.word]?`<button class="chip" style="padding:3px 10px;min-height:30px" data-act="adm-lv" data-w="${esc(w.word)}" data-v="">↺ ${esc(WLV.orig.get(w.word)||'')}</button>`:''}</div><div class="small muted" style="margin-top:2px">${WLV.ov[w.word]?'Elle ayarlandı · varsayılan '+esc(WLV.orig.get(w.word)||''):'Yönetici: dokunarak seviyeyi herkes için değiştir'}</div></dd>`:''}</dl>`:''}</div>`;
+      <dt></dt><dd class="row" style="gap:8px"><button class="say" data-say="${esc(w.word)}" data-pron="${esc(w.pron)}">Dinle</button><button class="say" data-act="sv-w" data-w="${esc(w.word)}" aria-pressed="${isSaved(w.word)}">${isSaved(w.word)?'★ Kaydedildi':'☆ Kaydet'}</button>${(window.CORE||[]).length?`<button class="say" data-act="fo-w" data-w="${esc(w.word)}" aria-pressed="${inFocus(w.word)}">${inFocus(w.word)?'🎯 Odakta · çıkar':'🎯 Odağa ekle'}</button>`:''}</dd></dl>`:''}</div>`;
 }
 function dictList(){
   const f=dictFiltered(),D=UI.dict;
   const shown=f.slice(0,D.limit);
-  let oth='';if(D.q.trim()){const k0=D.kind||'w',k1=k0==='i'?'w':'i';D.kind=k1;const n=dictFiltered().length;D.kind=k0;if(n)oth=`<button class="btn block" data-act="dk" data-v="${k1}" style="min-height:36px">${k1==='i'?'💬 İfadeler':'📖 Kelimeler'}'de ${nf(n)} sonuç daha →</button>`}   // aranan şey öbür sekmede de varsa
-  return`<div class="muted small" style="margin:2px 2px 0">${nf(f.length)} ${(D.kind||'w')==='i'?'ifade':'kelime'}</div>`+
+  let oth='';if(D.q.trim()&&(D.kind||'h')!=='h'){const k0=D.kind||'h',k1=k0==='i'?'w':'i';D.kind=k1;const n=dictFiltered().length;D.kind=k0;if(n)oth=`<button class="btn block" data-act="dk" data-v="${k1}" style="min-height:36px">${k1==='i'?'💬 İfadeler':'📖 Kelimeler'}'de ${nf(n)} sonuç daha →</button>`}   // aranan şey öbür sekmede de varsa
+  return`<div class="muted small" style="margin:2px 2px 0">${nf(f.length)} ${(D.kind||'h')==='i'?'ifade':(D.kind||'h')==='h'?'giriş':'kelime'}</div>`+
     (shown.length?shown.map(w=>entryHtml(w)).join(''):'<div class="empty">Bu filtrelerle sonuç bulunamadı.</div>')+oth+
     (f.length>shown.length?`<button class="btn block" data-act="more">Daha fazla göster (${nf(f.length-shown.length)})</button>`:'');
 }
@@ -3647,21 +3675,20 @@ function vSaved(){
   <div class="stack"><div class="card small muted">Testte ya da Sözlük'te "Kaydet" dediğin kelimeler burada, sözlükteki gibi tüm bilgileriyle durur. Kelimeye dokunup açabilirsin. Kaydettiklerin hesabına eşitlenir.</div>${savedWords().length?`<div class="row"><button class="btn primary" data-act="start-saved">Rastgele ${S.set.count} soru çöz</button><button class="btn" data-act="start-saved-all">Hepsini çöz</button></div><div class="small muted">Kelimenin tüm soruları sorulur. Daha önce doğru çözdüğün sorular puan vermez, henüz doğru çözmediklerin normal puan verir.</div>`:''}<div class="stack" id="dlist">${savedList()}</div></div>`;
 }
 let DKC=null;function DKN(){if(!DKC){DKC={w:0,i:0,gw:new Set(),gi:new Set()};W.forEach(w=>{if(isPhr(w)){DKC.i++;DKC.gi.add(posGroup(w))}else{DKC.w++;DKC.gw.add(posGroup(w))}})}return DKC}
-const DKG=()=>({w:DKN().gw,i:DKN().gi});
-function dFltSum(D){const b=(D.kind==='i'?'İfadeler':'Kelimeler')+' · ';const t=(D.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(D.level).split(',').join(', ');const st=D.status&&D.status!=='Hepsi'?' · '+D.status:'';const p=D.pos&&D.pos!=='Hepsi'?' · '+String(D.pos).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return b+t+st+p}
+const DKG=()=>({w:DKN().gw,i:DKN().gi,h:new Set([...DKN().gw,...DKN().gi])});
+function dFltSum(D){const b=(D.kind==='i'?'İfadeler':D.kind==='w'?'Kelimeler':'Hepsi')+' · ';const t=(D.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(D.level).split(',').join(', ');const st=D.status&&D.status!=='Hepsi'?' · '+D.status:'';const p=D.pos&&D.pos!=='Hepsi'?' · '+String(D.pos).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return b+t+st+p}
 function qFltSum(s){const k0={w:'Kelimeler · ',i:'İfadeler · '}[s.kind]||'';const t=(s.level||'Hepsi')==='Hepsi'?'Tüm seviyeler':String(s.level).split(',').join(', ');const p=s.type&&s.type!=='Hepsi'?' · '+String(s.type).split(',').map(x=>TYPE_TR[x]||x).join(', '):'';return k0+t+p}
 function vDict(){
   const D=UI.dict;
   return`<div class="top"><h1>Sözlük</h1><span class="muted small">${nf(W.length)} kayıt</span></div>
   <div class="stack">
-  ${CLOUD.admin?`<div class="card small row" style="justify-content:space-between;align-items:center;gap:8px;padding:8px 12px"><span>🛡 Seviye ayarı: <b>${nf(Object.keys(WLV.ov).length)}</b> · Odak düzenlemesi: <b>${nf(Object.keys(GCORE).length)}</b></span><button class="btn" data-act="wlv-copy" style="min-height:32px;padding:3px 12px;font-size:.82rem">📋 Kopyala</button></div>${UI.wlvTxt?`<textarea readonly style="width:100%;min-height:80px;font-size:.75rem" onclick="this.select()">${esc(UI.wlvTxt)}</textarea>`:''}`:''}
-  <input id="q" class="search" type="search" placeholder="${D.kind==='i'?'İfade, Türkçe karşılık veya tanım ara':'Kelime, Türkçe karşılık veya tanım ara'}" value="${esc(D.q)}" autocomplete="off">
+  <input id="q" class="search" type="search" placeholder="${D.kind==='i'?'İfade, Türkçe karşılık veya tanım ara':D.kind==='w'?'Kelime, Türkçe karşılık veya tanım ara':'Kelime, ifade, Türkçe karşılık veya tanım ara'}" value="${esc(D.q)}" autocomplete="off">
   ${(window.CORE||[]).length?`<div class="fbox"><div class="fbt">Kelime havuzu</div><div class="seg" role="group" aria-label="Kelime havuzu"><button class="chip" aria-pressed="${!focusOn()&&D.fx!=='out'}" data-act="focus-set" data-v="0">Tüm sözlük</button><button class="chip" aria-pressed="${focusOn()&&D.fx!=='out'}" data-act="focus-set" data-v="1">🎯 Odak (${nf(coreSize())})</button><button class="chip" aria-pressed="${D.fx==='out'}" data-act="dfx-out">➕ Odak dışı</button></div>${D.fx==='out'?'<div class="small muted" style="margin:5px 2px 0">Listende olmayanlar; 🎯 ile ekle.</div>':''}</div>`:''}
   <div class="fbox"><button class="fsum" data-act="dflt" aria-expanded="${!!D.fo}"><span class="fbt">Filtreler</span><span class="small muted" style="text-align:right">${esc(dFltSum(D))} ${D.fo?'▴':'▾'}</span></button>${D.fo?`<div class="stack" style="gap:8px;margin-top:8px">
-  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Bölüm</div><div class="seg" role="tablist" aria-label="Sözlük bölümü"><button class="chip" role="tab" aria-pressed="${(D.kind||'w')==='w'}" data-act="dk" data-v="w">📖 Kelimeler (${nf(DKN().w)})</button><button class="chip" role="tab" aria-pressed="${D.kind==='i'}" data-act="dk" data-v="i">💬 İfadeler (${nf(DKN().i)})</button></div></div>
+  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Bölüm</div><div class="seg" role="tablist" aria-label="Sözlük bölümü"><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='h'}" data-act="dk" data-v="h">🗂️ Hepsi (${nf(DKN().w+DKN().i)})</button><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='w'}" data-act="dk" data-v="w">📖 Kelimeler (${nf(DKN().w)})</button><button class="chip" role="tab" aria-pressed="${(D.kind||'h')==='i'}" data-act="dk" data-v="i">💬 İfadeler (${nf(DKN().i)})</button></div></div>
   <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Seviye <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Seviye (birden fazla seçilebilir)">${['Hepsi'].concat(LEVELS).map(v=>`<button class="chip" aria-pressed="${lvOn(D.level,v)}" data-f="level" data-v="${v}">${v}</button>`).join('')}</div></div>
   <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Durum</div>${chips('status',['Hepsi','Öğrenilmeyen','Öğrenilen','Tekrarda'],D.status)}</div>
-  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Tür <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Tür">${['Hepsi'].concat(POSG.filter(p=>DKG()[D.kind||'w'].has(p))).map(p=>`<button class="chip" aria-pressed="${lvOn(D.pos,p)}" data-f="pos" data-v="${esc(p)}">${esc(p==='Hepsi'?p:trType(p))}</button>`).join('')}</div></div></div>`:''}</div>
+  <div><div class="fbt" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px">Tür <span style="font-weight:400">(birden fazla)</span></div><div class="seg" role="group" aria-label="Tür">${['Hepsi'].concat(POSG.filter(p=>DKG()[D.kind||'h'].has(p))).map(p=>`<button class="chip" aria-pressed="${lvOn(D.pos,p)}" data-f="pos" data-v="${esc(p)}">${esc(p==='Hepsi'?p:trType(p))}</button>`).join('')}</div></div></div>`:''}</div>
   <div class="stack" id="dlist">${dictList()}</div></div>`;
 }
 /* ---------- sınav (ders kelimeleri) ---------- */
@@ -4071,10 +4098,10 @@ const SX_LV=['A2','B1','B2','C1'],SX_NM={A2:'A2 Key',B1:'B1 Preliminary',B2:'B2 
 const SX_BASE={A2:120,B1:140,B2:160,C1:180},SX_UP={A2:'B1',B1:'B2',B2:'C1',C1:'C2'},SX_DN={A2:'A1',B1:'A2',B2:'B1',C1:'B2'};
 const SX_SK={R:'Okuma',L:'Dinleme',W:'Yazma',S:'Konuşma'},SX_IC={R:'📖',L:'🎧',W:'✍️',S:'🎤'};
 const sxSkName=(lv,k)=>k==='R'&&(lv==='B2'||lv==='C1')?'Okuma ve dil kullanımı':SX_SK[k];
-const SX_VO={M:'Erkek',F:'Kadın',M2:'Erkek 2',F2:'Kadın 2'};
+const SX_VO={M:'Erkek',F:'Kadın',M2:'Erkek 2',F2:'Kadın 2',F3:'Kadın 3'};
 let SX_LOADING=false;
 function sxLoad(){if(window.SINAV||SX_LOADING)return;SX_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['sinav.js'])||('sinav.js?v='+APP_VERSION);s.onload=()=>{SX_LOADING=false;if(UI.tab==='pet'||UI.tab==='rank'||UI.me==='adm')render()};s.onerror=()=>{SX_LOADING=false;toast('Sınav dosyası yüklenemedi. İnternetini kontrol et.',4000)};document.head.appendChild(s)}
-const sxAud=n=>'audio/sx/'+n+'.mp3';
+const sxAud=n=>(n.startsWith('fin-')?'audio/fin/':'audio/sx/')+n+'.mp3';
 const sxScTxt=sc=>{const many=new Set(sc.map(x=>x[0])).size>1;return sc.filter(x=>!String(x[1]).startsWith('#')).map(x=>(many?SX_VO[x[0]]+': ':'')+x[1]).join('\n')};
 const sxPara=p=>p==null?null:Array.isArray(p)?p:String(p).split('\n');
 function sxXs(it){const L=String(it.pass[0]||'').split('\n'),t=it.xs;
@@ -4082,7 +4109,7 @@ function sxXs(it){const L=String(it.pass[0]||'').split('\n'),t=it.xs;
   if(t==='msg'){const nm=(L[L.length-1]||'').length<16&&L.length>2?L.pop():'';return`<div class="xphone" lang="en"><div class="xbar"><span>${esc(nm||'Mesaj')}</span><span>▂▄▆</span></div><div class="xscr"><div class="xbub">${L.map(x=>esc(x)).join('<br>')}</div></div></div>`}
   return''}
 function sxItems(p,owner){
-  const out=[],pass=sxPara(p.p),pau=p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
+  const out=[],pass=sxPara(p.p),pau=p.au?sxAud(owner+'-'+p.au):p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
   const b=(n,o)=>Object.assign({k:p.k,nm:p.nm,ins:n===1?p.ins:'',n,pt:p.title||'Metin',au:pau,sc:psc,pass},o);
   if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,xs:q.xs,a:q.a,tg:q.tg,e:q.e})));
   else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
@@ -4104,7 +4131,10 @@ const sxMMSS=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(
 const sxExam=id=>((window.SINAV||{}).exams||[]).find(x=>x.id===id);
 const SXI={};
 const sxExamItems=(X,k)=>SXI[X.id+k]||(SXI[X.id+k]=X.sec[k].parts.flatMap(p=>sxItems(p,X.id)));
-const sxWTasks=X=>X.sec.W.tasks.map(t=>t.choice?{choice:t.choice}:t);
+// v2 = hocanın final formatı: dinleme 35 + okuma 35 + konuşma 30, yazma yok
+const sxSecs=v=>v===2?['L','R','S']:['R','L','W','S'];
+const sxOld=(X,st)=>(st&&st.v||0)!==(X.v||0);   // sonuç, sınavın eski biçimiyle çözülmüş
+const sxWTasks=X=>(X.sec.W?X.sec.W.tasks:[]).map(t=>t.choice?{choice:t.choice}:t);
 const sxDone=(k,x)=>{try{return !!sxDoneRec(x.id)}catch(e){return false}};   // tamamlanan çalışmalar listenin sonuna iner
 const sxPracAll=()=>{const P=(window.SINAV||{}).prac||{},o=[];Object.keys(P).forEach(lv=>['R','L','W','S'].forEach(k=>(P[lv][k]||[]).forEach(x=>o.push([lv,k,x]))));return o};
 const sxWTask=id=>{const r=sxPracAll().find(([lv,k,x])=>k==='W'&&x.id===id);return r?r[2]:null};
@@ -4115,8 +4145,9 @@ let SXR=null,SXR_K='',SXST=null;
 const sxKey=()=>'kd-sx:'+(CLOUD.uid||'-');
 function sxRecs(){if(!SXR||SXR_K!==sxKey()){SXR_K=sxKey();UI.sxSynced=false;try{SXR=JSON.parse(localStorage.getItem(SXR_K)||'{}')}catch(e){SXR={}}}return SXR}
 function sxPersist(){try{localStorage.setItem(sxKey(),JSON.stringify(SXR||{}))}catch(e){}}
-function sxNewState(X){const m=k=>X.sec[k].min*60;return{n:0,sec:{R:{ans:[],i:0,left:m('R'),done:false},L:{ans:[],i:0,left:m('L'),done:false,pl:{}},W:{t:{},ch:null,left:m('W'),done:false},S:{tr:{},pi:0,qi:0,done:false}}}}
-function sxRec(id,create){const R=sxRecs();if(!R[id]&&create){const X=sxExam(id);R[id]={status:'active',state:sxNewState(X),upd:Date.now(),t0:Date.now()}}return R[id]}
+function sxNewState(X){const m=k=>X.sec[k]?X.sec[k].min*60:0;return{n:0,v:X.v||0,sec:{R:{ans:[],i:0,left:m('R'),done:false},L:{ans:[],i:0,left:m('L'),done:false,pl:{}},W:{t:{},ch:null,left:m('W'),done:false},S:{tr:{},pi:0,qi:0,done:false}}}}
+function sxRec(id,create){const R=sxRecs(),X0=window.SINAV&&sxExam(id);if(R[id]&&X0&&R[id].status!=='done'&&sxOld(X0,R[id].state)){R[id].state=Object.assign(sxNewState(X0),{n:R[id].state.n||0});sxPersist()}   // biçim değişti: yarım sınav baştan
+if(!R[id]&&create){const X=sxExam(id);R[id]={status:'active',state:sxNewState(X),upd:Date.now(),t0:Date.now()}}return R[id]}
 function sxSave(id,now){const r=sxRec(id);if(!r||r.status==='done')return;r.state.n=(r.state.n||0)+1;r.upd=Date.now();sxPersist();clearTimeout(SXST);
   const go=async()=>{if(!sb||!CLOUD.uid)return;try{const x=await sb.rpc('exam_save',{p_exam:id,p_state:r.state});if(x.error){const m=x.error.message||'';if(/done/.test(m))sxSync(true);else if(/locked|week/.test(m)){toast(/week/.test(m)?'Bu sınav pazartesi açılacak.':'Bu sınav henüz kilitli.',4000);if(!r.sv&&r.state.n<=2){delete sxRecs()[id];sxPersist();UI.sq=null;UI.sxw=null;UI.ps=null;render()}}}else{r.sv=1;sxPersist()}}catch(e){}};
   if(now)go();else SXST=setTimeout(go,2500)}
@@ -4139,18 +4170,18 @@ async function sxSync(force){
 }
 async function sxPushFinish(id){const r=sxRec(id);if(!r||!sb||!CLOUD.uid)return;try{const x=await sb.rpc('exam_finish',{p_exam:id,p_state:r.state,p_result:r.result});if(!x.error||/done/.test(x.error.message||'')){r.pend=0;r.sv=1;sxPersist();if(r.result&&r.result.ai)sb.rpc('exam_ai',{p_exam:id,p_ai:r.result.ai})}}catch(e){}}
 function sxResult(X,st){
-  const res={at:today()},tg={};
+  const res={at:today(),v:X.v||0},tg={};
   ['R','L'].forEach(k=>{const it=sxExamItems(X,k);let c=0;it.forEach((x,i)=>{const ok=sxOk(x,st.sec[k].ans[i]);if(ok)c++;(x.tg||[]).forEach(t=>{const a=tg[t]||(tg[t]=[0,0]);a[1]++;if(!ok)a[0]++})});res[k]=[c,it.length]});
   res.tg=tg;return res;
 }
-function sxCheckFinish(id){const r=sxRec(id),X=sxExam(id);if(!r||r.status==='done'||!X)return;const s=r.state.sec;if(!['R','L','W','S'].every(k=>s[k].done))return;
+function sxCheckFinish(id){const r=sxRec(id),X=sxExam(id);if(!r||r.status==='done'||!X)return;const s=r.state.sec;if(!sxSecs(X.v).every(k=>s[k].done))return;
   r.result=sxResult(X,r.state);r.status='done';r.tf=Date.now();r.pend=1;sxPersist();sxPushFinish(id).then(()=>sxAi(id));UI.sxe=id;UI.sxres=true;toast('Sınav tamamlandı. Sonucun hazır.',3000)}
 function sxScores(X,r){
-  const lv=X.lv,res=r.result||{},ai=res.ai||{},o={};
+  const lv=X.lv,res=r.result||{},ai=res.ai||{},o={},rv=r.state?r.state.v||0:res.v||0;r={sv:rv,result:r.result};
   ['R','L'].forEach(k=>{if(res[k]){const[c,n]=res[k];o[k]={raw:c+'/'+n,sc:sxScale(lv,c/n)}}});
-  if(ai.w){const n=sxWTasks(X).length;let t=0;(ai.w||[]).forEach(x=>{if(x&&x.scores)t+=['content','communicative','organisation','language'].reduce((a,k)=>a+(+x.scores[k]||0),0)});o.W={raw:t+'/'+n*20,sc:sxScale(lv,t/(n*20))}}
-  if(ai.w&&'s' in ai){const s=ai.s&&ai.s.scores||{},t=(+s.grammar_vocab||0)+(+s.discourse||0);o.S={raw:t+'/10',sc:sxScale(lv,t/10)}}
-  const v=['R','L','W','S'].filter(k=>o[k]).map(k=>o[k].sc);o.all=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;o.full=v.length===4;return o}
+  if(ai.w&&ai.w.length){const n=ai.w.length;let t=0;(ai.w||[]).forEach(x=>{if(x&&x.scores)t+=['content','communicative','organisation','language'].reduce((a,k)=>a+(+x.scores[k]||0),0)});o.W={raw:t+'/'+n*20,sc:sxScale(lv,t/(n*20))}}
+  if(ai.w&&'s' in ai&&(ai.w.length||ai.s||ai.none)){const s=ai.s&&ai.s.scores||{},t=(+s.grammar_vocab||0)+(+s.discourse||0);o.S={raw:t+'/10',sc:sxScale(lv,t/10)}}
+  const v=['R','L','W','S'].filter(k=>o[k]).map(k=>o[k].sc);o.all=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;o.full=v.length===sxSecs((r.sv!=null?r.sv:X.v)||0).length;return o}
 
 /* --- okuma / dinleme çözücü (sınav: UI.sq.mode 'x', çalışma: 'p') --- */
 let SXA=null,SXT=null;
@@ -4199,35 +4230,37 @@ function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.m
 function sxSubmit(auto){const Q=UI.sq;if(!Q)return;sxAudioStop();
   if(Q.mode==='x'){const r=sxRec(Q.id),s=r.state.sec[Q.sk];s.done=true;s.i=Q.items.length;sxSave(Q.id,true);clearInterval(SXT);SXT=null;const id=Q.id;UI.sq=null;UI.sxe=id;sxCheckFinish(id);render();window.scrollTo(0,0);return}
   Q.done=true;const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length;sxpMig();
-  const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save();
+  if(Q.mode==='f'){const F=S.fin||(S.fin={}),o=F[Q.id];F[Q.id]={c,n:Q.items.length,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save()}
+  else{const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save()}
   render();window.scrollTo(0,0)}
 function sxGrid(Q,A){return`<div class="row" style="flex-wrap:wrap;gap:4px">${Q.items.map((it,i)=>{const has=A[i]!=null&&A[i]!=='';return`<button class="chip" style="min-width:34px;padding:4px 6px;${i===Q.i?'outline:2px solid var(--accent);':''}${has?'background:rgba(46,158,91,.15)':''}" data-act="sx-go" data-v="${i}">${i+1}</button>`}).join('')}</div>`}
 function vSxRun(){
   const Q=UI.sq;if(Q.done)return vSxPracRep(Q);
+  const en=Q.mode==='f',L=(t,e)=>en?e:t;   // İngilizce Final: arayüz İngilizce
   const A=sxAns(),tot=Q.items.length,X=Q.mode==='x'?sxExam(Q.id):null,s=X?sxRec(Q.id).state.sec[Q.sk]:null;
-  const head=`<div class="qtop"><button class="btn" data-act="sx-quit">${Q.mode==='x'?'Ara ver':'Çık'}</button><div class="bar"><i style="width:${Math.round(A.filter(x=>x!=null&&x!=='').length/tot*100)}%"></i></div>${s?`<b class="mono" id="sxtm" style="${s.left<=300?'color:var(--bad)':''}">${sxMMSS(s.left)}</b>`:`<span class="mono muted">${Math.min(Q.i+1,tot)}/${tot}</span>`}</div>`;
+  const head=`<div class="qtop"><button class="btn" data-act="sx-quit">${Q.mode==='x'?'Ara ver':L('Çık','Quit')}</button><div class="bar"><i style="width:${Math.round(A.filter(x=>x!=null&&x!=='').length/tot*100)}%"></i></div>${s?`<b class="mono" id="sxtm" style="${s.left<=300?'color:var(--bad)':''}">${sxMMSS(s.left)}</b>`:`<span class="mono muted">${Math.min(Q.i+1,tot)}/${tot}</span>`}</div>`;
   if(Q.i>=tot&&Q.mode==='x'&&SXA&&!SXA.paused)SXA.pause();
   if(Q.i>=tot){const empty=Q.items.filter((it,i)=>A[i]==null||A[i]==='').length;
-    return head+`<div class="card stack"><h2 style="margin:0">${Q.mode==='x'?'Bölümü teslim et':'Bitir'}</h2>
-    <div class="small">${empty?`<b style="color:var(--bad)">${empty} soru boş.</b> Numaraya dokunarak dönebilirsin.`:'Tüm soruları cevapladın.'}${Q.mode==='x'?' Teslim ettikten sonra bu bölümdeki cevaplarını değiştiremezsin.':''}</div>
-    ${sxGrid(Q,A)}<button class="btn primary block" data-act="sx-submit">${Q.mode==='x'?'Teslim et':'Bitir ve sonucu gör'}</button></div>`}
+    return head+`<div class="card stack"><h2 style="margin:0">${Q.mode==='x'?'Bölümü teslim et':L('Bitir','Finish')}</h2>
+    <div class="small">${empty?`<b style="color:var(--bad)">${empty} ${L('soru boş.','unanswered.')}</b> ${L('Numaraya dokunarak dönebilirsin.','Tap a number to go back.')}`:L('Tüm soruları cevapladın.','You answered every question.')}${Q.mode==='x'?' Teslim ettikten sonra bu bölümdeki cevaplarını değiştiremezsin.':''}</div>
+    ${sxGrid(Q,A)}<button class="btn primary block" data-act="sx-submit">${Q.mode==='x'?'Teslim et':L('Bitir ve sonucu gör','Finish and see results')}</button></div>`}
   const it=Q.items[Q.i],ua=A[Q.i];
   if(Q.mode==='x'&&SXA&&!SXA.paused&&SXA.dataset.src!==it.au)SXA.pause();   // yeni soruya geçilince önceki sorunun sesi durur
   const shr=(()=>{if(!it.au)return'';const ix=Q.items.map((x,i)=>x.au===it.au?i+1:0).filter(Boolean);if(ix.length<2)return'';const rg=ix[ix.length-1]-ix[0]===ix.length-1?ix[0]+'–'+ix[ix.length-1]:ix.join(', ');
-    return`<div class="small" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(43,78,255,.08)">Bu ses kaydı <b>${ix.length} soru</b> için tek parça: <b>${rg}. soruları</b> bu kayda göre cevapla.</div>`})();
+    return`<div class="small" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(43,78,255,.08)">${L(`Bu ses kaydı <b>${ix.length} soru</b> için tek parça: <b>${rg}. soruları</b> bu kayda göre cevapla.`,`One recording for <b>${ix.length} questions</b>: answer questions <b>${rg}</b> from it.`)}</div>`})();
   const au=it.au?shr+(Q.mode==='x'?sxPlayBtn(it.au):`<div data-exaud="${esc(it.au)}" style="margin-bottom:10px"></div>`):'';
   const body=it.kw?`<div class="small muted">Birinci cümleyle aynı anlamı verecek şekilde ikinci cümleyi tamamla. Kalın kelimeyi değiştirmeden kullan; 2–${it.mx} kelime yaz.</div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.q)}</div><div><span class="badge" style="font-size:1rem;letter-spacing:.06em">${esc(it.kw)}</span></div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.s2)}</div>`:`<h2 lang="en" style="white-space:pre-line">${esc(it.q)}</h2>`;
-  const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cevabını yaz" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">Kaydet</button></div>`
+  const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${L('Cevabını yaz','Type your answer')}" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">${L('Kaydet','Save')}</button></div>`
     :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}${/\.jpg$/.test(it.im[o])?'':'.svg'}?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
     :`<div class="opts" lang="en">${it.o.map((o,i)=>`<button class="opt" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}
-  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||'Metin')}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
+  ${it.xs&&it.pass?sxXs(it):''}${it.pass&&!it.xs?`<details class="card small" lang="en" style="margin-bottom:10px" ${it.n===1||it.op||Q.mode==='x'||it.pass.length<4?'open':''}><summary style="cursor:pointer;font-weight:600">${esc(it.pt||L('Metin','Text'))}</summary><div class="stack" style="margin-top:8px">${it.pass.map(t=>`<p style="margin:0;line-height:1.6;white-space:pre-line">${esc(t)}</p>`).join('')}</div></details>`:''}
   ${body}${ans}
-  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← Önceki</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?'Sonraki →':'Bitir →'}</button></div></div>
-  <details class="card small"><summary style="cursor:pointer">Soru listesi</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" data-act="sx-go" data-v="${Q.i-1}" ${Q.i?'':'disabled'}>← ${L('Önceki','Back')}</button><button class="btn" data-act="sx-go" data-v="${Q.i+1}">${Q.i+1<tot?L('Sonraki','Next')+' →':L('Bitir','Finish')+' →'}</button></div></div>
+  <details class="card small"><summary style="cursor:pointer">${L('Soru listesi','Questions')}</summary><div style="margin-top:8px">${sxGrid(Q,A)}</div></details>`;
 }
 /* sonuç analizi: yanlışlar ve konular (çalışma ve sınav) */
 function sxAnalysis(items,ans){
@@ -4245,8 +4278,128 @@ function sxAnalysis(items,ans){
      <div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Konuşma metni</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.sc)}</div></details>`:''}${it.pass&&!it.sc?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">Metin</summary><div lang="en" style="white-space:pre-line;margin-top:4px">${esc(it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:''}`;
 }
 function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,n=Q.items.length;
+  if(Q.mode==='f'){const W=Q.items.map((it,i)=>[it,Q.ans[i],i]).filter(([it,a])=>!sxOk(it,a));
+    return`<div class="top"><h1>Results</h1></div><div class="stack" lang="en"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · ${Q.key.startsWith('sec|')?c+' of '+n+' points (listening + reading = 70, speaking = 30)':Math.round(c/n*100)+'%'}</div></div>
+  ${W.length?`<div class="card stack"><h3 style="margin:0">Your mistakes (${W.length})</h3>${W.map(([it,a,i])=>`<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${i+1}.</b> ${esc(it.q)}</summary><div style="margin-top:6px">Your answer: <span style="color:#e5484d">${a==null||a===''?'(blank)':esc(sxUa(it,a))}</span><br>Correct answer: <b>${esc(sxCa(it))}</b></div><div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc||it.pass?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">${it.sc?'Transcript':'Text'}</summary><div style="white-space:pre-line;margin-top:4px">${esc(it.sc||it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:'<div class="card">All answers are correct.</div>'}
+  <div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Try again</button><button class="btn" data-act="sx-home">Back</button></div></div>`}
   return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.items[0].nm)} · çalışma. Puan vermez, sıralamayı etkilemez.</div></div>
   ${sxAnalysis(Q.items,Q.ans)}<div class="row"><button class="btn primary" data-act="sx-home">Çalışmaya dön</button></div></div>`}
+
+/* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
+let FIN_LOADING=false;
+function finLoad(){if(window.FINAL||FIN_LOADING)return;FIN_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['final.js'])||('final.js?v='+APP_VERSION);s.onload=()=>{FIN_LOADING=false;if(UI.tab==='fin')render()};s.onerror=()=>{FIN_LOADING=false;s.remove();toast('İngilizce Final yüklenemedi. Bağlantını kontrol et.',3000)};document.head.appendChild(s)}
+const finBadge=id=>{const r=(S.fin||{})[id];return r?`<span class="badge ${r.c===r.n?'ok':r.c/r.n>=.6?'warn':'bad'}" style="flex:0 0 auto">${r.c}/${r.n}${r.b>r.c?' · best '+r.b:''}</span>`:''};
+const finBtn=(key,id,t,sub)=>`<button class="btn block" style="text-align:left" data-act="fin-go" data-v="${esc(key)}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(t)}</b>${sub?`<div class="small muted">${esc(sub)}</div>`:''}</span>${finBadge(id)}</div></button>`;
+function finPick(key){const F=window.FINAL;if(!F)return null;const[k,id]=key.split('|'),all=[...F.units,...F.exams];
+  if(k==='part'){for(const u of all){const p=u.parts.find(x=>x.id===id);if(p)return{id,parts:[p],title:u.t.split(' · ')[0]+' · '+p.t}}return null}
+  const[eid,sec]=id.split('-'),X=F.exams.find(x=>x.id===eid);if(!X)return null;
+  return{id,parts:X.parts.filter(p=>sec==='A'||p.k===sec),title:X.t.split(' · ')[0]+(sec==='A'?' · full exam':sec==='L'?' · listening':' · reading')}}
+function finGo(key){const x=finPick(key);if(!x)return;sxAudioStop();ttsStop();
+  const items=x.parts.flatMap(p=>sxItems(p,'fin'));const EQ={gap:n=>'Which sentence fits gap ('+n+')?',cloze:n=>'Choose the word for gap ('+n+').'};
+  x.parts.forEach(p=>items.filter(it=>it.nm===p.nm&&it.e===(p.e||[])[it.n-1]).forEach(it=>{if(EQ[p.ty])it.q=EQ[p.ty](it.n);else if(p.ty==='open')it.q=p.st?'Gap ('+it.n+'): write the correct form of '+p.st[it.n-1]+'.':'Write the missing word(s) for gap ('+it.n+').'}));
+  items.forEach(it=>{it.op=1;it.pt=it.pt==='Metinler'?'Texts':it.pt==='Metin'?'Text':it.pt;if(it.sc)it.sc=it.sc.replace(/^Erkek/gm,'Man').replace(/^Kadın/gm,'Woman')});
+  UI.sq={mode:'f',id:x.id,key,title:x.title,lv:'B1',sk:'R',items,i:0,ans:[]};render();window.scrollTo(0,0)}
+/* İngilizce Final kilidi: aynı gün bugünün testi + günlük hedef + bildirimler açık → kalıcı açılır (yöneticiler muaf) */
+const finNeed=()=>({test:S.tt===today(),goal:dayStat().c>=reqFor().n,notif:!!WP.sub&&window.Notification&&Notification.permission==='granted'});
+function finOpen(){
+  if(S.finU||CLOUD.admin)return true;
+  const n=finNeed();if(!(n.test&&n.goal&&n.notif))return false;
+  S.finU=today();save();toast('🔓 İngilizce Final açıldı!',3000);return true;
+}
+function vFinLock(){
+  const n=finNeed(),q=reqFor().n,c=Math.min(dayStat().c,q),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),denied=window.Notification&&Notification.permission==='denied';
+  const row=(ok,t,sub,btn)=>`<div class="card stack" style="gap:8px"><div class="row" style="justify-content:space-between;gap:8px"><b>${ok?'✅':'🔒'} ${t}</b><span class="badge ${ok?'ok':'warn'}">${ok?'Tamam':'Bekliyor'}</span></div><div class="small muted">${sub}</div>${ok?'':btn||''}</div>`;
+  return`<div class="top"><h1>🔒 İngilizce Final</h1></div><div class="stack">
+  <div class="small">Bölümü açmak için üç adımı aynı gün tamamla. Bir kez açılınca hep açık kalır.</div>
+  ${row(n.test,'Bugünün testini çöz',TODAY_N+' soruluk testi sonuna kadar bitir.','<button class="btn primary block" data-act="start-today">Bugünün testini başlat</button>')}
+  ${row(n.goal,'Günlük hedefe ulaş',c+'/'+q+' doğru. Test ve çalışmalardaki doğru cevapların sayılır.')}
+  ${row(n.notif,'Bildirimleri aç',!wpSupported()?(ios?'Önce Paylaş > "Ana Ekrana Ekle" ile uygulamayı kur, oradan açıp bildirimleri aç.':'Bu tarayıcı bildirimleri desteklemiyor; Chrome ya da Safari ile aç.'):denied?'Bildirimler engellenmiş. Site ayarlarından izin ver, sonra sayfayı yenile.':'Hatırlatmalar ve duyurular uygulama kapalıyken de gelsin.',wpSupported()&&!denied?`<button class="btn primary block" data-act="fin-notif" ${WP.busy?'disabled':''}>${WP.busy?'Açılıyor…':'Bildirimleri aç'}</button>`:'')}
+  </div>`;
+}
+function vFin(){
+  if(!finOpen())return vFinLock();
+  if(!window.FINAL){finLoad();return`<div class="card"><div class="muted">Loading…</div></div>`}
+  if(UI.sq&&UI.sq.mode==='f')return vSxRun();
+  if(UI.spk)return vSpk();
+  const F=window.FINAL,u=F.units.find(x=>x.id===UI.finu),m=UI.finm||'u';
+  if(u)return`<div class="qtop" lang="en"><button class="btn" data-act="fin-u" data-v="">← Units</button></div><div class="top"><h1>${esc(u.t)}</h1></div><div class="stack">
+    <div class="card stack"><h3 style="margin:0">Exercises</h3>${u.parts.map(p=>finBtn('part|'+p.id,p.id,p.t,p.k==='L'?'Listening · teacher\'s recording':'')).join('')}</div>
+    <div class="card stack"><h3 style="margin:0">Words (${u.vocab.length})</h3>${u.vocab.map(([w,tr,ex])=>`<div class="gx" data-say="${esc(w)}"><div class="gxe" lang="en"><b>${esc(w)}</b> <span class="muted">· ${esc(tr)}</span></div><div class="gxt" lang="en">${esc(ex)}</div></div>`).join('')}</div>
+    ${u.lang&&u.lang.length?`<div class="card stack"><h3 style="margin:0">Useful language</h3>${u.lang.map(([h,L])=>`<div lang="en"><b>${esc(h)}</b>${L.map(x=>`<div class="small" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`).join('')}</div>`:''}</div>`;
+  const seg=`<div class="seg">${[['u','Units'],['p','Exam parts'],['d','Practice exams']].map(([k,l])=>`<button class="chip" aria-pressed="${m===k}" data-act="fin-m" data-v="${k}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(m==='u')body=F.units.map(x=>{const n=x.parts.filter(p=>(S.fin||{})[p.id]).length;return`<button class="btn block" style="text-align:left" data-act="fin-u" data-v="${x.id}"><b>${esc(x.t)}</b><div class="small muted">${x.vocab.length} words · ${n}/${x.parts.length} exercises done</div></button>`}).join('');
+  else if(m==='p')body=['L','R'].map(k=>[1,2,3,4,5].map(no=>{const nm=(k==='L'?'Listening':'Reading')+' Part '+no;
+      const L=F.exams.flatMap((X,i)=>X.parts.filter(p=>p.k===k&&p.t.startsWith(nm)).map(p=>({p,i})));
+      return`<div class="card stack"><h3 style="margin:0">${nm} <span class="small muted">${(L[0]&&/\(([^)]*)\)\s*$/.exec(L[0].p.t)||[])[1]||''}</span></h3>${L.map(({p,i})=>{const s=/Section \d/.exec(p.t);return finBtn('part|'+p.id,p.id,'Exam '+(i+1)+(s?' · '+s[0]:''))}).join('')}</div>`}).join('')).join('')+spParts();
+  else body=F.exams.map(X=>`<div class="card stack"><h3 style="margin:0">${esc(X.t)}</h3>${finBtn('sec|'+X.id+'-L',X.id+'-L','🎧 Listening','Questions 1–35')}${finBtn('sec|'+X.id+'-R',X.id+'-R','📖 Reading','Questions 36–70')}${finBtn('sec|'+X.id+'-A',X.id+'-A','📝 Full exam','70 questions, in exam order')}${spExamBtn(X)}</div>`).join('');
+  return`<div class="top"><h1>İngilizce Final</h1></div><div class="stack">${seg}${body}</div>`}
+
+/* İngilizce Final konuşma sınavı (30 puan): süreli hazırlık + ses kaydı (yalnız cihazda) + kılavuz ölçütleriyle öz puanlama */
+const spAll=()=>window.FINAL.speaking.parts.flatMap(p=>p.tasks.map(t=>({p,t})));
+let SPR=null,SPS=null,SPT=null,SPSR=null;
+// telefonda mikrofonu aynı anda hem tanıma hem kayıt kullanamayabiliyor: tanıma varsa telefonda yalnız yazıya dökülür
+const spRecOk=()=>!PS_REC||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const spText=P=>((P.base||'')+' '+(P.sess||'')).replace(/\s+/g,' ').trim();
+function spListen(P){const r=new PS_REC();r.lang='en-GB';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{const x=srParts(e.results);P.sess=(x.fin+' '+x.tmp).trim();const el=document.getElementById('sptr');if(el)el.textContent=spText(P)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){P.nosr=true;toast('Microphone permission was not given.',4000)}};
+  r.onend=()=>{P.base=spText(P);P.sess='';if(UI.spk!==P)return;if(P.st==='rec'&&!P.nosr){try{spListen(P)}catch(e){}}else if(P.st==='done'){SPSR=null;render()}};
+  SPSR=r;r.start()}
+async function spAi(){const P=UI.spk;if(!P||P.st!=='done'||P.aiBusy||P.ai)return;const{p,t}=P.L[P.i],text=spText(P);
+  if((text.match(/\S+/g)||[]).length<5){toast('Say at least 5 words first.',3000);return}
+  if(!sb||!CLOUD.uid){toast('Sign in to use AI scoring.',3000);return}
+  const task=p.n===2?'Describe two pictures, say which one you prefer and give reasons. Picture 1: '+t.img[0][1]+'. Picture 2: '+t.img[1][1]+'.':p.n===1?'Introduce yourself and talk about your life and plans.':t.q;
+  P.aiBusy=true;P.aiErr='';render();let res=null,err='',left=null;
+  try{const x=await sb.functions.invoke('pet-eval',{body:{kind:'s',id:'fin-'+t.id,lv:'B1',part:p.n,task,limit:p.talk,dur:P.dur,text,topics:[]}});
+    if(x.error){err='net';try{err=(await x.error.context.json()).error||err}catch(e){}}else if(x.data&&x.data.ok){res=x.data.res;left=x.data.left}else err=(x.data&&x.data.error)||'ai'}
+  catch(e){err='net'}
+  P.aiBusy=false;if(UI.spk!==P||P.L[P.i].t!==t||spText(P)!==text)return;
+  if(res&&res.scores){P.ai=res;P.left=left;const max=p.pts/4,pt=v=>Math.round(Math.max(0,Math.min(5,+v||0))/5*max*2)/2;
+    P.sc={0:pt(res.scores.discourse),2:pt(res.scores.grammar_vocab),3:pt(res.scores.grammar_vocab)};spSave()}
+  else{P.aiErr=err==='limit'?'You have used your AI scoring for today.':'AI scoring failed. Try again.';render()}}
+const C3=P=>[0,2,3].map(i=>`<div class="small">${esc(window.FINAL.speaking.criteria[i])}: <b>${P.sc[i]}</b> / ${P.L[P.i].p.pts/4}</div>`).join('');
+const spAiCard=P=>{const a=P.ai,text=spText(P);
+  return`<div class="card stack"><h3 style="margin:0">What you said</h3><div class="small" style="white-space:pre-line;line-height:1.6">${text?esc(text):'<span class="muted">No speech was recognised.</span>'}</div>
+  ${!PS_REC?'<div class="small muted">This browser cannot turn speech into text. Use Chrome or Safari to get a score.</div>':a?`<b>AI score: ${P.total}/${P.L[P.i].p.pts}</b>${C3(P)}${(a.errors||[]).length?`<b class="small">Corrections</b>${a.errors.map(x=>`<div class="small"><span style="color:#e5484d;text-decoration:line-through">${esc(x.orig)}</span> → <b>${esc(x.fix)}</b></div>`).join('')}`:''}${a.improved?`<b class="small">A better version of your answer</b><div class="small" style="line-height:1.6">${esc(a.improved)}</div>`:''}<div class="small muted">Pronunciation is not assessed: the score is scaled from the other three criteria.</div>`
+   :`<button class="btn primary block" data-act="sp-ai" ${P.aiBusy||!text?'disabled':''}>${P.aiBusy?'Scoring…':'Score with AI'}</button><div class="small muted">Three scorings a day until 27 December 2026, then one. Shared with the Sınav section.</div>${P.aiErr?`<div class="small" style="color:#b35a00">${P.aiErr}</div>`:''}`}</div>`};
+const spMMSS=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function spRelease(){clearInterval(SPT);SPT=null;if(SPSR){try{SPSR.onend=SPSR.onresult=SPSR.onerror=null;SPSR.abort()}catch(e){}SPSR=null}if(SPR){try{SPR.onstop=null;SPR.stop()}catch(e){}SPR=null}if(SPS){SPS.getTracks().forEach(t=>t.stop());SPS=null}}
+function spClose(){spRelease();const P=UI.spk;if(P&&P.url)URL.revokeObjectURL(P.url);UI.spk=null}
+function spOpen(ids){spClose();const L=ids.map(id=>spAll().find(x=>x.t.id===id)).filter(Boolean);if(!L.length)return;UI.spk={L,i:0,st:'idle',notes:'',url:'',sc:{}};render();window.scrollTo(0,0)}
+function spCount(sec,done){const end=Date.now()+sec*1000;clearInterval(SPT);const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000)),el=document.getElementById('sptm');if(el)el.textContent=spMMSS(left);if(!left){clearInterval(SPT);done()}};SPT=setInterval(tick,250)}
+async function spStart(){const P=UI.spk;if(!P||P.st!=='idle'&&P.st!=='done')return;ttsStop();spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{url:'',sc:{},st:'wait',base:'',sess:'',nosr:false,ai:null,aiErr:'',aiBusy:false});render();
+  let stream=null;if(spRecOk())try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('No microphone: you can still practise with the timer.',4000)}
+  if(UI.spk!==P){if(stream)stream.getTracks().forEach(t=>t.stop());return}
+  SPS=stream;const sec=P.L[P.i].p.prep;if(!sec)return spRec();P.st='prep';render();spCount(sec,spRec)}
+function spRec(){const P=UI.spk;if(!P)return;const T=P.L[P.i];P.st='rec';P.t0=Date.now();
+  if(SPS&&window.MediaRecorder){try{const chunks=[],r=new MediaRecorder(SPS);r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onstop=()=>{if(SPS){SPS.getTracks().forEach(t=>t.stop());SPS=null}SPR=null;if(UI.spk===P&&chunks.length){P.url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));render()}};SPR=r;r.start()}catch(e){SPR=null}}
+  if(PS_REC)try{spListen(P)}catch(e){}
+  render();spCount(T.p.talk,spStop)}
+function spStop(){const P=UI.spk;if(!P||P.st!=='rec')return;clearInterval(SPT);P.dur=Math.round((Date.now()-P.t0)/1000);P.st='done';if(SPSR)try{SPSR.stop()}catch(e){}if(SPR&&SPR.state!=='inactive')SPR.stop();render()}
+// yapay zekâ telaffuzu göremediği için bölüm puanı diğer üç ölçütten orantılanır
+function spSave(){const P=UI.spk,T=P.L[P.i],c=Math.round((P.sc[0]+P.sc[2]+P.sc[3])*4/3*2)/2,F=S.fin||(S.fin={}),id='sp-'+T.t.id,o=F[id];
+  P.total=c;F[id]={c,n:T.p.pts,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save();render()}
+const spGuide=p=>`<details class="card small"><summary style="cursor:pointer;font-weight:600">Part ${p.n} guide</summary><div class="stack" style="margin-top:8px">${p.guide.map(([h,x])=>`<div><b>${esc(h)}</b><div style="white-space:pre-line;line-height:1.6">${esc(x)}</div></div>`).join('')}</div></details>`;
+const finBtn0=(act,v,id,t)=>`<button class="btn block" style="text-align:left" data-act="${act}" data-v="${esc(v)}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(t)}</b>${finBadge(id)}</div></button>`;
+function spParts(){return window.FINAL.speaking.parts.map(p=>`<div class="card stack" lang="en"><h3 style="margin:0">Speaking Part ${p.n} <span class="small muted">${p.pts} points</span></h3>${p.tasks.map(t=>finBtn0('sp-open',t.id,'sp-'+t.id,t.t)).join('')}</div>`).join('')}
+function spExamBtn(X){const F=window.FINAL,i=F.exams.indexOf(X),T=F.speaking.parts.map(p=>p.tasks[i%p.tasks.length]),R=T.map(t=>(S.fin||{})['sp-'+t.id]),done=R.filter(Boolean).length,c=R.reduce((a,r)=>a+(r?r.c:0),0);
+  return`<button class="btn block" style="text-align:left" data-act="sp-exam" data-v="${esc(T.map(t=>t.id).join(','))}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>🎤 Speaking</b><div class="small muted">3 parts · 30 points</div></span>${done?`<span class="badge">${c}/30${done<3?' · '+done+'/3 parts':''}</span>`:''}</div></button>`}
+function vSpk(){const P=UI.spk,{p,t}=P.L[P.i],C=window.FINAL.speaking.criteria,max=p.pts/4,busy=P.st==='prep'||P.st==='rec'||P.st==='wait';
+  const task=p.n===2?`<div class="small muted">Describe both pictures. Say which one you prefer and why.</div>${t.img.map(([src,alt],i)=>`<figure style="margin:0"><figcaption class="small muted">Picture ${i+1}</figcaption><img src="img/${esc(src)}?v=${APP_VERSION}" alt="${esc(alt)}" style="width:100%;border-radius:10px"></figure>`).join('')}`
+    :`<h2 style="margin:0">${esc(t.q)}</h2>${t.also?`<div class="small muted">You may also be asked:</div><ul class="small" style="margin:0;padding-left:18px">${t.also.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+  const notes=p.prep&&P.st!=='idle'?`<textarea id="spn" rows="4" placeholder="Your notes" style="width:100%">${esc(P.notes)}</textarea>`:'';
+  const ctl=P.st==='idle'?`<button class="btn primary block" data-act="sp-start">${p.prep?'Start preparation (1 min)':'🎤 Start speaking (2 min)'}</button>`
+    :P.st==='wait'?'<div class="muted">Waiting for the microphone…</div>'
+    :P.st==='prep'?`<div class="row" style="justify-content:space-between"><b>Preparation</b><b id="sptm">${spMMSS(p.prep)}</b></div><button class="btn block" data-act="sp-skip">I am ready: start speaking</button>`
+    :P.st==='rec'?`<div class="row" style="justify-content:space-between"><b style="color:#e5484d">● Speak now</b><b id="sptm">${spMMSS(p.talk)}</b></div>${PS_REC?`<div id="sptr" class="small" style="min-height:3em">${esc(spText(P))}</div>`:''}<button class="btn primary block" data-act="sp-stop">Finish</button>`
+    :`<div class="small muted">You spoke for ${P.dur} of ${p.talk} seconds.</div>${P.url?`<audio controls src="${P.url}" style="width:100%"></audio>`:''}<button class="btn block" data-act="sp-start">Try again</button>`;
+  const rate=P.st==='done'?`${spAiCard(P)}
+    ${t.model?`<details class="card small"><summary style="cursor:pointer;font-weight:600">Model answer</summary><div style="line-height:1.6;margin-top:6px">${esc(t.model)}</div><button class="btn" data-say="${esc(t.model)}" style="margin-top:6px">🔊 Listen</button></details>`:''}`:'';
+  return`<div class="stack" lang="en"><div class="row" style="justify-content:space-between"><button class="btn" data-act="sp-back">← Back</button><span class="muted small">${P.L.length>1?(P.i+1)+'/'+P.L.length:''}</span></div>
+  <div class="card stack"><span class="badge">Part ${p.n} · ${esc(p.t)} · ${p.pts} points</span>${task}${notes}${ctl}</div>${rate}
+  ${P.st==='done'&&P.i+1<P.L.length?'<button class="btn primary block" data-act="sp-next">Next part →</button>':''}${busy?'':spGuide(p)+`<div class="card small"><b>Avoid</b><ul style="margin:6px 0 0;padding-left:18px">${window.FINAL.speaking.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}</div>`}
+document.addEventListener('input',e=>{if(e.target.id==='spn'&&UI.spk)UI.spk.notes=e.target.value});
 
 /* --- sınav: yazma bölümü --- */
 const sxWc=t=>(String(t||'').match(/\S+/g)||[]).length;
@@ -4330,8 +4483,8 @@ function vSxExam(){
   const st=r&&r.state,lk=sxLock(X),lkd=sxLocked(X);
   return`<div class="top"><h1>${esc(SX_NM[X.lv])}</h1><span class="muted small">${esc(X.t)}</span></div><div class="stack">
   ${lk?`<div class="card stack" style="border-left:3px solid #e0a020"><b>🔒 ${esc(lk.t)}</b><div class="small muted">${lk.n?'Bir seviyenin Sınav '+lk.n+'\'si, aynı seviyenin Sınav '+(lk.n-1)+'\'i bitince hemen açılır.':'Sınav 1\'ler sırayla açılır: A2 Key → B1 Preliminary → B2 First → C1 Advanced. Bir seviyenin Sınav 1\'ini bitirince bir sonrakinin Sınav 1\'i takip eden pazartesi açılır.'}</div>${sxPriv()?(lkd?'<button class="btn" data-act="sx-unlock">Test: kilidi bu oturumda aç</button>':'<div class="small" style="color:#b35a00">Test için kilit atlandı (kullanıcılar için kilitli).</div>'):''}</div>`:''}
-  <div class="card small">Bu sınavı <b>bir kez</b> çözebilirsin. Bölümleri istediğin sırada ve farklı zamanlarda çözebilirsin; ilerlemen kaydedilir, başka cihazda da kaldığın yerden devam edersin. Bölümün süresi yalnızca o bölüm açıkken işler. Teslim ettiğin bölüm değiştirilemez. Doğru cevaplar ve sonuç, dört bölüm de bitince görünür.</div>
-  ${['R','L','W','S'].map(k=>{const s=st&&st.sec[k],started=s&&(k==='W'?Object.keys(s.t).length||s.left<X.sec.W.min*60:k==='S'?Object.keys(s.tr).length:s.ans.some(x=>x!=null)||s.left<X.sec[k].min*60);
+  <div class="card small">Bu sınavı <b>bir kez</b> çözebilirsin. Bölümleri istediğin sırada ve farklı zamanlarda çözebilirsin; ilerlemen kaydedilir, başka cihazda da kaldığın yerden devam edersin. Bölümün süresi yalnızca o bölüm açıkken işler. Teslim ettiğin bölüm değiştirilemez. Doğru cevaplar ve sonuç, ${X.v===2?'üç bölüm':'dört bölüm'} de bitince görünür.${X.v===2?' Puan: dinleme + okuma 70 soru, konuşma 30.':''}</div>
+  ${sxSecs(X.v).map(k=>{const s=st&&st.sec[k],started=s&&(k==='W'?Object.keys(s.t).length||s.left<X.sec.W.min*60:k==='S'?Object.keys(s.tr).length:s.ans.some(x=>x!=null)||s.left<X.sec[k].min*60);
     return`<div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><div><b>${SX_IC[k]} ${esc(sxSkName(X.lv,k))}</b><div class="small muted">${esc(sxSecInfo(X,k))}</div></div>${s&&s.done?'<span class="badge ok">✓ Teslim edildi</span>':''}</div>
     ${s&&s.done?'':`<button class="btn ${started?'':'primary'} block" data-act="sx-sec" data-v="${k}" ${lkd?'disabled':''}>${started?'Devam et'+(k!=='S'?' · kalan '+sxMMSS(s.left):''):'Başla'}</button>`}</div>`}).join('')}
   ${r&&r.status==='done'?`<button class="btn primary block" data-act="sx-res">Sonucu gör</button>`:''}
@@ -4340,28 +4493,31 @@ function vSxExam(){
 /* --- sınav sonucu --- */
 function vSxRes(X,r){
   const o=sxScores(X,r),res=r.result||{},ai=res.ai,st=r.state,lv=X.lv;
+  if(sxOld(X,st))return`<div class="top"><h1>Sonuç</h1><span class="muted small">${esc(SX_NM[lv])} · ${esc(X.t)}</span></div><div class="stack"><div class="card stack"><div class="small muted">Bu sınavı eski biçimiyle çözdün; soru dökümü artık gösterilemiyor.</div><div class="score" style="font-size:2.6rem">${o.all??'–'}</div>${['R','L','W','S'].filter(k=>o[k]).map(k=>`<div class="small">${SX_IC[k]} ${esc(sxSkName(lv,k))}: ${esc(o[k].raw)}</div>`).join('')}</div><button class="btn" data-act="sx-home">Sınavlara dön</button></div>`;
+  const WS=X.v===2?'Konuşma':'Yazma ve konuşma',pts=X.v===2?((res.L||[0])[0]+(res.R||[0])[0]):null,sp=ai&&ai.s&&ai.s.scores?Math.round(((+ai.s.scores.grammar_vocab||0)+(+ai.s.scores.discourse||0))*3):ai?0:null;
   const box=(k)=>{const v=o[k];return`<div style="flex:1;min-width:120px"><div class="small muted">${SX_IC[k]} ${esc(sxSkName(lv,k))}</div>${v?`<div class="score" style="font-size:1.6rem">${v.sc}</div><div class="small">${esc(v.raw)} · <span class="badge">${esc(sxLevel(lv,v.sc))}</span></div>`:'<div class="small muted" style="margin-top:6px">Değerlendirilmedi</div>'}</div>`};
   const items=['R','L'].flatMap(k=>sxExamItems(X,k)),ans=['R','L'].flatMap(k=>{const it=sxExamItems(X,k);return it.map((x,i)=>st.sec[k].ans[i])});
   const WT=sxWTasks(X).map(t=>t.choice?(t.choice.find(c=>c.id===st.sec.W.ch)||t.choice[0]):t);
   return`<div class="top"><h1>Sonuç</h1><span class="muted small">${esc(SX_NM[lv])} · ${esc(X.t)}</span></div><div class="stack">
   <div class="card stack"><div class="row" style="gap:14px;align-items:baseline"><div><div class="small muted">Genel puan (Cambridge ölçeğine yakın)</div><div class="score" style="font-size:2.6rem">${o.all??'–'}</div></div>${o.all!=null?`<span class="badge" style="font-size:1rem">${esc(sxLevel(lv,o.all))}</span>`:''}</div>
-   ${o.full?'':'<div class="small" style="color:#b35a00">Genel puan şimdilik yalnızca okuma ve dinlemeye göre. Yazma ve konuşma değerlendirmesi tamamlanınca kesinleşir.</div>'}
-   <div class="row" style="flex-wrap:wrap;gap:12px">${['R','L','W','S'].map(box).join('')}</div>
+   ${o.full?'':`<div class="small" style="color:#b35a00">Genel puan şimdilik yalnızca okuma ve dinlemeye göre. ${WS} değerlendirmesi tamamlanınca kesinleşir.</div>`}
+   ${pts!=null?`<div><b>Final puanı: ${sp!=null?pts+sp+'/100':pts+'/70'}</b> <span class="small muted">dinleme + okuma ${pts}/70${sp!=null?` · konuşma ${sp}/30`:' · konuşma bekleniyor'}</span></div>`:''}
+   <div class="row" style="flex-wrap:wrap;gap:12px">${sxSecs(X.v).map(box).join('')}</div>
    <div class="small muted">${esc(SX_NM[lv])} için ${SX_BASE[lv]} ve üstü ${lv}, ${SX_BASE[lv]+20} ve üstü ${SX_UP[lv]} seviyesine karşılık gelir. Resmî Cambridge sonucu değildir; dönüşüm yaklaşıktır.</div></div>
-  <div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">🤖 Yazma ve konuşma değerlendirmesi</h3></div>
-   ${ai?`<div class="small muted">${ai.none?'Yazma ve konuşma bölümleri boş bırakıldığı için bu bölümler 0 puan aldı.':esc(SX_NM[lv])+' ölçütlerine göre otomatik değerlendirildi.'}</div>`:(()=>{const er=(UI.aiErr||{})[X.id];
+  <div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">🤖 ${WS} değerlendirmesi</h3></div>
+   ${ai?`<div class="small muted">${ai.none?WS+' boş bırakıldığı için 0 puan aldı.':esc(SX_NM[lv])+' ölçütlerine göre otomatik değerlendirildi.'}</div>`:(()=>{const er=(UI.aiErr||{})[X.id];
      if(!UI.aiBusy&&!er&&!(UI.aiTry||{})[X.id])setTimeout(()=>sxAi(X.id),50);
-     return UI.aiBusy||!er?`<div class="small"><b>⏳ Yazma ve konuşman değerlendiriliyor…</b> <span class="muted">(30–60 saniye sürebilir; bu sayfadan çıkabilirsin, sonuç kaydedilir.)</span></div>`
+     return UI.aiBusy||!er?`<div class="small"><b>⏳ ${WS} cevapların değerlendiriliyor…</b> <span class="muted">(30–60 saniye sürebilir; bu sayfadan çıkabilirsin, sonuç kaydedilir.)</span></div>`
      :er==='limit'?`<div class="small" style="color:#b35a00">Bugünkü değerlendirme hakkın kullanılmış. Yarın bu sayfayı açtığında otomatik değerlendirilecek.</div>`
      :`<div class="small" style="color:#b35a00">${esc(AI_ERR[er]||AI_ERR.ai)}</div>${(CLOUD.admin||CLOUD.beta)&&(UI.aiDet||{})[X.id]?`<div class="small muted" style="word-break:break-all">Ayrıntı (yönetici): ${esc(UI.aiDet[X.id])}</div>`:''}<button class="btn block" data-act="sx-ai">Tekrar dene</button>`})()}</div>
   ${sxAnalysis(items,ans)}
-  <div class="card stack"><h3 style="margin:0">✍️ Yazma</h3>${WT.map((w,i)=>{const t=st.sec.W.t[w.id]||'',a=ai&&ai.w&&ai.w[i];return`<details class="small" style="border-top:1px solid var(--line);padding:6px 0" ${i===0?'open':''}><summary style="cursor:pointer"><b>${esc(w.t)}</b> <span class="muted">· ${sxWc(t)} kelime${a&&a.scores?' · '+['content','communicative','organisation','language'].reduce((x,k)=>x+(+a.scores[k]||0),0)+'/20':''}</span></summary>
-     <div class="stack" style="margin-top:6px"><div><b>Senin cevabın</b><div lang="en" style="white-space:pre-line;line-height:1.6">${t?esc(t):'<span class="muted">(boş)</span>'}</div></div>${a?aiHtml(a,'w'):''}${[['Örnek 1 · seviyeye uygun',w.model]].concat(w.more||[]).map(([lb,tx],j)=>`<details ${j===0?'open':''} style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer"><b>${esc(lb)}</b> <span class="muted">· ${sxWc(tx)} kelime</span></summary><div lang="en" style="white-space:pre-line;line-height:1.6;margin-top:4px">${esc(tx)}</div></details>`).join('')}</div></details>`}).join('')}</div>
+  ${WT.length?`<div class="card stack"><h3 style="margin:0">✍️ Yazma</h3>`:''}${WT.map((w,i)=>{const t=st.sec.W.t[w.id]||'',a=ai&&ai.w&&ai.w[i];return`<details class="small" style="border-top:1px solid var(--line);padding:6px 0" ${i===0?'open':''}><summary style="cursor:pointer"><b>${esc(w.t)}</b> <span class="muted">· ${sxWc(t)} kelime${a&&a.scores?' · '+['content','communicative','organisation','language'].reduce((x,k)=>x+(+a.scores[k]||0),0)+'/20':''}</span></summary>
+     <div class="stack" style="margin-top:6px"><div><b>Senin cevabın</b><div lang="en" style="white-space:pre-line;line-height:1.6">${t?esc(t):'<span class="muted">(boş)</span>'}</div></div>${a?aiHtml(a,'w'):''}${[['Örnek 1 · seviyeye uygun',w.model]].concat(w.more||[]).map(([lb,tx],j)=>`<details ${j===0?'open':''} style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer"><b>${esc(lb)}</b> <span class="muted">· ${sxWc(tx)} kelime</span></summary><div lang="en" style="white-space:pre-line;line-height:1.6;margin-top:4px">${esc(tx)}</div></details>`).join('')}</div></details>`}).join('')}${WT.length?'</div>':''}
   <div class="card stack"><h3 style="margin:0">🎤 Konuşma</h3>${ai&&ai.s?aiHtml(ai.s,'s'):''}${X.sec.S.parts.map((T,pi)=>T.q.map((q,qi)=>{const t=(st.sec.S.tr[pi+'-'+qi]||{}).t||'';return`<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${esc(T.t)}</b> <span lang="en">${esc(q[0])}</span></summary><div class="stack" style="margin-top:6px"><div><b>Senin cevabın</b> <span class="muted">(yazıya dökülmüş)</span><div lang="en">${t?esc(t):'<span class="muted">(boş)</span>'}</div></div>${(Array.isArray(q[3])?q[3]:[q[3]]).map((m,j)=>`<div><b>Örnek ${j+1}</b> <span class="muted">· ${sxWc(m)} kelime</span> <button class="btn" style="padding:2px 8px;font-size:.8rem" data-act="sx-say" data-v="${pi}|${qi}|${j}">🔊</button><div lang="en" style="line-height:1.6">${esc(m)}</div></div>`).join('')}</div></details>`}).join('')).join('')}</div>
   <button class="btn" data-act="sx-home">Sınavlara dön</button></div>`;
 }
 async function sxAi(id0){
-  const id=id0||UI.sxe,X=sxExam(id),r=sxRec(id);if(!X||!r||r.status!=='done'||(r.result&&r.result.ai)||!sb||!CLOUD.uid||UI.aiBusy)return;
+  const id=id0||UI.sxe,X=sxExam(id),r=sxRec(id);if(!X||!r||r.status!=='done'||sxOld(X,r.state)||(r.result&&r.result.ai)||!sb||!CLOUD.uid||UI.aiBusy)return;
   UI.aiTry=UI.aiTry||{};UI.aiTry[id]=1;if(r.pend)await sxPushFinish(id);
   const st=r.state,WT=sxWTasks(X).map(t=>t.choice?(t.choice.find(c=>c.id===st.sec.W.ch)||t.choice[0]):t);
   const body={kind:'x',id,lv:X.lv,topics:(window.GRAMMAR||[]).map(t=>({id:t.id,t:t.title})),
@@ -4812,7 +4968,7 @@ const sxDoneRec=id=>{sxpMig();const r=S.sxp[id];return r&&(r.n||r.f)?r:null};
 function sxReset(id){sxpMig();if(sxResetIn(id)>0)return;S.sxp[id]={x:Date.now(),u:Date.now()};if(S.pw&&S.pw[id])delete S.pw[id].f;save();render()}
 function vSx(){
   if(!window.SINAV){sxLoad();return`<div class="card"><div class="muted">Sınavlar yükleniyor…</div></div>`}
-  if(UI.sq)return vSxRun();
+  if(UI.sq&&UI.sq.mode!=='f')return vSxRun();
   if(UI.sxw)return vSxW();
   if(UI.sxmic)return vSxMic();
   if(UI.ps&&UI.ps.exam)return vSxS();
@@ -4827,10 +4983,10 @@ function vSx(){
   if(m==='t'&&PL_ON())return vPlHome(seg);
   if(m==='x'){const R=sxRecs();
     return`<div class="top"><h1>Sınavlar</h1></div><div class="stack">${seg}
-    <div class="card small">Cambridge sınavlarının gerçek formatında <b>okuma, dinleme, yazma ve konuşma</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Sınav 2, aynı seviyenin Sınav 1'i bitince açılır. Yazma ve konuşma yapay zekâ ile değerlendirilir (günde 1 hak). Resmî Cambridge sınavı değildir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
+    <div class="card small">Final formatında <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, Cambridge ölçeğine yakın genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Sınav 2, aynı seviyenin Sınav 1'i bitince açılır. Konuşma yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonra 1 hak). Resmî Cambridge sınavı değildir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
     ${SX_LV.map(lv=>{const L=SN.exams.filter(x=>x.lv===lv);if(!L.length)return'';return`<div class="card stack"><div class="row" style="justify-content:space-between"><b>${esc(SX_NM[lv])}</b><span class="badge">${lv} · ${SX_SHORT[lv]}</span></div>
-      ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?['R','L','W','S'].filter(k=>r.state.sec[k].done).length:0;
-        const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+(o.all??'–')+' · '+esc(o.all!=null?sxLevel(lv,o.all):''):r?'Devam ediyor · '+nd+'/4 bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
+      ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?sxSecs(X.v).filter(k=>r.state.sec[k].done).length:0;
+        const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+(o.all??'–')+' · '+esc(o.all!=null?sxLevel(lv,o.all):''):r?'Devam ediyor · '+nd+'/'+sxSecs(X.v).length+' bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
     <button class="btn block" data-act="sx-board">🏆 Sınav sıralamaları</button></div>`}
   const lv=UI.sxl||'B1',k=UI.sxk||'R',P=SN.prac[lv]||{},L=P[k]||[];
   return`<div class="top"><h1>Çalışma</h1></div><div class="stack">${seg}
@@ -4858,7 +5014,7 @@ function sxBoardCard(){
    ${UI.sxbErr?'<div class="small" style="color:var(--bad)">Sıralama alınamadı. (supabase-sinav2.sql çalıştırıldı mı?)</div>':!UI.sxb?'<div class="small muted">Yükleniyor…</div>':!rows.length?'<div class="small muted">Bu sınavı henüz bitiren yok.</div>':
    `<div style="overflow-x:auto;margin:0 -4px"><table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="border-bottom:1px solid var(--line)"><th style="padding:6px 4px;text-align:left">#</th><th style="padding:6px 4px;text-align:left">Ad</th><th ${th} title="Okuma">📖</th><th ${th} title="Dinleme">🎧</th><th ${th} title="Yazma">✍️</th><th ${th} title="Konuşma">🎤</th><th ${th}>Toplam</th></tr></thead><tbody>
    ${rows.map(({x,o},i)=>`<tr style="border-bottom:1px solid var(--line);${x.user_id===me?'background:rgba(80,120,255,.10);font-weight:600':''}"><td style="padding:6px 4px">${i+1}</td><td style="padding:6px 4px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name||x.username||'')}</td><td ${th}>${c(o.R)}</td><td ${th}>${c(o.L)}</td><td ${th}>${c(o.W)}</td><td ${th}>${c(o.S)}</td><td ${th}><b>${o.all??'–'}</b>${o.all!=null?`<div class="small muted">${esc(sxLevel(X.lv,o.all))}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
-   <div class="small muted">📖 Okuma · 🎧 Dinleme · ✍️ Yazma · 🎤 Konuşma. Puanlar Cambridge ölçeğine yakın değerlerdir. Toplam, dört bölüm puanının ortalamasıdır. Sınav bitince yazma ve konuşma otomatik değerlendirilir; hesaplama tamamlanınca sonuç tabloya eklenir.</div>`}</div>`}
+   <div class="small muted">📖 Okuma · 🎧 Dinleme · ✍️ Yazma · 🎤 Konuşma. Puanlar Cambridge ölçeğine yakın değerlerdir. Toplam, çözülen bölüm puanlarının ortalamasıdır (yeni formatta yazma yoktur). Sınav bitince konuşma otomatik değerlendirilir; hesaplama tamamlanınca sonuç tabloya eklenir.</div>`}</div>`}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='sxbsel')sxBoardLoad(e.target.value)});
 document.addEventListener('toggle',e=>{const k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-phd');if(k){UI.phOpen=UI.phOpen||{};UI.phOpen[k]=e.target.open}},true);   // kalıp başlıklarının açık/kapalı durumu yeniden çizimde korunur
 if(GRAM_BETA)setTimeout(phLoad,1200);   // kalıplar: Kaydedilenler, Yanlış defteri ve günün testi için
@@ -5061,7 +5217,7 @@ function vStatsMore(){
   wk.forEach(([k,r])=>tips.push(`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)"><b>${esc(stLab(k))}</b> sorularında başarın %${Math.round(r*100)}; bu türe dikkat et.</div>`));
   if(due)tips.push(`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">Tekrar zamanı gelmiş <b>${nf(due)}</b> kelime var; Bugünün testi bunları öne alır.</div>`);
   if(wl>=20)tips.push(`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">Yanlış defterinde <b>${nf(wl)}</b> soru birikti; Tekrar → Yanlış defteri'nden temizle.</div>`);
-  if(!focusOn()&&(window.CORE||[]).length)tips.push(`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">B1, B2, C1 ve C2'nin en gerekli kelimelerine odaklanmak için Bugün sayfasından <b>🎯 Odak modu</b>'nu açabilirsin.</div>`);
+  if(!focusOn()&&(window.CORE||[]).length)tips.push(`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">İngilizce hocalarının belirttiği kaynaklardaki kelimelere odaklanmak için Bugün sayfasından <b>🎯 Odak modu</b>'nu açabilirsin.</div>`);
   tips.push(`<div class="small muted" style="padding:6px 0;border-top:1px solid var(--line)">Günlük hedefin ${nf(g)} doğru. Son 14 günün ortalaması ${nf(Math.round(Object.keys(S.days).filter(d=>d>=addDays(today(),-13)).reduce((a,d)=>a+(S.days[d].c|0),0)/14))} doğru.</div>`);
   return`<div class="card stack"><h2>📋 Çalışma planı önerisi</h2><div class="small muted">İstatistiklerine göre öncelik sırası.</div>${tips.join('')}</div>${core}
   <div class="card"><h2 style="margin-bottom:4px">Soru türlerine göre başarı</h2><div class="small muted" style="margin-bottom:4px">Gruba dokununca alt türler açılır. Renk: yeşil %80+, sarı %60–79, kırmızı %60 altı.</div>${groups||'<div class="small muted">Henüz yeterli cevap yok.</div>'}</div>
@@ -5109,16 +5265,19 @@ function plNotify(){   // tarayıcı bildirimi: 21 gün dolunca bir kez (bildiri
     new Notification('Kelime Defteri',{body:'Seviye tespitin yeniden açıldı. Son sonucun: '+plBand(last.t).name+'. Yeniden ölç, gelişimini gör.'});S.plNt=last.id;save()}catch(e){}}
 /* yönetici: yapay zekâ kullanımı, tahmini bakiye, hatalar (supabase-pl3.sql → admin_ai_stats) */
 const AIS={d:null,busy:false,err:''};
-const AI_COST={w:0.016,pl:0.016,s:0.02,x:0.06};   // Sonnet 5.5 tahmini $/değerlendirme (x: tam sınav = en çok 3 yazma + konuşma)
+const AI_COST={w:0.0008,pl:0.0008,s:0.001,x:0.003};   // Haiku 5.5 tahmini $/değerlendirme (x: tam sınav = en çok 3 yazma + konuşma)
+const AI_COST_OLD={w:0.016,pl:0.016,s:0.02,x:0.06};   // Haiku'ya geçişten önceki değerlendirmeler (Sonnet 5.5)
+const AI_SWITCH='2026-12-21T17:42:00+03:00';
 const AI_CODE={ai:'Yapay zekâ hatası (bakiye / model)',limit:'Günlük hak doldu',net:'Bağlantı',setup:'Kurulum',auth:'Oturum',db:'Sunucu',short:'Kısa metin'};
 const aiBud=()=>Object.assign({usd:5,from:'2026-12-03'},S.set.aiBud||{});
 async function aisLoad(){if(!sb||!CLOUD.admin||AIS.busy)return;AIS.busy=true;
-  try{const r=await sb.rpc('admin_ai_stats',{p_since:new Date(aiBud().from+'T00:00:00+03:00').toISOString()});if(r.error)throw r.error;AIS.d=r.data||{};AIS.err=''}
+  try{const from=new Date(aiBud().from+'T00:00:00+03:00'),get=async d=>{const r=await sb.rpc('admin_ai_stats',{p_since:d.toISOString()});if(r.error)throw r.error;return r.data||{}};
+    const[d,nw]=await Promise.all([get(from),get(new Date(Math.max(+from,+new Date(AI_SWITCH))))]);AIS.d=d;AIS.nw=nw.ok||{};AIS.err=''}
   catch(e){AIS.d=AIS.d||{};AIS.err=/PGRST202|42883|schema cache|does not exist/i.test(String((e&&(e.message||e.code))||''))?'setup':'err'}
   AIS.busy=false;render()}
 function vAiAdm(){
   if(!AIS.d&&!AIS.busy)setTimeout(aisLoad,0);
-  const D=AIS.d||{},ok=D.ok||{},B=aiBud(),sp=Object.keys(AI_COST).reduce((a,k)=>a+(ok[k]|0)*AI_COST[k],0),rem=Math.max(0,B.usd-sp),pc=B.usd?rem/B.usd:0;
+  const D=AIS.d||{},ok=D.ok||{},B=aiBud(),nw=AIS.nw||{},sp=Object.keys(AI_COST).reduce((a,k)=>a+(nw[k]|0)*AI_COST[k]+Math.max(0,(ok[k]|0)-(nw[k]|0))*AI_COST_OLD[k],0),rem=Math.max(0,B.usd-sp),pc=B.usd?rem/B.usd:0;
   const n=Object.keys(AI_COST).reduce((a,k)=>a+(ok[k]|0),0),er=D.err||{},ne=Object.values(er).reduce((a,b)=>a+(b|0),0),aiE=er.ai|0,runs=D.runs|0;
   const bar=(p,c)=>`<div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.round(Math.min(1,p)*100)}%;background:${c}"></div></div>`;
   return`<div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h2 style="margin:0">🤖 Yapay zekâ</h2><button class="btn" data-act="ais-load" ${AIS.busy?'disabled':''}>${AIS.busy?'Yükleniyor…':'Yenile'}</button></div>
@@ -5130,7 +5289,7 @@ function vAiAdm(){
   <div class="small"><b>Hatalar</b> ${ne?Object.keys(er).map(k=>`<span class="badge ${k==='ai'?'bad':''}">${esc(AI_CODE[k]||k)}: ${er[k]}</span>`).join(' '):'<span class="muted">yok</span>'}</div>
   ${(D.last||[]).length?`<details class="small"><summary style="cursor:pointer">Son hatalar</summary>${D.last.map(x=>`<div style="border-top:1px solid var(--line);padding:4px 0">${esc(new Date(x.at).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(x.name||'—')} · ${esc(x.kind)} · <b>${esc(AI_CODE[x.code]||x.code)}</b>${x.detail?`<br><span class="muted" style="word-break:break-all">${esc(x.detail)}</span>`:''}</div>`).join('')}</details>`:''}
   <div class="row" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="small">Yüklenen bakiye ($)<br><input data-aibud="usd" type="number" min="0" step="1" value="${esc(B.usd)}" style="width:90px"></label><label class="small">Yükleme tarihi<br><input data-aibud="from" type="date" value="${esc(B.from)}"></label><button class="btn" data-act="aibud-save">Kaydet</button></div>
-  <div class="small muted">Harcama, başarılı değerlendirme sayısından tahmin edilir (Sonnet 5.5: yazma ≈ $0,016, konuşma ≈ $0,02, tam sınav ≈ $0,06). Kesin tutar Anthropic Console → Usage'tadır. Yeni bakiye yükleyince tutarı ve tarihi güncelle.</div></div>
+  <div class="small muted">Harcama, başarılı değerlendirme sayısından tahmin edilir (Haiku 5.5: yazma ≈ $0,0008, konuşma ≈ $0,001, tam sınav ≈ $0,003; 21 Aralık 17:42 öncesi Sonnet 5.5 fiyatıyla). Kesin tutar Anthropic Console → Usage'tadır. Yeni bakiye yükleyince tutarı ve tarihi güncelle.</div></div>
   <div class="card stack"><h2 style="margin:0">📐 Kalibrasyon verisi</h2>
   <div class="row" style="justify-content:space-between"><span class="small">Tamamlanmış seviye tespiti</span><b class="mono">${runs} / ${PL_CAL_N}</b></div>${bar(runs/PL_CAL_N,'var(--accent)')}
   <div class="small muted">${runs>=PL_CAL_N?'Yeterli veri var: Seviye tespiti ekranındaki “Kalibrasyon verisini kopyala” ile Claude\'a yapıştır.':`${D.users|0} kişiden ${runs} sınav. ${PL_CAL_N} sınava ulaşınca Bugün ekranında hatırlatma çıkar.`}</div></div>`}
@@ -6551,6 +6710,7 @@ function setTab(t){
   if(t==='chat'&&UI.tab!=='chat')UI.chatBack={tab:UI.tab,me:UI.me};
   if(t==='study'){t=lastStudy;if(t==='quiz'){UI.qmode='solo';qHold(false)}}   // düello ortadaki menüden açılır, Çalışma düelloya düşmesin
   if(t==='quiz'&&UI.quiz&&UI.quiz.done)UI.quiz=null;
+  if(UI.spk)spClose();
   UI.tab=t;try{sessionStorage.setItem('kd-tab',t)}catch(e){}
   render();window.scrollTo(0,0);
   if(t==='rank'||t==='today')refreshBoard();
@@ -6626,9 +6786,8 @@ document.addEventListener('click',async e=>{
     case'start-new':startQuiz('new');break;
     case'mw-more':{const x=g('data-w');UI.mwOpen=UI.mwOpen||{};UI.mwOpen[x]=!UI.mwOpen[x];const y=window.scrollY;render();window.scrollTo(0,y);break}
     case'wlv-copy':wlvCopy();break;
-    case'adm-lv':{const x=g('data-w'),v=g('data-v');if(v&&BYWORD.get(x)&&BYWORD.get(x).level===v)break;wlvSet(x,v);break}
     case'fam-go':{const x=g('data-w');UI.dict.kind=isPhr(x)?'i':'w';UI.tab='dict';UI.dict.q=x;UI.dict.open=x;UI.dict.level='Hepsi';UI.dict.pos='Hepsi';UI.dict.status='Hepsi';UI.dict.limit=40;UI.card=null;render();window.scrollTo(0,0);break}
-    case'fo-w':{const w=g('data-w');if(CLOUD.admin&&sb){adminFocus(w);break}toggleFocus(w);toast(inFocus(w)?'Odak listene eklendi.':'Odak listenden çıkarıldı.');const dl=$('#dlist');if(dl&&(UI.tab==='dict'||UI.tab==='saved')){if(UI.tab==='dict'&&(UI.dict.fx==='out'?inFocus(w):focusOn()&&!inFocus(w)))UI.dict.open=null;dl.innerHTML=UI.tab==='saved'?savedList():dictList()}else render();break}
+    case'fo-w':{const w=g('data-w');toggleFocus(w);toast(inFocus(w)?'Odak listene eklendi.':'Odak listenden çıkarıldı.');const dl=$('#dlist');if(dl&&(UI.tab==='dict'||UI.tab==='saved')){if(UI.tab==='dict'&&(UI.dict.fx==='out'?inFocus(w):focusOn()&&!inFocus(w)))UI.dict.open=null;dl.innerHTML=UI.tab==='saved'?savedList():dictList()}else render();break}
     case'focus-tg':S.set.focus=!focusOn();S.set.focusU=Date.now();save();render();toast(S.set.focus?'Odak modu açık: yeni kelimeler çekirdek listeden gelecek.':'Odak modu kapalı: tüm sözlük.');break;
     case'focus-set':S.set.focus=g('data-v')==='1';S.set.focusU=Date.now();UI.dict.fx=null;UI.dict.limit=40;save();render();break;
     case'qflt':UI.qfo=!UI.qfo;render();break;
@@ -6701,6 +6860,17 @@ document.addEventListener('click',async e=>{
     case'sx-l':UI.sxl=g('data-v');render();break;
     case'sx-k':UI.sxk=g('data-v');render();break;
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
+    case'fin-go':finGo(g('data-v'));break;
+    case'sp-open':spOpen([g('data-v')]);break;
+    case'sp-exam':spOpen(g('data-v').split(','));break;
+    case'sp-start':spStart();break;
+    case'sp-skip':if(UI.spk&&UI.spk.st==='prep')spRec();break;
+    case'sp-stop':spStop();break;
+    case'sp-ai':spAi();break;
+    case'sp-next':{const P=UI.spk;if(P&&P.i+1<P.L.length){spRelease();if(P.url)URL.revokeObjectURL(P.url);Object.assign(P,{i:P.i+1,st:'idle',notes:'',url:'',sc:{},base:'',sess:'',ai:null,aiErr:'',aiBusy:false});render();window.scrollTo(0,0)}break}
+    case'sp-back':ttsStop();spClose();render();window.scrollTo(0,0);break;
+    case'fin-m':UI.finm=g('data-v');render();break;
+    case'fin-u':UI.finu=g('data-v');render();window.scrollTo(0,0);break;
     case'sx-home':sxAudioStop();ttsStop();UI.sq=null;UI.sxe=null;UI.sxres=false;render();window.scrollTo(0,0);break;
     case'sx-sec':sxStartSec(UI.sxe,g('data-v'));break;
     case'sx-res':UI.sxres=true;aiLeft();render();window.scrollTo(0,0);break;
@@ -6718,7 +6888,7 @@ document.addEventListener('click',async e=>{
     case'sx-go':sxGo(+g('data-v'));break;
     case'sx-play':sxPlay(g('data-v'));break;
     case'sx-submit':if(UI.sq&&UI.sq.mode==='x'&&!confirm('Bölüm teslim edilsin mi? Sonra değiştiremezsin.'))break;sxSubmit();break;
-    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm('Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
+    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
     case'sxw-ch':{const r=sxRec(UI.sxw);r.state.sec.W.ch=g('data-v')||null;sxSave(UI.sxw);render();break}
     case'sxw-pause':{const id=UI.sxw;sxSave(id,true);UI.sxw=null;UI.sxe=id;UI.sxres=false;render();window.scrollTo(0,0);break}
     case'sxw-submit':{const r=sxRec(UI.sxw),X=sxExam(UI.sxw),T=sxWTasks(X),miss=T.filter(t=>sxWc(r.state.sec.W.t[t.choice?r.state.sec.W.ch:t.id])<10).length;if(!confirm((miss?miss+' görev boş ya da çok kısa. ':'')+'Yazma bölümü teslim edilsin mi? Sonra değiştiremezsin.'))break;sxWSubmit();break}
@@ -6751,6 +6921,7 @@ document.addEventListener('click',async e=>{
     case'sv-q':{const q2=UI.quiz;if(q2){const w=q2.items[q2.i].w.word;toggleSaved(w);toast(isSaved(w)?'Kaydedildi: Çalışma → Kaydedilenler':'Kayıttan çıkarıldı.');render()}break}
     case'more':UI.dict.limit+=40;$('#dlist').innerHTML=dictList();break;
     case'unlearn':{const w=g('data-w');delete S.learned[w];save();render();toast('Kelime tekrar öğrenilecekler arasına alındı.');break}
+    case'fin-notif':wpOn();break;
     case'wp-toggle':if(WP.sub)wpOff();else wpOn();break;
     case'pn-test':pnSend(true);break;
     case'pn-ask':UI.adm.pnConfirm=true;UI.adm.pnT=(document.getElementById('pnt')||{}).value||UI.adm.pnT||'';UI.adm.pnB=(document.getElementById('pnb')||{}).value||UI.adm.pnB||'';render();break;
@@ -6888,7 +7059,7 @@ function wpKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g
 async function wpCheck(){
   if(!wpSupported())return;
   try{const r=await navigator.serviceWorker.ready;WP.sub=await r.pushManager.getSubscription();if(WP.sub&&Notification.permission!=='granted')WP.sub=null;if(WP.sub)wpRebind()}catch(e){}
-  if(UI.tab==='me'&&UI.me==='set')render();
+  if((UI.tab==='me'&&UI.me==='set')||(UI.tab==='fin'&&!UI.sq&&!UI.spk))render();
 }
 function wpRebind(){   // giriş yapan hesap bu cihazın abonesi olsun (hesap değişmiş olabilir) ve tercihler güncel kalsın
   if(!WP.sub||!sb||!CLOUD.uid||CLOUD.approved===false||!navigator.onLine)return;
