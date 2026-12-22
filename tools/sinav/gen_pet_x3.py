@@ -1,75 +1,78 @@
 #!/usr/bin/env python3
-"""B1 Sınav 3 · Listening Part 1 resimli şıklar ve Speaking Part 2/3 çizimleri, yazısız. Çıktı: ../../img/pet/s3-{l1,p2,p3}*.svg
+"""B1 Sınav 3 · Listening Part 1 resimli şıklar ve Speaking Part 2/3 çizimleri, yazısız. Çıktı: ../../img/pet/g3-{l1,p2,p3}*.svg
 Kullanım: python3 gen_pet_x3.py"""
 import os, math, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
-    from gen_svg import person, table, win, laptop
+    from gen_svg import person, table, win
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.path.join(HERE,'..','..','img','pet');os.makedirs(OUT,exist_ok=True)
 def svg(name,inner,bg='#eaf1f5'):
-    open(os.path.join(OUT,'s3-'+name+'.svg'),'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="{bg}"/>{inner}</svg>\n')
+    open(os.path.join(OUT,'g3-'+name+'.svg'),'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="{bg}"/>{inner}</svg>\n')
 def rect(x,y,w,h,c,rx=0,extra=''):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}" {extra}/>'
 def circ(x,y,r,c,extra=''):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {extra}/>'
 def path(d,stroke='none',w=0,fill='none'):return f'<path d="{d}" stroke="{stroke}" stroke-width="{w}" fill="{fill}" stroke-linecap="round" stroke-linejoin="round"/>'
-FLOOR=rect(0,200,400,60,'#d8c3a5')
-# ---- l1a: atölye ürünleri ----
-svg('l1a-robot',FLOOR+path('M200 62 V36','#555',5)+circ(200,32,9,'#d9452b')+rect(155,60,90,62,'#9aa3ad',12)+circ(180,88,11,'#fff')+circ(220,88,11,'#fff')+circ(180,88,5,'#222')+circ(220,88,5,'#222')+path('M180 108 h40','#444',5)
- +rect(148,128,104,62,'#7f8c99',10)+circ(200,158,13,'#f2c94c')+path('M148 140 l-28 28 M252 140 l28 28','#9aa3ad',13)+path('M175 192 v20 M225 192 v20','#555',15))
-svg('l1a-lamp',FLOOR+path('M205 70 L262 214 H138 Z',fill='#fff3b0')+rect(150,205,110,12,'#444',6)+path('M205 205 L250 130 L190 72','#555',9)+circ(250,130,8,'#333')+path('M150 62 L196 36 L232 92 L172 108 Z',fill='#e8743b')+circ(200,98,13,'#ffd34d'))
-svg('l1a-stand',FLOOR+path('M120 205 H290 L270 185 H140 Z',fill='#8d5a3b')+path('M245 190 L280 80','#8d5a3b',16)+'<g transform="rotate(10 205 120)">'+rect(165,48,82,142,'#2b2f36',12)+rect(172,62,68,110,'#9fd3f0',4)+circ(206,181,4,'#999')+'</g>'+rect(138,180,130,14,'#6f4a2a',5))
-# ---- l1b: ulaşım ----
-ROAD=rect(0,200,400,60,'#777')+path('M20 232 h40 M110 232 h40 M200 232 h40 M290 232 h40 M370 232 h20','#fff',5)
+FLOOR=rect(0,200,400,60,'#d8c3a5');GROUND=rect(0,200,400,60,'#8fc46a');ROAD=rect(0,200,400,60,'#8a8d93')
+SUN=circ(345,42,22,'#ffd34d');WARM='#f3ebdd';SKY='#cfe9f6'
+def tree(x,y):return rect(x-6,y,12,80,'#6f5338')+circ(x,y,34,'#4f9a4a')
 def wheel(x,y,r=17):return circ(x,y,r,'#222')+circ(x,y,r//3,'#bbb')
-svg('l1b-train',rect(0,200,400,60,'#b8a98f')+path('M0 222 H400 M0 240 H400','#555',5)+''.join(path(f'M{x} 214 l-10 34','#6f5338',6) for x in range(30,420,45))
- +path('M50 80 H290 Q350 90 362 175 V196 H50 Z',fill='#c0392b')+''.join(rect(x,100,44,36,'#bfe3f7',5) for x in (70,128,186,244))+path('M302 102 q30 8 38 40 h-38 Z',fill='#bfe3f7')+rect(50,160,310,8,'#f2c94c')+wheel(100,203)+wheel(150,203)+wheel(270,203)+wheel(320,203))
-svg('l1b-bus',ROAD+rect(55,62,290,132,'#f2b134',18)+''.join(rect(x,82,48,44,'#bfe3f7',5) for x in (72,128,184,240))+rect(298,82,32,100,'#bfe3f7',5)+path('M314 82 v100','#555',3)+rect(55,142,238,9,'#c0392b')+wheel(115,196,24)+wheel(275,196,24)+circ(340,170,6,'#fff'))
-svg('l1b-bike',ROAD+''.join(circ(x,165,46,'none','stroke="#222" stroke-width="8"')+circ(x,165,6,'#222') for x in (110,290))+path('M110 165 L165 105 H255 L200 165 Z M165 105 L200 165 M255 105 L290 165 M255 105 L245 72 h28 M165 105 L157 85 M140 82 h36','#2f6fd1',8)+circ(200,165,13,'#555'))
-# ---- l1d: pazar etkinliği ----
-svg('l1d-cycle',circ(345,42,22,'#ffd34d')+path('M0 260 V170 Q100 130 200 175 T400 160 V260 Z',fill='#8fc46a')+path('M230 205 q55 -30 140 -8 q-40 34 -140 8',fill='#5aa9d6')
- +''.join(circ(x,195,30,'none','stroke="#222" stroke-width="6"') for x in (75,175))+path('M75 195 L108 155 H152 L125 195 Z M108 155 L125 195 M152 155 L175 195 M152 155 L148 135 h16','#c0392b',6)
- +path('M112 148 L135 95 L165 135 M135 100 L120 155 L128 190','#3b4a63',10)+circ(140,75,15,'#e0ac7e')+path('M124 72 q16 -24 33 0',fill='#e8743b'))
-svg('l1d-bread',FLOOR+rect(60,185,280,22,'#8d6e4c',6)+path('M110 185 Q95 105 200 100 Q305 105 290 185 Z',fill='#c98b4a')+path('M145 125 l20 30 M188 115 l20 34 M232 122 l18 30','#f3d9a4',9)+path('M165 75 q-10 -16 0 -30 M200 70 q-10 -16 0 -30 M235 75 q-10 -16 0 -30','#aaa',5),'#f3ebdd')
-svg('l1d-film',rect(70,22,260,135,'#222',8)+rect(80,32,240,115,'#5aa9d6')+path('M180 65 L235 90 L180 115 Z',fill='#fff')+rect(45,185,310,60,'#8e2a3a',18)+rect(45,165,50,80,'#7a2230',14)+rect(305,165,50,80,'#7a2230',14)
- +path('M175 188 h50 l-8 38 h-34 Z',fill='#f4f1e8')+''.join(circ(x,y,9,'#ffe9a0') for x,y in ((184,185),(198,178),(213,184))),'#2b2540')
+def bike(y=165):return ''.join(circ(x,y,46,'none','stroke="#222" stroke-width="8"')+circ(x,y,6,'#222') for x in (110,290))+path(f'M110 {y} L165 {y-60} H255 L200 {y} Z M165 {y-60} L200 {y} M255 {y-60} L290 {y} M255 {y-60} L245 {y-93} h28 M165 {y-60} L157 {y-80} M140 {y-83} h36','#2f6fd1',8)+circ(200,y,13,'#555')
+def walker(x,y,top='#e8743b',skin='#e0ac7e'):   # yürüyen/koşan kişi: (x,y) baş merkezi
+    return (path(f'M{x} {y+55} l-28 40 l-18 30 M{x} {y+55} l26 34 l4 38','#3b4a63',14)+path(f'M{x+4} {y+20} L{x} {y+58}',top,30)
+            +path(f'M{x} {y+26} l-28 20 l-4 20 M{x+6} {y+26} l24 18 l18 -8',skin,9)+circ(x+8,y,18,skin)+path(f'M{x-10} {y-4} q16 -26 36 -2',fill='#3a2a1d'))
+def phone(x,y,s=1):return f'<g transform="translate({x},{y}) scale({s})">'+rect(0,0,80,140,'#2b2f36',12)+rect(7,12,66,108,'#9fd3f0',4)+circ(40,130,5,'#999')+'</g>'
+def stroll(x,y,top,skin='#e0ac7e'):   # yavaş yürüyen kişi: dik gövde, küçük adım
+    return (path(f'M{x} {y+55} l-12 38 l-4 34 M{x} {y+55} l14 36 l6 36','#3b4a63',14)+path(f'M{x} {y+20} V{y+58}',top,30)
+            +path(f'M{x-8} {y+26} l-10 28 l-2 22 M{x+8} {y+26} l10 28 l6 20',skin,9)+circ(x+2,y,18,skin)+path(f'M{x-16} {y-4} q16 -26 36 -2',fill='#3a2a1d'))
+# ---- l1a: sabah ilk iş ----
+svg('l1a-water',FLOOR+path('M145 55 L160 205 Q200 215 240 205 L255 55 Z','#8aa9bb',5,'#fff')+path('M152 100 L162 200 Q200 208 238 200 L248 100 Z',fill='#56ccf2')+path('M175 115 l6 70','#fff',7),WARM)
+svg('l1a-phone',rect(0,190,400,70,'#7a8fb8')+rect(25,150,120,55,'#fff',20)+phone(160,45,1.2)+path('M150 215 q20 -50 45 -40 M270 215 q-10 -50 -25 -55','#e0ac7e',18)+circ(340,40,20,'#ffd34d'),WARM)
+svg('l1a-exercise',FLOOR+rect(70,215,260,14,'#8e5bb5',6)+path('M200 140 L165 215 M200 140 L235 215','#3b4a63',16)+path('M200 85 V142','#5fb38a',34)+path('M200 90 L135 40 M200 90 L265 40','#e0ac7e',11)+circ(200,58,20,'#e0ac7e')+path('M180 52 q20 -28 40 0',fill='#3a2a1d'),WARM)
+# ---- l1b: ödev yeri ----
+svg('l1b-bedroom',FLOOR+rect(30,95,18,120,'#6f4a2a')+rect(45,150,200,45,'#4a7bd1',8)+rect(55,132,60,30,'#fff',10)+rect(45,190,200,18,'#8d5a3b')+rect(280,140,100,12,'#8d5a3b')+rect(290,152,10,60,'#6f5338')+rect(362,152,10,60,'#6f5338')+path('M350 140 V100 l-20 -15','#444',5)+path('M315 75 l30 0 l-6 28 Z',fill='#f2c94c')+rect(295,128,32,12,'#d9452b')+win(150,25,90,60),WARM)
+svg('l1b-cafe',FLOOR+rect(30,20,340,28,'#c0392b')+''.join(path(f'M{x} 48 a21 18 0 0 0 42 0',fill='#fff' if i%2 else '#c0392b') for i,x in enumerate(range(31,360,42)))+rect(110,140,180,14,'#8d6e4c',6)+rect(192,154,16,70,'#555')+rect(165,224,70,8,'#555')+path('M145 100 h50 v28 q-25 22 -50 0 Z M195 106 q22 4 0 22','#6f4a2a',5,'#fff')+path('M160 90 q-8 -12 0 -22 M178 90 q-8 -12 0 -22','#999',4)+rect(225,126,48,14,'#2f6690')+path('M230 126 h38','#fff',2),WARM)
+svg('l1b-library',FLOOR+''.join(rect(25,y+52,350,9,'#6f4a2a')+''.join(rect(32+i*21,y+(i*7)%13,17,52-(i*7)%13,['#c0392b','#2f6fd1','#5fb38a','#f2b134','#8e5bb5'][(i+y)%5]) for i in range(16)) for y in (18,82,146)),WARM)
+# ---- l1c: evdeki iş ----
+svg('l1c-cat',FLOOR+path('M110 205 Q95 120 150 115 Q190 115 185 205 Z',fill='#8a8f98')+circ(150,95,38,'#8a8f98')+path('M118 75 l-4 -38 l30 22 Z M182 75 l4 -38 l-30 22 Z',fill='#8a8f98')+circ(137,92,5,'#222')+circ(163,92,5,'#222')+path('M145 107 q5 5 10 0 M120 105 l-30 -4 M180 105 l30 -4','#222',3)+path('M112 200 Q60 195 65 150','#8a8f98',14)+path('M235 175 h110 l-12 35 h-86 Z',fill='#d9452b')+''.join(circ(x,y,8,'#8d5a3b') for x,y in ((255,172),(272,166),(290,172),(308,165),(324,172))),WARM)
+svg('l1c-rubbish',FLOOR+path('M150 95 Q95 160 125 215 Q200 232 275 215 Q305 160 250 95 Q200 110 150 95 Z',fill='#33373d')+path('M165 92 L150 50 L188 80 L200 45 L212 80 L250 50 L235 92 Z',fill='#33373d')+path('M160 93 q40 14 80 0','#f2c94c',8)+path('M160 130 q-20 35 -5 65','#666',7),WARM)
+svg('l1c-plants',FLOOR+path('M230 170 h100 l-15 55 h-70 Z',fill='#b5603a')+path('M280 170 V100','#3e7d3a',8)+''.join(f'<ellipse cx="{x}" cy="{y}" rx="30" ry="14" fill="#4f9a4a" transform="rotate({a} {x} {y})"/>' for x,y,a in ((255,140,25),(306,128,-25),(262,103,35),(298,92,-35)))+rect(70,55,95,75,'#2f6690',12)+path('M162 75 L225 100','#2f6690',16)+path('M75 65 q-35 25 0 55','#2f6690',10)+''.join(circ(x,y,5,'#56ccf2') for x,y in ((232,115),(240,132),(250,118),(228,138))),WARM)
+# ---- l1d: öğle yemeği ----
+PLATE='<ellipse cx="200" cy="190" rx="150" ry="32" fill="#fff" stroke="#bbb" stroke-width="4"/>'
+svg('l1d-sandwich',FLOOR+PLATE+path('M95 180 L200 55 L305 180 Z','#c98b4a',12,'#f3d9a4')+path('M98 186 q20 12 40 0 q20 12 40 0 q20 12 40 0 q20 12 40 0 q20 12 40 0','#5dbb63',10)+path('M100 200 H300','#e23b3b',9)+path('M98 212 H302','#c98b4a',14),WARM)
+svg('l1d-soup',FLOOR+path('M85 125 H315 Q310 215 200 218 Q90 215 85 125 Z',fill='#2f6690')+'<ellipse cx="200" cy="125" rx="115" ry="24" fill="#e8743b" stroke="#fff" stroke-width="6"/>'+path('M160 92 q-16 -22 0 -40 q14 -16 0 -30 M200 92 q-16 -22 0 -40 q14 -16 0 -30 M240 92 q-16 -22 0 -40 q14 -16 0 -30','#aaa',6)+path('M300 120 l60 -55','#999',11),WARM)
+svg('l1d-salad',FLOOR+path('M80 135 H320 Q305 222 200 222 Q95 222 80 135 Z','#8aa9bb',5,'#fff')+''.join(circ(x,y,r,c) for x,y,r,c in ((115,125,30,'#5dbb63'),(155,108,32,'#7ccf5a'),(205,115,34,'#4f9a4a'),(255,105,32,'#7ccf5a'),(292,128,28,'#5dbb63'),(140,130,16,'#e23b3b'),(235,128,17,'#e23b3b'),(185,95,15,'#f28c38'),(270,95,12,'#e23b3b')))+rect(84,133,232,8,'#8aa9bb'),WARM)
 # ---- l1e: saatler ----
 def clock(name,h,m):
-    cx,cy=200,128
-    s=circ(cx,cy,104,'#fff','stroke="#333" stroke-width="8"')
+    cx,cy=200,130
+    s=circ(cx,cy,108,'#fff','stroke="#333" stroke-width="8"')
     for i in range(12):
-        a=math.radians(i*30);r=78 if i%3==0 else 84
-        s+=path(f'M{cx+r*math.sin(a):.1f} {cy-r*math.cos(a):.1f} L{cx+94*math.sin(a):.1f} {cy-94*math.cos(a):.1f}','#333',5 if i%3==0 else 3)
+        a=math.radians(i*30);r=82 if i%3==0 else 90
+        s+=path(f'M{cx+r*math.sin(a):.1f} {cy-r*math.cos(a):.1f} L{cx+98*math.sin(a):.1f} {cy-98*math.cos(a):.1f}','#333',6 if i%3==0 else 3)
     ha=math.radians((h%12)*30+m*0.5);ma=math.radians(m*6)
-    s+=path(f'M{cx} {cy} L{cx+54*math.sin(ha):.1f} {cy-54*math.cos(ha):.1f}','#222',10)+path(f'M{cx} {cy} L{cx+82*math.sin(ma):.1f} {cy-82*math.cos(ma):.1f}','#c0392b',5)+circ(cx,cy,7,'#222')
+    s+=path(f'M{cx} {cy} L{cx+52*math.sin(ha):.1f} {cy-52*math.cos(ha):.1f}','#222',11)+path(f'M{cx} {cy} L{cx+86*math.sin(ma):.1f} {cy-86*math.cos(ma):.1f}','#c0392b',6)+circ(cx,cy,8,'#222')
     svg(name,s)
-clock('l1e-1015',10,15);clock('l1e-1030',10,30);clock('l1e-1045',10,45)
-# ---- l1f: kamp eşyaları ----
-GROUND=rect(0,200,400,60,'#8fc46a')
-svg('l1f-charger',GROUND+path('M175 130 C90 130 90 220 180 205 S300 175 320 120','#444',7)+rect(175,80,80,90,'#fff',14,'stroke="#999" stroke-width="4"')+path('M198 80 v-32 M232 80 v-32','#999',9)+rect(308,88,28,36,'#ccc',5)+rect(314,72,16,18,'#777',2)+path('M222 100 l-18 28 h16 l-10 28 l28 -36 h-17 l12 -20 Z',fill='#f2c94c'))
-svg('l1f-torch',GROUND+path('M255 100 L390 45 V215 L255 160 Z',fill='#fff3b0')+rect(70,108,140,44,'#2f6690',10)+path('M205 108 L255 92 V168 L205 152 Z',fill='#24506e')+rect(250,92,14,76,'#cfd6de',5)+rect(120,98,34,12,'#d9452b',5),'#3b4a63')
-svg('l1f-bottle',GROUND+rect(182,36,36,26,'#333',5)+path('M185 60 q-28 14 -28 40 V205 q0 14 14 14 h58 q14 0 14 -14 V100 q0 -26 -28 -40 Z',fill='#56ccf2')+rect(157,120,86,48,'#fff')+path('M200 128 q-18 22 0 32 q18 -10 0 -32',fill='#2f7fc1'))
-# ---- l1g: okul çatısı ----
-SCHOOL=rect(70,140,260,115,'#c9806a')+rect(55,128,290,14,'#8a5a48')+''.join(rect(x,160,36,34,'#bfe3f7',4) for x in (95,155,215,275))+rect(182,210,36,45,'#6f4a3a')
-def panel(x):return path(f'M{x} 120 L{x+18} 72 H{x+78} L{x+60} 120 Z','#cfd6de',4,'#24466e')+path(f'M{x+9} 96 h60 M{x+38} 72 l-18 48 M{x+58} 72 l-18 48','#cfd6de',2)+path(f'M{x+10} 120 v8 M{x+55} 120 v8','#555',5)
-svg('l1g-panels',SCHOOL+panel(72)+panel(160)+panel(248)+circ(345,40,22,'#ffd34d'),'#cfe9f6')
-plants=''.join(rect(x,104,60,24,'#8d5a3b',4)+''.join(circ(x+d,100-(d%3)*4,11,'#4f9a4a') for d in (10,25,40,52))+circ(x+18,95,5,'#e23b3b')+circ(x+44,98,5,'#f28c38') for x in (72,139,206,273))
-svg('l1g-garden',SCHOOL+plants+circ(345,40,22,'#ffd34d'),'#cfe9f6')
-svg('l1g-turbine',SCHOOL+path('M196 128 L200 58 L204 128 Z','#7f8c99',5,'#7f8c99')+''.join(f'<g transform="rotate({a} 200 58)">'+path('M200 58 Q188 30 200 4 Q208 30 200 58',('#7f8c99'),3,'#fff')+'</g>' for a in (0,120,240))+circ(200,58,8,'#555'),'#cfe9f6')
-# ---- Konuşma Part 2: iki "zorlu uğraş" sahnesi ----
-holds=''.join(circ(x,y,7,c) for x,y,c in ((60,40,'#e23b3b'),(120,70,'#f2c94c'),(85,120,'#4a7bd1'),(150,30,'#5dbb63'),(185,100,'#e5649a'),(50,170,'#f28c38'),(140,160,'#e23b3b'),(200,180,'#f2c94c'),(215,45,'#4a7bd1')))
-svg('p2-climb',rect(20,0,230,215,'#c9b9a3')+holds+rect(0,215,400,45,'#4a7bd1')+person(115,56,s=.9,skin='b',hair='helmet',hc='#d9452b',top='#e8743b',legs='#3b4a63',arms='up')+path('M135 110 Q260 20 330 140','#444',3)+person(330,130,s=.9,skin='a',hair='long',hc='#7a4a24',top='#5fb38a',legs='#3b4a63',arms='left'))
-svg('p2-robot',FLOOR+win(30,24,100,70)+person(150,64,skin='c',hair='bun',hc='#1f1610',top='#e5649a',arms='forward')+table(60,152,300)+rect(236,100,52,40,'#9aa3ad',8)+circ(251,118,6,'#fff')+circ(273,118,6,'#fff')+path('M262 100 v-14','#555',4)+circ(262,82,5,'#d9452b')+rect(244,140,36,12,'#7f8c99')+path('M300 148 l30 -10','#555',6)+circ(112,148,6,'#f2c94c')+circ(130,149,5,'#888'),'#f3ebdd')
-# ---- Konuşma Part 3: yeni öğrenci için fikirler ----
-svg('p3-team',GROUND+circ(345,40,22,'#ffd34d')+''.join(person(x,y,skin=k,hair=h,top='#d9452b',legs='#222',arms=a) for x,y,k,h,a in ((80,90,'b','short','up'),(200,86,'d','curly','forward'),(320,90,'a','long','up')))+circ(230,222,17,'#fff','stroke="#333" stroke-width="3"')+circ(230,222,6,'#333'),'#cfe9f6')
-svg('p3-workshop',FLOOR+person(115,62,skin='b',hair='short',top='#4a7bd1',apron=True,arms='forward')+person(285,62,skin='c',hair='long',hc='#1f1610',top='#5fb38a',apron=True,arms='forward')+table(40,152,320)+rect(165,122,70,30,'#c98b4a',3)+path('M175 122 l25 -28 l25 28',fill='#8d5a3b')+path('M82 148 l36 -16','#555',6)+rect(112,122,20,14,'#7f8c99',2)+path('M270 148 h40','#d9452b',7),'#f3ebdd')
-svg('p3-cooking',FLOOR+win(150,22,100,66)+person(110,62,skin='a',hair='bun',hc='#7a4a24',top='#e8743b',apron=True,arms='forward')+person(290,62,skin='d',hair='curly',hc='#1f1610',top='#4a7bd1',apron=True,arms='forward')+table(40,152,320)+rect(170,122,60,30,'#9aa3ad',5)+path('M185 112 q-8 -14 0 -26 M215 112 q-8 -14 0 -26','#aaa',4)+circ(80,145,8,'#e23b3b')+circ(98,146,7,'#5dbb63')+circ(320,145,9,'#f28c38'),'#f3ebdd')
-svg('p3-volunteer',GROUND+circ(345,40,22,'#ffd34d')+person(110,108,skin='b',hair='cap',hc='#2f6690',top='#5fb38a',legs='#3b4a63',arms='right')+person(290,108,skin='c',hair='long',hc='#1f1610',top='#f2b134',legs='#3b4a63',arms='left')+rect(196,150,8,66,'#6f5338')+circ(200,138,28,'#4f9a4a')+path('M165 218 q35 -18 70 0',fill='#8d5a3b'),'#cfe9f6')
-faces=''.join(rect(x,y,48,40,'#fff',5)+circ(x+24,y+16,9,c)+path(f'M{x+10} {y+38} q14 -20 28 0',fill=c) for x,y,c in ((232,46,'#e0ac7e'),(286,46,'#8d5a3b'),(232,92,'#c98b5e'),(286,92,'#f0c9a0')))
-svg('p3-online',FLOOR+rect(215,32,135,114,'#3b3f45',8)+faces+rect(195,146,175,10,'#777',4)+person(100,64,skin='a',hair='short',hc='#c8862f',top='#4a7bd1',arms='right')+table(40,156,330))
-# ---- l1c: Nadia'nın istediği iş ----
-svg('l1c-photos',FLOOR+rect(165,55,70,30,'#333',6)+rect(95,75,210,125,'#444',14)+circ(200,138,48,'#222')+circ(200,138,28,'#4a7bd1')+circ(188,126,8,'#bfe3f7')+rect(262,86,28,18,'#f2c94c',3))
-svg('l1c-drawings',FLOOR+rect(95,35,160,190,'#fff',6,'stroke="#999" stroke-width="3"')+circ(150,95,30,'none','stroke="#2f6fd1" stroke-width="5"')+path('M115 195 L165 130 L200 175 L222 150 L240 195','#3e9962',5)+path('M265 190 L335 70','#f2b134',20)+path('M258 202 L265 190','#333',8))
-svg('l1c-results',FLOOR+rect(90,30,180,195,'#fff',6,'stroke="#999" stroke-width="3"')+''.join(path(f'M110 {y} h60 M190 {y} h55','#555',6) for y in (65,95,125,155,185))+circ(285,160,42,'none','stroke="#c0392b" stroke-width="10"')+path('M315 192 L350 230','#c0392b',14))
-# ---- l1h: atölyede yapılan şey ----
-svg('l1h-clock',FLOOR+circ(200,115,80,'#8d5a3b')+circ(200,115,66,'#fff')+path('M200 115 V68 M200 115 L232 132','#222',8)+circ(200,115,7,'#222'),'#f3ebdd')
-svg('l1h-kite',path('M200 25 L275 100 L200 190 L125 100 Z','#27457d',4,'#e8743b')+path('M200 25 V190 M125 100 H275','#27457d',4)+path('M200 190 q-30 25 0 40 q30 12 5 28','#555',3)+circ(70,55,22,'#fff')+circ(95,55,28,'#fff')+circ(122,58,20,'#fff'),'#bfe3f7')
-svg('l1h-birdhouse',FLOOR+rect(188,185,24,40,'#6f5338')+rect(135,95,130,95,'#c98b4a',4)+path('M118 100 L200 35 L282 100 Z',fill='#8d5a3b')+circ(200,135,24,'#3a2a1c')+rect(188,166,24,7,'#6f4a2a'),'#cfe9f6')
-print('s3 img tamam')
+clock('l1e-715',7,15);clock('l1e-730',7,30);clock('l1e-745',7,45)
+# ---- l1f: kaybolan eşya ----
+svg('l1f-glasses',FLOOR+''.join(circ(x,135,52,'#bfe3f7','stroke="#222" stroke-width="10"') for x in (130,270))+path('M182 128 q18 -18 36 0 M80 122 L40 85 M320 122 L360 85','#222',10)+path('M105 120 q10 -15 28 -15 M245 120 q10 -15 28 -15','#fff',6),WARM)
+svg('l1f-keys',FLOOR+circ(130,110,48,'none','stroke="#888" stroke-width="12"')+path('M170 135 L310 185 M270 171 l-9 26 M298 181 l-9 26','#d4a017',18)+path('M160 80 L300 55 M268 61 l5 27 M295 56 l5 27','#9aa3ad',16),WARM)
+svg('l1f-wallet',FLOOR+rect(120,50,100,80,'#5dbb63',4)+rect(160,62,100,70,'#9fd3f0',4)+rect(80,90,240,125,'#7a4a24',16)+path('M80 120 H320','#5e3719',4)+rect(245,135,85,45,'#8d5a3b',10)+circ(272,158,9,'#d4a017'),WARM)
+# ---- l1g: okula gidiş ----
+svg('l1g-tram',rect(0,200,400,60,'#b8a98f')+path('M0 228 H400','#555',6)+path('M0 25 H400','#444',3)+path('M175 70 L200 45 L175 27 M225 70 L200 45','#444',5)+rect(50,70,300,130,'#2e8b7a',26)+''.join(rect(x,92,52,52,'#bfe3f7',6) for x in (70,135,265))+rect(203,92,46,98,'#bfe3f7',5)+path('M226 92 v98','#1f6456',4)+rect(50,160,153,9,'#f2c94c')+wheel(115,205)+wheel(285,205),SKY)
+svg('l1g-walk',ROAD+tree(60,120)+rect(178,98,30,44,'#2f6690',10)+stroll(215,75,'#e8743b')+SUN,SKY)
+svg('l1g-bike',ROAD+bike()+SUN,SKY)
+# ---- l1h: akşam ne yaptılar ----
+def board(x,y):return rect(x,y,130,14,'#2f6690',3)+''.join(rect(x+6+i*15,y+3,11,8,'#fff' if i%2 else '#f2c94c') for i in range(8))+circ(x+35,y-6,7,'#e23b3b')+circ(x+90,y-6,7,'#5dbb63')+rect(x+56,y-18,18,18,'#fff',3,'stroke="#222" stroke-width="2"')+circ(x+65,y-9,2.5,'#222')
+PLAY=person(80,62,skin='b',hair='short',top='#4a7bd1',arms='right')+person(320,62,skin='a',hair='long',hc='#7a4a24',top='#e8743b',arms='left')+person(200,48,skin='c',hair='bun',hc='#1f1610',top='#5fb38a',arms='forward')+table(40,152,320)+board(135,138)
+svg('l1h-game',FLOOR+PLAY,WARM)
+svg('l1h-tv',FLOOR+rect(95,30,210,130,'#222',8)+rect(105,40,190,110,'#5aa9d6')+path('M175 70 L232 96 L175 122 Z',fill='#fff')+rect(185,160,30,20,'#444')+rect(140,178,120,10,'#444')+rect(60,190,280,55,'#8e2a3a',18)+circ(150,188,24,'#3a2a1d')+circ(250,188,24,'#c8862f'),'#2b2540')
+svg('l1h-walk',GROUND+path('M0 260 Q150 195 400 215 V240 Q200 225 90 260 Z',fill='#d8c3a5')+tree(45,120)+tree(360,125)+stroll(150,80,'#4a7bd1')+stroll(255,80,'#e5649a','#f0c9a0')+circ(70,40,18,'#f4f1e8'),'#f6c99f')
+# ---- Konuşma Part 2: sabah koşusu / gece çalışması ----
+svg('p2-run',path('M140 175 a60 60 0 0 1 120 0 Z',fill='#ffd34d')+''.join(path(f'M{200+70*math.cos(math.radians(a)):.0f} {175-70*math.sin(math.radians(a)):.0f} L{200+98*math.cos(math.radians(a)):.0f} {175-98*math.sin(math.radians(a)):.0f}','#f2994a',6) for a in range(20,170,28))
+ +rect(0,175,400,85,'#8fc46a')+path('M120 260 Q180 190 215 175 Q250 190 320 260 Z',fill='#d8c3a5')+tree(48,100)+tree(352,108)+walker(195,85)+path('M150 130 h-30 M145 155 h-38','#fff',5),'#ffd9b0')
+svg('p2-night',win(40,25,120,95,'#1f2a4d')+circ(115,58,17,'#f4f1e8')+circ(124,52,15,'#1f2a4d')+circ(65,50,2.5,'#fff')+circ(80,95,2.5,'#fff')+circ(140,100,2.5,'#fff')+path('M305 90 L235 160 H375 Z',fill='#fff3b0')+rect(0,215,400,45,'#4a3f55')
+ +person(200,66,skin='a',hair='long',hc='#7a4a24',top='#5fb38a',arms='forward')+table(60,152,320)+rect(160,140,75,12,'#fff')+path('M197 140 v12','#999',2)+rect(90,138,50,14,'#c0392b')+rect(96,126,44,12,'#2f6fd1')+path('M340 152 V105 L312 82','#222',6)+path('M292 92 L312 68 L335 88 Z',fill='#f2b134'),'#6b6488')
+# ---- Konuşma Part 3: telefon yerine yapılabilecekler ----
+svg('p3-run',GROUND+SUN+tree(60,120)+walker(210,80,'#d9452b'),SKY)
+svg('p3-read',FLOOR+rect(110,70,180,150,'#8e5bb5',30)+person(200,66,skin='b',hair='short',top='#4a7bd1',arms='forward')+rect(95,150,45,75,'#7a4a9e',14)+rect(260,150,45,75,'#7a4a9e',14)+path('M155 135 L200 148 L245 135 V180 L200 195 L155 180 Z','#c0392b',6,'#fff')+path('M200 148 V195','#c0392b',4),WARM)
+svg('p3-cook',FLOOR+win(40,25,100,65)+person(200,62,skin='d',hair='curly',hc='#1f1610',top='#e8743b',apron=True,arms='forward')+table(60,152,280)+rect(252,122,60,30,'#9aa3ad',5)+path('M267 112 q-8 -14 0 -26 M297 112 q-8 -14 0 -26','#aaa',4)+circ(100,143,9,'#e23b3b')+circ(120,145,8,'#5dbb63')+circ(140,143,10,'#f28c38')+path('M210 130 L262 118','#8d6e4c',7),WARM)
+svg('p3-game',FLOOR+person(110,62,skin='b',hair='short',top='#4a7bd1',arms='right')+person(290,62,skin='c',hair='long',hc='#1f1610',top='#e5649a',arms='left')+table(40,152,320)+board(135,138),WARM)
+svg('p3-garden',GROUND+SUN+person(130,100,skin='a',hair='cap',hc='#2f6690',top='#5fb38a',legs='#3b4a63',arms='right')+rect(162,172,36,30,'#2f6690',6)+path('M196 180 l30 10','#2f6690',8)+''.join(circ(x,y,4,'#56ccf2') for x,y in ((236,198),(244,208),(230,212)))+rect(215,222,160,18,'#8d5a3b',5)+''.join(path(f'M{x} 222 v-22','#3e7d3a',5)+circ(x,196,11,c) for x,c in ((240,'#e23b3b'),(275,'#f2c94c'),(310,'#e5649a'),(345,'#f28c38'))),SKY)
+print('g3 img tamam')
