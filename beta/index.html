@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.210.0';
+const APP_VERSION = '4.211.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -869,11 +869,14 @@ const LVW=[[2,4,6,4,2,2],[2,3,6,5,2,2],[1,3,5,6,3,2],[1,2,5,6,3,3],[1,2,4,6,4,3]
 /* günün kelimesi: B1/B2/C1 arasından, gün başına sabit */
 // günün kelimesi havuzunun boyu tarihe bağlı: [yürürlük tarihi, sözlükten kaç kelime]. Yeni kelimeler yalnızca belirtilen günden itibaren havuza girer (gün içinde seçim değişmez)
 const WOD_BASES=[['2000-01-01',10899],['2026-10-23',10970],['2026-10-24',11167]];
+const WOD_CORE='2026-12-24';   // bu günden itibaren günün kelimeleri Odak listesinden (core.js) seçilir; kişisel ekle/çıkar etkilemez, herkes aynı kelimeleri görür
 let WODP=null,WODD='';
 function wodWords(){
   // her gün B1, B2 ve C1 seviyelerinden birer kelime (gün başına sabit)
   // havuz sabit: sözlüğe sonradan eklenen kelimeler (id >= WOD_BASE) havuzu büyütmez, böylece güncelleme günün kelimelerini değiştirmez
-  const td=today();if(!WODP||WODD!==td){let nb=WOD_BASES[0][1];WOD_BASES.forEach(([d,n])=>{if(d<=td)nb=n});WODD=td;WODP=W.filter(w=>w.id<nb&&(w.level==='B1'||w.level==='B2'||w.level==='C1'))}
+  const td=today();if(!WODP||WODD!==td){let nb=WOD_BASES[0][1];WOD_BASES.forEach(([d,n])=>{if(d<=td)nb=n});WODD=td;
+    const lv=w=>w&&(w.level==='B1'||w.level==='B2'||w.level==='C1');
+    WODP=td>=WOD_CORE&&(window.CORE||[]).length?window.CORE.map(k=>BYWORD.get(k)).filter(lv):W.filter(w=>w.id<nb&&lv(w))}
   const dn=Math.floor(Date.parse(today()+'T12:00:00')/864e5),out=[];
   ['B1','B2','C1'].forEach((lv,k)=>{const P=WODP.filter(w=>w.level===lv);if(P.length)out.push(P[(dn*7919+k*104729)%P.length])});
   return out;
@@ -1974,7 +1977,7 @@ function vHelp(){
     '<b>Günlük hedef</b>: Ayarlar\'dan seçtiğin doğru cevap sayısıdır (20, 30, 50, 80 ya da 100); asgari hedefin altına inemez. Tamamlayınca 10–20 puan bonus alırsın (10 + seri gün sayısı, en fazla +10).',
     '<b>Günlük asgari hedef</b> ligine göre belirlenir: Zümrüt\'ün altında günde 20, Zümrüt\'te 35, Elmas ve üstünde 50 doğru (lig, dereceli galibiyet şartı dahil gerçek ligindir). Tutturduğun her gün serini (🔥) bir artırır. Tutturmadığın her gün toplam puanından <b>%5 kesilir</b>. Bugün ekranı gün bitmeden ne kadar kaybedeceğini önceden gösterir.',
     '<b>İzin günü</b>: haftada 1 gün (Elmas ve üstünde 2 gün) asgari hedefi tutturamasan da puan kesilmez, seri bozulmaz. Otomatik kullanılır; kalan hakkını Bugün ekranında görürsün. Hafta Pazartesi başlar. Aynı hak, zorunlu dereceli maç cezası için de geçerlidir.',
-    '<b>Günün kelimeleri</b>: günde 3 kelime (B1, B2 ve C1\'den birer tane, 24 saat aynı kalır). Bunların soruları testlerde her 10 soruda 1 tane çıkar (30 soruluk bugünün testinde 3). Bugünün testinde her zaman; kendi kurduğun testte kelimeler seçtiğin seviye ve türe uyuyorsa.',
+    '<b>Günün kelimeleri</b>: Odak listesinden günde 3 kelime (B1, B2 ve C1\'den birer tane, 24 saat aynı kalır). Bunların soruları testlerde her 10 soruda 1 tane çıkar (30 soruluk bugünün testinde 3). Bugünün testinde her zaman; kendi kurduğun testte kelimeler seçtiğin seviye ve türe uyuyorsa.',
     '<b>Soru seviyeleri</b>: ligine göre karışık gelir. Yeni başlayanda B1 ve B2 ağırlıklıdır; ligin yükseldikçe C1 ve C2 payı artar, A1 ve A2 azalır.',
     '<b>Lig puan tavanı</b>: Dereceli galibiyet şartını sağlamadığın için geçemediğin bir ligin puanını aşamazsın, puanın tavanda durur. Dereceli galibiyet sayına göre tavan: 20\'den az → 3.499, 20–49 → 5.999, 50–99 → 9.999, 100–199 → 15.999, 200 ve üstü → sınır yok. Zaten tavanın üstündeysen puanın azaltılmaz.',
     'Ayrıntılı hesap için Sıralamalar sekmesindeki "Puan nasıl hesaplanır?" kutusuna bak.']))}
