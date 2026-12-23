@@ -716,7 +716,7 @@
     "opt": "a baggage system fault"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 18,
@@ -759,7 +759,7 @@
     "opt": "a film society membership"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 19,
@@ -802,7 +802,7 @@
     "opt": "a lamp that switched itself on"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 20,
@@ -845,7 +845,7 @@
     "opt": "her roommate"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 21,
@@ -888,7 +888,7 @@
     "opt": "a quiet place in the mountains"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 22,
@@ -927,7 +927,7 @@
     "opt": "how far he had walked"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 23,
@@ -970,7 +970,7 @@
     "opt": "her wallet"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 24,
@@ -1013,7 +1013,7 @@
     "opt": "the old harbour"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 25,
@@ -1056,7 +1056,7 @@
     "opt": "the music subscription"
    }
   ],
-  "done": false
+  "done": true
  },
  {
   "sheet": 26,
@@ -1087,6 +1087,6 @@
     "opt": "maths"
    }
   ],
-  "done": false
+  "done": true
  }
 ]
