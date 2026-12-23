@@ -111,7 +111,7 @@ List at most 8 errors. Unanswered or empty answers lower the discourse score.`,
 const F_PTS: Record<number, number> = { 1: 6, 2: 12, 3: 12 };
 const F_GUIDE: Record<number, string> = {
 1: "Part 1 (6 points): introduce yourself for about 2 minutes, no preparation. Expected: personal information, personality, free time, family and friends, education and future plans, in full sentences with reasons, examples or extra details. It should sound natural, not memorised.",
-2: "Part 2 (12 points): two pictures, 1 minute preparation, 2 minutes speaking. Expected: describe both pictures (people, place, actions, feelings, atmosphere), compare them, say which one the student prefers and give at least two reasons.",
+2: "Part 2 (12 points): two pictures, 1 minute preparation, 2 minutes speaking. Expected: describe both pictures (people, place, actions, feelings, atmosphere), say which one the student prefers and give at least two reasons.",
 3: "Part 3 (12 points): give an opinion, 1 minute preparation, 2 minutes speaking. Expected: a clear opinion, two or three different ideas, each developed with a reason, explanation or example, and a short conclusion.",
 };
 function finalPrompt(items: any[], lv: string, b: any, guided: boolean) {

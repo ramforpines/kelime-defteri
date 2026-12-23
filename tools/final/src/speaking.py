@@ -56,7 +56,7 @@ GUIDE={
 '1':[('What to do','Answer in full sentences. Add a reason, an example or an extra detail. Sound natural, not memorised.'),
      ('Suggested time','Personal information 15–20 s\nPersonality 20 s\nHobbies and free time 25 s\nFamily and friends 20 s\nEducation and future plans 25–30 s\nConclusion 10–15 s'),
      ('Useful language',"I would describe myself as…\nIn my free time, I usually…\nI'm particularly interested in… because…\nIn the future, I would like to…\nOverall, I am someone who…")],
-'2':[('What to do','Describe and compare both pictures (people, place, actions, feelings, atmosphere), say which one you would choose and give at least two reasons.'),
+'2':[('What to do','Describe both pictures (people, place, actions, feelings, atmosphere), say which one you prefer and give at least two reasons.'),
      ('Suggested time','Introduction 10 s\nPicture 1 35 s\nPicture 2 35 s\nPreference 10 s\nReasons 30 s'),
      ('Useful language',"These pictures show two different situations.\nIn the first picture, I can see…\nThe people seem to be… / They might be…\nIn the background, I can see…\nHowever, the first picture…, whereas the second…\nPersonally, I prefer… because…\nIf I had to choose, I would choose…\nThat's why I prefer the first/second picture.")],
 '3':[('What to do','State your opinion, then develop 2–3 different ideas: opinion → reason → explanation → example. Finish with a short conclusion. Three questions under the topic can help you if you get stuck; you do not have to answer all of them.'),
@@ -64,6 +64,6 @@ GUIDE={
 MISTAKES=["Very short answers","Memorised paragraphs","Speaking too fast","Repeating the same words","No reasons or examples","Translating sentence by sentence from Turkish","Long silences","Panicking after a grammar mistake: correct it and continue"]
 SPEAKING=dict(parts=[
  dict(n=1,t='Introduce yourself',pts=6,prep=0,talk=120,guide=GUIDE['1'],tasks=[dict(id='p1a',t='Introduce yourself',q='Can you introduce yourself?',also=P1_Q[1:],model=P1_MODEL)]),
- dict(n=2,t='Compare two pictures and choose',pts=12,prep=60,talk=120,guide=GUIDE['2'],tasks=P2),
+ dict(n=2,t='Describe two pictures and choose',pts=12,prep=60,talk=120,guide=GUIDE['2'],tasks=P2),
  dict(n=3,t='Give your opinion',pts=12,prep=60,talk=120,guide=GUIDE['3'],tasks=P3)],
  criteria=['Task achievement & fluency','Pronunciation','Vocabulary','Grammar'],mistakes=MISTAKES)

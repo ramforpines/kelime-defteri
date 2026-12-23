@@ -73,11 +73,10 @@ GQ={
 'c1-1':["Do followers really act on what influential people say?","Should there be consequences for spreading false information?","Who should judge what is acceptable: the public, the law or the platforms?"],
 }
 def speaking(X,exam,intro,pics,pic_q,pic_model,op_q,op_model):
-    pic_q=pic_q.replace('Describe the two pictures.','Describe and compare the two pictures.')
     X['sec']['S']={'min':X['sec']['S'].get('min',8),'parts':[
      {'id':exam+'-f1','p':1,'t':'Part 1 · Kendini tanıtma (6 puan)','ins':'Hazırlık süresi yok. Yaklaşık 2 dakika kendini tanıt.','prep':0,'q':[
        ["Introduce yourself. Say where you are from, what you do, what you like doing in your free time and what your plans are for the future.",120,['my name is','I come from','in my free time','in the future','because'],intro]]},
-     {'id':exam+'-f2','p':2,'t':'Part 2 · İki resim: karşılaştır, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':pics,'q':[
+     {'id':exam+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':pics,'q':[
        [pic_q,120,['in the first picture','whereas','both','I would choose','because'],pic_model]]},
      {'id':exam+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle. Takılırsan alttaki üç soru yol gösterir; hepsini cevaplaman gerekmez.','prep':60,'gq':GQ[X['id']],'q':[
        [op_q,120,['in my opinion','for example','on the other hand','that is why','to sum up'],op_model]]}]}
