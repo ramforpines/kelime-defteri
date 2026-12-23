@@ -58,11 +58,25 @@ def b1(X,s,root,exam):
     X['sec']={'L':{'min':40,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45,'parts':[r1,r2,r3,s1,s2,g1,g2]},'S':X['sec']['S']}
     X['v']=2
 
+# Part 3 sorusunun altında yazan, takılınca yol gösteren üç soru (gerçek sınavdaki gibi)
+GQ={
+'a2-1':["What do you like doing with your friends?","What do you like doing alone?","When do you need some quiet time?"],
+'b1-1':["What makes the first week at a new school difficult?","Where can new students meet people?","Who can help new students: teachers, other students or clubs?"],
+'b1-2':["Where is it easier to find a job or a course?","Which place is safer and quieter?","Is it expensive to live in a big city?"],
+'b1-3':["Which habits are the most difficult to change?","How long does it take to start a new habit?","Can friends or family help you?"],
+'b1-4':["How do people use parks in a town?","Where would people leave their cars?","Is public transport good enough where you live?"],
+'b1-5':["What can we learn from space?","Are there more important problems on Earth?","Who should pay for it: governments or private companies?"],
+'b1-6':["What mistakes do young people make with money?","At what age should children start learning about money?","Who should teach them: parents, schools or banks?"],
+'b1-7':["What can people do at home every day?","What can only governments change?","Should companies pay more if they damage nature?"],
+'b1-8':["Which jobs can robots do better than people?","Could some people lose their jobs?","What skills will workers need in the future?"],
+'b2-1':["How much time do young people spend in front of a screen?","Can technology also encourage people to exercise?","Who is responsible: parents, schools or young people themselves?"],
+'c1-1':["Do followers really act on what influential people say?","Should there be consequences for spreading false information?","Who should judge what is acceptable: the public, the law or the platforms?"],
+}
 def speaking(X,exam,intro,pics,pic_q,pic_model,op_q,op_model):
     X['sec']['S']={'min':X['sec']['S'].get('min',8),'parts':[
      {'id':exam+'-f1','p':1,'t':'Part 1 · Kendini tanıtma (6 puan)','ins':'Hazırlık süresi yok. Yaklaşık 2 dakika kendini tanıt.','prep':0,'q':[
        ["Introduce yourself. Say where you are from, what you do, what you like doing in your free time and what your plans are for the future.",120,['my name is','I come from','in my free time','in the future','because'],intro]]},
      {'id':exam+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':pics,'q':[
        [pic_q,120,['in the first picture','whereas','both','I would choose','because'],pic_model]]},
-     {'id':exam+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle.','prep':60,'q':[
+     {'id':exam+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle. Takılırsan alttaki üç soru yol gösterir; hepsini cevaplaman gerekmez.','prep':60,'gq':GQ[X['id']],'q':[
        [op_q,120,['in my opinion','for example','on the other hand','that is why','to sum up'],op_model]]}]}

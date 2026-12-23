@@ -142,7 +142,7 @@ def spart(s,P):
             n=len(a.split()); r={'a2':1.5,'b1':1.8,'b2':2.0,'c1':2.1}.get(s['id'][:2],1.8)
             if isinstance(q[3],list) and not(q[1]*r*0.6<=n<=q[1]*r*1.45):warn.append(P+': konuşma örneği %d kelime (%d sn)'%(n,q[1]))
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'src'))
-LV=['A2','B1','B2','C1'];NAME={'A2':'A2 Key','B1':'B1 Preliminary','B2':'B2 First','C1':'C1 Advanced'}
+LV=['A2','B1','B2','C1'];NAME={x:x for x in LV}
 exams=[];prac={}
 ONLY=[x for x in os.environ.get('KD_LV','').split(',') if x]   # örn. KD_LV=A2,B1: yalnızca bu seviyeler (sesi hazır olmayanları yayına almamak için)
 for lv in LV:
