@@ -47,6 +47,8 @@ Sesler: M F M2 F2 M3 F3 (çeşitlenir); AF/AM Amerikan, IF/IM/SF/SM/FF/IT başka
 ## Resimler
 `gen_x_<sv><n>.py` yaz: gen_svg.py'deki person/head/table ve gen_sp.py'deki yardımcıları örnek al (viewBox 0 0 400 260, düz renk, YAZISIZ; saat ve rakam gerekiyorsa çiz). L1 için 24, konuşma için 2 SVG → img/pet/x<sv><n>-*.svg. Aynı sorunun üç resmi birbirinden bir bakışta ayrılsın ve şıkkı gerçekten göstersin. Hepsini tek sayfada çizdirip Read ile bak, bozukları düzelt. gen_sp.py'yi import etme (dosya yazar), gereken yardımcıları kopyala.
 
+**Gerçek görseller (zorunlu):** SVG yalnızca geçici resimdir. `realfoto/gorsel_x.py`'ye 26 resmin hepsi için İngilizce tarif ekle: konuşma resimleri gerçekçi fotoğraf (örnek cevapta anılan ayrıntılar tarifte geçsin), dinleme şıkları siyah beyaz karakalem çizim (renge dayalı ayrım kurma, yazı/rakam isteme). Saat ve grafik gibi doğruluğu şart olanlara `None` yaz, vektör kalır. Paralel yazımda ajan tarifleri raporuna koyar, birleştiren ekler. Sınav birleştirilince `python3 realfoto/plan_x.py` eksikleri plana ekler; günlük görev Gemini'yle üretir, betaya koyar.
+
 ## Bitirmeden
 1. `python3 fx_check.py <sv>_<n> --metin`: HATA 0, uzun şık uyarısı en çok 3.
 2. /tmp/fx_<sv>_<n>.txt dosyasını anahtara bakmadan baştan sona çöz, sonra .key ile karşılaştır; uyuşmayan ve iki cevaplı soruyu düzelt, yeniden çalıştır.

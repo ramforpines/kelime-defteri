@@ -19,7 +19,11 @@ for sec in 'LR':
             if v not in V:bad.append(p['k']+': bilinmeyen ses '+v)
 im=[f for q in E['sec']['L']['parts'][0]['q'] for f in q['im'].values()]+[x[2][4:] for x in E['sec']['S']['parts'][1]['img']]
 for f in im:
-    if not os.path.exists(os.path.join(H,'..','..','img','pet',f+'.svg')):bad.append('resim yok: '+f)
+    if not os.path.exists(os.path.join(H,'..','..','img','pet',f+('' if f.endswith(('.jpg','.png')) else '.svg'))):bad.append('resim yok: '+f)
+sys.path.insert(0,os.path.join(H,'realfoto'))
+from gorsel_x import G
+for f in im:
+    if f.rsplit('.',1)[0] not in G:bad.append('görsel tarifi yok (realfoto/gorsel_x.py): '+f)
 
 print('HATA %d'%len(bad),*bad,sep='\n  ');print('soru',len(key));print('UYARI',*fx.stats(E),sep='\n  ')
 t=' '.join(re.findall(r"[a-z']+",txt.lower()));print('kelime: okuma+dinleme',len(t.split()))

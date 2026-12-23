@@ -1,7 +1,11 @@
 """Hocaların final formatında sınav kurucusu (2026-12, yeni sınavlar). Kaynak dosya: src/x_<sv>_<n>.py → X (dict).
 Doğru cevap her zaman METNİYLE ayrı yazılır; şıklar burada karıştırılır, harf/indeks elle yazılmaz.
 Alan adları için kılavuz: src/FX_KILAVUZ.md. İçerik ayrıca denetlenir (sayılar, boşluklar, kanıt, uzunluk)."""
-import hashlib,re
+import hashlib,re,os
+_IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','img','pet')
+def img(f):
+    """üretilmiş fotoğraf (.jpg) ya da çizim (.png) varsa onu, yoksa vektörü (uzantısız ad) kullanır"""
+    return next((f+e for e in('.jpg','.png') if os.path.exists(os.path.join(_IMG,f+e))),f)
 def _h(*a):return int(hashlib.md5('|'.join(map(str,a)).encode()).hexdigest(),16)
 class Err(Exception):pass
 def need(c,m):
@@ -35,7 +39,7 @@ def mcq(eid,part,L,k,base=None):
         if base:r['id']=base+'abcdefgh'[i]
         if q.get('sc'):r['sc']=[tuple(x) for x in q['sc']]+([(q['sc'][0][0],q['q'])] if q['q'].endswith('?') and part in('L1','L2') else [])
         if q.get('x'):r['x']=q['x'];r['xs']=q.get('xs','sign')
-        if q.get('im'):need(set(q['im'])==set(o),P+': im anahtarları şıklarla aynı olmalı');r['im']=q['im']
+        if q.get('im'):need(set(q['im'])==set(o),P+': im anahtarları şıklarla aynı olmalı');r['im']={k:img(v) for k,v in q['im'].items()}
         out.append(r)
     return out
 def sents(ps):return ' '.join(ps)
@@ -92,7 +96,7 @@ def build(X):
     S=X['S'];need(len(S['pics'])==2 and len(S['gq'])==3,eid+' S: 2 resim, 3 yol gösteren soru')
     pre=s.rstrip('-')
     sp=[{'id':pre+'-f1','p':1,'t':'Part 1 · Kendini tanıtma (6 puan)','ins':'Hazırlık süresi yok. Yaklaşık 2 dakika kendini tanıt.','prep':0,'q':[["Introduce yourself. Say where you are from, what you do, what you like doing in your free time and what your plans are for the future.",120,['my name is','I come from','in my free time','in the future','because'],S['intro']]]},
-     {'id':pre+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':[['🖼️','Resim %d: '%(i+1)+x[1],'pet/'+x[0],x[2]] for i,x in enumerate(S['pics'])],'q':[[S['pic_q'],120,['in the first picture','whereas','both','I would choose','because'],S['pic_model']]]},
+     {'id':pre+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':[['🖼️','Resim %d: '%(i+1)+x[1],'pet/'+img(x[0]),x[2]] for i,x in enumerate(S['pics'])],'q':[[S['pic_q'],120,['in the first picture','whereas','both','I would choose','because'],S['pic_model']]]},
      {'id':pre+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle. Takılırsan alttaki üç soru yol gösterir; hepsini cevaplaman gerekmez.','prep':60,'gq':S['gq'],'q':[[S['op_q'],120,['in my opinion','for example','on the other hand','that is why','to sum up'],S['op_model']]]}]
     return {'id':eid,'t':X['t'],'v':2,'sec':{'L':{'min':35 if lv=='A2' else 40,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45 if lv in('A2','B1') else 60,'parts':[r1,r2,r3]+out4+out5},'S':{'min':8,'parts':sp}}}
 def plain(E):
