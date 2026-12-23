@@ -1,0 +1,243 @@
+# A2 Sınav 2: Mevsimler ve hava
+# Odak kelimeleri (229 adet, A1/A2, betikle doğrulandı):
+# above, across, adult, age, already, also, always, animal, area, arrive, ask, autumn, bad, beautiful, because, behave, best, bicycle, bike, board,
+# boot, borrow, bread, breakfast, bright, burn, bus, busy, cake, calendar, camera, can, carefully, cat, cause, celebrate, chance, check, chef,
+# chocolate, choose, cinema, city, class, clean, close, clothes, cloud, coach, comfortable, common, cost, course, day, december, decide, delicious,
+# desk, difference, dinner, direction, door, drink, earn, enjoy, equipment, ever, example, expensive, experience, extra, face, fact, family, famous,
+# fast, feel, festival, finally, flat, flower, fog, food, football, form, friend, from, fruit, fun, game, garden, gate, geography, grass, green, guide,
+# half, hear, help, high, hill, hole, holiday, home, hotel, hour, however, include, incredible, inside, instead, invent, invite, january, job, journey,
+# keep, key, large, later, leave, lend, library, life, light, listen, loud, love, low, manage, march, market, match, material, meal, meet, message,
+# middle, mirror, month, moon, mountain, movement, music, never, normal, notice, officer, often, oil, old, open, opinion, own, passenger, people,
+# period, pink, place, plan, plastic, pound, price, problem, produce, pull, quarter, red, repair, rest, restaurant, ride, route, rubbish, save, school,
+# season, secretary, see, sell, seven, share, shop, short, shut, sign, ski, sleep, special, sport, stand, star, start, station, still, storm, street,
+# study, surprise, swim, talk, they, thick, thin, think, together, tomato, town, train, travel, trip, trouble, university, usual, very, view, village,
+# visit, wait, walk, watch, water, weather, week, wet, wood, work, worse, year
+def q(text,right,wrong,tg,e,**kw):return dict(q=text,right=right,wrong=wrong,tg=tg,e=e,**kw)
+def pic(sc,text,right,wrong,codes,tg,e):
+    return q(text,right,wrong,tg,e,sc=sc,im={o:'xa22-'+c for o,c in zip([right]+wrong,codes)})
+
+L1=[
+ pic([('F','How was your football match yesterday? Was it rainy?'),('M','No, it stayed dry, and there wasn\'t any fog. But it was so windy that my cap flew off my head twice!')],
+  'What was the weather like at the match?','windy',['rainy','foggy'],['l1a-windy','l1a-rainy','l1a-foggy'],['detail'],
+  "Yağmur da sis de yoktu: \"it was so windy that my cap flew off twice\"."),
+ pic([('M','Ella, don\'t forget your gloves. It\'s cold.'),('F','They\'re already in my bag, Dad. Do I need my sunglasses today?'),('M','No, you don\'t, but take your umbrella. It\'s going to rain this afternoon.')],
+  'What does the girl still need to take?','an umbrella',['her gloves','her sunglasses'],['l1b-umbrella','l1b-gloves','l1b-sunglasses'],['detail','inference'],
+  "Eldivenler zaten çantada, güneş gözlüğü gerekmiyor; \"take your umbrella\"."),
+ pic([('M','Have you seen my scarf? It isn\'t on the hook by the door.'),('F','Did you leave it in the car?'),('M','No, I looked there. Oh, here it is, on the back of my chair.')],
+  'Where is the man\'s scarf?','on a chair',['on a hook','in the car'],['l1c-chair','l1c-hook','l1c-car'],['detail'],
+  "Askıda değil, arabaya da baktı: \"on the back of my chair\"."),
+ pic([('F','We wanted to have a picnic on Sunday, but it poured with rain.'),('M','So did you watch a film?'),('F','No, the electricity was off for a while. We played a board game at the kitchen table.')],
+  'What did the family do on Sunday?','played a board game',['had a picnic','watched a film'],['l1d-game','l1d-picnic','l1d-film'],['detail','past-simple'],
+  "Piknik yağmur yüzünden olmadı, elektrik yoktu: \"We played a board game\"."),
+ pic([('M','Which photo shall we use for October on the family calendar? The tree with pink flowers?'),('F','That was taken in April. The one with no leaves is from January. Let\'s use the orange and red one.')],
+  'Which photo will they use for October?','a tree with red leaves',['a tree with flowers','a tree with no leaves'],['l1e-autumn','l1e-blossom','l1e-bare'],['detail','inference'],
+  "Çiçekli ağaç nisandan, yapraksız olan ocaktan: \"Let's use the orange and red one\"."),
+ pic([('F','What time does the skating rink open in winter?'),('M','At nine o\'clock, but skating lessons start at quarter past nine.'),('F','I don\'t need a lesson. I just want to be there when the doors open.')],
+  'What time will the woman get to the rink?','9.00',['9.15','9.45'],['l1f-900','l1f-915','l1f-945'],['detail','inference'],
+  "Ders istemiyor, kapılar açılırken orada olacak; açılış \"nine o'clock\"."),
+ pic([('F','Can you help in the garden, Sam? The grass is too wet to cut today.'),('M','Shall I water the flowers?'),('F','The rain has done that. Please pick up all those leaves.')],
+  'What is the boy going to do in the garden?','collect the leaves',['cut the grass','water the flowers'],['l1g-leaves','l1g-grass','l1g-water'],['detail','will-going-to'],
+  "Çimen ıslak, çiçekleri yağmur suladı: \"Please pick up all those leaves\"."),
+ pic([('M','Are we still driving to Aunt Rosa\'s house on Saturday?'),('F','No, there\'s too much snow on the roads. The coach has been cancelled too, so we\'ll all go by train.')],
+  'How will they travel on Saturday?','by train',['by car','by coach'],['l1h-train','l1h-car','l1h-coach'],['detail'],
+  "Yollar karlı, otobüs iptal: \"we'll go by train\"."),
+]
+
+L2=[
+ q('Why is the woman calling her friend?','to change the day of a walk',['to ask for some walking boots','to invite him for dinner'],['purpose'],
+  "Cumartesi fırtına bekleniyor: \"Can we go on Sunday instead?\"",
+  sc=[('F','Hi Marco, it\'s Jenny. The radio says there\'ll be a storm on Saturday. Can we go on our hill walk on Sunday instead? Bring your boots, and I\'ll make sandwiches.')]),
+ q('How does the boy feel about the snow?','unhappy',['excited','worried'],['attitude'],
+  "Kar erimiş, kızağı kullanamayacak: \"I waited all week for this!\"",
+  sc=[('M','Look outside, Mum. All the snow has gone! I waited all week for this, and I\'ve even repaired my sledge. Now it\'s just dirty water. I can\'t believe it.')]),
+ q('What is the man mainly talking about?','how to stay cool at work',['why he wants a new job','where to go for lunch'],['gist'],
+  "Sıcakta işte serin kalma yollarını anlatıyor: su, pencere, gölge.",
+  sc=[('M','When it\'s really hot in our office, I put a bottle of water on my desk. I open the windows early in the morning and close them at midday. At lunch, I always sit in the shade.')]),
+ q('Where are the speakers?','in a clothes shop',['at a train station','in a library'],['inference'],
+  "Palto deniyor ve bedenini soruyor: \"You can try it on over there\".",
+  sc=[('F','Excuse me, have you got this coat in a smaller size?'),('M','I think so. What colour would you like?'),('F','The green one, please.'),('M','Here you are. You can try it on over there, next to the mirror.')]),
+ q('What does the woman like best about her new bicycle?','its bright lights',['its low price','its blue colour'],['detail','attitude'],
+  "Renk ve fiyat fena değil ama \"the best thing is the lights\".",
+  sc=[('M','Is that a new bike?'),('F','Yes. It wasn\'t very cheap, and blue isn\'t my favourite colour. But the best thing is the lights. On dark winter evenings, drivers can see me easily.')]),
+ q('Why didn\'t the man go swimming?','the pool was closed',['he had a bad cold','the water was too cold'],['detail'],
+  "Soğuk algınlığı geçti; havuz kapalıydı: \"there was a notice on the door\".",
+  sc=[('F','Did you have a nice swim?'),('M','I didn\'t get one. My cold is much better now, so I walked to the pool, but there was a notice on the door. They\'re repairing the roof after the storm.')]),
+ q('What does Kate want Ben to do?','feed her cat',['water her plants','post a letter'],['purpose','detail'],
+  "Bitkiler sorun değil: \"could you give my cat her food\".",
+  sc=[('F','Ben, it\'s Kate. I\'m still at my parents\' house because the road is under water. My plants will be fine, but could you give my cat her food tonight? The key is at number six.')]),
+ q('What did the girl enjoy most at the winter festival?','the ice animals',['the loud music','the hot food'],['attitude','detail'],
+  "Müzik fazla yüksekti, yemek pahalıydı: \"the animals made of ice were amazing\".",
+  sc=[('M','How was the winter festival?'),('F','The music was too loud for me, and the hot food was expensive. But the animals made of ice were amazing. I took about fifty photos of the horse!')]),
+]
+
+L3=dict(sc=[
+ ('F','Today on our programme I\'m talking to Daniel, who works at Eagle Hut, high in the mountains. Daniel, how did you get the job?'),
+ ('M','I used to be a cook in a city restaurant. One summer I stayed at the hut on a walking holiday. The manager told me she needed help, so I said yes.'),
+ ('F','There\'s no road. How does your food arrive?'),
+ ('M','Some people think we carry it all on our backs. In fact, a helicopter brings the big boxes once a month. I only walk down for the post.'),
+ ('F','What\'s your first job in the morning?'),
+ ('M','I get up at six. Breakfast is at seven, but before I cook it, I check the weather. Walkers want to know about it as soon as they wake up.'),
+ ('F','What do visitors enjoy most?'),
+ ('M','The view is beautiful, of course, and they like my soup. But they talk most about the stars. There are no street lights, so the night sky is incredible.'),
+ ('F','Is the weather ever a problem?'),
+ ('M','Snow is normal for us, and we\'re always warm inside. Strong wind is worse. Last January it broke a window in the middle of the night.'),
+ ('F','Do you miss anything about the city?'),
+ ('M','Not the shops or the cinema. I miss playing football with my friends on Thursdays.'),
+ ('F','And what will you do in spring?'),
+ ('M','The hut closes in April for repairs. My brother wants me to visit him, but first I\'m going to take a course to become a mountain guide.'),
+],q=[
+ q('What was Daniel\'s job before he went to Eagle Hut?','He cooked in a restaurant.',['He guided walkers in the mountains.','He managed a small hotel.'],['detail','past-simple'],
+  "\"I used to be a cook in a city restaurant\". Rehberlik sonraki planı."),
+ q('How does most of the food get to the hut?','It comes by air.',['People carry it up on foot.','A truck brings it by road.'],['detail','inference'],
+  "\"a helicopter brings the big boxes once a month\". Yürüyerek yalnızca postayı alıyor; yol yok."),
+ q('What does Daniel do before he makes breakfast?','He checks the weather.',['He wakes the walkers.','He walks down for the post.'],['detail'],
+  "\"before I cook it, I check the weather\"."),
+ q('What do visitors talk about most?','the sky at night',['the view of the mountains','the food at the hut'],['detail'],
+  "Manzara ve çorba da seviliyor ama \"they talk most about the stars\"."),
+ q('Which kind of weather gives the most trouble?','strong wind',['heavy snow','thick fog'],['detail','comparatives-superlatives'],
+  "Kar normal; \"Strong wind is worse\". Sisten söz edilmiyor."),
+ q('What does Daniel miss about city life?','a weekly game with friends',['going to the cinema','shopping at the weekend'],['detail','inference'],
+  "\"I miss playing football with my friends on Thursdays\"."),
+ q('What is Daniel going to do first in spring?','learn to be a guide',['repair the hut','stay with his brother'],['detail','will-going-to'],
+  "Kardeşini sonra görebilir: \"first I'm going to take a course\"."),
+])
+
+L4=dict(title='School ski trip',sc=[('F','Listen carefully, everyone. Here is the information about our ski trip. We were going to go on Tuesday this week, but the ski centre is busy then, so we\'re going on Friday. Please don\'t wait at the school gate. We\'ll meet outside the library, because the coach can park there. The coach leaves at seven thirty, so please arrive ten minutes early. The trip costs thirty-five pounds. That includes your skis and boots, but not clothes. You must bring warm gloves. You can\'t ski without them. A hat is a good idea too. You don\'t need to bring any sandwiches. We\'ll have hot soup and bread at the café for lunch. Finally, ask your parents to fill in the form. Then give it to the school secretary, not to me, before Monday. Any questions?')],
+ notes=[
+ ('Day of the trip: ___',['Friday'],"Salı değil: \"we're going on Friday\"."),
+ ('Meet outside the ___',['library'],"Okul kapısında değil: \"We'll meet outside the library\"."),
+ ('Coach leaves at: ___',['seven thirty','7.30','7:30'],"\"The coach leaves at seven thirty\"."),
+ ('Price of the trip: £___',['thirty-five','35','thirty five'],"\"The trip costs thirty-five pounds\"."),
+ ('You must bring warm ___',['gloves'],"Zorunlu olan eldiven: \"You must bring warm gloves\"."),
+ ('Lunch at the café: hot ___ and bread',['soup'],"\"hot soup and bread at the café\"."),
+ ('Give the form to the school ___',['secretary'],"\"give it to the school secretary, not to me\"."),
+])
+
+L5=dict(ins='Beş kişi en sevdiği mevsimi anlatıyor. Her konuşmacı için mevsimi sevme nedenini seç.',speakers=[
+ ('F','I like summer best. I don\'t care much about swimming, and it\'s often too hot at noon. But it stays light until late, so after helping my family with dinner, I can still play basketball in the park.',
+  'being able to do sport late in the day',"Basketbol oynayabiliyor: \"it stays light until late\". Aileye yemekte yardım etmesi neden değil."),
+ ('M','Winter is my favourite. I\'m not very good at sport, and I hate cold feet. But my father works on a ship, and he\'s always at home from December to February. We cook together and talk for hours.',
+  'having more time with a parent',"Babası kışın evde: \"he's always at home from December to February\"."),
+ ('F2','For me it\'s autumn. School starts again, which isn\'t much fun. But the trees turn yellow, orange and brown. I take my paints to the park and try to copy all those colours.',
+  'enjoying painting what is outside',"Sonbahar renklerini boyuyor: \"try to copy all those colours\"."),
+ ('M2','I love spring. My friends prefer summer because of the long holiday. I spend my weekends on my uncle\'s farm, where the lambs are born then. Sometimes I can even give them milk from a bottle.',
+  'seeing animals that are very young',"Kuzular ilkbaharda doğuyor: \"the lambs are born then\"."),
+ ('F3','Summer, definitely. My sister loves the sunshine, but I spend most days inside, selling ice cream in a shop near the park. I\'m saving the money for a new camera, so I want a long, hot summer!',
+  'having the chance to earn money',"Dondurma satıp para biriktiriyor: \"I'm saving the money for a new camera\"."),
+])
+
+R1=[
+ q('What does the notice say?','You should not walk on the lake now.',['You can skate on the lake at weekends.','The park is shut all winter.'],['inference','must-have-to-should'],
+  "Buz ince: \"Please stay on the path\".",x='CITY PARK\nThe ice on the lake is very thin.\nPlease stay on the path at all times.',xs='sign'),
+ q('Why did Mia send this message?','to ask Lily to lend her something',['to invite Lily to go shopping','to tell Lily about a lost coat'],['purpose'],
+  "\"Can I borrow your brown boots?\"",x='Lily, it\'s going to snow tomorrow and my boots have a hole in them. Can I borrow your brown ones? I\'ll bring them back on Friday. Mia',xs='msg'),
+ q('What should people do if they want to sit outside?','ask a waiter for a blanket',['bring a blanket from home','pay extra for a heater'],['detail'],
+  "\"Ask our waiters for a free blanket\".",x='SUNNY CORNER CAFÉ\nCold today? You can still sit outside!\nAsk our waiters for a free blanket.',xs='sign'),
+ q('What has changed about the tennis lesson?','the place',['the time','the teacher'],['detail','inference'],
+  "Saat aynı, yer spor salonu: \"we'll play in the sports hall\".",x='Hi all, the courts are still wet, so we\'ll play in the sports hall today. Same time as usual. Bring clean shoes, please. Coach Adam',xs='msg'),
+ q('What does this notice tell drivers?','Snow may make the road dangerous.',['The road is closed until spring.','They must not drive here at night.'],['gist','must-have-to-should'],
+  "Kışın dikkatli gitmeleri isteniyor: \"Drive slowly from November to March\".",x='MOUNTAIN ROAD\nDrive slowly from November to March.\nSnow and ice are very common here.',xs='sign'),
+ q('What does Grandpa want Tom to do?','shut the greenhouse door',['water the tomato plants','buy some new plants'],['purpose','detail'],
+  "\"please close the greenhouse door\".",x='Tom, the nights are getting cold. When you get home, please close the greenhouse door, or my tomato plants will die. I\'ve already watered them. Grandpa',xs='msg'),
+ q('What can you read in this label?','This jacket will keep you dry in the rain.',['You must wash this jacket in hot water.','This jacket is only for summer.'],['inference'],
+  "\"Water cannot get through\": su geçirmiyor. Yıkama için soğuk su isteniyor.",x='RAIN JACKET\nWater cannot get through this material.\nWash in cold water. Good for all seasons.',xs='sign'),
+]
+
+R2=dict(title='Where does the wind come from?',p=[
+ 'You cannot see the wind, but you can feel it and hear it. So what is it? Wind is simply air that is (1) ______ .',
+ 'It all starts with the sun. The sun (2) ______ the land and the sea, but it does not do this equally. Some places get much hotter (3) ______ others. The air above a hot place becomes warm. Warm air is light, so it (4) ______ up into the sky. Then cooler air comes in to (5) ______ its place. This movement is what we call wind.',
+ 'When the difference between two areas is very big, the wind can be very (6) ______ . In a storm, it can even pull trees out of the ground.',
+ 'Winds are usually named after the direction they come from. (7) ______ example, a north wind comes from the north and travels south.',
+ 'Wind can cause problems, but it is also very (8) ______ . It moves clouds, so rain can reach dry places. People also use it to (9) ______ electricity without burning coal or oil.',
+],gaps=[
+ dict(right='moving',wrong=['standing','resting','waiting'],tg=['vocab'],e="Rüzgâr hareket eden havadır; diğerleri hareketsizlik anlatır."),
+ dict(right='heats',wrong=['boils','cooks','burns'],tg=['vocab'],e="\"heats the land and the sea\": ısıtır. Kaynatma, pişirme, yakma karayla denize uymaz."),
+ dict(right='than',wrong=['that','then','as'],tg=['comparatives-superlatives'],e="\"hotter than others\": karşılaştırmada than."),
+ dict(right='goes',wrong=['falls','puts','takes'],tg=['collocation'],e="\"it goes up\": yükselir. \"falls up\" olmaz, put ve take nesne ister."),
+ dict(right='take',wrong=['make','do','give'],tg=['collocation'],e="\"take its place\": yerini almak."),
+ dict(right='strong',wrong=['large','thick','full'],tg=['collocation'],e="Rüzgâr için \"strong\" kullanılır; \"large\", \"thick\" ve \"full\" rüzgarı nitelemez."),
+ dict(right='For',wrong=['As','By','In'],tg=['collocation'],e="Kalıp: \"For example\"."),
+ dict(right='useful',wrong=['use','using','usefully'],tg=['word-formation'],e="\"very\" sonrası sıfat gerekir: useful."),
+ dict(right='produce',wrong=['grow','build','invent'],tg=['collocation'],e="\"produce electricity\": elektrik üretmek."),
+])
+
+R3=dict(title='A long night on Hill Road',p=[
+ 'My name is Carlos and I drive bus number 27. It goes from the town centre to the villages in the hills. I have done this job for twelve years, and I thought I knew every kind of weather. Then came the second Monday in February.',
+ 'When I started my last journey at five o\'clock, only a little snow was falling. There were nine passengers on the bus. Half an hour later, I could hardly see the road. Near the top of Hill Road, a truck was stuck across it. I couldn\'t go past it, and it was too dangerous to turn round.',
+ 'I phoned my office. They said that help could not reach us before morning. I had to tell everyone, and I was afraid they would be angry. In fact, they were very calm. An old woman called Mrs Bell opened her shopping bag and shared her bread and cheese. A student let a little boy play games on her tablet.',
+ 'My biggest worry was the cold. I couldn\'t leave the engine on all night because we didn\'t have enough fuel. So I switched it on for ten minutes every hour, and everybody sat close together at the front. I didn\'t sleep at all.',
+ 'At about six in the morning, we saw orange lights. It was a farmer with his tractor. He took us, three at a time, to his house, where his wife made hot chocolate. I was the last to leave the bus.',
+ 'A week later, Mrs Bell was waiting at the bus stop with a cake. She said it was for "our driver". I still think about that when it starts to snow.',
+],q=[
+ q('What does Carlos say about his job before that Monday?','He believed no weather could surprise him.',['He had never driven in snow before.','He had only just started working on route 27.','He did not like driving up into the hills.'],['inference','past-simple'],
+  "\"I thought I knew every kind of weather\". On iki yıldır bu işte."),
+ q('Why did the bus stop on Hill Road?','Another vehicle was in the way.',['The engine had no more fuel.','Carlos could not see anything at all.','The police had closed the road.'],['detail'],
+  "\"a truck was stuck across it\". Yolu zor görüyordu ama durma nedeni kamyon."),
+ q('How did the passengers behave when they heard the news?','They kept calm and helped others.',['They were angry with Carlos.','They wanted to walk back to the town.','They went straight to sleep.'],['attitude'],
+  "\"they were very calm\"; ekmek ve tablet paylaştılar."),
+ q('What did Carlos do to keep people warm?','He used the engine for short periods.',['He gave them his own warm clothes.','He left the engine on until morning.','He made hot drinks for everyone.'],['detail'],
+  "\"I switched it on for ten minutes every hour\". Sıcak çikolatayı çiftçinin eşi yaptı."),
+ q('Who took the passengers away from the bus?','a man who worked on a farm',['a driver from the bus office','the driver of the truck','a police officer on a motorbike'],['detail'],
+  "\"It was a farmer with his tractor\"."),
+ q('Why did Mrs Bell bring a cake to the bus stop?','to thank Carlos for looking after them',['to celebrate her birthday with him','to say sorry for being angry','to pay him for the bread and cheese'],['inference','purpose'],
+  "Pasta \"our driver\" içindi: teşekkür. Ekmeği kendisi vermişti."),
+ q('What is the best title for this story?','A night in the snow that I remember',['How to drive safely on icy roads','My first week as a bus driver','Why I stopped driving in the hills'],['gist'],
+  "Yazı karda geçen tek bir geceyi anlatıyor ve hâlâ hatırlıyor: \"I still think about that\"."),
+])
+
+R4=[
+ dict(people=[
+  ('Nora: Nora wants to take her six-year-old son out on Sunday. He has never skated before. They have no car, so they will travel by bus.','Frosty Park',
+   "e: Pazar açık, küçük çocuklara yeni başlayan dersi var, otobüs kapıda. Cevap {X}."),
+  ('Omar: Omar is free only in the evenings. He would like to walk outside in the snow with a guide, and he wants a hot drink too.','Moon Trail',
+   "e: Akşam, rehberli kar yürüyüşü ve sıcak içecek. Cevap {X}."),
+  ('Priya: Priya and her friends want to try skiing for the first time. They have no equipment, and they can only go on Saturday.','White Hill',
+   "e: Cumartesi, yeni başlayanlar için kayak ve ücretsiz ekipman. Cevap {X}."),
+ ],texts=[
+  ('Frosty Park','Go skating every Saturday and Sunday. Short lessons for beginners aged five and over. Bus 8 stops at our gate. Open 10 a.m. to 4 p.m.'),
+  ('Moon Trail','Join our guide for a walk through the snowy forest. Every Friday and Saturday, 7 p.m. to 9 p.m. A cup of hot apple juice is included.'),
+  ('White Hill','First time on skis? Come on Saturdays. We lend you skis, boots and poles for free. There are lessons all morning for teenagers and adults.'),
+  ('Ice Club','We offer fast skating for people who already skate well. Come on Sunday mornings. Bring your own skates. Large car park, but no buses on Sundays.'),
+ ]),
+ dict(people=[
+  ('Elena: Elena wants to learn to cook warm meals. She works until six, and she doesn\'t want to spend more than ten pounds a lesson.','Soup Kitchen Nights',
+   "e: Sıcak yemek, saat 19.00 ve ders 8 pound. Cevap {X}."),
+  ('Jack: Jack wants to make a present for his grandmother with his hands. He can only come at the weekend, and he has never done anything like this.','Candle Corner',
+   "e: Elle mum yapımı, cumartesi, deneyim gerekmiyor. Cevap {X}."),
+  ('Mei: Mei would like to get better at taking photos in winter. She wants a small group, and she has her own camera.','Winter Lens',
+   "e: Kış fotoğrafı, en çok altı kişi, kendi makineni getir. Cevap {X}."),
+ ],texts=[
+  ('Soup Kitchen Nights','Learn to make hot soups and fresh bread. We meet on Tuesdays, 7 p.m. to 9 p.m. Each lesson costs £8, and you take your food home.'),
+  ('Chef\'s Table','Come and cook a special winter dinner with a famous chef. Our classes are on Thursdays at 8 p.m. £30 a lesson. All food is included.'),
+  ('Candle Corner','Make beautiful candles to keep or give to someone. Classes are on Saturday afternoons. You don\'t need any experience. We give you all the things that you need.'),
+  ('Winter Lens','Learn to take better pictures of snow and ice. We meet on Sunday mornings, with no more than six students. Please bring your own camera.'),
+ ]),
+]
+
+R5=dict(title='Our street after the storm',parts=[
+ dict(p=['When I opened my front door on Wednesday morning, I couldn\'t believe my eyes. Branches, broken pots and rubbish were everywhere. (1) ______ Nobody could drive to work.',
+   'My neighbour, Mr Okafor, was already outside with a big brush. He is over seventy, but he didn\'t want to wait for the city workers. (2) ______',
+   'Soon there were more than twenty of us. Mrs Lopez gave each person a job. (3) ______ The adults moved the heavy things.'],
+  gaps=[('A tall tree was also lying across the road.',"Sonraki cümle: \"Nobody could drive to work\". Yolu kapatan ağaç."),
+   ('\"They have the whole town to clean,\" he said.',"\"They\" = \"the city workers\"; beklemek istememe nedeni."),
+   ('Children, for example, collected paper and plastic in bags.',"\"gave each person a job\" örneği; ardından \"The adults\" ile karşıtlık.")],
+  extra='It was the hottest day of the summer.'),
+ dict(p=['By eleven o\'clock, we were all tired and hungry. Then the man from the bakery arrived with two large baskets. (1) ______ We sat on garden walls and ate it together.',
+   'In the afternoon, a student brought his father\'s saw. He and three others cut the tree into small pieces. (2) ______',
+   'Before that day, I only knew the names of two families in my street. (3) ______ Now we are planning a street party for June.'],
+  gaps=[('They were full of warm bread, and he didn\'t want any money.',"\"They\" = \"two large baskets\"; \"ate it\" ekmeği gösterir."),
+   ('Some people took the wood home for their fires.',"Ağaç küçük parçalara kesildi; \"the wood\" o parçalar."),
+   ('The others were just faces that I saw at the window.',"\"two families\" sonrası \"The others\".")],
+  extra='So my parents decided to move to another town.'),
+])
+
+S=dict(intro="Hello! My name is Selin and I am twenty years old. I come from Kayseri, a city in the middle of Turkey. It is very cold there in winter. Now I am a student, and I study geography at university. I live in a small flat with two friends. In my free time I like reading and taking photos of the sky. When the weather is nice, I ride my bike in the park. My favourite season is spring because the days are longer and everything is green. In the future I would like to be a teacher, because I enjoy helping people learn new things. I also want to visit Norway one day and see the northern lights.",
+ pics=[('xa22-s-1','Yağmurlu bir günde iki arkadaş evde masada kutu oyunu oynuyor.','On a rainy day, two friends are playing a board game at home.'),
+       ('xa22-s-2','Rüzgârlı bir günde bir kadınla bir çocuk tepede uçurtma uçuruyor.','On a windy day, a woman and a child are flying a kite on a hill.')],
+ pic_q='Look at the two pictures. Say what you can see. Then say which of these days you would enjoy more, and why.',
+ pic_model="In the first picture, two friends are sitting at a table at home. They are playing a board game. It is raining outside the window, but the room looks warm. In the second picture, a woman and a child are on a green hill. They are flying a red kite. It is windy, because the trees are bending and leaves are flying. In both pictures, people are having fun together. I would choose the second day because I love being outside. I sit at my desk all week, so I want to move and get some fresh air. However, if it starts to rain, I will be happy to go home and play a game.",
+ op_q='Which season is the best time to visit your town? Why?',
+ gq=['What is the weather like in that season?','What can visitors see or do then?','Is there a season that is not good for visitors? Why?'],
+ op_model="In my opinion, autumn is the best time to visit my town. The weather is not too hot and not too cold, so you can walk all day. The trees in the parks turn yellow and red, and they look beautiful. Visitors can also try fresh fruit at the market. For example, our grapes and apples are delicious at that time. On the other hand, winter is not very good for visitors. It is cold, the days are short and some roads are icy. Summer is nice, but the middle of the day can be very hot. That is why I tell my friends to come in October. To sum up, autumn is comfortable, colourful and tasty.")
+
+X={'id':'a2-2','lv':'A2','t':'Sınav 2','L1':L1,'L2':L2,'L3':L3,'L4':L4,'L5':L5,'R1':R1,'R2':R2,'R3':R3,'R4':R4,'R5':R5,'S':S}

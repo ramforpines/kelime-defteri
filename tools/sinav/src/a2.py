@@ -225,3 +225,7 @@ PRAC={'R':PR,'L':PL,'W':PW,'S':PS}
 
 import fmt_a2_1
 fmt_a2_1.apply(EXAMS[0])
+import os as _os,importlib.util as _iu,fx as _fx   # Sınav 2-3: doğrudan final formatında (src/fx.py)
+for _n in (2,3):
+    _f=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'x_a2_%d.py'%_n)
+    if _os.path.exists(_f):_s=_iu.spec_from_file_location('x_a2_%d'%_n,_f);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);EXAMS.append(_fx.build(_m.X))
