@@ -15,7 +15,7 @@ def kes(items,src):
         if not bb:bos.append(it['id']);continue
         w,h=bb[2]-bb[0],bb[3]-bb[1];s=max(w,h);S=s+2*int(s*0.05)
         out=Image.new('L',(S,S),255);out.paste(cell.crop(bb),((S-w)//2,(S-h)//2))
-        out=out.resize((360,360),Image.LANCZOS).point(lambda p:255 if p>235 else p)
+        Z=480 if n==3 else 360;out=out.resize((Z,Z),Image.LANCZOS).point(lambda p:255 if p>243 else p)
         out.save(os.path.join(R,'img','pet',it['id']+'.png'),optimize=True)
         rep.append('%s %dx%d'%(it['id'],w,h))
     return rep,bos

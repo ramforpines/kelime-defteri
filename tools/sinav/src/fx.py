@@ -39,7 +39,9 @@ def mcq(eid,part,L,k,base=None):
         if base:r['id']=base+'abcdefgh'[i]
         if q.get('sc'):r['sc']=[tuple(x) for x in q['sc']]+([(q['sc'][0][0],q['q'])] if q['q'].endswith('?') and part in('L1','L2') else [])
         if q.get('x'):r['x']=q['x'];r['xs']=q.get('xs','sign')
+        if q.get('xi'):r['xi']=q['xi']
         if q.get('im'):need(set(q['im'])==set(o),P+': im anahtarları şıklarla aynı olmalı');r['im']={k:img(v) for k,v in q['im'].items()}
+        if q.get('big'):r['big']=q['big']
         out.append(r)
     return out
 def sents(ps):return ' '.join(ps)
@@ -52,11 +54,17 @@ def build(X):
     v=X['L3'];need(len(v['q'])==7,eid+' L3: 7 soru');l3=P('L3','mc',id=s+'l3',sc=[tuple(x) for x in v['sc']],q=mcq(eid,'L3',v['q'],3,s+'l3'))
     v=X['L4'];need(len(v['notes'])==7,eid+' L4: 7 not')
     say=' '.join(t for _,t in v['sc']).lower();ls=[];last=-1
-    for i,(line,ans,e) in enumerate(v['notes']):
+    for i,(line,ans,e,*_) in enumerate(v['notes']):
         need(line.count('___')==1,'%s L4 %d: tek ___'%(eid,i+1));at=[say.find(a.lower()) for a in ans];ok=[x for x in at if x>=0]
         need(ok,'%s L4 %d: cevap kayıtta aynen geçmiyor: %s'%(eid,i+1,ans));need(all(len(a.split())<=2 for a in ans),'%s L4 %d: en çok 2 kelime'%(eid,i+1))
         ls.append(re.sub('_{3,}','(%d) ______'%(i+1),line))
-    l4=P('L4','open',id=s+'l4',title=v['title'],sc=[tuple(x) for x in v['sc']],p='\n'.join(ls),a=[list(a) for _,a,_ in v['notes']],tg=[['detail']]*7,e=[e for *_,e in v['notes']])
+    if all(len(x)==4 for x in v['notes']):   # şıklı not tamamlama: (satır, [cevap], e, [okunuşu yakın 2 yanlış])
+        o4=[]
+        for i,(x,at) in enumerate(zip(v['notes'],spread(eid,'L4',7,3))):
+            need(len(x[3])==2 and x[1][0] not in x[3],'%s L4 %d: 2 yanlış'%(eid,i+1));oo,a=put(dict(right=x[1][0],wrong=x[3]),at,eid+'L4%d'%i);o4.append([oo,a,['detail']])
+        l4=P('L4','cloze',id=s+'l4',title=v['title'],sc=[tuple(x) for x in v['sc']],p='\n'.join(ls),o=o4,e=[x[2] for x in v['notes']]);l4['ins']='Konuşmayı dinle. Her boşluk için duyduğun kelimeyi seç. Şıkların okunuşu birbirine yakındır.'
+    else:
+        l4=P('L4','open',id=s+'l4',title=v['title'],sc=[tuple(x) for x in v['sc']],p='\n'.join(ls),a=[list(x[1]) for x in v['notes']],tg=[['detail']]*7,e=[x[2] for x in v['notes']])
     v=X['L5'];need(len(v['speakers'])==5,eid+' L5: 5 konuşmacı')
     od=sorted(range(5),key=lambda i:_h(eid,'L5',i))
     while any(od[i]==i for i in range(5)) and od==sorted(od):od=od[1:]+od[:1]
