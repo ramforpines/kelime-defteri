@@ -68,3 +68,6 @@ G={
 'xc13-l1g-1530':None,'xc13-l1g-1400':None,'xc13-l1g-1645':None,
 'xc13-l1h-fisher':'an old fisherman mending his net','xc13-l1h-tree':'a big old oak tree in the mist','xc13-l1h-bridge':'children jumping off a bridge into a river',
 }
+import glob as _g,os as _o   # her sınavın kendi tarif dosyası: gorsel_ek_<sv>_<n>.py içinde EK={...}
+for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'gorsel_ek_*.py'))):
+    _d={};exec(open(_f,encoding='utf8').read(),_d);G.update(_d['EK'])

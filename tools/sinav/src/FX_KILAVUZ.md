@@ -24,6 +24,7 @@ X={'id':'b2-2','lv':'B2','t':'Sınav 2',
 Sesler: M F M2 F2 M3 F3 (çeşitlenir); AF/AM Amerikan, IF/IM/SF/SM/FF/IT başka aksanlar. Cinsiyet konuşana uysun.
 
 ## YENİ DÜZEN (duzen:2) · bundan sonraki HER sınav böyle yazılır (örnek: x_b2_2.py)
+Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 - `X`'e `'duzen':2` koy.
 - **L1:** resim tek nesne değil ama sade: düz siyah çizgi, gölge/karakalem/arka plan YOK, sahne başına 3-7 basit nesne (bahçe = 1 ağaç + 4-5 çiçek; kumsal = dalga, şemsiye, şezlong, havlu). Üçü yan yana küçük gösterilir, küçükken seçilmeli. En az bir soru kuşbakışı plan/harita (aynı plan, yalnızca hedefin yeri değişir; `gen_tabela.py`'de çizilir; az bina, büyük yazı), kalanı üç sade sahne. Konuşma üç şıktan da söz eder; ikisi bir gerekçeyle elenir. Aynı sorunun üç sahnesi aynı ortamda olsun.
 - **L3:** sorular 12-20 kelime, şıklar 9-15 kelime. Üç şık da kayıtta geçer; doğru olan bağlaç/niteleme ile öne çıkar ("none of that would have ... if", "far more, though"). Doğru şık en uzun olmasın.

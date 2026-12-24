@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Okuma Part 1 tabelaları ve kuşbakışı planlar: siyah beyaz, elle çizilmiş görünümlü SVG (yazılar yola çevrilir, birebir doğrudur).
 Kullanım: python3 gen_tabela.py b2_2   (src/x_<ad>.py içindeki R1 xi/xk/x alanlarından img/pet/<xi>.svg üretir)
-xk: door (kapı levhası) pool stand (ayaklı pano) lift fridge train library board
+xk: door (asılı levha) stand (ayaklı pano) board post (direkte levha) paper (panoda kağıt) pool lift fridge train library
+xc: isteğe bağlı küçük simge, metin olarak yazılmış L(...) ifadesi (80x44 kutu)
 Yazı tipi: Patrick Hand (OFL). KD_FONT ile yolu verilir; npm i @fontsource/patrick-hand"""
 import os,sys,importlib,random
 from fontTools.ttLib import TTFont
@@ -45,11 +46,12 @@ def body(txt,cx,y,W,sz=21,head=28):
         for i,r in enumerate(wrap(l.replace('  ','   '),sz,W)):y+=sz+(5 if i==0 else 1);s+=text(r,cx,y-3,sz)
     return s,y+10
 CUP=lambda x,y:L(f'M{x} {y} h34 v16 q0 14 -17 14 q-17 0 -17 -14z M{x+34} {y+4} q12 0 11 9 q-1 8 -12 7 M{x-5} {y+34} h44 M{x+9} {y-6} q-5 -7 0 -12 M{x+20} {y-6} q-5 -7 0 -12')
-def sign(xk,txt):
+def sign(xk,txt,ic=None):
+    """ic: 0..80 x 0..44 kutusuna çizilmiş küçük simge (L('...') çıktısı); door/board/stand/post/paper çerçevelerinin altına ortalanır"""
     W=430;cx=W/2;b,yb=body(txt,cx,74,320)
+    G=lambda y:f'<g transform="translate({cx-40:.0f} {y:.0f})">{ic}</g>' if ic else ''
     if xk=='door':
-        s=L(f'M{cx} 16 L70 58 M{cx} 16 L{W-70} 58')+L(f'M{cx-5} 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',2.4,'#111')+box(34,58,W-68,yb-46+44)+b+CUP(cx-20,yb+20 if 0 else yb+16);Hh=yb+76
-        s=L(f'M{cx} 16 L70 58 M{cx} 16 L{W-70} 58')+L(f'M{cx-5} 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',2.4,'#111')+box(34,58,W-68,yb+58-58)+b+CUP(cx-20,yb+18)
+        s=L(f'M{cx} 16 L70 58 M{cx} 16 L{W-70} 58')+L(f'M{cx-5} 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',2.4,'#111')+box(34,58,W-68,yb+58-58)+b+(G(yb+12) or CUP(cx-20,yb+18));Hh=yb+76
     elif xk=='pool':
         s=box(34,58,W-68,yb-52)+b;y=yb+26
         for k in(0,16,32):s+=L(f'M20 {y+k} '+' '.join('q12 -10 24 0 t24 0' for _ in range(8)),2)
@@ -69,7 +71,11 @@ def sign(xk,txt):
         s=box(34,58,W-68,yb-52)+b;y=yb+70;x=60;q=random.Random(4)
         while x<W-80:w=q.randint(12,22);h=q.randint(34,52);s+=L(f'M{x} {y} v-{h} h{w} v{h}z M{x} {y-h+8} h{w}',2,'#fff');x+=w+1
         s+=L(f'M36 {y} H{W-36}',3);Hh=y+14
-    else:s=box(34,58,W-68,yb-52)+b;Hh=yb+20
+    elif xk=='post':   # direkte yön/uyarı levhası
+        h=yb-52+(54 if ic else 0);s=L(f'M{cx-7} {58+h} V{58+h+64} M{cx+7} {58+h} V{58+h+64} M{cx-60} {58+h+64} q30 -8 60 0 t60 0',3)+box(34,58,W-68,h)+b+G(yb+6);Hh=58+h+72
+    elif xk=='paper':   # panoya iğnelenmiş kağıt
+        h=yb-46+(54 if ic else 0);s=box(14,48,W-28,h+22,4)+box(34,60,W-68,h-4,2)+b+G(yb+6)+''.join(L(f'M{x-5} 66 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',2,'#111') for x in(48,W-48));Hh=58+h+20
+    else:h=yb-52+(54 if ic else 0);s=box(34,58,W-68,h)+b+G(yb+6);Hh=58+h+14
     y0=0 if xk in('door','fridge','train','lift') else 44
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {y0} {W} {Hh-y0:.0f}"><rect y="{y0}" width="{W}" height="{Hh-y0:.0f}" fill="#fff"/>{s}</svg>\n'
 # --- kuşbakışı planlar
@@ -104,7 +110,9 @@ def w(n,t):open(os.path.join(OUT,n+'.svg'),'w').write(t);print(n,len(t)//1024,'K
 if __name__=='__main__':
     n=sys.argv[1];sys.path.insert(0,os.path.join(H,'src'));X=importlib.import_module('x_'+n).X
     for q in X['R1']:
-        if q.get('xi'):w(q['xi'],sign(q.get('xk','board'),q['x']))
+        if q.get('xi'):w(q['xi'],sign(q.get('xk','board'),q['x'],q.get('xc') and eval(q['xc'],globals())))
+    ek=os.path.join(H,'gen_plan_%s.py'%n)   # sınavın kendi kuşbakışı planları
+    if os.path.exists(ek):exec(compile(open(ek).read(),ek,'exec'),globals())
     if n=='b2_2':
         for k in('next','opp','back'):w('xb22-n1a-'+k,townmap(k,'CAFÉ'))
         for k in('rows','tables','circle'):w('xb22-n1b-'+k,room(k))
