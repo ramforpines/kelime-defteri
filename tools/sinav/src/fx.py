@@ -142,3 +142,12 @@ def stats(E):
                     r=q['o'][q['a']];m=max(len(x) for i,x in enumerate(q['o']) if i!=q['a'])
                     if len(r)>m+3:w.append('%s "%s": doğru şık en uzun (%d>%d)'%(p['k'],q['q'][:50],len(r),m))
     return w
+
+def ekle(EXAMS,X,n):
+    """Sınavı listeye ekler; 4 ve sonrası sınavlar görselleri tamamlanana kadar uygulamaya girmez."""
+    import os
+    E=build(X);R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','img','pet')
+    ids=[v for q in E['sec']['L']['parts'][0]['q'] for v in q['im'].values()]+[p[0]+'.jpg' for p in X['S']['pics']]
+    yok=[v for v in ids if not os.path.exists(os.path.join(R,v if v.endswith(('.jpg','.png')) else v+'.svg'))]
+    if n>3 and yok:print('BEKLİYOR %s: %d görsel eksik, uygulamaya eklenmedi'%(X['id'],len(yok)));return
+    EXAMS.append(E)
