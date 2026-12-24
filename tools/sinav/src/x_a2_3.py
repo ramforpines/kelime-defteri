@@ -1,44 +1,44 @@
+# -*- coding: utf-8 -*-
 # A2 Sınav 3: Eski zamanlar ve eşyalar
-# Odak kelimeler (core.js, A1/A2):
-# ODAK:
-# from they can people also see think because very work year day still many
-# never life world great best love home always old help own game place school
-# end feel keep family city real few different however week start bad water music
-# job far later open together black course talk often food problem history large bit
-# understand close class wait special ask leave watch short light red reason fun behind
-# quite market easy example word month cost board town hear beautiful project similar lead
-# inside hour middle stand eat key football enjoy sign walk door modern hospital listen
-# mark visit write text station travel welcome tour sell clean train material opinion wear
-# choose notice trip machine shop advice camera library ride glass throw bus village wood
-# dinner guide quarter clothes flat boat terrible museum expensive exercise strange usual cycle bike
-# wheel bread tower smell mirror gate carefully compare cooking bath desk boring ordinary repair
-# nurse arrive delicious shake wooden climb boot stairs bucket borrow bicycle drawer vase sew
-X={'id':'a2-3','lv':'A2','t':'Sınav 3',
+# Odak kelimeleri (core.js, A1/A2; 156):
+#   from they can people also see think because very work year day still many never life world great
+#   best love home always old help own game place school end feel keep family city real few different
+#   however week start bad water music job far later open together black course talk often food
+#   history large bit understand close class wait special ask leave watch short light red reason fun
+#   behind quite market easy example word month cost board town hear beautiful project similar lead
+#   inside middle stand football enjoy sign walk door modern hospital listen mark visit write text
+#   station travel welcome tour sell clean train material opinion wear choose trip machine shop
+#   advice camera library ride glass throw bus village wood dinner guide quarter clothes flat boat
+#   terrible museum expensive exercise strange cycle bike wheel bread tower smell gate carefully
+#   cooking bath desk boring ordinary repair nurse arrive delicious shake wooden climb boot stairs
+#   bucket sew
+def q(sc,qu,right,wrong,tg,e,**kw):
+    d=dict(q=qu,right=right,wrong=wrong,tg=[tg],e=e,**kw)
+    if sc:d['sc']=sc
+    return d
+def l1(n,sc,qu,right,wrong,tg,e):
+    # right/wrong: (şık, resim adı)
+    return q(sc,qu,right[0],[w[0] for w in wrong],tg,e,im={o:'xa23-n1%s-%s'%(n,f) for o,f in [right]+wrong})
+
+X={'id':'a2-3','lv':'A2','t':'Sınav 3','duzen':2,
 'L1':[
- dict(sc=[('M','What was in that box from your uncle? His old radio?'),('F',"No, he still listens to that. And the telephone went to my sister. I got his camera. It's heavy, but I love it.")],
-      q='What did the woman get from her uncle?',right='a camera',wrong=['a radio','a telephone'],
-      im={'a camera':'xa23-l1a-camera','a radio':'xa23-l1a-radio','a telephone':'xa23-l1a-phone'},tg=['detail'],e="Kadın fotoğraf makinesini aldığını söylüyor: \"I got his camera\"."),
- dict(sc=[('F',"Did you find Grandpa's old key? Was it in the desk drawer?"),('M',"I looked there first, and then inside his old boots. In the end, it was in the teapot on the kitchen shelf!")],
-      q='Where was the key?',right='in a teapot',wrong=['in a drawer','in a boot'],
-      im={'in a teapot':'xa23-l1b-teapot','in a drawer':'xa23-l1b-drawer','in a boot':'xa23-l1b-boot'},tg=['detail'],e="Anahtar çaydanlıkta çıktı: \"it was in the teapot\"."),
- dict(sc=[('M2',"Hurry up! The museum tour starts at quarter past three."),('F2',"No, that was the summer time. Look at the ticket. Now it starts at quarter to three. It's only two fifteen, so we can walk.")],
-      q='What time does the tour start now?',right='2.45',wrong=['2.15','3.15'],
-      im={'2.45':'xa23-l1c-245','2.15':'xa23-l1c-215','3.15':'xa23-l1c-315'},tg=['detail'],e="Tur artık üçe çeyrek kala başlıyor: \"Now it starts at quarter to three\"."),
- dict(sc=[('F',"I went to the old market on Saturday. I wanted a mirror for the hall."),('M',"Did you find one?"),('F',"They were all too expensive. The vases were ugly, but I bought a lovely old lamp.")],
-      q='What did the woman buy?',right='a lamp',wrong=['a mirror','a vase'],
-      im={'a lamp':'xa23-l1d-lamp','a mirror':'xa23-l1d-mirror','a vase':'xa23-l1d-vase'},tg=['detail'],e="Kadın lamba aldı: \"I bought a lovely old lamp\"."),
- dict(sc=[('M',"Grandma, did you go to school by bus?"),('F2',"There wasn't a bus in our village. My brother had a bicycle, and our neighbour had a horse, but I walked every day.")],
-      q='How did the grandmother go to school?',right='on foot',wrong=['by bicycle','by horse'],
-      im={'on foot':'xa23-l1e-walk','by bicycle':'xa23-l1e-bike','by horse':'xa23-l1e-horse'},tg=['detail'],e="Büyükanne yürüyerek gidiyordu: \"I walked every day\"."),
- dict(sc=[('F',"This shop has old toys. Do you want the wooden train for your room?"),('M3',"I've got a train at home. And the boat is nice, but it's broken. Can I have the little horse, please?")],
-      q='Which toy does the boy want?',right='a horse',wrong=['a train','a boat'],
-      im={'a horse':'xa23-l1f-horse','a train':'xa23-l1f-train','a boat':'xa23-l1f-boat'},tg=['detail'],e="Çocuk küçük atı istiyor: \"Can I have the little horse, please?\"."),
- dict(sc=[('F2',"We've got Great-grandfather's things here. Are you going to repair the table today?"),('M2',"The table is fine now, and the clock can wait. I'll start with the chair, because one of its legs is broken.")],
-      q='What will the man repair first?',right='a chair',wrong=['a table','a clock'],
-      im={'a chair':'xa23-l1g-chair','a table':'xa23-l1g-table','a clock':'xa23-l1g-clock'},tg=['detail'],e="Adam önce sandalyeden başlayacak: \"I'll start with the chair\"."),
- dict(sc=[('M',"Look at this old photo of your parents. It must be summer. Was it a sunny day?"),('F',"It was summer, but look again. They're standing under a big umbrella. Mum says it rained all day.")],
-      q='Which photo are they looking at?',right='a rainy day',wrong=['a sunny day','a snowy day'],
-      im={'a rainy day':'xa23-l1h-rain','a sunny day':'xa23-l1h-sun','a snowy day':'xa23-l1h-snow'},tg=['inference'],e="Büyük bir şemsiyenin altındalar ve gün boyu yağmur yağmış: \"it rained all day\"."),
+l1('a',[('F',"Is Grandpa's old clock still next to the door?"),('M',"No, people often hit it when they came in. I wanted to put it under the window, but the sun is bad for the wood. So now it stands next to the sofa.")],
+   'Where is the old clock now?',('next to the sofa','sofa'),[('next to the door','door'),('under the window','window')],'detail','Kapının yanında insanlar çarpıyordu, pencerenin altında güneş tahtaya zarar verirdi: "now it stands next to the sofa".'),
+l1('b',[('M2',"Did you find Gran's letters in that wooden box?"),('F2',"No, my uncle has got the letters. I hoped to see her old doll, but it isn't there. When I opened the box, there were only lots of old coins inside. Some are very big!")],
+   'What was in the wooden box?',('some old coins','coins'),[('some old letters','letters'),('an old doll','doll')],'detail','Mektuplar amcasında, bebek kutuda yok: "there were only lots of old coins inside".'),
+dict(sc=[('F',"Hurry up, or we'll miss the old steam train! It goes at quarter past two."),('M',"That was the summer time. Look at this new ticket."),('F',"Oh! Is it quarter past three now?"),('M',"No, it's quarter to three. We can get an ice cream first.")],
+      q='What time does the train leave today?',right='2.45',wrong=['2.15','3.15'],
+      im={'2.45':'xa23-l1c-245','2.15':'xa23-l1c-215','3.15':'xa23-l1c-315'},tg=['detail'],e='İkiyi çeyrek geçe yazlık saatti, üçü çeyrek geçe de değil: "it\'s quarter to three".'),
+l1('d',[('M',"Grandma, did your mother have a washing machine?"),('F2',"Not before 1970. Some women in our village washed their clothes in the river, but that was too far from our house. So she washed everything in a big metal bath in the garden.")],
+   "Where did the grandmother's mother wash clothes?",('in a metal bath in the garden','tub'),[('in a washing machine at home','machine'),('in the river near the village','river')],'detail','Çamaşır makinesi 1970\'ten önce yoktu, nehir uzaktı: "in a big metal bath in the garden".'),
+l1('e',[('F',"Did you play football after school, Grandpa?"),('M2',"I wanted to, but we didn't have a ball. My friends often went fishing at the lake. I couldn't go with them, because our chickens were hungry. Feeding them was my job every afternoon.")],
+   'What did the grandfather do after school?',('He gave food to the chickens.','chickens'),[('He played football with friends.','football'),('He went fishing at the lake.','fishing')],'detail','Top yoktu, arkadaşlarıyla balığa da gidemiyordu: "Feeding them was my job".'),
+l1('f',[('M',"Can I ride Grandpa's old bike today?"),('F',"Not yet, I'm afraid. I found a new front wheel for it last week, and the basket is as good as new. But I still haven't got a seat, so you can't sit down!")],
+   'What is missing from the old bike now?',('the seat','seat'),[('the front wheel','wheel'),('the basket','basket')],'detail','Ön tekerlek bulunmuş, sepet sağlam: "I still haven\'t got a seat".'),
+l1('g',[('M3',"Was Grandma a teacher? She's in a classroom in this photo."),('F',"No, she's visiting her brother there. She wanted to be a nurse, but the hospital was too far away. So her first job was at the baker's, where she made bread every morning.")],
+   "What was Grandma's first job?",('a baker','baker'),[('a teacher','teacher'),('a nurse','nurse')],'inference','Sınıfta yalnızca kardeşini ziyaret ediyor, hastane uzak olduğu için hemşire olamamış: "she made bread every morning".'),
+l1('h',[('M',"Are you wearing your grandmother's long dress to the party?"),('F3',"I tried it on, but it's much too big for me. Her black boots look great, but they hurt my feet. So I'm going to wear her hat with the flowers.")],
+   "What is the girl going to wear from her grandmother's things?",('a hat','hat'),[('a long dress','dress'),('black boots','boots')],'detail','Elbise çok büyük, botlar ayağını acıtıyor: "I\'m going to wear her hat".'),
 ],
 'L2':[
  dict(sc=[('F',"You're still using your father's old watch! Why don't you buy a new one?"),('M',"A new one can do more things, I know. But he gave me this when I started my first job.")],
@@ -59,52 +59,59 @@ X={'id':'a2-3','lv':'A2','t':'Sınav 3',
       q='What does the grandfather think about the past?',right='Some things were good and some were hard.',wrong=['Everything was better than it is today.','People did not know the families near them.'],tg=['attitude'],e="Komşuları tanımak güzeldi ama kışlar soğuktu: \"Some things were\", \"winters were cold\"."),
 ],
 'L3':dict(sc=[
- ('F',"Today on Town Voices I'm in a very small shop with a lot of ticking. Mr Hallam repairs watches and clocks. Mr Hallam, how did you start?"),
- ('M',"My parents had a bakery, so I wasn't born into this job. But when I was ten, I opened our kitchen clock to see inside. I couldn't put it back together!"),
- ('F',"Oh dear! So who taught you?"),
- ('M',"An old woman called Mrs Petrov had this shop. I came here on Saturdays and cleaned the floor. After a year, she let me touch the tools."),
- ('F',"What do people bring you most?"),
- ('M',"People think it's big old clocks. I do get some, but most days it's ordinary wrist watches."),
- ('F',"What's the most difficult part of your work?"),
- ('M',"My eyes are still good, and my hands don't shake. The problem is finding parts. Some factories closed long ago, so sometimes I have to make a tiny wheel myself."),
- ('F',"Do you remember a special job?"),
- ('M',"A man brought his grandmother's watch. It wasn't worth much money. But when it started ticking, he cried."),
- ('F',"Phones show the time now. Are you worried?"),
- ('M',"Not really. Fewer people need a watch, but those who have one really love it."),
- ('F',"And what do you do on your day off?"),
- ('M',"I don't look at clocks! I take my boat to the lake and fish. I leave my watch at home.")],
- q=[
- dict(q='What did Mr Hallam do when he was ten?',right='He opened a clock at home.',wrong=['He started working in a bakery.','He repaired his first watch.'],tg=['detail'],e="On yaşında mutfak saatini açtı: \"I opened our kitchen clock\"."),
- dict(q='At first, what did Mr Hallam do in the shop on Saturdays?',right='He cleaned.',wrong=['He used the tools.','He sold watches.'],tg=['detail'],e="Önce yerleri temizliyordu: \"cleaned the floor\"; aletlere bir yıl sonra dokundu."),
- dict(q='What do people usually bring to the shop?',right='watches that people wear',wrong=['large clocks from old houses','clocks from their kitchens'],tg=['detail'],e="Çoğu gün sıradan kol saatleri geliyor: \"ordinary wrist watches\"."),
- dict(q='What is difficult for Mr Hallam?',right='getting the pieces he needs',wrong=['seeing very small things','keeping his hands still'],tg=['detail'],e="Sorun parça bulmak: \"The problem is finding parts\"."),
- dict(q="Why does Mr Hallam remember the man with his grandmother's watch?",right='The man became very emotional.',wrong=['The watch cost a lot of money.','He could not repair the watch.'],tg=['inference'],e="Saat çalışınca adam ağladı: \"he cried\"."),
- dict(q='What does Mr Hallam think about phones?',right='They are not a big problem for him.',wrong=['They will soon close his shop.','They make people hate watches.'],tg=['attitude'],e="Endişeli değil: \"Not really\"."),
- dict(q='What does Mr Hallam do on his day off?',right='He goes fishing.',wrong=['He repairs his boat.','He reads about clocks.'],tg=['detail'],e="Tekneyle göle açılıp balık tutuyor: \"take my boat to the lake and fish\"."),
+('F',"Today on Town Voices I'm in a small shop full of clocks. Mr Hallam, how did you get interested in them?"),
+('M',"My parents had a bakery, so I often helped with the bread. My uncle sold watches, and I liked visiting him. But it all really started when I was ten. I opened our kitchen clock to look inside, and I couldn't put it together again!"),
+('F',"So who taught you?"),
+('M',"An old woman called Mrs Petrov had this shop. I came here every Saturday. I wanted to use her tools and talk to the customers, but for a whole year she only let me clean the floor."),
+('F',"What do people bring you now?"),
+('M',"Everybody thinks that I work on big old clocks all day. I get some, and a few alarm clocks. Most days, though, it's just ordinary watches, the kind you wear."),
+('F',"What's the most difficult part of your job?"),
+('M',"People ask about my eyes, because the pieces are so small. But my eyes are fine, and my hands don't shake yet. The hard thing is getting new parts. Some factories closed long ago, so sometimes I make a tiny wheel myself."),
+('F',"Do you remember a special job?"),
+('M',"A man brought me his grandmother's watch. It wasn't gold, and it was quite easy to repair. But when it started ticking again, he began to cry. I'll never forget that."),
+('F',"People use their phones for the time now. Are you worried?"),
+('M',"Some friends say that my shop will close soon, and it's true that fewer people wear watches. But they really love them. So I'm not afraid. I've got enough work for many years."),
+('F',"What do you do on your day off?"),
+('M',"My wife wants me to paint our boat, and I've got some new books about clocks. But I usually just take the boat out on the lake and fish.")],
+q=[
+q(None,'What really made Mr Hallam interested in clocks?','opening a clock in his own home',['helping his parents to make bread','visiting an uncle who sold watches'],'detail','Fırın ve amcası da geçiyor ama "it all really started" mutfak saatini açtığı günü gösteriyor.'),
+q(None,'What did Mr Hallam do in the shop in his first year?','He cleaned the floor there.',["He used Mrs Petrov's tools.",'He talked to the customers.'],'detail','Alet kullanmak ve müşterilerle konuşmak istiyordu ama "she only let me clean the floor".'),
+q(None,'What does Mr Hallam repair on most days?','ordinary watches that people wear',['big clocks from very old houses','alarm clocks that children bring'],'detail','Büyük saatler ve çalar saatler ara sıra geliyor; "Most days, though, it\'s just ordinary watches".'),
+q(None,'What is the most difficult thing for Mr Hallam?','finding the parts that he needs',['seeing all the very small pieces','stopping his hands from shaking'],'detail','Gözleri iyi, elleri titremiyor: "The hard thing is getting new parts".'),
+q(None,"Why does Mr Hallam remember the man with his grandmother's watch?",'The man cried when it worked again.',['The watch was made of expensive gold.','The watch was very hard to repair.'],'inference','Saat altın değildi ve onarımı kolaydı; akılda kalan şey "he began to cry".'),
+q(None,'How does Mr Hallam feel about people using phones for the time?','He is sure that he will still have work.',['He is afraid that his shop will close soon.','He is angry that people do not wear watches.'],'attitude','Kapanacağını söyleyen arkadaşları; kendisi "I\'m not afraid" diyor ve işi olduğunu belirtiyor.'),
+q(None,'What does Mr Hallam usually do on his day off?','He goes fishing in his boat.',['He paints his boat for his wife.','He reads books about old clocks.'],'detail','Boya ve kitaplar bekliyor ama "I usually just take the boat out on the lake and fish".'),
 ]),
 'L4':dict(title='Stonebridge Castle tour',sc=[('F2',"Hello, everyone, and welcome to Stonebridge Castle. My name is Nadia, and I'm your guide. Our tour takes fifty minutes. The oldest part of the castle is the north tower. It was built in 1286. We'll start in the great hall, where the family had their meals. Please don't touch the chairs, because they're very old. After that, we'll go down to the kitchen. You can smell fresh bread there, as our cook makes it every morning. Then we'll climb to the top of the tower. There are ninety steps, so please walk slowly. From the top, you can see the river. You can take photos everywhere except the library. The light from your camera is bad for the old books. At the end, visit our shop near the gate. Today children get a free postcard.")],
- notes=[('The tour takes ___ minutes.',['fifty','50'],"\"fifty minutes\"."),
-  ('The oldest part: the north ___',['tower'],"\"the north tower\"."),
-  ('First room: the great ___',['hall'],"\"We'll start in the great hall\"."),
-  ('In the kitchen you can smell fresh ___',['bread'],"\"smell fresh bread\"."),
-  ('Number of steps to the top: ___',['ninety','90'],"\"ninety steps\"."),
-  ('No photos in the ___',['library'],"\"everywhere except the library\"."),
-  ('Free for children today: a ___',['postcard'],"\"a free postcard\".")]),
+ notes=[
+('The tour takes ___ minutes.',['fifty'],'"Our tour takes fifty minutes".',['fifteen','thirty']),
+('The oldest part: the north ___',['tower'],'"The oldest part of the castle is the north tower".',['towel','flower']),
+('First room: the great ___',['hall'],'"We\'ll start in the great hall".',['hole','wall']),
+('In the kitchen you can smell fresh ___',['bread'],'"You can smell fresh bread there".',['bed','breath']),
+('Number of steps to the top: ___',['ninety'],'"There are ninety steps".',['nineteen','eighty']),
+('No photos in the ___',['library'],'"everywhere except the library".',['gallery','nursery']),
+('Free for children today: a ___',['postcard'],'"Today children get a free postcard".',['poster','passport']),
+]),
 'L5':dict(ins='Beş kişi evlerindeki en eski eşyayı anlatıyor. Her konuşmacı için eşyanın bugünkü durumunu seç.',speakers=[
- ('F',"The oldest thing in our flat is a big cooking pot. It's from my great-grandmother. It isn't just for looking at. Every Friday my father makes soup in it, and it's still the best pot we have.",'It is still used for its first job.',"Tencerede hâlâ her cuma çorba pişiyor: \"Every Friday my father makes soup in it\"."),
- ('M',"We have a sewing machine from about 1920. Nobody can sew with it now because it's broken. But my mum put a piece of glass on its table, and today it's my desk. I do my homework there.",'It has a new use now.',"Dikiş makinesi artık çalışma masası: \"today it's my desk\"."),
- ('F2',"My grandpa's radio is on a shelf in my bedroom. It stopped working years ago, and I don't want to change anything. When I look at it, I think of him singing in the morning.",'It is broken, but it helps someone remember a person.',"Radyo çalışmıyor ama dedesini hatırlatıyor: \"I think of him\"."),
- ('M2',"There's a very old map of our town in the hall. My parents think more people should see it. So next month we're taking it to the town museum, and it will stay there.",'It is going to leave the home.',"Harita gelecek ay müzeye gidecek: \"we're taking it to the town museum\"."),
- ('F3',"Ours is a tall wooden clock. It works, but we don't use it to tell the time, because it's always wrong. It's too beautiful to move or sell, so it just stands by the door.",'It is kept mainly because it looks nice.',"Saat hep yanlış, güzel olduğu için duruyor: \"too beautiful to move or sell\"."),
+('F',"The oldest thing in our flat is my great-grandmother's cooking pot. It isn't pretty at all. My sister wanted to grow flowers in it, but Dad said no. Every Friday he makes soup for six people in it, and no new pot is as good.",
+ 'It still does the same job as before.','Çiçek saksısı olmamış; tencerede hâlâ yemek pişiyor: "Every Friday he makes soup for six people in it".'),
+('M',"We've got a sewing machine from about 1920. It's really pretty, but that isn't why Mum keeps it. Nobody can sew with it now. She put a big piece of glass on its table, and I sit there every evening and do my homework.",
+ 'It now has a different job in the house.','Artık dikiş dikmiyor, ödev masası olmuş: "I sit there every evening and do my homework".'),
+('F2',"My grandpa's radio sits on a shelf in my bedroom. It's quite ugly, and it hasn't made a sound for years. Mum says I could use it as a box, but I don't want to change it. When I look at it, I remember him singing.",
+ 'It does not work, but it reminds someone of a person.','Sesi çıkmıyor, kutu da yapılmayacak; dedesini hatırlatıyor: "I remember him singing".'),
+('M2',"There's an old map of our town in the hall. Dad's father drew it, and I've always loved looking at it. My parents think that everybody should see it, though, so a man from the town museum is coming to get it next month.",
+ 'It is going to leave the family home soon.','Harita gelecek ay müzeye gidecek: "a man from the town museum is coming to get it".'),
+('F3',"Ours is a tall wooden clock by the front door. It still goes, but we never ask it the time, because it's always wrong. My aunt wanted to buy it, and Dad said no. He just loves seeing that dark wood when he comes home.",
+ 'People keep it mainly because they like looking at it.','Saat yanlış gösteriyor, satılmıyor da; babası görünüşünü seviyor: "He just loves seeing that dark wood".'),
 ]),
 'R1':[
- dict(x='TOWN MUSEUM\nPlease leave large bags at the front desk. Small handbags can go with you.',xs='sign',q='What does the notice say?',right='You cannot take a big bag inside.',wrong=['You must pay to leave your bag.','No bags of any kind are allowed.'],tg=['gist'],e="Büyük çantalar danışmaya bırakılır: \"leave large bags at the front desk\"."),
- dict(x="Leo, I've found Gran's photo album. It's on my bed. Please wash your hands before you open it. Mum",xs='msg',q='What does Mum want Leo to do?',right='have clean hands when he looks at the album',wrong=['put the album on her bed','take some new photos of Gran'],tg=['purpose'],e="Albümü açmadan önce ellerini yıkasın: \"wash your hands before you open it\"."),
- dict(x='OLD THINGS MARKET\nEvery Sunday in the school car park.\nSellers arrive at 8. Visitors welcome from 9.',xs='sign',q='What does the notice say?',right='People can start shopping at nine.',wrong=['The market is open every weekend day.','Visitors can park at the school at eight.'],tg=['detail'],e="Ziyaretçiler 9'dan itibaren: \"Visitors welcome from 9\"."),
- dict(x="Hi Ana, the man at the shop says he can't repair your radio before Friday. He needs a new part. Can you collect it on Saturday? Ben",xs='msg',q='Why is Ben writing?',right='to say the radio will not be ready soon',wrong=['to ask Ana to buy a part for the radio','to say the shop is closed on Friday'],tg=['purpose'],e="Radyo cumadan önce onarılamıyor: \"can't repair your radio before Friday\"."),
- dict(x='PLEASE DO NOT SIT\nThis chair is over 200 years old. There is a bench for visitors next to the window.',xs='sign',q='What does the notice say?',right='Use another seat if you are tired.',wrong=['Do not stand next to the window.','Visitors can sit on the chair for a short time.'],tg=['inference'],e="Sandalyeye oturulmaz, pencerenin yanında bank var: \"There is a bench for visitors\"."),
- dict(x='WANTED\nOld school books and pictures for our history project. We will give everything back in June. Ask for Ms Reed, Room 4.',xs='sign',q='What does the notice say?',right='The school wants to borrow old things.',wrong=['The school is selling old books.','Students must return library books in June.'],tg=['gist'],e="Eşyalar haziranda geri verilecek, yani ödünç isteniyor: \"We will give everything back\"."),
- dict(x="Kim, I'm at Grandpa's. He's telling great stories about his first job, so I'll be home late. Don't wait for me for dinner. Sam",xs='msg',q='What does Sam tell Kim?',right='to eat without him',wrong=['to come to Grandpa\'s house','to cook dinner later than usual'],tg=['detail'],e="Yemek için beklemesin: \"Don't wait for me for dinner\"."),
+q(None,'Anna has a large bag and a small handbag. What must she do?','leave only the large one at the desk',['leave both of her bags at the desk','take both bags into the rooms'],'inference','Büyük çanta danışmaya bırakılır, küçük el çantası yanında kalabilir.',x='TOWN MUSEUM\nTuesday to Sunday, 10 – 5\nLarge bags: leave them at the front desk.\nSmall handbags can go with you.',xi='xa23-t1',xk='door',xc="L('M22 16 h36 v28 h-36z M31 16 q0 -13 9 -13 q9 0 9 13')"),
+q(None,'It is a dry Sunday at half past eight. What can happen at the market?','Someone can put out things to sell.',['A visitor can start buying things.','A child can walk round and look.'],'inference','Satıcılar 8\'de, ziyaretçiler 9\'da geliyor; 8.30\'da yalnızca satıcılar içeride olabilir.',x='OLD THINGS MARKET\nSundays in the school car park\nSellers: from 8 am\nVisitors: from 9 am\nNo market when it rains.',xi='xa23-t2',xk='stand'),
+q(None,'It is Saturday morning. What can you do at this shop?','get a new battery for your watch',['leave a broken clock to be repaired','come in again after lunch for your watch'],'inference','Cumartesi onarım alınmıyor ve dükkan 12\'de kapanıyor, ama pil hemen takılıyor: "ready in ten minutes".',x='HALLAM\'S WATCHES\nMon–Fri  9 – 5\nSaturday  9 – 12\nNew battery: ready in ten minutes\nWe take no repairs on Saturdays.',xi='xa23-t3',xk='door',xc="L('M18 22 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M40 22 V8 M40 22 H52')"),
+q(None,'What may visitors do in this room?','take a photo without using a flash',['sit down on one of the old chairs','use a flash if they are near the window'],'detail','Fotoğraf serbest ama flaş yasak; eski sandalyelere oturulmaz.',x='PLEASE DO NOT SIT\nThese chairs are over 200 years old.\nUse the bench by the window.\nPhotos are fine, but no flash.',xi='xa23-t4',xk='board'),
+q(None,'What is the school asking people to do?','lend some old things for a few weeks',['give some old toys to the school','sell their old books to the children'],'gist','Haziranda her şey geri verilecek, oyuncak istenmiyor: "You will get everything back".',x='HISTORY PROJECT\nWe need old school books and photos.\nBring them to Room 4 before 10 May.\nYou will get everything back in June.\nNo toys, please.',xi='xa23-t5',xk='paper'),
+q(None,'What should a visitor do if he cannot climb to the toy room?','speak to someone at the desk',['wait by the shop for the lift','use the stairs next to the shop'],'purpose','Asansör bozuk, merdiven çıkamayan kişi yardım istemeli: "Ask at the desk".',x='LIFT NOT WORKING\nToy room: first floor\nStairs are next to the shop.\nNeed help? Ask at the desk.',xi='xa23-t6',xk='lift'),
+q(None,'Ben wants to take this train with his dog one Sunday in May. What is true?','He does not pay for the dog.',['He can buy his ticket on the train.','He must travel on a Saturday.'],'inference','Köpekler ücretsiz; bilet trende değil peronda alınıyor ve tren pazar da çalışıyor.',x='OLD STEAM TRAIN\nSaturdays and Sundays, April–October\nLeaves at 11.00 and 2.00\nBuy tickets on the platform, not on the train.\nDogs travel free.',xi='xa23-t7',xk='train'),
 ],
 'R2':dict(title='The story of the pencil',p=[
  'About five hundred years ago, people in the north of England (1) ______ a strange black material under the ground. It was soft and left dark lines, so farmers used it to (2) ______ their sheep. People thought it was a kind of lead. Today we know it is graphite, but we still (3) ______ the middle of a pencil the "lead".',
@@ -139,36 +146,36 @@ X={'id':'a2-3','lv':'A2','t':'Sınav 3',
  dict(q='What is the best title for this text?',right='Evenings that Grandma still remembers',wrong=['How to repair an old radio','My first television programme','Why farm animals need names'],tg=['gist'],e="Metin büyükannenin televizyonsuz akşamlarına ve hâlâ hatırladığı hikayelere odaklanıyor: \"She remembered every word\"."),
 ]),
 'R4':[
- dict(people=[
-  ('Elif: Elif wants to see old cars or trains. She can only go on Monday, and she does not want to pay.','Wheels Hall',"e: Araçlar var, pazartesi açık ve ücretsiz olan tek müze ({X}). Station Museum ücretli, City Story House pazartesi kapalı."),
-  ('Marco: Marco is interested in how people lived at home long ago. His children like touching things, and he wants to eat lunch there.','Mill Farm House',"e: Eski ev yaşamı, dokunmak serbest ve kafe: {X}. City Story House'ta eşyalara dokunulmuyor."),
-  ('Priya: Priya loves trains. She is free only on Sunday and would like a guide to tell her about them.','Station Museum',"e: Trenler, pazar açık ve rehberli tur: {X}. Wheels Hall'da rehber yok.")],
+ dict(ins='Üç kişi ya da grubun her biri için en uygun müzeyi bul. Bir müze fazladır.',people=[
+  ('Elif: Elif wants to see old cars and trains. She can only go out on Mondays. She is a student and does not want to pay for a ticket.','Wheels Hall',"e: Araçlar var, pazartesi açık ve giriş ücretsiz: {X}. Station Museum ücretli."),
+  ('The Rossi family: The Rossis want to see how people lived at home long ago. Their small children always want to touch things. They would like to buy a hot lunch there.','Mill Farm House',"e: Eski ev, dokunmak serbest ve sıcak öğle yemeği: {X}. City Story House'ta eşyalara dokunulmuyor."),
+  ('A history club: Ten people from a history club love old trains. They can only meet on Sundays, and they want a person to show them round and answer questions.','Station Museum',"e: Trenler, pazar açık ve soruları yanıtlayan rehber: {X}. Wheels Hall'da rehber yok.")],
   texts=[
-  ('Wheels Hall','Old cars, buses and steam trains. Open every day, including Monday. Entry is free. There are no guided tours, but you can read about everything on the walls.'),
-  ('Station Museum','Climb into real old trains! A guide takes each group round at 11 and 2. Open Friday to Monday. Tickets: £6 for adults, £3 for children.'),
-  ('Mill Farm House','See a kitchen and bedrooms from 1900. Children can touch and try everything. Our café serves hot lunches. Open Wednesday to Sunday. Family ticket £12.'),
-  ('City Story House','Rooms from old city homes, with beds, clocks and cups. Please do not touch. Café open all day. Free entry. Closed on Mondays.')]),
- dict(people=[
-  ('Hana: Hana wants to see the old town from the water. She works all day, so she needs an evening tour, and she has only one hour.','Lantern Boat',"e: Sudan, akşam ve bir saat süren tek tur ({X}). River Day Trip bütün gün sürüyor."),
-  ('Tom: Tom wants to hear about the history of old buildings. He cannot walk far, and he is free in the morning.','Red Bus Tour',"e: Sabah, yürümeden tarih anlatan tur: {X}. Old Streets Walk 4 km yürüyüş."),
-  ('Sofia: Sofia likes exercise and wants to visit the castle. She would like to go inside it.','Castle Bike Ride',"e: Bisiklet ve kalenin içine giriş: {X}. Red Bus Tour kalede yalnızca dışarıda duruyor.")],
+  ('Wheels Hall','Come and see old cars, buses and steam trains in our big warm hall. We are open every day, and that includes Monday. You do not need a ticket, because entry is free. There are no guides, but there is a lot to read on the walls, and you can stay as long as you like.'),
+  ('Station Museum','Climb into real old trains at the station where our first railway line began. A guide takes each group round at 11 and 2 and answers all your questions. We are open from Friday to Monday. Tickets are £6 for adults and £3 for children. There is a small shop next to platform one.'),
+  ('Mill Farm House','Step into a family home from 1900. See the kitchen and the bedrooms, and try the old water pump in the yard. Children can touch and try everything. Our café serves hot lunches until three o\'clock. The house is open from Wednesday to Sunday, from ten to five. A family ticket costs £12.'),
+  ('City Story House','How did city families live a hundred years ago? Walk through their rooms and see their beds, clocks and cups. Please look carefully, but do not touch. Our café is open all day. Entry is free, and there is a short talk on Saturdays. We are closed on Mondays, but open on all other days of the week.')]),
+ dict(ins='Üç kişi ya da grubun her biri için en uygun geziyi bul. Bir gezi fazladır.',people=[
+  ('Hana: Hana wants to see the old town from the water. She works all day, so she needs an evening trip. She must catch her bus home at half past eight.','Lantern Boat',"e: Sudan, akşam ve saat 8'de biten gezi: {X}. River Day Trip sabah başlıyor."),
+  ('Tom: Tom is interested in the history of old buildings. His leg hurts at the moment, so he cannot walk far. He is only free in the mornings.','Red Bus Tour',"e: Sabah, yürümeden eski binaların tarihini anlatan tur: {X}."),
+  ('Sofia and her cousin: These two love doing exercise. They want to visit the castle and see the rooms inside it. They are free only on Saturday afternoons.','Castle Bike Ride',"e: Bisiklet, cumartesi öğleden sonra ve kalenin odaları: {X}. Red Bus Tour kalenin yalnızca dışında duruyor.")],
   texts=[
-  ('Lantern Boat','Float past the old houses on the river. We leave at 7 p.m. and come back at 8. A guide tells stories about the town. Warm drinks included.'),
-  ('River Day Trip','Travel by boat from the old town to the lake villages. Leave at 9 a.m. and return at 6 p.m. Bring your lunch and a warm coat.'),
-  ('Red Bus Tour','Sit back and learn the history of our oldest buildings. Tours at 10 a.m. and 2 p.m. We stop outside the castle for photos. No walking needed.'),
-  ('Castle Bike Ride','Cycle six miles through the fields to the castle. Your ticket includes a bike and a visit to the rooms inside. Saturdays at 1 p.m.')]),
+  ('Lantern Boat','Float past the old houses on the river when the lights come on. We leave every evening at 7 p.m. and come back at 8. A guide tells funny stories about the town and the people who lived by the water. Warm drinks are included, but please bring a coat, because it can be cold.'),
+  ('River Day Trip','Spend the whole day on the water! Our boat takes you from the old town to the lake villages, where you can walk around and visit small shops. We leave at 9 a.m. and return at 6 p.m. every day except Friday. Please bring your lunch, a warm coat and your camera.'),
+  ('Red Bus Tour','Sit back and learn the history of our oldest buildings. A guide on the bus tells you who built them and who lived there. Tours start at 10 a.m. and 2 p.m. every day. We stop outside the castle so that you can take photos. You do not need to walk at all.'),
+  ('Castle Bike Ride','Cycle six miles through woods and fields to the castle. The road is quiet, but there is one long hill. Your ticket includes a bike, a drink and a visit to the rooms inside the castle. We start at 1 p.m. on Saturdays and get back before dinner. Please wear comfortable shoes.')]),
 ],
 'R5':dict(title="The museum that was full of toys",parts=[
- dict(p=["In the small town of Elmford there is an unusual museum. It has more than two thousand toys. (1) ______ Her name was Mrs Ortiz, and she was a primary school teacher. She started collecting after she found her own old doll in a box. (2) ______ Soon her house was full. There were toys on the chairs, on the stairs and even in the bath! (3) ______ It opened in an old bank next to the park."],
-  gaps=[("Most of them once belonged to one woman.","\"Most of them\" oyuncakları, \"one woman\" ise \"Her name was Mrs Ortiz\" cümlesini bağlar."),
-        ("After that, she looked for toys in markets and second-hand shops.","\"After that\" bebeği bulmasından sonrasını anlatır; ardından ev doluyor."),
-        ("So, in 1998, she asked the town for a bigger place.","Ev dolunca daha büyük yer istiyor; \"It opened\" bu yeri gösterir.")],
-  extra="Unfortunately, her students did not enjoy their lessons."),
- dict(p=["Today visitors can see dolls, trains, puzzles and games from many countries. The oldest toy is a small wooden horse in the first room. (1) ______ Many toys are behind glass, because they are old and break easily. (2) ______ In that room, children can build towers, turn the wheels and play old board games. Grandparents often enjoy it most. (3) ______ Then they show the children how to play them."],
-  gaps=[("A farmer made it for his son about 150 years ago.","\"it\" tahta atı gösterir."),
+ dict(p=["In the small town of Elmford there is an unusual museum. It has more than two thousand toys, and some of them are over a hundred years old. (1) ______ Her name was Mrs Ortiz, and she was a primary school teacher. One day she was cleaning her parents' house when she found her old doll in a box. It had only one eye, but she was very happy to see it. (2) ______ She also asked her friends for their old toys. Soon her small flat was full. There were bears on the chairs, trains on the stairs and even boats in the bath! (3) ______ The town gave her an empty bank next to the park, and her students helped her to paint the walls."],
+  gaps=[("Most of them once belonged to one woman.","\"Most of them\" oyuncakları gösterir, \"one woman\" ise ardından adı verilen Mrs Ortiz'dir."),
+        ("After that, she began to look for toys in markets every weekend.","\"After that\" bebeği bulmasından sonrasını anlatır; \"She also asked\" toplamayı sürdürür."),
+        ("So, in 1998, she asked the town for a bigger place.","Ev dolunca daha büyük yer istiyor; \"The town gave her\" bu isteğin cevabıdır.")],
+  extra="Unfortunately, her students never wanted to hear about her hobby."),
+ dict(p=["Today visitors can see dolls, trains, puzzles and games from many countries. The oldest toy is a small wooden horse in the first room. (1) ______ Its tail is broken and most of the paint has gone, but children still love it. Nearly all the toys are behind glass, because they are old and break easily. (2) ______ In that room, visitors can build towers, turn the wheels of a big wooden machine and sit on the floor with board games. Grandparents often enjoy it most. (3) ______ Then they sit down and show the children how to play them. Mrs Ortiz does not teach any more, but she still comes to the museum on Fridays. She likes talking to visitors. \"Every old toy has a story,\" she says, \"and I want to hear all of them.\""],
+  gaps=[("A farmer made it for his son about 150 years ago.","\"it\" tahta atı gösterir; sonraki \"Its tail\" de aynı attır."),
         ("However, there is one room where you can touch everything.","\"However\" cam arkasındaki oyuncaklarla karşıtlık kurar; \"In that room\" bu odadır."),
-        ("They see games that they remember from their own childhood.","\"They\" büyükanne ve büyükbabalardır; \"how to play them\" oyunlara döner.")],
-  extra="The museum shop sells tickets for the football stadium.")]),
+        ("There they often find games from their own childhood.","\"they\" büyükanne ve büyükbabalardır; \"how to play them\" oyunlara döner.")],
+  extra="You have to buy your ticket at the football stadium.")]),
 'S':dict(intro="Hello, my name is Deniz and I come from Eskişehir, a city in Turkey. I am a student, and I am studying to be a nurse. In my free time, I like taking photos and visiting old places with my friends. At weekends, I often visit my grandmother. She has a lot of old things, and she tells me stories about them. My favourite thing is her old camera. In the future, I want to work in a hospital and travel to other countries. I also want to learn to cook my grandmother's food, because it is delicious and it reminds me of my childhood.",
  pics=[('xa23-s-1','Bir aile akşam radyo dinleyip birlikte kutu oyunu oynuyor.','A family in an old room. They are playing a board game together next to a big radio.'),
        ('xa23-s-2','Bir aile akşam herkes kendi ekranına bakarak oturuyor.','A family in a modern room. One person is watching television and the others are using a phone and a laptop.')],

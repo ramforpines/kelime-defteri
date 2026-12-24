@@ -23,6 +23,22 @@ X={'id':'b2-2','lv':'B2','t':'Sınav 2',
 `tg`: gist detail inference attitude purpose vocab reference coherence collocation word-formation ya da grammar.js konu id'leri.
 Sesler: M F M2 F2 M3 F3 (çeşitlenir); AF/AM Amerikan, IF/IM/SF/SM/FF/IT başka aksanlar. Cinsiyet konuşana uysun.
 
+## Konu çeşitliliği (24 Aralık 2026, kullanıcı kuralı)
+Konular sürekli değişir: aynı çerçeve (teknoloji, bilim, arılar, oyun tasarımı, şehir bahçesi ...) sınavlar arasında tekrar etmez ve bir sınavın bölümleri de tek temaya bağlanmaz; L3, L4, L5, R2, R3, R4 (iki küme), R5 birbirinden farklı alanlardan olur. Röportaj konuğu her sınavda bambaşka bir çevreden: sporcu, tırmanışçı, kimyager, esnaf, öğrenci, müzisyen, pilot, balıkçı, aşçı, itfaiyeci ... (kullanıcının örnekleri); aynı meslek ikinci kez kullanılmaz. L5 konuşmacıları ve R4 kişileri de aynı çeşitlilikte. Yeni sınavdan önce `sinav.js`'deki bütün başlıkları listele, konu planını kullanıcıya onaylat.
+
+## YENİ DÜZEN (duzen:2) · bundan sonraki HER sınav böyle yazılır (örnek: x_b2_2.py)
+Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
+- `X`'e `'duzen':2` koy.
+- **L1:** resim tek nesne değil ama sade: düz siyah çizgi, gölge/karakalem/arka plan YOK, sahne başına 3-7 basit nesne (bahçe = 1 ağaç + 4-5 çiçek; kumsal = dalga, şemsiye, şezlong, havlu). Üçü yan yana küçük gösterilir, küçükken seçilmeli. En az bir soru kuşbakışı plan/harita (aynı plan, yalnızca hedefin yeri değişir; `gen_tabela.py`'de çizilir; az bina, büyük yazı), kalanı üç sade sahne. Konuşma üç şıktan da söz eder; ikisi bir gerekçeyle elenir. Aynı sorunun üç sahnesi aynı ortamda olsun.
+- **L3:** sorular 12-20 kelime, şıklar 9-15 kelime. Üç şık da kayıtta geçer; doğru olan bağlaç/niteleme ile öne çıkar ("none of that would have ... if", "far more, though"). Doğru şık en uzun olmasın.
+- **L4:** yazma yok, şıklı: `notes=[('satır ___',['cevap'],'e',['okunuşu yakın','okunuşu yakın']),...]`. Yanlışlar sesçe yakın ama kayda göre kesin yanlış; cevapla eş anlamlı olmasın.
+- **L5:** beşi aynı durumu yaşar, şıklar 10-15 kelime. Konuşmacı seçeneği açıkça söylemez, sonuç çıkarılır; başka seçeneklerin konularını da anar.
+- **R1:** hepsi çizilmiş tabela: `xi='x<sv><n>-t1'`, `xk=` door pool stand lift fridge train library board; `x` satırları tabelaya aynen yazılır (`python3 gen_tabela.py <sv>_<n>`). Saat, gün, istisna gibi 3-5 bilgi; soru iki bilgiyi birleştirtsin.
+- **R4:** kişi, aile, grup karışık; 55-70 kelime, 3-4 koşul. Metinler 95-125 kelime, dördü de en az bir koşulu karşılar gibi görünsün. Bir metin fazla, bir seçenek tek soruda kullanılır (uygulama kilitler).
+- **R5:** her yarı 290-330 kelime; çıkarılan cümleler 10-22 kelime.
+- Gerçek sınavdan hatırlanan metin/senaryo KULLANILMAZ, yalnızca soru biçimi alınır.
+- B2 sayılarıdır; A2 yaklaşık yarısı, B1 dörtte üçü, C1 %15 fazlası. Aşağıdaki tabloda L3, L5, R4, R5 için bu bölüm geçerlidir.
+
 ## Metin uzunlukları (kelime)
 | | L1 her biri | L2 her biri | L3 | L4 | L5 (5 kişi toplam) | R1 | R2 | R3 | R4 metin | R5 her yarı |
 |---|---|---|---|---|---|---|---|---|---|---|

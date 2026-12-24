@@ -150,6 +150,14 @@ for lv in LV:
     f=os.path.join(HERE,'src',lv.lower()+'.py')
     if not os.path.exists(f):continue
     spec=importlib.util.spec_from_file_location(lv.lower(),f);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    import glob as _gl,fx as _fx   # yeni düzende yeniden yazılan eski sınavlar: src/x_<sv>_<n>.py çizimleri tamamsa eskisinin yerine geçer (konuşma bölümü eskiden kalır)
+    for _i,_X in enumerate(m.EXAMS):
+        _f=os.path.join(HERE,'src','x_'+_X['id'].replace('-','_')+'.py')
+        if not os.path.exists(_f) or _X['sec']['S']['parts'][0]['id'].startswith('x'):continue
+        _s=importlib.util.spec_from_file_location('xy',_f);_m=importlib.util.module_from_spec(_s);_s.loader.exec_module(_m);_N=_fx.build(_m.X)
+        _yok=[v for q in _N['sec']['L']['parts'][0]['q'] for v in q['im'].values() if not os.path.exists(os.path.join(ROOT,'img','pet',v+('' if v.endswith(('.jpg','.png')) else '.svg')))]
+        if _yok:print('BEKLİYOR %s: %d çizim eksik, eski sürüm kullanıldı'%(_X['id'],len(_yok)));continue
+        _N['sec']['S']=_X['sec']['S'];m.EXAMS[_i]=_N
     for X in m.EXAMS:
         X.setdefault('lv',lv);X.setdefault('name',NAME[lv]);P=X['id']
         for sk in(('R','L','S') if X.get('v')==2 else ('R','L','W','S')):

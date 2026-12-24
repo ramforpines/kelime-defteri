@@ -27,14 +27,13 @@ G={
 # --- B2 Sınav 2
 'xb22-s-1':'two neighbours helping an elderly man with his shopping outside his front door, one carrying a heavy bag and the other opening the door, everyone relaxed and friendly',
 'xb22-s-2':'inside a crowded city bus, an old woman standing and holding a pole while the seated passengers all look down at their phones',
-'xb22-l1a-post':'a man putting a small parcel into a post box','xb22-l1a-police':'a man handing a wallet to a police officer at a desk','xb22-l1a-library':'a man leaving a wallet on a library desk with bookshelves behind',
-'xb22-l1b-dog':'a woman walking her dog in a park','xb22-l1b-music':'a woman with headphones listening to music','xb22-l1b-bake':'a woman in an apron taking a cake out of an oven',
-'xb22-l1c-tree':'a small lemon tree in a pot','xb22-l1c-flowers':'a bouquet of flowers','xb22-l1c-choc':'an open box of chocolates',
-'xb22-l1d-cook':'a man and a woman cooking side by side at a cookery class','xb22-l1d-office':'a man and a woman talking at office desks with computers','xb22-l1d-train':'a man and a woman sitting opposite each other on a train',
-'xb22-l1e-730':None,'xb22-l1e-700':None,'xb22-l1e-800':None,
-'xb22-l1f-phone':'a man lying in bed looking at his phone at night','xb22-l1f-coffee':'a man drinking a cup of coffee','xb22-l1f-nails':'a man nervously biting his nails',
-'xb22-l1g-cafe':'a woman working on a laptop in a busy cafe with other customers','xb22-l1g-lib':'a woman working at a table between tall library bookshelves','xb22-l1g-kitchen':'a woman working at a kitchen table next to a fridge and a cooker',
-'xb22-l1h-mug':'a mug','xb22-l1h-meal':'a restaurant table with two plates of food and wine glasses','xb22-l1h-cinema':'two cinema tickets and a box of popcorn',
+'xb22-n1a-next':None,'xb22-n1a-opp':None,'xb22-n1a-back':None,'xb22-n1b-rows':None,'xb22-n1b-tables':None,'xb22-n1b-circle':None,   # gen_tabela.py çizer
+'xb22-n1c-bench':'an old man and a boy sitting on a bench eating from one bag','xb22-n1c-platform':'three people in a row looking down at their phones and a small girl waving, next to a train','xb22-n1c-rain':'four people standing close together under a shop roof in the rain',
+'xb22-n1d-stairs':'three people sitting on steps with two candles','xb22-n1d-fire':'three people standing around a campfire','xb22-n1d-cards':'three people playing cards at a table',
+'xb22-n1e-fridge':'a simple kitchen corner with an open fridge packed full of food, empty sink, small bin','xb22-n1e-sink':'a simple kitchen corner with a tall pile of dirty plates in the sink, closed fridge, small bin','xb22-n1e-bin':'a simple kitchen corner with an overflowing bin, closed fridge, empty sink',
+'xb22-n1f-lookup':'a man pointing up at a tall building, two people beside him looking up','xb22-n1f-wallet':'a wallet on the ground next to a bus stop bench','xb22-n1f-papers':'a woman dropping sheets of paper and one person helping her',
+'xb22-n1g-photos':'a desk and chair with two computer screens and photo frames','xb22-n1g-empty':'a desk and chair with only a laptop and a potted plant','xb22-n1g-messy':'a desk and chair with messy piles of paper and three mugs',
+'xb22-n1h-dog':'a dog with its front feet on a table eating a wedding cake, a bride and a groom laughing','xb22-n1h-tent':'a big party tent collapsing over a table, two people running away','xb22-n1h-drum':'a sad drummer with only one drum next to a man with a guitar',
 # --- B2 Sınav 3
 'xb23-s-1':'a small group of visitors in a museum listening to a guide beside ancient objects in glass cases',
 'xb23-s-2':'two people kneeling on the ground at an outdoor archaeological dig, using small tools to uncover a broken clay pot',
@@ -69,3 +68,6 @@ G={
 'xc13-l1g-1530':None,'xc13-l1g-1400':None,'xc13-l1g-1645':None,
 'xc13-l1h-fisher':'an old fisherman mending his net','xc13-l1h-tree':'a big old oak tree in the mist','xc13-l1h-bridge':'children jumping off a bridge into a river',
 }
+import glob as _g,os as _o   # her sınavın kendi tarif dosyası: gorsel_ek_<sv>_<n>.py içinde EK={...}
+for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'gorsel_ek_*.py'))):
+    _d={};exec(open(_f,encoding='utf8').read(),_d);G.update(_d['EK'])

@@ -398,7 +398,7 @@
   "oto": true,
   "prompt": "Create an image: two friends playing a board game at a table in a warm living room, rain clearly visible on the window behind them, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa22-s-2",
@@ -407,7 +407,7 @@
   "oto": true,
   "prompt": "Create an image: a woman and a child flying a red kite on a green hill on a very windy day, trees bending and leaves blowing in the air, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa23-s-1",
@@ -416,7 +416,7 @@
   "oto": true,
   "prompt": "Create an image: a family in an old fashioned 1950s living room in the evening, playing a board game together at a table next to a big old wooden radio, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa23-s-2",
@@ -425,7 +425,7 @@
   "oto": true,
   "prompt": "Create an image: a family in a modern living room in the evening, one person watching television, the others silently using a phone and a laptop, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb22-s-1",
@@ -434,7 +434,7 @@
   "oto": true,
   "prompt": "Create an image: two neighbours helping an elderly man with his shopping outside his front door, one carrying a heavy bag and the other opening the door, everyone relaxed and friendly, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb22-s-2",
@@ -443,7 +443,7 @@
   "oto": true,
   "prompt": "Create an image: inside a crowded city bus, an old woman standing and holding a pole while the seated passengers all look down at their phones, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb23-s-1",
@@ -452,7 +452,7 @@
   "oto": true,
   "prompt": "Create an image: a small group of visitors in a museum listening to a guide beside ancient objects in glass cases, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb23-s-2",
@@ -461,7 +461,7 @@
   "oto": true,
   "prompt": "Create an image: two people kneeling on the ground at an outdoor archaeological dig, using small tools to uncover a broken clay pot, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc12-s-1",
@@ -470,7 +470,7 @@
   "oto": true,
   "prompt": "Create an image: a researcher working completely alone in a laboratory late at night, surrounded by equipment, dark windows, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc12-s-2",
@@ -479,7 +479,7 @@
   "oto": true,
   "prompt": "Create an image: a small group of volunteers taking measurements and collecting water samples together by a stream in bright daylight, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc13-s-1",
@@ -488,7 +488,7 @@
   "oto": true,
   "prompt": "Create an image: a crowd of visitors in a museum holding up their phones to photograph a large framed landscape painting on the wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 7,
-  "done": false
+  "done": true
  },
  {
   "id": "xc13-s-2",
@@ -497,7 +497,119 @@
   "oto": true,
   "prompt": "Create an image: people of different ages painting a colourful abstract mural together on a street wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 7,
-  "done": false
+  "done": true
+ },
+ {
+  "id": "sp-beach",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a girl and a boy are making a sandcastle on a sunny beach with a boat on the sea",
+  "day": 0,
+  "done": true
+ },
+ {
+  "id": "sp-snow",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two people are standing next to a snowman in the snowy mountains",
+  "day": 0,
+  "done": true
+ },
+ {
+  "id": "g3-p2-run",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man runs through a park early in the morning as the sun comes up",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g3-p2-night",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young woman studies at a desk by lamp light, with the moon outside the window",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g4-s2-city",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man stands on a small balcony of a tall block of flats in a busy city with cars and a bus below",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g4-s2-village",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works in the garden of a small house in a village with hills and trees behind it",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g5-s2-lab",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two students are doing an experiment in a laboratory. There are glass tubes and a microscope on the table",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g5-s2-park",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person is outdoors, looking at plants and insects with a magnifying glass",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g6-p2-classroom",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a teacher stands by a board in a classroom and several students sit at their desks",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g6-p2-online",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person sits alone at a desk at home and follows a lesson on a laptop",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g7-p2-plant",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a group of volunteers plant young trees together in a field",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g7-p2-watch",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man sits alone beside a lake and watches birds through binoculars",
+  "day": 8,
+  "done": true
+ },
+ {
+  "id": "g8-p2-home",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works alone on a laptop at a table at home, with a cat next to her",
+  "day": 9,
+  "done": true
+ },
+ {
+  "id": "g8-p2-office",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: three colleagues sit around a table in an office in front of a large chart",
+  "day": 9,
+  "done": true
  },
  {
   "id": "sayfa-01",
@@ -505,45 +617,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xa22-l1a-windy",
-    "opt": "a tree bending in strong wind with a cap flying away"
+    "id": "xa21-n1b-arm",
+    "opt": "a boy sitting on a hospital bed, one small table with a glass beside him, his arm in a thick white cast hanging in a sling"
    },
    {
-    "id": "xa22-l1a-rainy",
-    "opt": "a dark cloud with heavy rain drops"
+    "id": "xa21-n1b-head",
+    "opt": "a boy sitting on a hospital bed, one small table with a glass beside him, a thick white bandage wrapped around his head"
    },
    {
-    "id": "xa22-l1a-foggy",
-    "opt": "a house half hidden in thick horizontal bands of fog"
+    "id": "xa21-n1b-foot",
+    "opt": "a boy sitting on a hospital bed, one small table with a glass beside him, one leg stretched out with a thick white cast on the foot"
    },
    {
-    "id": "xa22-l1b-umbrella",
-    "opt": "an open umbrella"
+    "id": "xa21-n1c-short",
+    "opt": "a woman sitting in a hairdresser chair in front of a round mirror, with very short hair like a boy"
    },
    {
-    "id": "xa22-l1b-gloves",
-    "opt": "a pair of winter gloves"
+    "id": "xa21-n1c-curls",
+    "opt": "a woman sitting in a hairdresser chair in front of a round mirror, with a huge round mass of curls"
    },
    {
-    "id": "xa22-l1b-sunglasses",
-    "opt": "a pair of sunglasses"
-   },
-   {
-    "id": "xa22-l1c-chair",
-    "opt": "a scarf hanging over the back of a chair"
-   },
-   {
-    "id": "xa22-l1c-hook",
-    "opt": "a scarf hanging on a wall hook"
-   },
-   {
-    "id": "xa22-l1c-car",
-    "opt": "a car with an open door and a scarf lying on the seat"
+    "id": "xa21-n1c-plait",
+    "opt": "a woman sitting in a hairdresser chair in front of a round mirror, with one very long thick plait hanging down over the back of the chair"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a tree bending in strong wind with a cap flying away; 2) a dark cloud with heavy rain drops; 3) a house half hidden in thick horizontal bands of fog; 4) an open umbrella; 5) a pair of winter gloves; 6) a pair of sunglasses; 7) a scarf hanging over the back of a chair; 8) a scarf hanging on a wall hook; 9) a car with an open door and a scarf lying on the seat",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a boy sitting on a hospital bed, one small table with a glass beside him, his arm in a thick white cast hanging in a sling; 2) a boy sitting on a hospital bed, one small table with a glass beside him, a thick white bandage wrapped around his head; 3) a boy sitting on a hospital bed, one small table with a glass beside him, one leg stretched out with a thick white cast on the foot; 4) a woman sitting in a hairdresser chair in front of a round mirror, with very short hair like a boy; 5) a woman sitting in a hairdresser chair in front of a round mirror, with a huge round mass of curls; 6) a woman sitting in a hairdresser chair in front of a round mirror, with one very long thick plait hanging down over the back of the chair",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-02",
@@ -551,45 +651,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xa22-l1d-game",
-    "opt": "a family playing a board game at a table"
+    "id": "xa21-n1d-melon",
+    "opt": "a simple market stall with a striped roof, a woman with a basket, holding one very big round melon with both arms, three melons on the table"
    },
    {
-    "id": "xa22-l1d-picnic",
-    "opt": "a family having a picnic on a blanket with a basket"
+    "id": "xa21-n1d-fish",
+    "opt": "a simple market stall with a striped roof, a woman with a basket, holding up one big fish, three fish on the table"
    },
    {
-    "id": "xa22-l1d-film",
-    "opt": "a family on a sofa watching a film on a television, seen from behind"
+    "id": "xa21-n1d-flowers",
+    "opt": "a simple market stall with a striped roof, a woman with a basket, holding a big bunch of flowers, two buckets of flowers on the table"
    },
    {
-    "id": "xa22-l1e-autumn",
-    "opt": "a tree in autumn with large dark leaves, many leaves falling and a pile of leaves on the ground"
+    "id": "xa21-n1e-suitcase",
+    "opt": "a bus station with one bus standing at the back, a boy with a backpack sitting on top of a big suitcase that stands on the ground"
    },
    {
-    "id": "xa22-l1e-blossom",
-    "opt": "a tree covered in blossom flowers"
+    "id": "xa21-n1e-cafe",
+    "opt": "a bus station with one bus standing at the back, a boy with a backpack sitting at a small round café table with a cup, a suitcase beside him"
    },
    {
-    "id": "xa22-l1e-bare",
-    "opt": "a completely bare tree with only branches"
-   },
-   {
-    "id": "xa22-l1g-leaves",
-    "opt": "a boy raking fallen leaves into a pile"
-   },
-   {
-    "id": "xa22-l1g-grass",
-    "opt": "a boy pushing a lawn mower on grass"
-   },
-   {
-    "id": "xa22-l1g-water",
-    "opt": "a boy watering flowers with a watering can"
+    "id": "xa21-n1e-bench",
+    "opt": "a bus station with one bus standing at the back, a boy with a backpack sitting on a long wooden bench, a suitcase beside him"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a family playing a board game at a table; 2) a family having a picnic on a blanket with a basket; 3) a family on a sofa watching a film on a television, seen from behind; 4) a tree in autumn with large dark leaves, many leaves falling and a pile of leaves on the ground; 5) a tree covered in blossom flowers; 6) a completely bare tree with only branches; 7) a boy raking fallen leaves into a pile; 8) a boy pushing a lawn mower on grass; 9) a boy watering flowers with a watering can",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a simple market stall with a striped roof, a woman with a basket, holding one very big round melon with both arms, three melons on the table; 2) a simple market stall with a striped roof, a woman with a basket, holding up one big fish, three fish on the table; 3) a simple market stall with a striped roof, a woman with a basket, holding a big bunch of flowers, two buckets of flowers on the table; 4) a bus station with one bus standing at the back, a boy with a backpack sitting on top of a big suitcase that stands on the ground; 5) a bus station with one bus standing at the back, a boy with a backpack sitting at a small round café table with a cup, a suitcase beside him; 6) a bus station with one bus standing at the back, a boy with a backpack sitting on a long wooden bench, a suitcase beside him",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-03",
@@ -597,45 +685,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xa22-l1h-train",
-    "opt": "a passenger train on railway tracks"
+    "id": "xa21-n1f-dolphins",
+    "opt": "the rail of a ship at the front, waves on the sea, four dolphins jumping out of the water"
    },
    {
-    "id": "xa22-l1h-car",
-    "opt": "a family car"
+    "id": "xa21-n1f-island",
+    "opt": "the rail of a ship at the front, waves on the sea, one small round island with two palm trees"
    },
    {
-    "id": "xa22-l1h-coach",
-    "opt": "a long distance coach bus"
+    "id": "xa21-n1f-whale",
+    "opt": "the rail of a ship at the front, waves on the sea, one huge whale with a jet of water coming out of its head"
    },
    {
-    "id": "xa23-l1a-camera",
-    "opt": "an old camera"
+    "id": "xa21-n1g-tree",
+    "opt": "a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of one big tree with four birds in it"
    },
    {
-    "id": "xa23-l1a-radio",
-    "opt": "an old wooden radio"
+    "id": "xa21-n1g-fish",
+    "opt": "a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of waves with four big fish under them"
    },
    {
-    "id": "xa23-l1a-phone",
-    "opt": "an old rotary dial telephone without numbers"
-   },
-   {
-    "id": "xa23-l1b-teapot",
-    "opt": "a teapot with its lid off and an old key inside it"
-   },
-   {
-    "id": "xa23-l1b-drawer",
-    "opt": "an open desk drawer with an old key inside it"
-   },
-   {
-    "id": "xa23-l1b-boot",
-    "opt": "an old boot with an old key sticking out of the top"
+    "id": "xa21-n1g-rocket",
+    "opt": "a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of one big rocket with four stars around it"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a passenger train on railway tracks; 2) a family car; 3) a long distance coach bus; 4) an old camera; 5) an old wooden radio; 6) an old rotary dial telephone without numbers; 7) a teapot with its lid off and an old key inside it; 8) an open desk drawer with an old key inside it; 9) an old boot with an old key sticking out of the top",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) the rail of a ship at the front, waves on the sea, four dolphins jumping out of the water; 2) the rail of a ship at the front, waves on the sea, one small round island with two palm trees; 3) the rail of a ship at the front, waves on the sea, one huge whale with a jet of water coming out of its head; 4) a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of one big tree with four birds in it; 5) a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of waves with four big fish under them; 6) a school wall with a door on the left, a boy with a paint brush standing next to a large wall painting of one big rocket with four stars around it",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-04",
@@ -643,45 +719,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xa23-l1d-lamp",
-    "opt": "an old table lamp"
+    "id": "xa21-n1h-camera",
+    "opt": "a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, holding a camera up to his eye and taking a photo"
    },
    {
-    "id": "xa23-l1d-mirror",
-    "opt": "an oval wall mirror in a frame"
+    "id": "xa21-n1h-guitar",
+    "opt": "a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, playing a guitar that hangs from his shoulder"
    },
    {
-    "id": "xa23-l1d-vase",
-    "opt": "an empty vase"
+    "id": "xa21-n1h-plates",
+    "opt": "a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, carrying a tall pile of plates with both hands"
    },
    {
-    "id": "xa23-l1e-walk",
-    "opt": "a person walking on a road"
+    "id": "xb11-n1b-tent",
+    "opt": "a corner of a library with one bookshelf and a small child sitting on the floor, next to a big round tent with an open front and four cushions inside"
    },
    {
-    "id": "xa23-l1e-bike",
-    "opt": "a person riding a bicycle"
+    "id": "xb11-n1b-boat",
+    "opt": "a corner of a library with one bookshelf and a small child sitting on the floor, next to a small wooden rowing boat with two oars"
    },
    {
-    "id": "xa23-l1e-horse",
-    "opt": "a person riding a horse"
-   },
-   {
-    "id": "xa23-l1f-horse",
-    "opt": "a small wooden toy horse on wheels"
-   },
-   {
-    "id": "xa23-l1f-train",
-    "opt": "a small wooden toy train"
-   },
-   {
-    "id": "xa23-l1f-boat",
-    "opt": "a small wooden toy sailing boat"
+    "id": "xb11-n1b-tree",
+    "opt": "a corner of a library with one bookshelf and a small child sitting on the floor, next to a small wooden house up in a tree with a ladder"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) an old table lamp; 2) an oval wall mirror in a frame; 3) an empty vase; 4) a person walking on a road; 5) a person riding a bicycle; 6) a person riding a horse; 7) a small wooden toy horse on wheels; 8) a small wooden toy train; 9) a small wooden toy sailing boat",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, holding a camera up to his eye and taking a photo; 2) a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, playing a guitar that hangs from his shoulder; 3) a man in a suit with a bow tie at a wedding party, a tall wedding cake on a table beside him, carrying a tall pile of plates with both hands; 4) a corner of a library with one bookshelf and a small child sitting on the floor, next to a big round tent with an open front and four cushions inside; 5) a corner of a library with one bookshelf and a small child sitting on the floor, next to a small wooden rowing boat with two oars; 6) a corner of a library with one bookshelf and a small child sitting on the floor, next to a small wooden house up in a tree with a ladder",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-05",
@@ -689,45 +753,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xa23-l1g-chair",
-    "opt": "an old wooden chair with one broken leg"
+    "id": "xb11-n1c-sock",
+    "opt": "a dog on a vet table, a vet in a white coat beside it, the dog has a long striped football sock hanging out of its mouth"
    },
    {
-    "id": "xa23-l1g-table",
-    "opt": "an old wooden table"
+    "id": "xb11-n1c-paw",
+    "opt": "a dog on a vet table, a vet in a white coat beside it, the dog holds up one front paw wrapped in a thick bandage"
    },
    {
-    "id": "xa23-l1g-clock",
-    "opt": "an old grandfather clock without numbers"
+    "id": "xb11-n1c-bee",
+    "opt": "a dog on a vet table, a vet in a white coat beside it, the dog has a very big round swollen nose and a bee flies in front of it"
    },
    {
-    "id": "xa23-l1h-rain",
-    "opt": "a couple standing under a big umbrella in the rain"
+    "id": "xb11-n1d-tractor",
+    "opt": "a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag sitting on a big tractor next to a farmer"
    },
    {
-    "id": "xa23-l1h-sun",
-    "opt": "a couple standing in summer clothes under a big shining sun"
+    "id": "xb11-n1d-horse",
+    "opt": "a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag riding a horse"
    },
    {
-    "id": "xa23-l1h-snow",
-    "opt": "a couple in winter coats standing in falling snow"
-   },
-   {
-    "id": "xb22-l1a-post",
-    "opt": "a man putting a small parcel into a post box"
-   },
-   {
-    "id": "xb22-l1a-police",
-    "opt": "a man handing a wallet to a police officer at a desk"
-   },
-   {
-    "id": "xb22-l1a-library",
-    "opt": "a man leaving a wallet on a library desk with bookshelves behind"
+    "id": "xb11-n1d-skis",
+    "opt": "a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag skiing with two ski poles"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) an old wooden chair with one broken leg; 2) an old wooden table; 3) an old grandfather clock without numbers; 4) a couple standing under a big umbrella in the rain; 5) a couple standing in summer clothes under a big shining sun; 6) a couple in winter coats standing in falling snow; 7) a man putting a small parcel into a post box; 8) a man handing a wallet to a police officer at a desk; 9) a man leaving a wallet on a library desk with bookshelves behind",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a dog on a vet table, a vet in a white coat beside it, the dog has a long striped football sock hanging out of its mouth; 2) a dog on a vet table, a vet in a white coat beside it, the dog holds up one front paw wrapped in a thick bandage; 3) a dog on a vet table, a vet in a white coat beside it, the dog has a very big round swollen nose and a bee flies in front of it; 4) a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag sitting on a big tractor next to a farmer; 5) a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag riding a horse; 6) a snowy mountain road with one pine tree and three small houses far away, a woman with a doctor bag skiing with two ski poles",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-06",
@@ -735,45 +787,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xb22-l1b-dog",
-    "opt": "a woman walking her dog in a park"
+    "id": "xb11-n1e-goat",
+    "opt": "a farm kitchen with a sink, a window with curtains and a table, a goat with horns standing at the sink and pulling the curtain with its teeth"
    },
    {
-    "id": "xb22-l1b-music",
-    "opt": "a woman with headphones listening to music"
+    "id": "xb11-n1e-hen",
+    "opt": "a farm kitchen with a sink, a window with curtains and a table, one hen standing on the table next to a cup, no other animals"
    },
    {
-    "id": "xb22-l1b-bake",
-    "opt": "a woman in an apron taking a cake out of an oven"
+    "id": "xb11-n1e-cow",
+    "opt": "a farm kitchen with a sink, a window with curtains and a table, the big head of a cow looking in through the open window, no other animals"
    },
    {
-    "id": "xb22-l1c-tree",
-    "opt": "a small lemon tree in a pot"
+    "id": "xb11-n1f-glasses",
+    "opt": "a small hospital bedside table with a glass of water and three books, and on top a large pair of reading glasses"
    },
    {
-    "id": "xb22-l1c-flowers",
-    "opt": "a bouquet of flowers"
+    "id": "xb11-n1f-slippers",
+    "opt": "a small hospital bedside table with a glass of water and three books, and on top a large pair of slippers"
    },
    {
-    "id": "xb22-l1c-choc",
-    "opt": "an open box of chocolates"
-   },
-   {
-    "id": "xb22-l1d-cook",
-    "opt": "a man and a woman cooking side by side at a cookery class"
-   },
-   {
-    "id": "xb22-l1d-office",
-    "opt": "a man and a woman talking at office desks with computers"
-   },
-   {
-    "id": "xb22-l1d-train",
-    "opt": "a man and a woman sitting opposite each other on a train"
+    "id": "xb11-n1f-radio",
+    "opt": "a small hospital bedside table with a glass of water and three books, and on top an old radio with a long antenna"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a woman walking her dog in a park; 2) a woman with headphones listening to music; 3) a woman in an apron taking a cake out of an oven; 4) a small lemon tree in a pot; 5) a bouquet of flowers; 6) an open box of chocolates; 7) a man and a woman cooking side by side at a cookery class; 8) a man and a woman talking at office desks with computers; 9) a man and a woman sitting opposite each other on a train",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a farm kitchen with a sink, a window with curtains and a table, a goat with horns standing at the sink and pulling the curtain with its teeth; 2) a farm kitchen with a sink, a window with curtains and a table, one hen standing on the table next to a cup, no other animals; 3) a farm kitchen with a sink, a window with curtains and a table, the big head of a cow looking in through the open window, no other animals; 4) a small hospital bedside table with a glass of water and three books, and on top a large pair of reading glasses; 5) a small hospital bedside table with a glass of water and three books, and on top a large pair of slippers; 6) a small hospital bedside table with a glass of water and three books, and on top an old radio with a long antenna",
+  "day": 11,
+  "done": true
  },
  {
   "id": "sayfa-07",
@@ -781,45 +821,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xb22-l1f-phone",
-    "opt": "a man lying in bed looking at his phone at night"
+    "id": "xb11-n1g-tyre",
+    "opt": "a bus standing on a country road with a hill behind it, its back tyre completely flat, a driver kneeling with a spare wheel beside him"
    },
    {
-    "id": "xb22-l1f-coffee",
-    "opt": "a man drinking a cup of coffee"
+    "id": "xb11-n1g-tree",
+    "opt": "a bus standing on a country road with a hill behind it, a big fallen tree lying across the road in front of it"
    },
    {
-    "id": "xb22-l1f-nails",
-    "opt": "a man nervously biting his nails"
+    "id": "xb11-n1g-sheep",
+    "opt": "a bus standing on a country road with a hill behind it, six sheep standing on the road in front of it"
    },
    {
-    "id": "xb22-l1g-cafe",
-    "opt": "a woman working on a laptop in a busy cafe with other customers"
+    "id": "xb11-n1h-hammock",
+    "opt": "a small balcony with a railing and a door, a man sleeping in a hammock with an open book on his chest"
    },
    {
-    "id": "xb22-l1g-lib",
-    "opt": "a woman working at a table between tall library bookshelves"
+    "id": "xb11-n1h-tomatoes",
+    "opt": "a small balcony with a railing and a door, four pots with tall tomato plants full of round tomatoes, no people"
    },
    {
-    "id": "xb22-l1g-kitchen",
-    "opt": "a woman working at a kitchen table next to a fridge and a cooker"
-   },
-   {
-    "id": "xb22-l1h-mug",
-    "opt": "a mug"
-   },
-   {
-    "id": "xb22-l1h-meal",
-    "opt": "a restaurant table with two plates of food and wine glasses"
-   },
-   {
-    "id": "xb22-l1h-cinema",
-    "opt": "two cinema tickets and a box of popcorn"
+    "id": "xb11-n1h-bikes",
+    "opt": "a small balcony with a railing and a door, two bicycles standing in front of the door, no people"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a man lying in bed looking at his phone at night; 2) a man drinking a cup of coffee; 3) a man nervously biting his nails; 4) a woman working on a laptop in a busy cafe with other customers; 5) a woman working at a table between tall library bookshelves; 6) a woman working at a kitchen table next to a fridge and a cooker; 7) a mug; 8) a restaurant table with two plates of food and wine glasses; 9) two cinema tickets and a box of popcorn",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a bus standing on a country road with a hill behind it, its back tyre completely flat, a driver kneeling with a spare wheel beside him; 2) a bus standing on a country road with a hill behind it, a big fallen tree lying across the road in front of it; 3) a bus standing on a country road with a hill behind it, six sheep standing on the road in front of it; 4) a small balcony with a railing and a door, a man sleeping in a hammock with an open book on his chest; 5) a small balcony with a railing and a door, four pots with tall tomato plants full of round tomatoes, no people; 6) a small balcony with a railing and a door, two bicycles standing in front of the door, no people",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-08",
@@ -827,45 +855,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xb23-l1a-compass",
-    "opt": "a small round compass with a needle, no letters"
+    "id": "xb12-n1b-bed",
+    "opt": "a simple hotel room with a bed, one lamp and a suitcase, one leg of the bed is broken and the bed leans to one side, a man sitting on the floor next to it"
    },
    {
-    "id": "xb23-l1a-telescope",
-    "opt": "an old brass telescope"
+    "id": "xb12-n1b-window",
+    "opt": "a simple hotel room with a bed, one lamp and a suitcase, a wide open window with the curtain blowing into the room"
    },
    {
-    "id": "xb23-l1a-map",
-    "opt": "an old treasure map with a dotted path and a cross"
+    "id": "xb12-n1b-shower",
+    "opt": "a simple hotel room with a bed, one lamp and a suitcase, behind an open door a shower head with big water drops falling into a puddle"
    },
    {
-    "id": "xb23-l1b-necklace",
-    "opt": "a necklace made of small beads"
+    "id": "xb12-n1c-penguins",
+    "opt": "a zoo, two small children standing behind a low fence, four penguins around a zoo keeper who holds a bucket of fish"
    },
    {
-    "id": "xb23-l1b-helmet",
-    "opt": "an ancient warrior helmet"
+    "id": "xb12-n1c-elephants",
+    "opt": "a zoo, two small children standing behind a low fence, one big elephant and one baby elephant"
    },
    {
-    "id": "xb23-l1b-pot",
-    "opt": "an ancient clay pot"
-   },
-   {
-    "id": "xb23-l1c-boat",
-    "opt": "a group of students in a boat on a lake"
-   },
-   {
-    "id": "xb23-l1c-bike",
-    "opt": "a group of students riding bicycles"
-   },
-   {
-    "id": "xb23-l1c-walk",
-    "opt": "a group of students walking with backpacks on a path"
+    "id": "xb12-n1c-giraffes",
+    "opt": "a zoo, two small children standing behind a low fence, two tall giraffes next to a tree"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a small round compass with a needle, no letters; 2) an old brass telescope; 3) an old treasure map with a dotted path and a cross; 4) a necklace made of small beads; 5) an ancient warrior helmet; 6) an ancient clay pot; 7) a group of students in a boat on a lake; 8) a group of students riding bicycles; 9) a group of students walking with backpacks on a path",
-  "day": 7,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a simple hotel room with a bed, one lamp and a suitcase, one leg of the bed is broken and the bed leans to one side, a man sitting on the floor next to it; 2) a simple hotel room with a bed, one lamp and a suitcase, a wide open window with the curtain blowing into the room; 3) a simple hotel room with a bed, one lamp and a suitcase, behind an open door a shower head with big water drops falling into a puddle; 4) a zoo, two small children standing behind a low fence, four penguins around a zoo keeper who holds a bucket of fish; 5) a zoo, two small children standing behind a low fence, one big elephant and one baby elephant; 6) a zoo, two small children standing behind a low fence, two tall giraffes next to a tree",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-09",
@@ -873,45 +889,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xb23-l1d-wind",
-    "opt": "strong wind blowing sand across a digging trench"
+    "id": "xb12-n1d-archery",
+    "opt": "a boy of about twelve doing sport, pulling a bow with an arrow, a round target in front of him"
    },
    {
-    "id": "xb23-l1d-rain",
-    "opt": "heavy rain falling into a digging trench full of water"
+    "id": "xb12-n1d-swimming",
+    "opt": "a boy of about twelve doing sport, swimming in a pool with goggles and a cap, two lane ropes"
    },
    {
-    "id": "xb23-l1d-heat",
-    "opt": "a big blazing sun over a digging trench and a sweating worker"
+    "id": "xb12-n1d-judo",
+    "opt": "a boy of about twelve doing sport, in a judo suit with a belt, throwing another boy over his shoulder onto a mat"
    },
    {
-    "id": "xb23-l1e-book",
-    "opt": "an open book with an old letter between its pages"
+    "id": "xb12-n1e-teapot",
+    "opt": "an open cardboard parcel on a table, a boy looking into it, one big round teapot with a handle and a spout standing in the box"
    },
    {
-    "id": "xb23-l1e-floor",
-    "opt": "a lifted wooden floorboard with an old letter underneath"
+    "id": "xb12-n1e-jumper",
+    "opt": "an open cardboard parcel on a table, a boy looking into it, a thick knitted jumper with long sleeves hanging over the side of the box"
    },
    {
-    "id": "xb23-l1e-coat",
-    "opt": "a coat with an old letter sticking out of its pocket"
-   },
-   {
-    "id": "xb23-l1g-motorbike",
-    "opt": "a young woman riding a big old motorbike"
-   },
-   {
-    "id": "xb23-l1g-horse",
-    "opt": "a young woman riding a horse"
-   },
-   {
-    "id": "xb23-l1g-rowing",
-    "opt": "a young woman rowing a small boat"
+    "id": "xb12-n1e-honey",
+    "opt": "an open cardboard parcel on a table, a boy looking into it, four glass jars of honey with lids standing in the box, a honey spoon beside them"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) strong wind blowing sand across a digging trench; 2) heavy rain falling into a digging trench full of water; 3) a big blazing sun over a digging trench and a sweating worker; 4) an open book with an old letter between its pages; 5) a lifted wooden floorboard with an old letter underneath; 6) a coat with an old letter sticking out of its pocket; 7) a young woman riding a big old motorbike; 8) a young woman riding a horse; 9) a young woman rowing a small boat",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a boy of about twelve doing sport, pulling a bow with an arrow, a round target in front of him; 2) a boy of about twelve doing sport, swimming in a pool with goggles and a cap, two lane ropes; 3) a boy of about twelve doing sport, in a judo suit with a belt, throwing another boy over his shoulder onto a mat; 4) an open cardboard parcel on a table, a boy looking into it, one big round teapot with a handle and a spout standing in the box; 5) an open cardboard parcel on a table, a boy looking into it, a thick knitted jumper with long sleeves hanging over the side of the box; 6) an open cardboard parcel on a table, a boy looking into it, four glass jars of honey with lids standing in the box, a honey spoon beside them",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-10",
@@ -919,45 +923,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xb23-l1h-gloves",
-    "opt": "a pair of work gloves"
+    "id": "xb12-n1f-mirror",
+    "opt": "a sofa with two cushions and one floor lamp, on the wall above the sofa one big round mirror in a thick frame that reflects the lamp"
    },
    {
-    "id": "xb23-l1h-torch",
-    "opt": "a hand torch flashlight shining"
+    "id": "xb12-n1f-map",
+    "opt": "a sofa with two cushions and one floor lamp, on the wall above the sofa one big map of the world"
    },
    {
-    "id": "xb23-l1h-notebook",
-    "opt": "a spiral notebook with a pencil"
+    "id": "xb12-n1f-shelves",
+    "opt": "a sofa with two cushions and one floor lamp, on the wall above the sofa two long shelves full of books"
    },
    {
-    "id": "xc12-l1a-scales",
-    "opt": "laboratory balance scales with two pans"
+    "id": "xb12-n1g-dogs",
+    "opt": "a teenage girl working outdoors in summer, walking five dogs of different sizes on leads"
    },
    {
-    "id": "xc12-l1a-micro",
-    "opt": "a microscope"
+    "id": "xb12-n1g-icecream",
+    "opt": "a teenage girl working outdoors in summer, standing behind an ice cream cart with an umbrella, holding out a cone"
    },
    {
-    "id": "xc12-l1a-tele",
-    "opt": "an astronomical telescope on a tripod"
-   },
-   {
-    "id": "xc12-l1b-lab",
-    "opt": "a notebook lying under a pile of safety goggles on a laboratory bench with flasks"
-   },
-   {
-    "id": "xc12-l1b-train",
-    "opt": "a notebook lying on a train seat by the window"
-   },
-   {
-    "id": "xc12-l1b-library",
-    "opt": "a notebook lying on a table in front of library bookshelves"
+    "id": "xb12-n1g-apples",
+    "opt": "a teenage girl working outdoors in summer, standing on a ladder and picking apples from a tree, one basket on the ground"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a pair of work gloves; 2) a hand torch flashlight shining; 3) a spiral notebook with a pencil; 4) laboratory balance scales with two pans; 5) a microscope; 6) an astronomical telescope on a tripod; 7) a notebook lying under a pile of safety goggles on a laboratory bench with flasks; 8) a notebook lying on a train seat by the window; 9) a notebook lying on a table in front of library bookshelves",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a sofa with two cushions and one floor lamp, on the wall above the sofa one big round mirror in a thick frame that reflects the lamp; 2) a sofa with two cushions and one floor lamp, on the wall above the sofa one big map of the world; 3) a sofa with two cushions and one floor lamp, on the wall above the sofa two long shelves full of books; 4) a teenage girl working outdoors in summer, walking five dogs of different sizes on leads; 5) a teenage girl working outdoors in summer, standing behind an ice cream cart with an umbrella, holding out a cone; 6) a teenage girl working outdoors in summer, standing on a ladder and picking apples from a tree, one basket on the ground",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-11",
@@ -965,45 +957,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xc12-l1c-bat",
-    "opt": "a flying bat"
+    "id": "xb12-n1h-ladder",
+    "opt": "the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a long ladder leaning with its top end through the broken window, a paint bucket on the ground"
    },
    {
-    "id": "xc12-l1c-frog",
-    "opt": "a frog"
+    "id": "xb12-n1h-ball",
+    "opt": "the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a large football flying into the broken window"
    },
    {
-    "id": "xc12-l1c-bee",
-    "opt": "a bee"
+    "id": "xb12-n1h-branch",
+    "opt": "the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a big tree beside the house with one long broken branch lying through the broken window"
    },
    {
-    "id": "xc12-l1f-talk",
-    "opt": "two people sitting face to face in an interview, one holding a voice recorder"
+    "id": "xb13-n1b-cup",
+    "opt": "a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a heavy uneven cup with a handle"
    },
    {
-    "id": "xc12-l1f-online",
-    "opt": "a laptop showing a form with tick boxes"
+    "id": "xb13-n1b-vase",
+    "opt": "a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a tall narrow vase"
    },
    {
-    "id": "xc12-l1f-post",
-    "opt": "an envelope with a stamp and a paper questionnaire with tick boxes"
-   },
-   {
-    "id": "xc12-l1g-part",
-    "opt": "a partial solar eclipse, a sun with a big round bite taken out of one side, clear sky"
-   },
-   {
-    "id": "xc12-l1g-total",
-    "opt": "a total solar eclipse, a fully black disc with a thin glowing ring of rays"
-   },
-   {
-    "id": "xc12-l1g-cloud",
-    "opt": "a sun mostly hidden behind clouds"
+    "id": "xb13-n1b-plate",
+    "opt": "a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a large flat round plate"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a flying bat; 2) a frog; 3) a bee; 4) two people sitting face to face in an interview, one holding a voice recorder; 5) a laptop showing a form with tick boxes; 6) an envelope with a stamp and a paper questionnaire with tick boxes; 7) a partial solar eclipse, a sun with a big round bite taken out of one side, clear sky; 8) a total solar eclipse, a fully black disc with a thin glowing ring of rays; 9) a sun mostly hidden behind clouds",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a long ladder leaning with its top end through the broken window, a paint bucket on the ground; 2) the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a large football flying into the broken window; 3) the front of a small house with one door and one window, the window glass broken with a big star-shaped hole, a big tree beside the house with one long broken branch lying through the broken window; 4) a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a heavy uneven cup with a handle; 5) a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a tall narrow vase; 6) a simple wooden table with a lump of clay and a pottery wheel, and in front a man proudly holding a large flat round plate",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-12",
@@ -1011,45 +991,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xc12-l1h-fossil",
-    "opt": "a spiral shell ammonite fossil"
+    "id": "xb13-n1c-fruit",
+    "opt": "a round table with a long tablecloth and two chairs in a wedding hall, a big bowl full of lemons in the middle"
    },
    {
-    "id": "xc12-l1h-map",
-    "opt": "a framed map of the stars with constellations"
+    "id": "xb13-n1c-flowers",
+    "opt": "a round table with a long tablecloth and two chairs in a wedding hall, a tall vase with five large roses in the middle"
    },
    {
-    "id": "xc12-l1h-plant",
-    "opt": "a plant in a pot"
+    "id": "xb13-n1c-candles",
+    "opt": "a round table with a long tablecloth and two chairs in a wedding hall, three tall burning candles in the middle"
    },
    {
-    "id": "xc13-l1a-clock",
-    "opt": "an antique mantel clock without numbers"
+    "id": "xb13-n1d-fridge",
+    "opt": "a bunch of keys lying on a shelf inside an open fridge, next to a milk bottle and some eggs"
    },
    {
-    "id": "xc13-l1a-mirror",
-    "opt": "an ornate framed mirror"
+    "id": "xb13-n1d-sofa",
+    "opt": "a bunch of keys lying on the floor behind a sofa, seen from the back of the sofa"
    },
    {
-    "id": "xc13-l1a-chair",
-    "opt": "a rocking chair"
-   },
-   {
-    "id": "xc13-l1b-station",
-    "opt": "an empty old railway station platform with weeds on the tracks"
-   },
-   {
-    "id": "xc13-l1b-gym",
-    "opt": "a school gym with a basketball hoop and wall bars"
-   },
-   {
-    "id": "xc13-l1b-church",
-    "opt": "a church with a tower"
+    "id": "xb13-n1d-coat",
+    "opt": "a bunch of keys lying half out of the big pocket of a coat that hangs on a hook"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a spiral shell ammonite fossil; 2) a framed map of the stars with constellations; 3) a plant in a pot; 4) an antique mantel clock without numbers; 5) an ornate framed mirror; 6) a rocking chair; 7) an empty old railway station platform with weeds on the tracks; 8) a school gym with a basketball hoop and wall bars; 9) a church with a tower",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a round table with a long tablecloth and two chairs in a wedding hall, a big bowl full of lemons in the middle; 2) a round table with a long tablecloth and two chairs in a wedding hall, a tall vase with five large roses in the middle; 3) a round table with a long tablecloth and two chairs in a wedding hall, three tall burning candles in the middle; 4) a bunch of keys lying on a shelf inside an open fridge, next to a milk bottle and some eggs; 5) a bunch of keys lying on the floor behind a sofa, seen from the back of the sofa; 6) a bunch of keys lying half out of the big pocket of a coat that hangs on a hook",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-13",
@@ -1057,45 +1025,33 @@
   "oto": true,
   "items": [
    {
-    "id": "xc13-l1c-trumpet",
-    "opt": "a trumpet"
+    "id": "xb13-n1e-soup",
+    "opt": "a simple home kitchen with a cooker and one table, an upturned bowl on the floor in a big puddle of soup, a boy holding a mop"
    },
    {
-    "id": "xc13-l1c-drums",
-    "opt": "a drum kit"
+    "id": "xb13-n1e-pie",
+    "opt": "a simple home kitchen with a cooker and one table, the oven door open with thick smoke coming out, a black burnt pie on a tray"
    },
    {
-    "id": "xc13-l1c-violin",
-    "opt": "a violin with a bow"
+    "id": "xb13-n1e-milk",
+    "opt": "a simple home kitchen with a cooker and one table, a small pan on the cooker with milk foaming over the sides and running down"
    },
    {
-    "id": "xc13-l1d-spiral",
-    "opt": "a tall abstract spiral sculpture on a square base"
+    "id": "xb13-n1f-woman",
+    "opt": "a town square with one house and one tree, in the middle a statue on a tall stone base: an old woman standing with a big basket of bread"
    },
    {
-    "id": "xc13-l1d-horse",
-    "opt": "a horse statue on a square base"
+    "id": "xb13-n1f-horse",
+    "opt": "a town square with one house and one tree, in the middle a statue on a tall stone base: a man riding a horse"
    },
    {
-    "id": "xc13-l1d-hand",
-    "opt": "a giant open hand sculpture on a square base"
-   },
-   {
-    "id": "xc13-l1e-stain",
-    "opt": "a framed landscape painting with a large dark water stain spreading from the bottom corner"
-   },
-   {
-    "id": "xc13-l1e-frame",
-    "opt": "a landscape painting whose wooden frame is broken with a big crack"
-   },
-   {
-    "id": "xc13-l1e-torn",
-    "opt": "a framed landscape painting with a big rip torn in the middle of the canvas"
+    "id": "xb13-n1f-fish",
+    "opt": "a town square with one house and one tree, in the middle a statue on a tall stone base: one giant fish standing on its tail"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a trumpet; 2) a drum kit; 3) a violin with a bow; 4) a tall abstract spiral sculpture on a square base; 5) a horse statue on a square base; 6) a giant open hand sculpture on a square base; 7) a framed landscape painting with a large dark water stain spreading from the bottom corner; 8) a landscape painting whose wooden frame is broken with a big crack; 9) a framed landscape painting with a big rip torn in the middle of the canvas",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a simple home kitchen with a cooker and one table, an upturned bowl on the floor in a big puddle of soup, a boy holding a mop; 2) a simple home kitchen with a cooker and one table, the oven door open with thick smoke coming out, a black burnt pie on a tray; 3) a simple home kitchen with a cooker and one table, a small pan on the cooker with milk foaming over the sides and running down; 4) a town square with one house and one tree, in the middle a statue on a tall stone base: an old woman standing with a big basket of bread; 5) a town square with one house and one tree, in the middle a statue on a tall stone base: a man riding a horse; 6) a town square with one house and one tree, in the middle a statue on a tall stone base: one giant fish standing on its tail",
+  "day": 12,
+  "done": true
  },
  {
   "id": "sayfa-14",
@@ -1103,32 +1059,870 @@
   "oto": true,
   "items": [
    {
-    "id": "xc13-l1f-tram",
-    "opt": "a city tram with an overhead wire"
+    "id": "xb13-n1g-frogs",
+    "opt": "a tired man sitting up in bed next to an open window at night, outside the window a small pond with four large frogs"
    },
    {
-    "id": "xc13-l1f-bike",
-    "opt": "a bicycle"
+    "id": "xb13-n1g-traffic",
+    "opt": "a tired man sitting up in bed next to an open window at night, outside the window a road with three cars and a lorry"
    },
    {
-    "id": "xc13-l1f-taxi",
-    "opt": "a taxi car with a blank roof sign"
+    "id": "xb13-n1g-birds",
+    "opt": "a tired man sitting up in bed next to an open window at night, outside the window a branch with four singing birds"
    },
    {
-    "id": "xc13-l1h-fisher",
-    "opt": "an old fisherman mending his net"
+    "id": "xb13-n1h-drums",
+    "opt": "a smiling old woman with glasses and grey hair in a bun, playing a drum kit"
    },
    {
-    "id": "xc13-l1h-tree",
-    "opt": "a big old oak tree in the mist"
+    "id": "xb13-n1h-drive",
+    "opt": "a smiling old woman with glasses and grey hair in a bun, sitting behind the wheel of a small car"
    },
    {
-    "id": "xc13-l1h-bridge",
-    "opt": "children jumping off a bridge into a river"
+    "id": "xb13-n1h-knit",
+    "opt": "a smiling old woman with glasses and grey hair in a bun, sitting in an armchair and knitting a long scarf, a ball of wool"
    }
   ],
-  "prompt": "Create an image: a square sheet with a clean grid of 6 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a city tram with an overhead wire; 2) a bicycle; 3) a taxi car with a blank roof sign; 4) an old fisherman mending his net; 5) a big old oak tree in the mist; 6) children jumping off a bridge into a river",
-  "day": 8,
-  "done": false
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a tired man sitting up in bed next to an open window at night, outside the window a small pond with four large frogs; 2) a tired man sitting up in bed next to an open window at night, outside the window a road with three cars and a lorry; 3) a tired man sitting up in bed next to an open window at night, outside the window a branch with four singing birds; 4) a smiling old woman with glasses and grey hair in a bun, playing a drum kit; 5) a smiling old woman with glasses and grey hair in a bun, sitting behind the wheel of a small car; 6) a smiling old woman with glasses and grey hair in a bun, sitting in an armchair and knitting a long scarf, a ball of wool",
+  "day": 12,
+  "done": true
+ },
+ {
+  "id": "sayfa-15",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb14-n1b-chair",
+    "opt": "a smiling woman walking out of the door of an old furniture shop, carrying a wooden rocking chair in both arms"
+   },
+   {
+    "id": "xb14-n1b-mirror",
+    "opt": "a smiling woman walking out of the door of an old furniture shop, carrying a large oval framed mirror in both arms"
+   },
+   {
+    "id": "xb14-n1b-lamp",
+    "opt": "a smiling woman walking out of the door of an old furniture shop, carrying a big table lamp with a wide lampshade in both arms"
+   },
+   {
+    "id": "xb14-n1c-honey",
+    "opt": "an airport security table with an open suitcase, an officer holding up a large round glass jar with a lid and a honey spoon tied to it"
+   },
+   {
+    "id": "xb14-n1c-scissors",
+    "opt": "an airport security table with an open suitcase, an officer holding up a pair of scissors"
+   },
+   {
+    "id": "xb14-n1c-torch",
+    "opt": "an airport security table with an open suitcase, an officer holding up a big metal torch that is shining a beam of light"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a smiling woman walking out of the door of an old furniture shop, carrying a wooden rocking chair in both arms; 2) a smiling woman walking out of the door of an old furniture shop, carrying a large oval framed mirror in both arms; 3) a smiling woman walking out of the door of an old furniture shop, carrying a big table lamp with a wide lampshade in both arms; 4) an airport security table with an open suitcase, an officer holding up a large round glass jar with a lid and a honey spoon tied to it; 5) an airport security table with an open suitcase, an officer holding up a pair of scissors; 6) an airport security table with an open suitcase, an officer holding up a big metal torch that is shining a beam of light",
+  "day": 12,
+  "done": true
+ },
+ {
+  "id": "sayfa-16",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb14-n1d-tall",
+    "opt": "a tall bookcase with two doors at the bottom in an empty room, standing at an angle because its top is stuck against the ceiling, a man pushing it from below"
+   },
+   {
+    "id": "xb14-n1d-lean",
+    "opt": "a tall bookcase with two doors at the bottom in an empty room, standing on the floor well below the ceiling and leaning strongly to the left side, books sliding"
+   },
+   {
+    "id": "xb14-n1d-door",
+    "opt": "a tall bookcase with two doors at the bottom in an empty room, standing straight, one door is there and the other door is missing so the dark inside is visible"
+   },
+   {
+    "id": "xb14-n1e-puppets",
+    "opt": "two children sitting at a library table with a bookshelf behind them, each holding up a funny sock puppet with big button eyes on one hand"
+   },
+   {
+    "id": "xb14-n1e-kites",
+    "opt": "two children sitting at a library table with a bookshelf behind them, each holding up a large diamond-shaped paper kite with a tail"
+   },
+   {
+    "id": "xb14-n1e-masks",
+    "opt": "two children sitting at a library table with a bookshelf behind them, each wearing a big painted animal mask on the face, a pot of paint on the table"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a tall bookcase with two doors at the bottom in an empty room, standing at an angle because its top is stuck against the ceiling, a man pushing it from below; 2) a tall bookcase with two doors at the bottom in an empty room, standing on the floor well below the ceiling and leaning strongly to the left side, books sliding; 3) a tall bookcase with two doors at the bottom in an empty room, standing straight, one door is there and the other door is missing so the dark inside is visible; 4) two children sitting at a library table with a bookshelf behind them, each holding up a funny sock puppet with big button eyes on one hand; 5) two children sitting at a library table with a bookshelf behind them, each holding up a large diamond-shaped paper kite with a tail; 6) two children sitting at a library table with a bookshelf behind them, each wearing a big painted animal mask on the face, a pot of paint on the table",
+  "day": 12,
+  "done": true
+ },
+ {
+  "id": "sayfa-17",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb14-n1f-plants",
+    "opt": "an old glass phone box on a street corner with its door open, one tree next to it, full of tall tomato plants in pots"
+   },
+   {
+    "id": "xb14-n1f-books",
+    "opt": "an old glass phone box on a street corner with its door open, one tree next to it, full of shelves with books"
+   },
+   {
+    "id": "xb14-n1f-coffee",
+    "opt": "an old glass phone box on a street corner with its door open, one tree next to it, a man inside it handing out a hot cup of coffee"
+   },
+   {
+    "id": "xb14-n1g-tree",
+    "opt": "a young boy standing at a party with two balloons behind him, dressed as a tree, covered with leafy branches, with a toy bird on his head"
+   },
+   {
+    "id": "xb14-n1g-pirate",
+    "opt": "a young boy standing at a party with two balloons behind him, dressed as a pirate with a big hat, an eye patch and a toy sword"
+   },
+   {
+    "id": "xb14-n1g-robot",
+    "opt": "a young boy standing at a party with two balloons behind him, dressed as a robot made of cardboard boxes, a square box on his head"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) an old glass phone box on a street corner with its door open, one tree next to it, full of tall tomato plants in pots; 2) an old glass phone box on a street corner with its door open, one tree next to it, full of shelves with books; 3) an old glass phone box on a street corner with its door open, one tree next to it, a man inside it handing out a hot cup of coffee; 4) a young boy standing at a party with two balloons behind him, dressed as a tree, covered with leafy branches, with a toy bird on his head; 5) a young boy standing at a party with two balloons behind him, dressed as a pirate with a big hat, an eye patch and a toy sword; 6) a young boy standing at a party with two balloons behind him, dressed as a robot made of cardboard boxes, a square box on his head",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-18",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb14-n1h-stairs",
+    "opt": "a man falling down, on a staircase, a toy train on one step, washing flying out of a basket"
+   },
+   {
+    "id": "xb14-n1h-bike",
+    "opt": "a man falling down, from a bicycle on a path, the bicycle lying on its side, one tree"
+   },
+   {
+    "id": "xb14-n1h-ball",
+    "opt": "a man falling down, on a football field, a large football hitting his arm, one goal behind him"
+   },
+   {
+    "id": "xb15-n1b-none",
+    "opt": "the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has a completely smooth face with no beard and no moustache"
+   },
+   {
+    "id": "xb15-n1b-beard",
+    "opt": "the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has a thick black beard and moustache covering his chin and cheeks"
+   },
+   {
+    "id": "xb15-n1b-moustache",
+    "opt": "the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has only a big thick black moustache and a smooth chin"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a man falling down, on a staircase, a toy train on one step, washing flying out of a basket; 2) a man falling down, from a bicycle on a path, the bicycle lying on its side, one tree; 3) a man falling down, on a football field, a large football hitting his arm, one goal behind him; 4) the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has a completely smooth face with no beard and no moustache; 5) the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has a thick black beard and moustache covering his chin and cheeks; 6) the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, the man has only a big thick black moustache and a smooth chin",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-19",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb15-n1c-shirt",
+    "opt": "a medium-sized dog standing next to a chair in a living room, wearing a striped football shirt that covers its body and the top of its legs"
+   },
+   {
+    "id": "xb15-n1c-collar",
+    "opt": "a medium-sized dog standing next to a chair in a living room, wearing a very large cone-shaped plastic collar around its head"
+   },
+   {
+    "id": "xb15-n1c-bandage",
+    "opt": "a medium-sized dog standing next to a chair in a living room, with a thick white bandage around one front leg"
+   },
+   {
+    "id": "xb15-n1d-fox",
+    "opt": "a football pitch with two players and one goal, a fox with a big bushy tail running across the grass, the players running after it"
+   },
+   {
+    "id": "xb15-n1d-goal",
+    "opt": "a football pitch with two players and one goal, the goal lying flat on its side on the ground with its net, the players looking at it"
+   },
+   {
+    "id": "xb15-n1d-rain",
+    "opt": "a football pitch with two players and one goal, very heavy rain falling from a dark cloud, large puddles on the grass"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a medium-sized dog standing next to a chair in a living room, wearing a striped football shirt that covers its body and the top of its legs; 2) a medium-sized dog standing next to a chair in a living room, wearing a very large cone-shaped plastic collar around its head; 3) a medium-sized dog standing next to a chair in a living room, with a thick white bandage around one front leg; 4) a football pitch with two players and one goal, a fox with a big bushy tail running across the grass, the players running after it; 5) a football pitch with two players and one goal, the goal lying flat on its side on the ground with its net, the players looking at it; 6) a football pitch with two players and one goal, very heavy rain falling from a dark cloud, large puddles on the grass",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-20",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb15-n1e-umbrella",
+    "opt": "a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, an open umbrella hanging from the fishing line"
+   },
+   {
+    "id": "xb15-n1e-fish",
+    "opt": "a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, a very big fish hanging from the fishing line"
+   },
+   {
+    "id": "xb15-n1e-boot",
+    "opt": "a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, an old tall boot hanging from the fishing line"
+   },
+   {
+    "id": "xb15-n1f-cart",
+    "opt": "a man and a woman in a street with the same large wooden table, the table standing on a flat two-wheeled market cart which they are pushing"
+   },
+   {
+    "id": "xb15-n1f-car",
+    "opt": "a man and a woman in a street with the same large wooden table, the table tied upside down on the roof of a small car, the couple standing next to it"
+   },
+   {
+    "id": "xb15-n1f-carry",
+    "opt": "a man and a woman in a street with the same large wooden table, the couple walking and carrying the table between them, one at each end"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, an open umbrella hanging from the fishing line; 2) a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, a very big fish hanging from the fishing line; 3) a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, an old tall boot hanging from the fishing line; 4) a man and a woman in a street with the same large wooden table, the table standing on a flat two-wheeled market cart which they are pushing; 5) a man and a woman in a street with the same large wooden table, the table tied upside down on the roof of a small car, the couple standing next to it; 6) a man and a woman in a street with the same large wooden table, the couple walking and carrying the table between them, one at each end",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-21",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb15-n1g-swing",
+    "opt": "a garden with one big tree and two small flowers, an old man standing next to the tree, a simple swing with two ropes hanging from a branch"
+   },
+   {
+    "id": "xb15-n1g-house",
+    "opt": "a garden with one big tree and two small flowers, an old man standing next to the tree, a small wooden tree house with a ladder up in the branches"
+   },
+   {
+    "id": "xb15-n1g-slide",
+    "opt": "a garden with one big tree and two small flowers, an old man standing next to the tree, a tall children slide with steps standing beside the tree"
+   },
+   {
+    "id": "xb15-n1h-ball",
+    "opt": "a woman in a simple room with a desk and one plant, sitting on a very large round exercise ball at the desk"
+   },
+   {
+    "id": "xb15-n1h-floor",
+    "opt": "a woman in a simple room with a desk and one plant, lying on her back on the floor with her lower legs resting on a chair"
+   },
+   {
+    "id": "xb15-n1h-bar",
+    "opt": "a woman in a simple room with a desk and one plant, hanging by both hands from a bar fixed across the top of a doorway"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a garden with one big tree and two small flowers, an old man standing next to the tree, a simple swing with two ropes hanging from a branch; 2) a garden with one big tree and two small flowers, an old man standing next to the tree, a small wooden tree house with a ladder up in the branches; 3) a garden with one big tree and two small flowers, an old man standing next to the tree, a tall children slide with steps standing beside the tree; 4) a woman in a simple room with a desk and one plant, sitting on a very large round exercise ball at the desk; 5) a woman in a simple room with a desk and one plant, lying on her back on the floor with her lower legs resting on a chair; 6) a woman in a simple room with a desk and one plant, hanging by both hands from a bar fixed across the top of a doorway",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-22",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb16-n1b-drum",
+    "opt": "a living room with a sofa and a floor lamp, two coffee cups standing on a large round drum with two drumsticks lying beside it"
+   },
+   {
+    "id": "xb16-n1b-suitcase",
+    "opt": "a living room with a sofa and a floor lamp, two coffee cups standing on an old rectangular suitcase with a handle and two locks lying flat"
+   },
+   {
+    "id": "xb16-n1b-books",
+    "opt": "a living room with a sofa and a floor lamp, two coffee cups standing on a wide pile of many thick books"
+   },
+   {
+    "id": "xb16-n1c-boat",
+    "opt": "a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water a man sitting in a tiny rowing boat and waving a sandwich"
+   },
+   {
+    "id": "xb16-n1c-dolphins",
+    "opt": "a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water three dolphins jumping out of the water"
+   },
+   {
+    "id": "xb16-n1c-whale",
+    "opt": "a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water the huge tail of one whale rising out of the water"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a living room with a sofa and a floor lamp, two coffee cups standing on a large round drum with two drumsticks lying beside it; 2) a living room with a sofa and a floor lamp, two coffee cups standing on an old rectangular suitcase with a handle and two locks lying flat; 3) a living room with a sofa and a floor lamp, two coffee cups standing on a wide pile of many thick books; 4) a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water a man sitting in a tiny rowing boat and waving a sandwich; 5) a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water three dolphins jumping out of the water; 6) a man and a girl seen from behind at the rail of a ferry, looking at the sea with a few waves, in the water the huge tail of one whale rising out of the water",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-23",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb16-n1d-bicycle",
+    "opt": "a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow sitting on a bicycle"
+   },
+   {
+    "id": "xb16-n1d-guitar",
+    "opt": "a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow standing and holding a big guitar"
+   },
+   {
+    "id": "xb16-n1d-armchair",
+    "opt": "a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow sitting in a large armchair with an open newspaper on its knees"
+   },
+   {
+    "id": "xb16-n1e-coach",
+    "opt": "a bus station at night with a round clock without numbers, a woman with one suitcase sleeping across the back seat inside an empty coach, seen through the open side of the coach"
+   },
+   {
+    "id": "xb16-n1e-bench",
+    "opt": "a bus station at night with a round clock without numbers, a woman with one suitcase sleeping lying on a long bench"
+   },
+   {
+    "id": "xb16-n1e-floor",
+    "opt": "a bus station at night with a round clock without numbers, a woman with one suitcase sleeping sitting on the floor and leaning against her suitcase"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow sitting on a bicycle; 2) a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow standing and holding a big guitar; 3) a scarecrow with a straw hat in a field, one bird in the sky, the scarecrow sitting in a large armchair with an open newspaper on its knees; 4) a bus station at night with a round clock without numbers, a woman with one suitcase sleeping across the back seat inside an empty coach, seen through the open side of the coach; 5) a bus station at night with a round clock without numbers, a woman with one suitcase sleeping lying on a long bench; 6) a bus station at night with a round clock without numbers, a woman with one suitcase sleeping sitting on the floor and leaning against her suitcase",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-24",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb16-n1f-mirror",
+    "opt": "a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy holding up a round hand mirror and looking into it with a smile"
+   },
+   {
+    "id": "xb16-n1f-music",
+    "opt": "a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy wearing very large headphones, two music notes in the air"
+   },
+   {
+    "id": "xb16-n1f-bear",
+    "opt": "a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy hugging a large teddy bear"
+   },
+   {
+    "id": "xb16-n1g-big",
+    "opt": "a kitchen corner with an oven with its door open and a woman in an apron looking at it, a gigantic round loaf of dough swelling out of the oven and over its tin, no smoke"
+   },
+   {
+    "id": "xb16-n1g-burnt",
+    "opt": "a kitchen corner with an oven with its door open and a woman in an apron looking at it, a completely black loaf in a tin with thick dark smoke coming out of the oven"
+   },
+   {
+    "id": "xb16-n1g-flat",
+    "opt": "a kitchen corner with an oven with its door open and a woman in an apron looking at it, a loaf as flat and thin as a plate lying in a tin, no smoke"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy holding up a round hand mirror and looking into it with a smile; 2) a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy wearing very large headphones, two music notes in the air; 3) a small boy lying in a dentist chair with a lamp above him, a dentist next to him, the boy hugging a large teddy bear; 4) a kitchen corner with an oven with its door open and a woman in an apron looking at it, a gigantic round loaf of dough swelling out of the oven and over its tin, no smoke; 5) a kitchen corner with an oven with its door open and a woman in an apron looking at it, a completely black loaf in a tin with thick dark smoke coming out of the oven; 6) a kitchen corner with an oven with its door open and a woman in an apron looking at it, a loaf as flat and thin as a plate lying in a tin, no smoke",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-25",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb16-n1h-screen",
+    "opt": "the flat roof of an apartment building with a chimney, on the roof a big blank film screen and four empty chairs in front of it"
+   },
+   {
+    "id": "xb16-n1h-washing",
+    "opt": "the flat roof of an apartment building with a chimney, on the roof two washing lines with shirts and trousers hanging on them"
+   },
+   {
+    "id": "xb16-n1h-hoop",
+    "opt": "the flat roof of an apartment building with a chimney, on the roof a tall basketball hoop and one ball"
+   },
+   {
+    "id": "xb17-n1b-hedgehog",
+    "opt": "a vet in a white coat standing behind an examination table, on the table a hedgehog with its whole head stuck inside a small plastic pot"
+   },
+   {
+    "id": "xb17-n1b-tortoise",
+    "opt": "a vet in a white coat standing behind an examination table, on the table a large tortoise next to an untouched lettuce leaf"
+   },
+   {
+    "id": "xb17-n1b-goose",
+    "opt": "a vet in a white coat standing behind an examination table, on the table a tall goose with a bandage around one foot"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) the flat roof of an apartment building with a chimney, on the roof a big blank film screen and four empty chairs in front of it; 2) the flat roof of an apartment building with a chimney, on the roof two washing lines with shirts and trousers hanging on them; 3) the flat roof of an apartment building with a chimney, on the roof a tall basketball hoop and one ball; 4) a vet in a white coat standing behind an examination table, on the table a hedgehog with its whole head stuck inside a small plastic pot; 5) a vet in a white coat standing behind an examination table, on the table a large tortoise next to an untouched lettuce leaf; 6) a vet in a white coat standing behind an examination table, on the table a tall goose with a bandage around one foot",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-26",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb17-n1c-boat",
+    "opt": "inside an open garage with one tool shelf on the wall, a middle-aged man building a wooden rowing boat with a hammer, the boat fills the garage"
+   },
+   {
+    "id": "xb17-n1c-car",
+    "opt": "inside an open garage with one tool shelf on the wall, a middle-aged man bending over the open bonnet of an old car"
+   },
+   {
+    "id": "xb17-n1c-drums",
+    "opt": "inside an open garage with one tool shelf on the wall, a middle-aged man playing a drum kit with two sticks"
+   },
+   {
+    "id": "xb17-n1d-gull",
+    "opt": "a kitchen with one open window, one oven and a small table, a surprised woman, a big seagull flying out of the window with a whole fish in its beak, an empty plate on the table"
+   },
+   {
+    "id": "xb17-n1d-burnt",
+    "opt": "a kitchen with one open window, one oven and a small table, a surprised woman, thick smoke coming out of the open oven with a black burnt fish on a tray"
+   },
+   {
+    "id": "xb17-n1d-floor",
+    "opt": "a kitchen with one open window, one oven and a small table, a surprised woman, a broken plate and a fish lying on the floor at her feet"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) inside an open garage with one tool shelf on the wall, a middle-aged man building a wooden rowing boat with a hammer, the boat fills the garage; 2) inside an open garage with one tool shelf on the wall, a middle-aged man bending over the open bonnet of an old car; 3) inside an open garage with one tool shelf on the wall, a middle-aged man playing a drum kit with two sticks; 4) a kitchen with one open window, one oven and a small table, a surprised woman, a big seagull flying out of the window with a whole fish in its beak, an empty plate on the table; 5) a kitchen with one open window, one oven and a small table, a surprised woman, thick smoke coming out of the open oven with a black burnt fish on a tray; 6) a kitchen with one open window, one oven and a small table, a surprised woman, a broken plate and a fish lying on the floor at her feet",
+  "day": 13,
+  "done": true
+ },
+ {
+  "id": "sayfa-27",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb17-n1e-pillow",
+    "opt": "a hospital room with one bed and a small bedside table, a man sitting up in the bed, happily hugging a very big soft pillow"
+   },
+   {
+    "id": "xb17-n1e-fruit",
+    "opt": "a hospital room with one bed and a small bedside table, a man sitting up in the bed, a large basket full of fruit on the bedside table"
+   },
+   {
+    "id": "xb17-n1e-guitar",
+    "opt": "a hospital room with one bed and a small bedside table, a man sitting up in the bed, playing a guitar"
+   },
+   {
+    "id": "xb17-n1f-dogdoor",
+    "opt": "the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a little girl crawling through the dog flap, only her legs still outside"
+   },
+   {
+    "id": "xb17-n1f-lock",
+    "opt": "the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a man with a tool box kneeling and opening the lock with a tool"
+   },
+   {
+    "id": "xb17-n1f-ladder",
+    "opt": "the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a man climbing a tall ladder to the upstairs window"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a hospital room with one bed and a small bedside table, a man sitting up in the bed, happily hugging a very big soft pillow; 2) a hospital room with one bed and a small bedside table, a man sitting up in the bed, a large basket full of fruit on the bedside table; 3) a hospital room with one bed and a small bedside table, a man sitting up in the bed, playing a guitar; 4) the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a little girl crawling through the dog flap, only her legs still outside; 5) the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a man with a tool box kneeling and opening the lock with a tool; 6) the front of a small house with one closed door, a dog flap in the door and one upstairs window, a worried woman standing outside, a man climbing a tall ladder to the upstairs window",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-28",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb17-n1g-window",
+    "opt": "a large upright piano, hanging in the air from the rope of a crane outside a block of flats, next to a big open window"
+   },
+   {
+    "id": "xb17-n1g-stairs",
+    "opt": "a large upright piano, carried up a staircase by four strong men"
+   },
+   {
+    "id": "xb17-n1g-lift",
+    "opt": "a large upright piano, standing inside an open lift with sliding doors, one man pushing it"
+   },
+   {
+    "id": "xb17-n1h-cars",
+    "opt": "a street with one tree, a teenage boy washing a car with a big sponge, a bucket beside him and soap bubbles"
+   },
+   {
+    "id": "xb17-n1h-papers",
+    "opt": "a street with one tree, a teenage boy on a bicycle throwing a rolled newspaper towards a house door, a bag full of newspapers"
+   },
+   {
+    "id": "xb17-n1h-dogs",
+    "opt": "a street with one tree, a teenage boy being pulled along by three dogs on leads"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a large upright piano, hanging in the air from the rope of a crane outside a block of flats, next to a big open window; 2) a large upright piano, carried up a staircase by four strong men; 3) a large upright piano, standing inside an open lift with sliding doors, one man pushing it; 4) a street with one tree, a teenage boy washing a car with a big sponge, a bucket beside him and soap bubbles; 5) a street with one tree, a teenage boy on a bicycle throwing a rolled newspaper towards a house door, a bag full of newspapers; 6) a street with one tree, a teenage boy being pulled along by three dogs on leads",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-29",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb18-n1b-fish",
+    "opt": "a dentist waiting room with two chairs and one closed door, a small boy standing with his nose against a very large fish tank with four fish"
+   },
+   {
+    "id": "xb18-n1b-chair",
+    "opt": "a dentist waiting room with two chairs and one closed door, a small boy hiding under one of the chairs, only his face and hands visible"
+   },
+   {
+    "id": "xb18-n1b-draw",
+    "opt": "a dentist waiting room with two chairs and one closed door, a small boy sitting at a low table and drawing on paper with a pencil"
+   },
+   {
+    "id": "xb18-n1c-small",
+    "opt": "a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is tiny, only as big as her hand, the size for a toy bear"
+   },
+   {
+    "id": "xb18-n1c-mark",
+    "opt": "a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is normal size with one very large dark stain in the middle"
+   },
+   {
+    "id": "xb18-n1c-hole",
+    "opt": "a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is normal size with one big ragged hole in the sleeve"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a dentist waiting room with two chairs and one closed door, a small boy standing with his nose against a very large fish tank with four fish; 2) a dentist waiting room with two chairs and one closed door, a small boy hiding under one of the chairs, only his face and hands visible; 3) a dentist waiting room with two chairs and one closed door, a small boy sitting at a low table and drawing on paper with a pencil; 4) a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is tiny, only as big as her hand, the size for a toy bear; 5) a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is normal size with one very large dark stain in the middle; 6) a woman holding up a knitted jumper with a pattern in front of a washing machine, the jumper is normal size with one big ragged hole in the sleeve",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-30",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb18-n1d-tomatoes",
+    "opt": "a small balcony with a railing and a glass door, a man standing behind the door, on the balcony three tall tomato plants in pots full of round tomatoes"
+   },
+   {
+    "id": "xb18-n1d-hammock",
+    "opt": "a small balcony with a railing and a glass door, a man standing behind the door, on the balcony an empty hammock hanging from wall to wall"
+   },
+   {
+    "id": "xb18-n1d-bike",
+    "opt": "a small balcony with a railing and a glass door, a man standing behind the door, on the balcony a bicycle leaning on the railing"
+   },
+   {
+    "id": "xb18-n1e-cello",
+    "opt": "two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a big cello held by the seat belt"
+   },
+   {
+    "id": "xb18-n1e-man",
+    "opt": "two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a sleeping man with his head on her shoulder and his mouth open"
+   },
+   {
+    "id": "xb18-n1e-baby",
+    "opt": "two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a mother holding a crying baby"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a small balcony with a railing and a glass door, a man standing behind the door, on the balcony three tall tomato plants in pots full of round tomatoes; 2) a small balcony with a railing and a glass door, a man standing behind the door, on the balcony an empty hammock hanging from wall to wall; 3) a small balcony with a railing and a glass door, a man standing behind the door, on the balcony a bicycle leaning on the railing; 4) two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a big cello held by the seat belt; 5) two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a sleeping man with his head on her shoulder and his mouth open; 6) two airplane seats side by side with one round window, a woman sitting in the aisle seat, in the seat next to her a mother holding a crying baby",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-31",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb18-n1f-gnome",
+    "opt": "a man and a woman looking surprised at a large open cardboard box on a table, in the box a garden gnome with a tall pointed hat"
+   },
+   {
+    "id": "xb18-n1f-lamp",
+    "opt": "a man and a woman looking surprised at a large open cardboard box on a table, in the box a table lamp with a big lampshade"
+   },
+   {
+    "id": "xb18-n1f-books",
+    "opt": "a man and a woman looking surprised at a large open cardboard box on a table, in the box a high pile of thick books"
+   },
+   {
+    "id": "xb18-n1g-scarecrow",
+    "opt": "a table at a village show with a prize ribbon next to it and a tent behind, a scarecrow in an old suit and hat with its arms stretched out standing beside the table"
+   },
+   {
+    "id": "xb18-n1g-pumpkin",
+    "opt": "a table at a village show with a prize ribbon next to it and a tent behind, a giant round pumpkin on the table"
+   },
+   {
+    "id": "xb18-n1g-pie",
+    "opt": "a table at a village show with a prize ribbon next to it and a tent behind, a large round pie with a lattice top on the table"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a man and a woman looking surprised at a large open cardboard box on a table, in the box a garden gnome with a tall pointed hat; 2) a man and a woman looking surprised at a large open cardboard box on a table, in the box a table lamp with a big lampshade; 3) a man and a woman looking surprised at a large open cardboard box on a table, in the box a high pile of thick books; 4) a table at a village show with a prize ribbon next to it and a tent behind, a scarecrow in an old suit and hat with its arms stretched out standing beside the table; 5) a table at a village show with a prize ribbon next to it and a tent behind, a giant round pumpkin on the table; 6) a table at a village show with a prize ribbon next to it and a tent behind, a large round pie with a lattice top on the table",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-32",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb18-n1h-coffee",
+    "opt": "a young man and a young woman standing in a café, he is spilling a cup of coffee over her white coat, one small round table"
+   },
+   {
+    "id": "xb18-n1h-class",
+    "opt": "a young man and a young woman sitting at two school desks one behind the other, not looking at each other, a blank blackboard"
+   },
+   {
+    "id": "xb18-n1h-umbrella",
+    "opt": "a young man and a young woman walking close together under one big umbrella in the rain"
+   },
+   {
+    "id": "xb21-n1b-bed",
+    "opt": "a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside the bed, one end of which has collapsed to the floor so that the mattress slopes steeply"
+   },
+   {
+    "id": "xb21-n1b-tap",
+    "opt": "a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside an open bathroom door through which a washbasin with a tap and three very large falling water drops can be seen"
+   },
+   {
+    "id": "xb21-n1b-window",
+    "opt": "a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside the window, which is wide open with its curtains blowing into the room"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a young man and a young woman standing in a café, he is spilling a cup of coffee over her white coat, one small round table; 2) a young man and a young woman sitting at two school desks one behind the other, not looking at each other, a blank blackboard; 3) a young man and a young woman walking close together under one big umbrella in the rain; 4) a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside the bed, one end of which has collapsed to the floor so that the mattress slopes steeply; 5) a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside an open bathroom door through which a washbasin with a tap and three very large falling water drops can be seen; 6) a hotel bedroom with a bed, a night table with a lamp and one window, a puzzled woman in a dressing gown standing beside the window, which is wide open with its curtains blowing into the room",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-33",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb21-n1c-croc",
+    "opt": "a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a long low crocodile made of snow with a tail and two rows of big pointed teeth"
+   },
+   {
+    "id": "xb21-n1c-man",
+    "opt": "a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a tall snowman made of three balls with a hat and a carrot nose"
+   },
+   {
+    "id": "xb21-n1c-igloo",
+    "opt": "a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a round igloo made of snow blocks with an arched entrance"
+   },
+   {
+    "id": "xb21-n1d-dog",
+    "opt": "a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a large friendly dog resting its chin on the blanket"
+   },
+   {
+    "id": "xb21-n1d-clown",
+    "opt": "a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a clown with a round nose and curly wig juggling three balls"
+   },
+   {
+    "id": "xb21-n1d-guitar",
+    "opt": "a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a young man sitting on a chair and playing the guitar"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a long low crocodile made of snow with a tail and two rows of big pointed teeth; 2) a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a tall snowman made of three balls with a hat and a carrot nose; 3) a snowy front garden with a low fence, a father and a small girl in woollen hats standing beside a round igloo made of snow blocks with an arched entrance; 4) a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a large friendly dog resting its chin on the blanket; 5) a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a clown with a round nose and curly wig juggling three balls; 6) a small child sitting up in a hospital bed, smiling, a night table with a cup, beside the bed a young man sitting on a chair and playing the guitar",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-34",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb21-n1e-trailer",
+    "opt": "a narrow country road between two hedges, one car stopped in the road, in front of the car a farm trailer lying on its side with six round hay bales scattered around it"
+   },
+   {
+    "id": "xb21-n1e-sheep",
+    "opt": "a narrow country road between two hedges, one car stopped in the road, in front of the car six sheep standing across the road"
+   },
+   {
+    "id": "xb21-n1e-flood",
+    "opt": "a narrow country road between two hedges, one car stopped in the road, in front of the car deep water with waves covering the road and half covering a road sign"
+   },
+   {
+    "id": "xb21-n1f-bike",
+    "opt": "the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside the front basket of a bicycle"
+   },
+   {
+    "id": "xb21-n1f-box",
+    "opt": "the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside a wooden bird box hanging on the wall"
+   },
+   {
+    "id": "xb21-n1f-boot",
+    "opt": "the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside a tall boot standing on the step"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a narrow country road between two hedges, one car stopped in the road, in front of the car a farm trailer lying on its side with six round hay bales scattered around it; 2) a narrow country road between two hedges, one car stopped in the road, in front of the car six sheep standing across the road; 3) a narrow country road between two hedges, one car stopped in the road, in front of the car deep water with waves covering the road and half covering a road sign; 4) the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside the front basket of a bicycle; 5) the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside a wooden bird box hanging on the wall; 6) the front step of a house with a closed door and one flower pot, a small bird sitting on a nest with eggs inside a tall boot standing on the step",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-35",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb21-n1g-bucket",
+    "opt": "an elderly couple sitting side by side, on kitchen chairs playing cards, each with both bare feet in a big bucket of water"
+   },
+   {
+    "id": "xb21-n1g-fan",
+    "opt": "an elderly couple sitting side by side, on kitchen chairs in front of a very large electric fan, their hair blowing back"
+   },
+   {
+    "id": "xb21-n1g-cinema",
+    "opt": "an elderly couple sitting side by side, in cinema seats seen from behind, looking at a large bright screen"
+   },
+   {
+    "id": "xb21-n1h-basket",
+    "opt": "a market stall with a striped roof, a smiling woman standing behind the table, the table covered with five empty woven baskets"
+   },
+   {
+    "id": "xb21-n1h-veg",
+    "opt": "a market stall with a striped roof, a smiling woman standing behind the table, the table covered with carrots, tomatoes and cabbages"
+   },
+   {
+    "id": "xb21-n1h-hats",
+    "opt": "a market stall with a striped roof, a smiling woman standing behind the table, the table covered with five knitted woollen hats with pompoms"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) an elderly couple sitting side by side, on kitchen chairs playing cards, each with both bare feet in a big bucket of water; 2) an elderly couple sitting side by side, on kitchen chairs in front of a very large electric fan, their hair blowing back; 3) an elderly couple sitting side by side, in cinema seats seen from behind, looking at a large bright screen; 4) a market stall with a striped roof, a smiling woman standing behind the table, the table covered with five empty woven baskets; 5) a market stall with a striped roof, a smiling woman standing behind the table, the table covered with carrots, tomatoes and cabbages; 6) a market stall with a striped roof, a smiling woman standing behind the table, the table covered with five knitted woollen hats with pompoms",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-36",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc11-n1b-uni",
+    "opt": "an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, riding a tall unicycle with both arms stretched out"
+   },
+   {
+    "id": "xc11-n1b-juggle",
+    "opt": "an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, standing and juggling four balls in the air"
+   },
+   {
+    "id": "xc11-n1b-board",
+    "opt": "an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, riding a skateboard with bent knees"
+   },
+   {
+    "id": "xc11-n1c-pond",
+    "opt": "a village green with a small church tower behind, three people in swimming costumes standing up to their waists in a pond with floating pieces of ice, hugging themselves"
+   },
+   {
+    "id": "xc11-n1c-cakes",
+    "opt": "a village green with a small church tower behind, a table with four large cakes on it and a woman behind it selling one to a man"
+   },
+   {
+    "id": "xc11-n1c-rope",
+    "opt": "a village green with a small church tower behind, two teams of three people pulling a long rope in opposite directions"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, riding a tall unicycle with both arms stretched out; 2) an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, standing and juggling four balls in the air; 3) an elderly woman with glasses and white hair in a bun on a seafront pavement, waves and two seagulls behind her, riding a skateboard with bent knees; 4) a village green with a small church tower behind, three people in swimming costumes standing up to their waists in a pond with floating pieces of ice, hugging themselves; 5) a village green with a small church tower behind, a table with four large cakes on it and a woman behind it selling one to a man; 6) a village green with a small church tower behind, two teams of three people pulling a long rope in opposite directions",
+  "day": 14,
+  "done": true
+ },
+ {
+  "id": "sayfa-37",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc11-n1d-deer",
+    "opt": "a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a deer with large antlers standing inside among the plants, its head above them"
+   },
+   {
+    "id": "xc11-n1d-ball",
+    "opt": "a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a large football lying on the floor inside among broken glass"
+   },
+   {
+    "id": "xc11-n1d-branch",
+    "opt": "a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a long thick tree branch with leaves sticking out through the broken roof"
+   },
+   {
+    "id": "xc11-n1e-path",
+    "opt": "a zookeeper in rubber boots and one penguin beside a small pool, the penguin walking by itself over a large flat scale set into the path, with a round dial on a post beside it, the keeper watching"
+   },
+   {
+    "id": "xc11-n1e-arms",
+    "opt": "a zookeeper in rubber boots and one penguin beside a small pool, the keeper standing on a scale with a round dial and holding the struggling penguin in his arms"
+   },
+   {
+    "id": "xc11-n1e-crate",
+    "opt": "a zookeeper in rubber boots and one penguin beside a small pool, the penguin looking out of a closed wooden crate that stands on a scale with a round dial"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a deer with large antlers standing inside among the plants, its head above them; 2) a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a large football lying on the floor inside among broken glass; 3) a small glass greenhouse with a big jagged hole in it and three tomato plants inside, a long thick tree branch with leaves sticking out through the broken roof; 4) a zookeeper in rubber boots and one penguin beside a small pool, the penguin walking by itself over a large flat scale set into the path, with a round dial on a post beside it, the keeper watching; 5) a zookeeper in rubber boots and one penguin beside a small pool, the keeper standing on a scale with a round dial and holding the struggling penguin in his arms; 6) a zookeeper in rubber boots and one penguin beside a small pool, the penguin looking out of a closed wooden crate that stands on a scale with a round dial",
+  "day": 15,
+  "done": true
+ },
+ {
+  "id": "sayfa-38",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc11-n1f-bike",
+    "opt": "a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing cycling shorts and a tight cycling shirt and has a cycling helmet under his arm"
+   },
+   {
+    "id": "xc11-n1f-dinner",
+    "opt": "a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing an elegant black dinner jacket and a bow tie"
+   },
+   {
+    "id": "xc11-n1f-small",
+    "opt": "a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing a suit that is far too small, with sleeves ending at his elbows and trousers ending at his knees"
+   },
+   {
+    "id": "xc11-n1g-canoe",
+    "opt": "a wide calm river with an office building on the far bank, a woman with a briefcase paddling a canoe across the water"
+   },
+   {
+    "id": "xc11-n1g-car",
+    "opt": "a wide calm river with an office building on the far bank, a woman with a briefcase driving a small car along the near bank behind a tractor"
+   },
+   {
+    "id": "xc11-n1g-bus",
+    "opt": "a wide calm river with an office building on the far bank, a woman with a briefcase getting into a minibus full of people on the near bank"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 6 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing cycling shorts and a tight cycling shirt and has a cycling helmet under his arm; 2) a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing an elegant black dinner jacket and a bow tie; 3) a tall smiling man holding up a large trophy cup on a small stage, one other person clapping, he is wearing a suit that is far too small, with sleeves ending at his elbows and trousers ending at his knees; 4) a wide calm river with an office building on the far bank, a woman with a briefcase paddling a canoe across the water; 5) a wide calm river with an office building on the far bank, a woman with a briefcase driving a small car along the near bank behind a tractor; 6) a wide calm river with an office building on the far bank, a woman with a briefcase getting into a minibus full of people on the near bank",
+  "day": 15,
+  "done": true
+ },
+ {
+  "id": "sayfa-39",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc11-n1h-car",
+    "opt": "a woman of about fifty playing the trumpet with her cheeks puffed out, sitting at the steering wheel of a parked car, seen from the side through the closed window, two sheep outside"
+   },
+   {
+    "id": "xc11-n1h-shed",
+    "opt": "a woman of about fifty playing the trumpet with her cheeks puffed out, standing in the open doorway of a small wooden garden shed, a spade and a watering can beside her"
+   },
+   {
+    "id": "xc11-n1h-hall",
+    "opt": "a woman of about fifty playing the trumpet with her cheeks puffed out, standing alone in a large empty church hall with arched windows and a stack of chairs"
+   }
+  ],
+  "prompt": "Create an image: a landscape 3:2 white sheet with exactly 3 separate small simple drawings in a grid, 3 columns, wide empty white space between them. Style: very simple black outline drawings like small icons in an English exam paper, few thick clean lines, no shading, no grey, no pencil texture, no background scenery, only 3 to 7 simple objects in each drawing, big simple shapes that stay clear at thumbnail size. No text, no letters, no numbers, no logos, no borders. Left to right, top to bottom: 1) a woman of about fifty playing the trumpet with her cheeks puffed out, sitting at the steering wheel of a parked car, seen from the side through the closed window, two sheep outside; 2) a woman of about fifty playing the trumpet with her cheeks puffed out, standing in the open doorway of a small wooden garden shed, a spade and a watering can beside her; 3) a woman of about fifty playing the trumpet with her cheeks puffed out, standing alone in a large empty church hall with arched windows and a stack of chairs",
+  "day": 15,
+  "done": true
  }
 ]
