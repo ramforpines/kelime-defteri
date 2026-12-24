@@ -11,7 +11,7 @@ var={x['id'] for x in pl}|{i['id'] for x in pl for i in x.get('items',[])}
 foto=[];ciz=[];eksik=[]
 for f in sorted(glob.glob(os.path.join(SRC,'x_*.py'))):
     s=importlib.util.spec_from_file_location('x',f);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);X=m.X
-    for L,ids in ((foto,[p[0] for p in X['S']['pics']]),(ciz if X.get('duzen')==2 else [],[q['im'][o] for q in X['L1'] for o in [q['right']]+q['wrong']])):   # eski düzendeki sınavların çizimi, sınav yeni düzene (duzen:2) çevrilince üretilir
+    for L,ids in ((foto,[p[0] for p in (X.get('S') or {'pics':[]})['pics']]),(ciz if X.get('duzen')==2 else [],[q['im'][o] for q in X['L1'] for o in [q['right']]+q['wrong']])):   # eski düzendeki sınavların çizimi, sınav yeni düzene (duzen:2) çevrilince üretilir
         for i in ids:
             if i not in G:eksik.append(i);continue
             if G[i] is None or i in var or any(os.path.exists(os.path.join(IMG,i+e)) for e in('.jpg','.png')):continue

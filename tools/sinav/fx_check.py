@@ -17,7 +17,7 @@ for sec in 'LR':
         for o in p.get('o') or []:tg(o[2],p['k'])
         for v,_ in (p.get('sc') or [])+[x for q in p.get('q') or [] for x in q.get('sc') or []]:
             if v not in V:bad.append(p['k']+': bilinmeyen ses '+v)
-im=[f for q in E['sec']['L']['parts'][0]['q'] for f in q['im'].values()]+[x[2][4:] for x in E['sec']['S']['parts'][1]['img']]
+im=[f for q in E['sec']['L']['parts'][0]['q'] for f in q['im'].values()]+[x[2][4:] for x in (E['sec']['S']['parts'][1]['img'] if 'S' in E['sec'] else [])]
 sys.path.insert(0,os.path.join(H,'realfoto'))
 from gorsel_x import G
 D2=m.X.get('duzen')==2;uret=[]
