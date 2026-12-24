@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Yeni format sınavların (src/x_*.py) eksik görsellerini plan.json'a ekler. Yeni sınav yazılınca bir kez çalıştır: python3 plan_x.py
+Tarifler gorsel_x.py'de. Konuşma resmi: tek fotoğraf; dinleme çizimleri: 9'lu sayfa (kind=sheet). Zaten planda ya da üretilmiş olan atlanır."""
+import json,os,sys,glob,importlib.util
+H=os.path.dirname(os.path.abspath(__file__));SRC=os.path.join(H,'..','src');IMG=os.path.join(H,'..','..','..','img','pet')
+GUNLUK=10
+sys.path[:0]=[H,SRC]
+from gorsel_x import G
+PJ=os.path.join(H,'plan.json');pl=json.load(open(PJ))
+var={x['id'] for x in pl}|{i['id'] for x in pl for i in x.get('items',[])}
+foto=[];ciz=[];eksik=[]
+for f in sorted(glob.glob(os.path.join(SRC,'x_*.py'))):
+    s=importlib.util.spec_from_file_location('x',f);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);X=m.X
+    for L,ids in ((foto,[p[0] for p in X['S']['pics']]),(ciz,[q['im'][o] for q in X['L1'] for o in [q['right']]+q['wrong']])):
+        for i in ids:
+            if i not in G:eksik.append(i);continue
+            if G[i] is None or i in var or any(os.path.exists(os.path.join(IMG,i+e)) for e in('.jpg','.png')):continue
+            L.append(i)
+if eksik:sys.exit('HATA gorsel_x.py içinde tarif yok: '+', '.join(eksik))
+yeni=[dict(id=i,dir='pet',w=640,oto=True,prompt='Create an image: '+G[i]+', realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark') for i in foto]
+n=sum(x.get('kind')=='sheet' for x in pl)
+for k in range(0,len(ciz),9):
+    b=ciz[k:k+9];n+=1
+    yeni.append(dict(id='sayfa-%02d'%n,kind='sheet',oto=True,items=[dict(id=i,opt=G[i]) for i in b],prompt='Create an image: a square sheet with a clean grid of %d separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: '%len(b)+'; '.join('%d) %s'%(j+1,G[i]) for j,i in enumerate(b))))
+d=max([x['day'] for x in pl if x.get('done')] or [0])+1
+bek=sum(not x.get('done') for x in pl)
+for j,x in enumerate(yeni):x['day']=d+(bek+j)//GUNLUK;x['done']=False
+if yeni:json.dump(pl+yeni,open(PJ,'w'),ensure_ascii=False,indent=1)
+print('eklenen: %d fotoğraf, %d sayfa (%d çizim); bekleyen toplam %d'%(len(foto),len(yeni)-len(foto),len(ciz),bek+len(yeni)))

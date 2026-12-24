@@ -2,3 +2,9 @@
 plan.json: 49 görsel, günde ~10 (gün 1-5). Fiyat (£) ve analog saat görselleri vektör kalır.
 Yöntem: Gemini (yerleşik tarayıcı, kullanıcı girişli) → "Create an image: ..." istemi (plan.json `prompt`) → "Tam boyutlu resmi indir" → indirme bitmeden sayfa değiştirme, Downloads'ta dosyayı doğrula → `python3 apply.py <id> <dosya>` → `python3 tools/sinav/build.py --no-audio` → APP_VERSION artır, next'e it, ./beta-sync.sh. YAYIN yok ("yayınla" denmedikçe).
 Titles: sx görsellerinde tools/sinav/src/titles.py anahtarı da <id>.jpg olmalı (apply.py src/*.py içinde değiştirir).
+
+## Yeni format sınavlar (src/x_*.py): otomatik
+1. Sınav yazılınca tarifler `gorsel_x.py`'ye eklenir, `python3 plan_x.py` eksikleri plan.json'a yazar (günde 10).
+2. plan.json'daki `sayfa-NN` kayıtları 9'lu karakalem çizim sayfasıdır, fotoğraf değil. Aynı yöntem: istemi ver, indir, `python3 apply.py sayfa-NN <dosya>`; betik hücrelere böler. Ardından üretilen PNG'lere tek tek bak: `items` sırası ve tarifle uyuşmayan, kesilmiş ya da yazılı çizim varsa sayfayı yeniden üret.
+3. `oto` kayıtlarda kaynak dosya değişmez, eski SVG silinir; `build.py --no-audio` yeni uzantıyı kendisi bulur.
+4. Plan bitince (hepsi done:true) günlük görevi SİLME: yeni sınavlar eklendikçe plan yeniden dolar. Bekleyen yoksa sessizce bitir.

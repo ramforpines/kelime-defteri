@@ -390,5 +390,745 @@
   "prompt": "Create an image: a bowl of chicken curry with rice, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 5,
   "done": true
+ },
+ {
+  "id": "xa22-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: two friends playing a board game at a table in a warm living room, rain clearly visible on the window behind them, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xa22-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a woman and a child flying a red kite on a green hill on a very windy day, trees bending and leaves blowing in the air, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xa23-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a family in an old fashioned 1950s living room in the evening, playing a board game together at a table next to a big old wooden radio, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xa23-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a family in a modern living room in the evening, one person watching television, the others silently using a phone and a laptop, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xb22-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: two neighbours helping an elderly man with his shopping outside his front door, one carrying a heavy bag and the other opening the door, everyone relaxed and friendly, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xb22-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: inside a crowded city bus, an old woman standing and holding a pole while the seated passengers all look down at their phones, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xb23-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a small group of visitors in a museum listening to a guide beside ancient objects in glass cases, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xb23-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: two people kneeling on the ground at an outdoor archaeological dig, using small tools to uncover a broken clay pot, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xc12-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a researcher working completely alone in a laboratory late at night, surrounded by equipment, dark windows, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xc12-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a small group of volunteers taking measurements and collecting water samples together by a stream in bright daylight, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 6,
+  "done": false
+ },
+ {
+  "id": "xc13-s-1",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: a crowd of visitors in a museum holding up their phones to photograph a large framed landscape painting on the wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "xc13-s-2",
+  "dir": "pet",
+  "w": 640,
+  "oto": true,
+  "prompt": "Create an image: people of different ages painting a colourful abstract mural together on a street wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-01",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xa22-l1a-windy",
+    "opt": "a tree bending in strong wind with a cap flying away"
+   },
+   {
+    "id": "xa22-l1a-rainy",
+    "opt": "a dark cloud with heavy rain drops"
+   },
+   {
+    "id": "xa22-l1a-foggy",
+    "opt": "a house half hidden in thick horizontal bands of fog"
+   },
+   {
+    "id": "xa22-l1b-umbrella",
+    "opt": "an open umbrella"
+   },
+   {
+    "id": "xa22-l1b-gloves",
+    "opt": "a pair of winter gloves"
+   },
+   {
+    "id": "xa22-l1b-sunglasses",
+    "opt": "a pair of sunglasses"
+   },
+   {
+    "id": "xa22-l1c-chair",
+    "opt": "a scarf hanging over the back of a chair"
+   },
+   {
+    "id": "xa22-l1c-hook",
+    "opt": "a scarf hanging on a wall hook"
+   },
+   {
+    "id": "xa22-l1c-car",
+    "opt": "a car with an open door and a scarf lying on the seat"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a tree bending in strong wind with a cap flying away; 2) a dark cloud with heavy rain drops; 3) a house half hidden in thick horizontal bands of fog; 4) an open umbrella; 5) a pair of winter gloves; 6) a pair of sunglasses; 7) a scarf hanging over the back of a chair; 8) a scarf hanging on a wall hook; 9) a car with an open door and a scarf lying on the seat",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-02",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xa22-l1d-game",
+    "opt": "a family playing a board game at a table"
+   },
+   {
+    "id": "xa22-l1d-picnic",
+    "opt": "a family having a picnic on a blanket with a basket"
+   },
+   {
+    "id": "xa22-l1d-film",
+    "opt": "a family on a sofa watching a film on a television, seen from behind"
+   },
+   {
+    "id": "xa22-l1e-autumn",
+    "opt": "a tree in autumn with large dark leaves, many leaves falling and a pile of leaves on the ground"
+   },
+   {
+    "id": "xa22-l1e-blossom",
+    "opt": "a tree covered in blossom flowers"
+   },
+   {
+    "id": "xa22-l1e-bare",
+    "opt": "a completely bare tree with only branches"
+   },
+   {
+    "id": "xa22-l1g-leaves",
+    "opt": "a boy raking fallen leaves into a pile"
+   },
+   {
+    "id": "xa22-l1g-grass",
+    "opt": "a boy pushing a lawn mower on grass"
+   },
+   {
+    "id": "xa22-l1g-water",
+    "opt": "a boy watering flowers with a watering can"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a family playing a board game at a table; 2) a family having a picnic on a blanket with a basket; 3) a family on a sofa watching a film on a television, seen from behind; 4) a tree in autumn with large dark leaves, many leaves falling and a pile of leaves on the ground; 5) a tree covered in blossom flowers; 6) a completely bare tree with only branches; 7) a boy raking fallen leaves into a pile; 8) a boy pushing a lawn mower on grass; 9) a boy watering flowers with a watering can",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-03",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xa22-l1h-train",
+    "opt": "a passenger train on railway tracks"
+   },
+   {
+    "id": "xa22-l1h-car",
+    "opt": "a family car"
+   },
+   {
+    "id": "xa22-l1h-coach",
+    "opt": "a long distance coach bus"
+   },
+   {
+    "id": "xa23-l1a-camera",
+    "opt": "an old camera"
+   },
+   {
+    "id": "xa23-l1a-radio",
+    "opt": "an old wooden radio"
+   },
+   {
+    "id": "xa23-l1a-phone",
+    "opt": "an old rotary dial telephone without numbers"
+   },
+   {
+    "id": "xa23-l1b-teapot",
+    "opt": "a teapot with its lid off and an old key inside it"
+   },
+   {
+    "id": "xa23-l1b-drawer",
+    "opt": "an open desk drawer with an old key inside it"
+   },
+   {
+    "id": "xa23-l1b-boot",
+    "opt": "an old boot with an old key sticking out of the top"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a passenger train on railway tracks; 2) a family car; 3) a long distance coach bus; 4) an old camera; 5) an old wooden radio; 6) an old rotary dial telephone without numbers; 7) a teapot with its lid off and an old key inside it; 8) an open desk drawer with an old key inside it; 9) an old boot with an old key sticking out of the top",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-04",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xa23-l1d-lamp",
+    "opt": "an old table lamp"
+   },
+   {
+    "id": "xa23-l1d-mirror",
+    "opt": "an oval wall mirror in a frame"
+   },
+   {
+    "id": "xa23-l1d-vase",
+    "opt": "an empty vase"
+   },
+   {
+    "id": "xa23-l1e-walk",
+    "opt": "a person walking on a road"
+   },
+   {
+    "id": "xa23-l1e-bike",
+    "opt": "a person riding a bicycle"
+   },
+   {
+    "id": "xa23-l1e-horse",
+    "opt": "a person riding a horse"
+   },
+   {
+    "id": "xa23-l1f-horse",
+    "opt": "a small wooden toy horse on wheels"
+   },
+   {
+    "id": "xa23-l1f-train",
+    "opt": "a small wooden toy train"
+   },
+   {
+    "id": "xa23-l1f-boat",
+    "opt": "a small wooden toy sailing boat"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) an old table lamp; 2) an oval wall mirror in a frame; 3) an empty vase; 4) a person walking on a road; 5) a person riding a bicycle; 6) a person riding a horse; 7) a small wooden toy horse on wheels; 8) a small wooden toy train; 9) a small wooden toy sailing boat",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-05",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xa23-l1g-chair",
+    "opt": "an old wooden chair with one broken leg"
+   },
+   {
+    "id": "xa23-l1g-table",
+    "opt": "an old wooden table"
+   },
+   {
+    "id": "xa23-l1g-clock",
+    "opt": "an old grandfather clock without numbers"
+   },
+   {
+    "id": "xa23-l1h-rain",
+    "opt": "a couple standing under a big umbrella in the rain"
+   },
+   {
+    "id": "xa23-l1h-sun",
+    "opt": "a couple standing in summer clothes under a big shining sun"
+   },
+   {
+    "id": "xa23-l1h-snow",
+    "opt": "a couple in winter coats standing in falling snow"
+   },
+   {
+    "id": "xb22-l1a-post",
+    "opt": "a man putting a small parcel into a post box"
+   },
+   {
+    "id": "xb22-l1a-police",
+    "opt": "a man handing a wallet to a police officer at a desk"
+   },
+   {
+    "id": "xb22-l1a-library",
+    "opt": "a man leaving a wallet on a library desk with bookshelves behind"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) an old wooden chair with one broken leg; 2) an old wooden table; 3) an old grandfather clock without numbers; 4) a couple standing under a big umbrella in the rain; 5) a couple standing in summer clothes under a big shining sun; 6) a couple in winter coats standing in falling snow; 7) a man putting a small parcel into a post box; 8) a man handing a wallet to a police officer at a desk; 9) a man leaving a wallet on a library desk with bookshelves behind",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-06",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb22-l1b-dog",
+    "opt": "a woman walking her dog in a park"
+   },
+   {
+    "id": "xb22-l1b-music",
+    "opt": "a woman with headphones listening to music"
+   },
+   {
+    "id": "xb22-l1b-bake",
+    "opt": "a woman in an apron taking a cake out of an oven"
+   },
+   {
+    "id": "xb22-l1c-tree",
+    "opt": "a small lemon tree in a pot"
+   },
+   {
+    "id": "xb22-l1c-flowers",
+    "opt": "a bouquet of flowers"
+   },
+   {
+    "id": "xb22-l1c-choc",
+    "opt": "an open box of chocolates"
+   },
+   {
+    "id": "xb22-l1d-cook",
+    "opt": "a man and a woman cooking side by side at a cookery class"
+   },
+   {
+    "id": "xb22-l1d-office",
+    "opt": "a man and a woman talking at office desks with computers"
+   },
+   {
+    "id": "xb22-l1d-train",
+    "opt": "a man and a woman sitting opposite each other on a train"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a woman walking her dog in a park; 2) a woman with headphones listening to music; 3) a woman in an apron taking a cake out of an oven; 4) a small lemon tree in a pot; 5) a bouquet of flowers; 6) an open box of chocolates; 7) a man and a woman cooking side by side at a cookery class; 8) a man and a woman talking at office desks with computers; 9) a man and a woman sitting opposite each other on a train",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-07",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb22-l1f-phone",
+    "opt": "a man lying in bed looking at his phone at night"
+   },
+   {
+    "id": "xb22-l1f-coffee",
+    "opt": "a man drinking a cup of coffee"
+   },
+   {
+    "id": "xb22-l1f-nails",
+    "opt": "a man nervously biting his nails"
+   },
+   {
+    "id": "xb22-l1g-cafe",
+    "opt": "a woman working on a laptop in a busy cafe with other customers"
+   },
+   {
+    "id": "xb22-l1g-lib",
+    "opt": "a woman working at a table between tall library bookshelves"
+   },
+   {
+    "id": "xb22-l1g-kitchen",
+    "opt": "a woman working at a kitchen table next to a fridge and a cooker"
+   },
+   {
+    "id": "xb22-l1h-mug",
+    "opt": "a mug"
+   },
+   {
+    "id": "xb22-l1h-meal",
+    "opt": "a restaurant table with two plates of food and wine glasses"
+   },
+   {
+    "id": "xb22-l1h-cinema",
+    "opt": "two cinema tickets and a box of popcorn"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a man lying in bed looking at his phone at night; 2) a man drinking a cup of coffee; 3) a man nervously biting his nails; 4) a woman working on a laptop in a busy cafe with other customers; 5) a woman working at a table between tall library bookshelves; 6) a woman working at a kitchen table next to a fridge and a cooker; 7) a mug; 8) a restaurant table with two plates of food and wine glasses; 9) two cinema tickets and a box of popcorn",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-08",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb23-l1a-compass",
+    "opt": "a small round compass with a needle, no letters"
+   },
+   {
+    "id": "xb23-l1a-telescope",
+    "opt": "an old brass telescope"
+   },
+   {
+    "id": "xb23-l1a-map",
+    "opt": "an old treasure map with a dotted path and a cross"
+   },
+   {
+    "id": "xb23-l1b-necklace",
+    "opt": "a necklace made of small beads"
+   },
+   {
+    "id": "xb23-l1b-helmet",
+    "opt": "an ancient warrior helmet"
+   },
+   {
+    "id": "xb23-l1b-pot",
+    "opt": "an ancient clay pot"
+   },
+   {
+    "id": "xb23-l1c-boat",
+    "opt": "a group of students in a boat on a lake"
+   },
+   {
+    "id": "xb23-l1c-bike",
+    "opt": "a group of students riding bicycles"
+   },
+   {
+    "id": "xb23-l1c-walk",
+    "opt": "a group of students walking with backpacks on a path"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a small round compass with a needle, no letters; 2) an old brass telescope; 3) an old treasure map with a dotted path and a cross; 4) a necklace made of small beads; 5) an ancient warrior helmet; 6) an ancient clay pot; 7) a group of students in a boat on a lake; 8) a group of students riding bicycles; 9) a group of students walking with backpacks on a path",
+  "day": 7,
+  "done": false
+ },
+ {
+  "id": "sayfa-09",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb23-l1d-wind",
+    "opt": "strong wind blowing sand across a digging trench"
+   },
+   {
+    "id": "xb23-l1d-rain",
+    "opt": "heavy rain falling into a digging trench full of water"
+   },
+   {
+    "id": "xb23-l1d-heat",
+    "opt": "a big blazing sun over a digging trench and a sweating worker"
+   },
+   {
+    "id": "xb23-l1e-book",
+    "opt": "an open book with an old letter between its pages"
+   },
+   {
+    "id": "xb23-l1e-floor",
+    "opt": "a lifted wooden floorboard with an old letter underneath"
+   },
+   {
+    "id": "xb23-l1e-coat",
+    "opt": "a coat with an old letter sticking out of its pocket"
+   },
+   {
+    "id": "xb23-l1g-motorbike",
+    "opt": "a young woman riding a big old motorbike"
+   },
+   {
+    "id": "xb23-l1g-horse",
+    "opt": "a young woman riding a horse"
+   },
+   {
+    "id": "xb23-l1g-rowing",
+    "opt": "a young woman rowing a small boat"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) strong wind blowing sand across a digging trench; 2) heavy rain falling into a digging trench full of water; 3) a big blazing sun over a digging trench and a sweating worker; 4) an open book with an old letter between its pages; 5) a lifted wooden floorboard with an old letter underneath; 6) a coat with an old letter sticking out of its pocket; 7) a young woman riding a big old motorbike; 8) a young woman riding a horse; 9) a young woman rowing a small boat",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "sayfa-10",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xb23-l1h-gloves",
+    "opt": "a pair of work gloves"
+   },
+   {
+    "id": "xb23-l1h-torch",
+    "opt": "a hand torch flashlight shining"
+   },
+   {
+    "id": "xb23-l1h-notebook",
+    "opt": "a spiral notebook with a pencil"
+   },
+   {
+    "id": "xc12-l1a-scales",
+    "opt": "laboratory balance scales with two pans"
+   },
+   {
+    "id": "xc12-l1a-micro",
+    "opt": "a microscope"
+   },
+   {
+    "id": "xc12-l1a-tele",
+    "opt": "an astronomical telescope on a tripod"
+   },
+   {
+    "id": "xc12-l1b-lab",
+    "opt": "a notebook lying under a pile of safety goggles on a laboratory bench with flasks"
+   },
+   {
+    "id": "xc12-l1b-train",
+    "opt": "a notebook lying on a train seat by the window"
+   },
+   {
+    "id": "xc12-l1b-library",
+    "opt": "a notebook lying on a table in front of library bookshelves"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a pair of work gloves; 2) a hand torch flashlight shining; 3) a spiral notebook with a pencil; 4) laboratory balance scales with two pans; 5) a microscope; 6) an astronomical telescope on a tripod; 7) a notebook lying under a pile of safety goggles on a laboratory bench with flasks; 8) a notebook lying on a train seat by the window; 9) a notebook lying on a table in front of library bookshelves",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "sayfa-11",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc12-l1c-bat",
+    "opt": "a flying bat"
+   },
+   {
+    "id": "xc12-l1c-frog",
+    "opt": "a frog"
+   },
+   {
+    "id": "xc12-l1c-bee",
+    "opt": "a bee"
+   },
+   {
+    "id": "xc12-l1f-talk",
+    "opt": "two people sitting face to face in an interview, one holding a voice recorder"
+   },
+   {
+    "id": "xc12-l1f-online",
+    "opt": "a laptop showing a form with tick boxes"
+   },
+   {
+    "id": "xc12-l1f-post",
+    "opt": "an envelope with a stamp and a paper questionnaire with tick boxes"
+   },
+   {
+    "id": "xc12-l1g-part",
+    "opt": "a partial solar eclipse, a sun with a big round bite taken out of one side, clear sky"
+   },
+   {
+    "id": "xc12-l1g-total",
+    "opt": "a total solar eclipse, a fully black disc with a thin glowing ring of rays"
+   },
+   {
+    "id": "xc12-l1g-cloud",
+    "opt": "a sun mostly hidden behind clouds"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a flying bat; 2) a frog; 3) a bee; 4) two people sitting face to face in an interview, one holding a voice recorder; 5) a laptop showing a form with tick boxes; 6) an envelope with a stamp and a paper questionnaire with tick boxes; 7) a partial solar eclipse, a sun with a big round bite taken out of one side, clear sky; 8) a total solar eclipse, a fully black disc with a thin glowing ring of rays; 9) a sun mostly hidden behind clouds",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "sayfa-12",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc12-l1h-fossil",
+    "opt": "a spiral shell ammonite fossil"
+   },
+   {
+    "id": "xc12-l1h-map",
+    "opt": "a framed map of the stars with constellations"
+   },
+   {
+    "id": "xc12-l1h-plant",
+    "opt": "a plant in a pot"
+   },
+   {
+    "id": "xc13-l1a-clock",
+    "opt": "an antique mantel clock without numbers"
+   },
+   {
+    "id": "xc13-l1a-mirror",
+    "opt": "an ornate framed mirror"
+   },
+   {
+    "id": "xc13-l1a-chair",
+    "opt": "a rocking chair"
+   },
+   {
+    "id": "xc13-l1b-station",
+    "opt": "an empty old railway station platform with weeds on the tracks"
+   },
+   {
+    "id": "xc13-l1b-gym",
+    "opt": "a school gym with a basketball hoop and wall bars"
+   },
+   {
+    "id": "xc13-l1b-church",
+    "opt": "a church with a tower"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a spiral shell ammonite fossil; 2) a framed map of the stars with constellations; 3) a plant in a pot; 4) an antique mantel clock without numbers; 5) an ornate framed mirror; 6) a rocking chair; 7) an empty old railway station platform with weeds on the tracks; 8) a school gym with a basketball hoop and wall bars; 9) a church with a tower",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "sayfa-13",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc13-l1c-trumpet",
+    "opt": "a trumpet"
+   },
+   {
+    "id": "xc13-l1c-drums",
+    "opt": "a drum kit"
+   },
+   {
+    "id": "xc13-l1c-violin",
+    "opt": "a violin with a bow"
+   },
+   {
+    "id": "xc13-l1d-spiral",
+    "opt": "a tall abstract spiral sculpture on a square base"
+   },
+   {
+    "id": "xc13-l1d-horse",
+    "opt": "a horse statue on a square base"
+   },
+   {
+    "id": "xc13-l1d-hand",
+    "opt": "a giant open hand sculpture on a square base"
+   },
+   {
+    "id": "xc13-l1e-stain",
+    "opt": "a framed landscape painting with a large dark water stain spreading from the bottom corner"
+   },
+   {
+    "id": "xc13-l1e-frame",
+    "opt": "a landscape painting whose wooden frame is broken with a big crack"
+   },
+   {
+    "id": "xc13-l1e-torn",
+    "opt": "a framed landscape painting with a big rip torn in the middle of the canvas"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 9 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a trumpet; 2) a drum kit; 3) a violin with a bow; 4) a tall abstract spiral sculpture on a square base; 5) a horse statue on a square base; 6) a giant open hand sculpture on a square base; 7) a framed landscape painting with a large dark water stain spreading from the bottom corner; 8) a landscape painting whose wooden frame is broken with a big crack; 9) a framed landscape painting with a big rip torn in the middle of the canvas",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "sayfa-14",
+  "kind": "sheet",
+  "oto": true,
+  "items": [
+   {
+    "id": "xc13-l1f-tram",
+    "opt": "a city tram with an overhead wire"
+   },
+   {
+    "id": "xc13-l1f-bike",
+    "opt": "a bicycle"
+   },
+   {
+    "id": "xc13-l1f-taxi",
+    "opt": "a taxi car with a blank roof sign"
+   },
+   {
+    "id": "xc13-l1h-fisher",
+    "opt": "an old fisherman mending his net"
+   },
+   {
+    "id": "xc13-l1h-tree",
+    "opt": "a big old oak tree in the mist"
+   },
+   {
+    "id": "xc13-l1h-bridge",
+    "opt": "children jumping off a bridge into a river"
+   }
+  ],
+  "prompt": "Create an image: a square sheet with a clean grid of 6 separate simple black and white pencil sketch drawings, 3 columns, on a plain white background, each drawing in its own cell centered and large with equal spacing, minimal clean line art like emoji icons, no colour, no shading, no text, no numbers, no labels, no borders. Reading order left to right, top to bottom: 1) a city tram with an overhead wire; 2) a bicycle; 3) a taxi car with a blank roof sign; 4) an old fisherman mending his net; 5) a big old oak tree in the mist; 6) children jumping off a bridge into a river",
+  "day": 8,
+  "done": false
  }
 ]
