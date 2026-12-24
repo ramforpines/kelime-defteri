@@ -23,6 +23,9 @@ X={'id':'b2-2','lv':'B2','t':'Sınav 2',
 `tg`: gist detail inference attitude purpose vocab reference coherence collocation word-formation ya da grammar.js konu id'leri.
 Sesler: M F M2 F2 M3 F3 (çeşitlenir); AF/AM Amerikan, IF/IM/SF/SM/FF/IT başka aksanlar. Cinsiyet konuşana uysun.
 
+## Konu çeşitliliği (24 Aralık 2026, kullanıcı kuralı)
+Konular sürekli değişir: aynı çerçeve (teknoloji, bilim, arılar, oyun tasarımı, şehir bahçesi ...) sınavlar arasında tekrar etmez ve bir sınavın bölümleri de tek temaya bağlanmaz; L3, L4, L5, R2, R3, R4 (iki küme), R5 birbirinden farklı alanlardan olur. Röportaj konuğu her sınavda bambaşka bir çevreden: sporcu, tırmanışçı, kimyager, esnaf, öğrenci, müzisyen, pilot, balıkçı, aşçı, itfaiyeci ... (kullanıcının örnekleri); aynı meslek ikinci kez kullanılmaz. L5 konuşmacıları ve R4 kişileri de aynı çeşitlilikte. Yeni sınavdan önce `sinav.js`'deki bütün başlıkları listele, konu planını kullanıcıya onaylat.
+
 ## YENİ DÜZEN (duzen:2) · bundan sonraki HER sınav böyle yazılır (örnek: x_b2_2.py)
 Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 - `X`'e `'duzen':2` koy.
