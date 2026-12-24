@@ -398,7 +398,7 @@
   "oto": true,
   "prompt": "Create an image: two friends playing a board game at a table in a warm living room, rain clearly visible on the window behind them, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa22-s-2",
@@ -407,7 +407,7 @@
   "oto": true,
   "prompt": "Create an image: a woman and a child flying a red kite on a green hill on a very windy day, trees bending and leaves blowing in the air, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa23-s-1",
@@ -416,7 +416,7 @@
   "oto": true,
   "prompt": "Create an image: a family in an old fashioned 1950s living room in the evening, playing a board game together at a table next to a big old wooden radio, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xa23-s-2",
@@ -425,7 +425,7 @@
   "oto": true,
   "prompt": "Create an image: a family in a modern living room in the evening, one person watching television, the others silently using a phone and a laptop, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb22-s-1",
@@ -434,7 +434,7 @@
   "oto": true,
   "prompt": "Create an image: two neighbours helping an elderly man with his shopping outside his front door, one carrying a heavy bag and the other opening the door, everyone relaxed and friendly, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb22-s-2",
@@ -443,7 +443,7 @@
   "oto": true,
   "prompt": "Create an image: inside a crowded city bus, an old woman standing and holding a pole while the seated passengers all look down at their phones, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb23-s-1",
@@ -452,7 +452,7 @@
   "oto": true,
   "prompt": "Create an image: a small group of visitors in a museum listening to a guide beside ancient objects in glass cases, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xb23-s-2",
@@ -461,7 +461,7 @@
   "oto": true,
   "prompt": "Create an image: two people kneeling on the ground at an outdoor archaeological dig, using small tools to uncover a broken clay pot, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc12-s-1",
@@ -470,7 +470,7 @@
   "oto": true,
   "prompt": "Create an image: a researcher working completely alone in a laboratory late at night, surrounded by equipment, dark windows, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc12-s-2",
@@ -479,7 +479,7 @@
   "oto": true,
   "prompt": "Create an image: a small group of volunteers taking measurements and collecting water samples together by a stream in bright daylight, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 6,
-  "done": false
+  "done": true
  },
  {
   "id": "xc13-s-1",
@@ -488,7 +488,7 @@
   "oto": true,
   "prompt": "Create an image: a crowd of visitors in a museum holding up their phones to photograph a large framed landscape painting on the wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 7,
-  "done": false
+  "done": true
  },
  {
   "id": "xc13-s-2",
@@ -497,7 +497,7 @@
   "oto": true,
   "prompt": "Create an image: people of different ages painting a colourful abstract mural together on a street wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 7,
-  "done": false
+  "done": true
  },
  {
   "id": "sp-beach",
@@ -521,7 +521,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man runs through a park early in the morning as the sun comes up",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g3-p2-night",
@@ -529,7 +529,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young woman studies at a desk by lamp light, with the moon outside the window",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g4-s2-city",
@@ -537,7 +537,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man stands on a small balcony of a tall block of flats in a busy city with cars and a bus below",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g4-s2-village",
@@ -545,7 +545,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works in the garden of a small house in a village with hills and trees behind it",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g5-s2-lab",
@@ -553,7 +553,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two students are doing an experiment in a laboratory. There are glass tubes and a microscope on the table",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g5-s2-park",
@@ -561,7 +561,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person is outdoors, looking at plants and insects with a magnifying glass",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g6-p2-classroom",
@@ -569,7 +569,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a teacher stands by a board in a classroom and several students sit at their desks",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g6-p2-online",
@@ -577,7 +577,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person sits alone at a desk at home and follows a lesson on a laptop",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g7-p2-plant",
@@ -585,7 +585,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a group of volunteers plant young trees together in a field",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g7-p2-watch",
@@ -593,7 +593,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man sits alone beside a lake and watches birds through binoculars",
   "day": 8,
-  "done": false
+  "done": true
  },
  {
   "id": "g8-p2-home",
@@ -601,7 +601,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works alone on a laptop at a table at home, with a cat next to her",
   "day": 9,
-  "done": false
+  "done": true
  },
  {
   "id": "g8-p2-office",
@@ -609,7 +609,7 @@
   "w": 640,
   "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: three colleagues sit around a table in an office in front of a large chart",
   "day": 9,
-  "done": false
+  "done": true
  },
  {
   "id": "g3-p3-run",
