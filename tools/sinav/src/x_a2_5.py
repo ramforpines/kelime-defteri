@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
 # A2 Sınav 5: karışık konular
-# Odak kelimeleri (core.js, A1/A2; 186):
+# Odak kelimeleri (core.js, A1/A2; 182):
 #   from they can people also see think because very work year day still many never life world
 #   great best love home always old high help own during game place school end feel keep family
 #   real few different however week start already bad water music job later open together black
 #   face course book talk half often food problem along friend bit hit close class wait ask
 #   leave watch short light red reason fun behind plan street meet word march across month field
 #   cost board town hear rest space beautiful perfect above hold inside hour middle july alone
-#   sound stand green step eat fast key football stage dog oil january lose seven walk door
-#   hospital listen sleep visit ball write station welcome sale sell clean train none beach wear
-#   choose trip drink doctor shop weather library ride glass partner bus metal village hill wood
-#   dinner cat garden patient boss busy medicine quarter clothes flat terrible expensive
-#   comfortable laugh leg quiet strange meat usual bright empty fruit noise concert plate wet
-#   cake loud bread lift tower chocolate meal thin gate desk flower repair nowhere arrive grass
-#   wooden exam duck
+#   sound stand green step eat key football stage dog oil january lose seven walk door hospital
+#   listen sleep visit ball write station welcome sale sell clean train none beach wear choose
+#   trip drink doctor shop weather library ride glass partner bus metal village hill wood dinner
+#   cat garden patient bridge boss busy medicine quarter clothes flat terrible expensive
+#   comfortable laugh leg quiet strange meat usual bright fruit noise concert plate wet cake
+#   loud bread lift chocolate thin gate desk repair nowhere arrive grass wooden exam duck
 
 def q(sc,qu,right,wrong,tg,e,**kw):
     d=dict(q=qu,right=right,wrong=wrong,tg=[tg],e=e,**kw)
@@ -29,18 +28,18 @@ l1('a',[('F',"Good morning, Class 3. I know you all want to see our new hamster!
    "Where is the hamster's house?",('in front of the board','board'),[('by the door','door'),('by the window','window')],'detail','Kapının yanı gürültülü, pencere fazla sıcak: "his little house is in front of the board".'),
 l1('b',[('M',"Hello again! Is this cream for your father?"),('F',"No, he's much better now, thank you. And the baby's fine too. It's for our dog! He walked on some glass in the park, and now his foot hurts. The vet told me to buy this.")],
    'Who is the woman buying the cream for?',('her dog','dog'),[('her father','father'),('her baby','baby')],'detail','Babası iyileşmiş, bebek de iyi: "It\'s for our dog!".'),
-l1('c',[('M3',"Is it true that your train stopped in the snow for three hours? Did you walk to the next station?"),('F3',"No, it was too cold outside. We wanted to eat, but there was no food left. Then a man took out his guitar, and everybody danced between the seats!")],
-   'What did the people do when the train stopped?',('They danced on the train.','dance'),[('They walked in the snow.','walk'),('They ate a meal together.','eat')],'detail','Dışarısı çok soğuktu, yiyecek de kalmamıştı: "everybody danced between the seats".'),
+l1('c',[('M3',"Is it true that your train stopped in the snow for two hours? Did you sleep?"),('F3',"I tried, but the lights were too bright. And I ate my sandwiches before we left the station. Luckily, someone had some cards, so four of us had a game.")],
+   'What did the woman do when the train stopped?',('She played cards.','cards'),[('She slept.','asleep'),('She ate sandwiches.','sandwich')],'inference','Işıklar yüzünden uyuyamamış, sandviçini daha önce yemiş; birinde kart varmış: "four of us had a game".'),
 l1('d',[('F',"Are you playing the piano in the school concert?"),('M2',"No, Lotta's doing that. I asked for the big drum, but the teacher says I'm too loud already! So she gave me the trumpet. It's much louder than a drum, but I didn't tell her.")],
    'What is the boy going to play in the concert?',('the trumpet','trumpet'),[('the piano','piano'),('the drum','drum')],'detail','Piyanoyu Lotta çalıyor, davulu öğretmen vermemiş: "she gave me the trumpet".'),
-l1('e',[('M',"What about these high shoes for the wedding? They're beautiful."),('F2',"They are, but the party's on a beach, and I'd fall over in the sand. And it's too hot to wear my long boots. I'll take these open ones with the flower on top.")],
-   'Which shoes is the woman going to wear to the wedding?',('open shoes with a flower','open'),[('shoes with high heels','high'),('long boots','boots')],'detail','Yüksek topuklu kumda olmaz, çizme de sıcak tutar: "I\'ll take these open ones with the flower on top".'),
+l1('e',[('M',"What about these high shoes for the wedding? They're beautiful."),('F2',"They are, but the party's on a beach, and I can't walk on sand in those. It's too hot to wear my long boots, too. I'll take these flat sandals. I can dance in them all evening.")],
+   'Which shoes is the woman going to wear to the wedding?',('flat sandals','flat'),[('high heels','heels'),('long boots','long')],'detail','Yüksek topukluyla kumda yürünmez, çizme de sıcak tutar: "I\'ll take these flat sandals".'),
 l1('f',[('F',"Was your son afraid of the shark at the aquarium?"),('M',"It was asleep, so he was a bit bored! He wanted to hold a crab too, but he's too small. Then he found the octopus. It put one long arm on the glass, and he didn't want to go home.")],
    'What did the boy like best at the aquarium?',('the octopus','octopus'),[('the shark','shark'),('the crab','crab')],'inference','Köpekbalığı uyuyordu, yengeci tutmasına izin yoktu; ahtapotu bulunca "he didn\'t want to go home".'),
-l1('g',[('M2',"How did you all go down the snowy hill? On your skis?"),('F2',"They're too small for us now. And Dad broke the sledge last winter. But our new fridge came in a very big box. All three of us sat in it, and we went down really fast!")],
-   'How did the children go down the hill?',('in a big box','box'),[('on skis','skis'),('on a sledge','sledge')],'detail','Kayaklar küçük, kızak kırık: "our new fridge came in a very big box. All three of us sat in it".'),
-l1('h',[('M',"It's so quiet in here! Are the children asleep?"),('F3',"Nobody wanted to sleep today. And they can't paint, because we haven't got any paper. So I gave them all my empty milk boxes, and now they're building a tower. Shh! Don't open the door too fast.")],
-   'What are the children doing at the moment?',('building a tower','tower'),[('sleeping','sleep'),('painting','paint')],'detail','Kimse uyumak istememiş, resim için kağıt yok: "now they\'re building a tower".'),
+l1('g',[('M2',"How did you go down the hill on Sunday? On your skis?"),('F2',"No, they're too small for me now. I wanted to try my brother's snowboard, but he used it all day. So Dad and I took our old sledge. We went down together about ten times!")],
+   'How did the girl go down the hill?',('on a sledge','sled'),[('on skis','skiing'),('on a snowboard','snowboard')],'detail','Kayakları küçük gelmiş, snowboard bütün gün kardeşindeymiş: "Dad and I took our old sledge".'),
+l1('h',[('M',"It's so quiet in here! Are the children asleep?"),('F3',"Nobody wanted to sleep today. And they can't paint, because we haven't got any paper. So I gave them the box of wooden blocks, and now they're making a little town with houses and a bridge.")],
+   'What are the children doing at the moment?',('playing with blocks','blocks'),[('sleeping','nap'),('painting','pictures')],'detail','Kimse uyumak istememiş, resim için kağıt yok: "now they\'re making a little town".'),
 ],
 'L2':[
 q([('F',"Take one of these in the morning and one at night, always after food."),('M',"Thank you. I'm going to drive to the airport this evening. Is that all right?"),('F',"Mm, I wouldn't. They make some people very sleepy. Can you go by bus?")],

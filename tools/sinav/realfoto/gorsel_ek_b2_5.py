@@ -1,34 +1,34 @@
 # B2 Sınav 5 · Listening Part 1 çizim tarifleri ve konuşma fotoğrafları
-_pum='a lake shore with one tree, a smiling man with a moustache and '
-_car='a small car standing in a garage, a woman mechanic in overalls standing beside it and laughing, '
-_rad='a radio studio with one big microphone on a stand, a woman wearing headphones standing in front of it, '
-_roof='a sloping roof with one brick chimney, a woman roofer in a helmet sitting beside the chimney and '
-_wood='a clearing in a wood with three trees and a small camera tied to one tree trunk, in the middle '
-_house='a living room with a sofa and a floor lamp, a happy couple standing and looking at '
+_kit='a home kitchen with an oven, a smiling woman in an apron standing at the table, on the table '
+_car='an ordinary car parked in the street with its front door open, a man '
+_spo='the same slim man with a short beard, '
+_bui='the outside wall of a small house with a sloping roof, a builder on a ladder '
+_wood='a wood at night with two trees and a path, '
+_coup='a couple standing side by side and smiling in a house they are visiting, looking at '
 _dry='a dry cleaner\'s shop, a man standing behind a counter, beside him a clothes rail with one single thing hanging on it: '
 EK={
 'xb25-n1a-desk':None,'xb25-n1a-lift':None,'xb25-n1a-window':None,
-'xb25-n1b-boat':_pum+'a gigantic hollow pumpkin floating on the water, the man sitting inside it and paddling with a paddle',
-'xb25-n1b-face':_pum+'a gigantic pumpkin on the grass with a smiling face with big teeth carved in it, the man standing beside it holding a knife',
-'xb25-n1b-soup':_pum+'a gigantic steaming soup pot over a fire on the grass, half a pumpkin beside it, the man stirring the pot with a long spoon',
-'xb25-n1c-nuts':_car+'the bonnet open and a very big heap of walnuts and acorns filling the engine space and falling onto the floor',
-'xb25-n1c-pipe':_car+'the bonnet closed, a long exhaust pipe hanging down from the back of the car to the floor',
-'xb25-n1c-ball':_car+'the bonnet closed, the back door open and a large football rolling out of it',
-'xb25-n1d-umbrella':_rad+'holding a large open umbrella in front of the microphone',
-'xb25-n1d-gloves':_rad+'flapping a pair of long rubber gloves in front of the microphone',
-'xb25-n1d-sheet':_rad+'shaking a very large bedsheet together with a man in front of the microphone',
-'xb25-n1e-shoe':_roof+'pulling a big old lace-up shoe out of the chimney',
-'xb25-n1e-nest':_roof+'looking at a large bird\'s nest made of twigs that sits on top of the chimney',
-'xb25-n1e-kite':_roof+'pulling a large diamond-shaped kite with a long tail of bows out of the chimney',
-'xb25-n1f-dance':_wood+'a man in a suit and tie dancing with one leg and both arms in the air, a briefcase and a small radio on the ground',
-'xb25-n1f-fox':_wood+'a fox running with a big sandwich in its mouth',
-'xb25-n1f-badger':_wood+'a badger with a striped face standing beside a round hole in the ground',
-'xb25-n1g-tree':_house+'a thick tree trunk that grows up through the floor and out through the ceiling, with a few leafy branches',
-'xb25-n1g-pool':_house+'a small indoor swimming pool with a ladder in the middle of the floor',
-'xb25-n1g-fire':_house+'an enormous stone fireplace, taller than they are, with a burning log fire',
-'xb25-n1h-bear':_dry+'a big furry bear costume with a bear\'s head, open mouth and pointed teeth',
-'xb25-n1h-dress':_dry+'a long white wedding dress with a wide skirt and a veil',
-'xb25-n1h-uniform':_dry+'a soldier\'s uniform jacket with two rows of buttons and medals, with a peaked cap on top',
+'xb25-n1b-pie':_kit+'a round pie in a dish with one slice cut out',
+'xb25-n1b-bowl':_kit+'a cooking pot and two bowls of steaming soup',
+'xb25-n1b-lantern':_kit+'an ordinary football-sized pumpkin with a simple smiling face carved in it',
+'xb25-n1c-bottle':_car+'crouching beside it and taking an empty plastic drinks bottle from under the front seat',
+'xb25-n1c-exhaust':_car+'kneeling at the back of it and looking at an exhaust pipe that hangs down a little',
+'xb25-n1c-toyball':_car+'standing beside it and holding a child\'s small ball with a star on it',
+'xb25-n1d-swim':_spo+'swimming in a pool lane in goggles',
+'xb25-n1d-cycle':_spo+'riding a bicycle on a road in a helmet',
+'xb25-n1d-run':_spo+'running along a pavement in shorts and trainers',
+'xb25-n1e-gutter':_bui+'fitting a new piece of gutter along the edge of the roof, a drainpipe at the corner',
+'xb25-n1e-tiles':_bui+'laying new tiles on the roof',
+'xb25-n1e-pane':_bui+'repairing the frame of an upstairs window with a screwdriver',
+'xb25-n1f-owl':_wood+'an owl of normal size sitting on a branch',
+'xb25-n1f-foxwalk':_wood+'a fox walking along the path',
+'xb25-n1f-badgerhole':_wood+'a badger with a striped face standing beside a hole in the ground',
+'xb25-n1g-orchard':_coup+'a back garden with two fruit trees and some apples on the grass',
+'xb25-n1g-kitchen':_coup+'a large kitchen with many cupboards, a cooker and a long worktop',
+'xb25-n1g-hearth':_coup+'an ordinary living-room fireplace with a small fire and a shelf above it',
+'xb25-n1h-coat':_dry+'a long thick winter coat with a fur collar and large buttons',
+'xb25-n1h-gown':_dry+'a long white wedding dress',
+'xb25-n1h-suit':_dry+'a man\'s suit, jacket and trousers, with a tie',
 'xb25-s-1':'realistic photograph of several adults in office clothes and helmets riding bicycles to work along a cycle path next to a row of trees, one woman with a bag in the front basket of her bike',
 'xb25-s-2':'realistic photograph of long lines of cars standing in heavy traffic on a city road, in the nearest car a man at the wheel resting his head on his hand and looking bored',
 }

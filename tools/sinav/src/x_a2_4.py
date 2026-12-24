@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # A2 Sınav 4: karışık konular
-# Odak kelimeleri (core.js, A1/A2; 184):
+# Odak kelimeleri (core.js, A1/A2; 188):
 #   from they can people also see think because very work year day still many never life world
 #   great best love home always old high help own during game place school feel team keep family
 #   ever city few different however week start already bad water music job later open together
@@ -8,12 +8,12 @@
 #   wait special ask leave watch short low light age red check behind market easy street word
 #   field cost town price hear rest space beautiful perfect above happen star inside hour alone
 #   sound green eat fast key football dog oil enjoy january lose seven walk door hospital sleep
-#   ball write normal station fair welcome clean train wide beach wear choose drink shop weather
-#   ride bottom famous bus hill pull adult wild trouble dinner garden boss tea sport mountain
-#   quarter clothes flat boat terrible expensive restaurant holiday hole quiet journey strange
-#   usual bright breakfast customer empty guest noise wet height cake bike loud plastic wheel
-#   bread lift chocolate pocket desk flower wooden pound invite furniture exam climb swim stairs
-#   vegetable rubbish
+#   write normal station fair welcome clean train wide beach wear choose drink machine shop
+#   weather ride bottom famous bus hill pull adult wild trouble dinner garden boss busy tea
+#   sport mountain quarter clothes flat boat terrible expensive exercise restaurant holiday hole
+#   quiet journey strange usual bright breakfast customer empty guest noise wet height cake bike
+#   loud plastic wheel bread lift chocolate pocket desk flower delicious wooden pound invite
+#   furniture exam recipe climb swim stairs vegetable rubbish
 
 def q(sc,qu,right,wrong,tg,e,**kw):
     d=dict(q=qu,right=right,wrong=wrong,tg=[tg],e=e,**kw)
@@ -31,14 +31,14 @@ l1('b',[('F2',"Did you take your little brother on the big wheel at the fair?"),
    'What did the brothers go on at the fair?',('the wooden horses','horses'),[('the big wheel','wheel'),('the small cars','cars')],'detail','Dönme dolap rüzgar yüzünden kapalı, arabalar büyük çocuklar için: "So we rode the wooden horses".'),
 l1('c',[('M',"My aunt has a new flat, and I'd like to take her some roses."),('F',"They'll be dead in a week. What about this little lemon tree?"),('M',"She's never at home, so she'll forget to water it."),('F',"Then take this cactus. It hardly needs any water!"),('M',"Perfect!")],
    'What is the man going to give his aunt?',('a cactus','cactus'),[('some roses','roses'),('a lemon tree','lemon')],'detail','Güller bir haftada solar, limon ağacını sulamayı unutur; kaktüse "Perfect!" diyor.'),
-l1('d',[('M',"How was bowling with your grandmother?"),('F2',"Great! The ball was too heavy for one hand, and she can't get down on her knees. So she stood with her legs open and pushed the ball between them. Everybody laughed, but she won!")],
-   'How did the grandmother play?',('She pushed the ball between her legs.','legs'),[('She threw the ball with one hand.','hand'),('She played on her knees.','knees')],'detail','Top tek el için ağır, dizlerinin üstüne de çökemiyor: "pushed the ball between them".'),
-l1('e',[('M3',"Did you ask the woman upstairs about the noise?"),('F',"Yes. I thought that she was moving her furniture, but she's hardly got any! She jumps with a rope too, but only in the park. She's learning to dance, and she has to practise in her big shoes.")],
-   'What is the woman upstairs doing?',('She is dancing.','dance'),[('She is moving furniture.','sofa'),('She is jumping with a rope.','rope')],'detail','Neredeyse hiç eşyası yok, ipi de yalnızca parkta atlıyor: "She\'s learning to dance".'),
+l1('d',[('M',"Did you go bowling with your grandmother again on Saturday?"),('F2',"We wanted to, but it was raining hard, so we stayed at home. We couldn't find her cards. Then she took out the eggs and the chocolate, and we used her old recipe. It was delicious!")],
+   'What did the girl do with her grandmother on Saturday?',('She made a cake.','cake'),[('She played cards.','cards'),('She went bowling.','bowling')],'inference','Yağmur yüzünden bowlinge gidememişler, kartları da bulamamışlar; yumurta ve çikolatayla tarif yapmışlar: "we used her old recipe".'),
+l1('e',[('M3',"Did you ask the woman upstairs about the noise?"),('F',"Yes. I thought that she was moving her furniture, but she's hardly got any! She jumps with a rope too, but only in the park. She's learning to dance, and she has to practise every evening.")],
+   'What is the woman upstairs doing?',('She is dancing.','dancing'),[('She is moving furniture.','moving'),('She is jumping with a rope.','jumping')],'detail','Neredeyse hiç eşyası yok, ipi de yalnızca parkta atlıyor: "She\'s learning to dance".'),
 l1('f',[('F3',"Excuse me, have you still got the star balloon? My son saw it yesterday."),('M',"Sorry, I sold it an hour ago. This big fish is nice."),('F3',"He's already got a fish at home. Oh, look, he's pointing at the elephant. We'll take that one, please.")],
    'Which balloon does the boy get?',('the elephant','elephant'),[('the star','star'),('the fish','fish')],'detail','Yıldız satılmış, balıktan evde var: "he\'s pointing at the elephant. We\'ll take that one".'),
-l1('g',[('F',"How was your first day at the gym?"),('M',"Well, somebody was on the bike all morning, so I couldn't use it. Then I tried the weights, but I couldn't lift them. I lay down on a soft mat for a minute, and I woke up an hour later!")],
-   'What did the man do at the gym?',('He slept on a mat.','mat'),[('He rode a bike.','bike'),('He lifted weights.','weights')],'inference','Bisiklet doluydu, ağırlıkları kaldıramadı; mindere uzanıp uyumuş: "I woke up an hour later".'),
+l1('g',[('F',"How was your first day at the gym?"),('M',"It was good. I wanted to lift some weights, but there was no teacher to help me. There was always someone on the exercise bike. So I ran on the machine by the window for half an hour.")],
+   'What did the man do at the gym?',('He used the running machine.','running'),[('He used the exercise bike.','cycling'),('He lifted some weights.','lifting')],'detail','Ağırlık için yardım edecek öğretmen yoktu, bisiklet hep doluydu: "I ran on the machine by the window".'),
 l1('h',[('F',"Hello, I sent a letter here this morning, and I think I left something."),('M2',"Is it this umbrella?"),('F',"No, I didn't bring one. And I've got my bag. It's my daughter's toy bear."),('M2',"Ah, the bear! He's sitting on my desk. He's been a great help today.")],
    'What did the woman leave at the post office?',('a toy bear','bear'),[('an umbrella','umbrella'),('a bag','bag')],'detail','Şemsiye getirmemiş, çantası yanında: "It\'s my daughter\'s toy bear".'),
 ],
