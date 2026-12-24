@@ -10,3 +10,6 @@ Titles: sx görsellerinde tools/sinav/src/titles.py anahtarı da <id>.jpg olmal�
 4. Plan bitince (hepsi done:true) günlük görevi SİLME: yeni sınavlar eklendikçe plan yeniden dolar. Bekleyen yoksa sessizce bitir.
 5. İndirme "Farklı kaydet" penceresinde takılırsa: resme tıklayıp büyüt, zoom ile PNG yakala (resmin dışına tıklama; geri oku sohbetten çıkarır), hücreleri elle kes.
 6. Üretilen sahnede gerçek logo (ör. metro/durak amblemi) varsa sil.
+
+## Dinleme çizimleri: Canva yolu (24 Aralık 2026)
+Gemini limiti dolunca Canva bağlantısı kullanılır, tarz aynı çıkar: `generate-image` ile kare sayfada 3x3 çizim (satır = bir soru, istem örnekleri `duzen2_istem.json`), sonra "DAHeol8dIeM" tasarımında `update_fill` (kaydetmeden) 600 piksellik görüntüyü verir, `dilim3.py <dosya eki> 'a|b|c' 'd|e|f' 'g|h|i'` keser. Her sayfaya bakılır; zayıf çıkan çizim yeniden istenir. Eski sınavın yerine yazılan `src/x_<sv>_<n>.py`, çizimleri tamamlanınca build.py'de kendiliğinden devreye girer.
