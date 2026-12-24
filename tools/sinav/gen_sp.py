@@ -4,7 +4,9 @@ import os, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     from gen_svg import person, head, table
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','img','pet')
-def svg(n,s,bg):open(os.path.join(OUT,n+'.svg'),'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="{bg}"/>{s}</svg>\n')
+def svg(n,s,bg):
+    if os.path.exists(os.path.join(OUT,n+'.jpg')):return  # gerçek fotoğraf varsa çizimi üretme
+    open(os.path.join(OUT,n+'.svg'),'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="{bg}"/>{s}</svg>\n')
 R=lambda x,y,w,h,c,rx=0,e='':f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}" {e}/>'
 C=lambda x,y,r,c,e='':f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {e}/>'
 P=lambda d,s='none',w=0,f='none':f'<path d="{d}" stroke="{s}" stroke-width="{w}" fill="{f}" stroke-linecap="round" stroke-linejoin="round"/>'
