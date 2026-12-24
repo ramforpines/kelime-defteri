@@ -41,7 +41,6 @@ def mcq(eid,part,L,k,base=None):
         if q.get('x'):r['x']=q['x'];r['xs']=q.get('xs','sign')
         if q.get('xi'):r['xi']=q['xi']
         if q.get('im'):need(set(q['im'])==set(o),P+': im anahtarları şıklarla aynı olmalı');r['im']={k:img(v) for k,v in q['im'].items()}
-        if q.get('big'):r['big']=q['big']
         out.append(r)
     return out
 def sents(ps):return ' '.join(ps)

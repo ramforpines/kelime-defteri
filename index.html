@@ -239,7 +239,7 @@ nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft
 .opt kbd{font-family:var(--font-mono);font-size:.8rem;background:var(--surface2);border-radius:6px;display:grid;place-items:center;height:26px;color:var(--muted)}
 .opt:hover:not([disabled]){border-color:var(--accent)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.sgrid figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.sgrid img{display:block;width:100%;height:auto}.sgrid figcaption{padding:5px 8px}
-.opts.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.opts.ig.ib{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.opts.ig.ib1{grid-template-columns:minmax(0,320px);justify-content:center}.ib .opt.ip img,.xboard img{background:#fff}.xboard{margin:0 auto 10px;max-width:440px}.xboard img{display:block;width:100%;height:auto;border-radius:10px}.opt.ust{opacity:.5}.opt.ust .badge{white-space:nowrap;margin-left:6px}
+.opts.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.xboard img{background:#fff}.xboard{margin:0 auto 10px;max-width:440px}.xboard img{display:block;width:100%;height:auto;border-radius:10px}.opt.ust{opacity:.5}.opt.ust .badge{white-space:nowrap;margin-left:6px}
 .opt.ip{display:block;padding:6px;text-align:center}.opt.ip img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px}.opt.ip kbd{display:inline-grid;width:30px}
 .xsign{background:#1d4e89;color:#fff;border:5px solid #fff;outline:3px solid #1d4e89;border-radius:10px;padding:14px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;box-shadow:0 3px 8px #0004;margin-bottom:10px}.xsign h3{margin:0 0 6px;font-size:1.25rem;letter-spacing:2px;color:#ffd34d}.xsign p{margin:4px 0;font-size:1.02rem;line-height:1.45}
 .xphone{max-width:290px;margin:0 auto 12px;background:#111;border-radius:26px;padding:10px 7px 14px;box-shadow:0 3px 8px #0004}.xbar{color:#bbb;font-size:.72rem;display:flex;justify-content:space-between;padding:0 12px 6px}.xscr{background:#e9eef2;border-radius:16px;padding:10px 8px}.xbub{background:#fff;color:#222;border-radius:16px 16px 16px 4px;padding:9px 11px;font-size:.92rem;line-height:1.45;box-shadow:0 1px 2px #0002;white-space:normal}
@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-7308e19bd2.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-3332d005ab.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-293ac83013.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-3332d005ab.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.215.1';
+const APP_VERSION = '4.215.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4118,7 +4118,7 @@ function sxItems(p,owner){
   const ca=p.ty==='gap'?p.a:p.ty==='match'?p.q.map(q=>q.a):[],ug=ca.length>1&&new Set(ca).size===ca.length&&p.opts.length>=ca.length?++SXG:0;
   const out=[],pass=sxPara(p.p),pau=p.au?sxAud(owner+'-'+p.au):p.sc?sxAud(owner+'-'+p.id):null,psc=p.sc?sxScTxt(p.sc):null;
   const b=(n,o)=>Object.assign({k:p.k,nm:p.nm,ins:n===1?p.ins:'',n,pt:p.title||'Metin',au:pau,sc:psc,pass},ug?{ug}:null,o);
-  if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,big:q.big,xs:q.xs,xi:q.xi,a:q.a,tg:q.tg,e:q.e})));
+  if(p.ty==='mc')p.q.forEach((q,i)=>out.push(b(i+1,{pass:q.x?[q.x]:pass,pt:q.x?'Metin':(p.title||'Metin'),au:q.sc?sxAud(owner+'-'+q.id):pau,sc:q.sc?sxScTxt(q.sc):psc,q:q.q,o:q.o,im:q.im,xs:q.xs,xi:q.xi,a:q.a,tg:q.tg,e:q.e})));
   else if(p.ty==='match'){const lab=p.opts.map(o=>o[0]),ps=pass||(p.opts.some(o=>o[2])?p.opts.map(o=>o[1]==='Paragraph '+o[0]?o[0]+'. '+o[2]:o[0]+'. '+o[1]+(o[2]?': '+o[2]:'')):null);
     p.q.forEach((q,i)=>out.push(b(i+1,{pass:ps,pt:p.pl||p.title||'Metinler',q:q.q,o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(q.a),tg:q.tg,e:q.e})))}
   else if(p.ty==='gap'){const lab=p.opts.map(o=>o[0]);p.a.forEach((a,i)=>out.push(b(i+1,{q:'Boşluk ('+(i+1)+') için hangisi uygun?',o:p.opts.map(o=>o[1]),lab,a:lab.indexOf(a),tg:p.tg[i],e:p.e[i]})))}
@@ -4269,7 +4269,7 @@ function vSxRun(){
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.q)}</div><div><span class="badge" style="font-size:1rem;letter-spacing:.06em">${esc(it.kw)}</span></div>
      <div lang="en" style="font-size:1.05rem;line-height:1.6">${esc(it.s2)}</div>`:it.q.length>160?`<div lang="en" style="line-height:1.6;margin:4px 0 12px;padding:10px 12px;border-left:3px solid var(--accent)">${it.q.includes(': ')?`<b>${esc(it.q.slice(0,it.q.indexOf(': ')))}</b><br>${esc(it.q.slice(it.q.indexOf(': ')+2))}`:esc(it.q)}</div>`:`<h2 lang="en" style="white-space:pre-line">${esc(it.q)}</h2>`;
   const ans=it.txt?`<div class="row"><input id="sxans" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${L('Cevabını yaz','Type your answer')}" value="${esc(ua||'')}" style="flex:1;min-width:0"><button class="btn primary" data-act="sx-text">${L('Kaydet','Save')}</button></div>`
-    :it.im?`<div class="opts ig${it.big?it.big===2?' ib ib1':' ib':''}" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}${/\.(jpg|png)$/.test(it.im[o])?'':'.svg'}?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
+    :it.im?`<div class="opts ig" lang="en">${it.o.map((o,i)=>`<button class="opt ip" data-act="sx-ans" data-v="${i}" aria-label="${esc(sxLab(it,i)+': '+o)}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><img src="img/pet/${esc(it.im[o])}${/\.(jpg|png)$/.test(it.im[o])?'':'.svg'}?v=${APP_VERSION}" alt="${esc(o)}"><kbd>${esc(sxLab(it,i))}</kbd></button>`).join('')}</div>`
     :`<div class="opts" lang="en">${it.o.map((o,i)=>{const us=sxUsed(Q,A,Q.i,i);return`<button class="opt${us>=0?' ust':''}" data-act="sx-ans" data-v="${i}" style="${ua===i?'border-color:var(--accent);background:rgba(80,120,255,.12)':''}"><kbd>${esc(sxLab(it,i))}</kbd><span>${esc(o)}${us>=0?` <span class="badge">${L('Soru','Question')} ${us+1}</span>`:''}</span></button>`}).join('')}</div>${it.ug&&ua!=null?`<div class="small muted" style="margin-top:6px">${L('Seçimi kaldırmak için aynı seçeneğe yeniden dokun.','Tap your choice again to clear it.')}</div>`:''}`;
   return head+`<div class="card qcard"><div class="row" style="margin-bottom:8px;justify-content:space-between"><span class="badge">${esc(it.nm)} · ${it.n}</span><span class="small muted">${Q.i+1}/${tot}</span></div>
   ${it.ins?`<div class="small muted" style="margin-bottom:8px">${esc(it.ins)}</div>`:''}${au}

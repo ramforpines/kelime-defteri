@@ -15,7 +15,7 @@ def q(sc,qu,right,wrong,tg,e,**kw):
     return d
 def l1(n,sc,qu,right,wrong,tg,e):
     # right/wrong: (şık, resim adı)
-    return q(sc,qu,right[0],[w[0] for w in wrong],tg,e,im={o:'xb22-n1%s-%s'%(n,f) for o,f in [right]+wrong},big=2 if n=='a' else 1)   # 2: yazılı harita, tek sütun
+    return q(sc,qu,right[0],[w[0] for w in wrong],tg,e,im={o:'xb22-n1%s-%s'%(n,f) for o,f in [right]+wrong})
 
 X={'id':'b2-2','lv':'B2','t':'Sınav 2','duzen':2,
 'L1':[

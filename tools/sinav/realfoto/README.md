@@ -5,7 +5,7 @@ Titles: sx görsellerinde tools/sinav/src/titles.py anahtarı da <id>.jpg olmal�
 
 ## Yeni format sınavlar (src/x_*.py): otomatik
 1. Sınav yazılınca tarifler `gorsel_x.py`'ye eklenir, `python3 plan_x.py` eksikleri plan.json'a yazar (günde 10).
-2. plan.json'daki `sayfa-NN` kayıtları bir sorunun yan yana 3 sahnesidir (eskiden 9'lu), fotoğraf değil. Aynı yöntem: istemi ver, indir, `python3 apply.py sayfa-NN <dosya>`; betik hücrelere böler. Ardından üretilen PNG'lere tek tek bak: `items` sırası ve tarifle uyuşmayan, kesilmiş ya da yazılı çizim varsa sayfayı yeniden üret.
+2. plan.json'daki `sayfa-NN` kayıtları iki sorunun 6 sade çizimidir (3 sütun, 2 satır), fotoğraf ya da karakalem değil. Aynı yöntem: istemi ver, indir, `python3 apply.py sayfa-NN <dosya>`; betik hücrelere böler. Ardından üretilen PNG'lere tek tek bak: `items` sırası ve tarifle uyuşmayan, kesilmiş ya da yazılı çizim varsa sayfayı yeniden üret.
 3. `oto` kayıtlarda kaynak dosya değişmez, eski SVG silinir; `build.py --no-audio` yeni uzantıyı kendisi bulur.
 4. Plan bitince (hepsi done:true) günlük görevi SİLME: yeni sınavlar eklendikçe plan yeniden dolar. Bekleyen yoksa sessizce bitir.
 5. İndirme "Farklı kaydet" penceresinde takılırsa: resme tıklayıp büyüt, zoom ile PNG yakala (resmin dışına tıklama; geri oku sohbetten çıkarır), hücreleri elle kes.
