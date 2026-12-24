@@ -1,6 +1,6 @@
 # Eski sınavları baştan yazma (11 sınav) · DUZEN2_TALIMAT.md'ye ek
 Bu 11 sınavın eski içeriği KULLANILMAZ (eski dosyayı okuma, metin alma). L1, L2, L3, L4, L5, R1, R2, R3, R4, R5 hepsi SIFIRDAN yazılır. DUZEN2_TALIMAT'taki "KALIR" ve "L4 kaydına dokunma" bu sınavlarda geçersizdir; geri kalan her kural (uzunluk, şık, çizim, tabela, bitirme sırası) aynen geçerli.
-Yapı `src/x_b2_2.py` ile birebir aynı. L2, R2, R3'ün alanları ve ölçüsü için FX_KILAVUZ.md ve kendi seviyendeki örnek (A2: x_a2_3, B1: ikisinin arası (A2 örneği + b2_2; dil B1), B2: x_b2_2, C1: bekleyen/x_c1_2).
+Yapı `src/x_b2_2.py` ile birebir aynı. L2, R2, R3'ün alanları ve ölçüsü için FX_KILAVUZ.md ve kendi seviyendeki örnek (A2: x_a2_3, B1: ikisinin arası (A2 örneği + b2_2; dil B1), B2: x_b2_2, C1: x_c1_2).
 - `X`'te `'id':'b1-1','lv':'B1','t':'Sınav 1','duzen':2` olur; **`S` YAZMA** (konuşma eskiden kalır, fotoğrafları hazır).
 - L4: 7 not, hepsi 4 alanlı; cevaplar kayıtta aynen geçer; kayıt seviyeye göre A2 190-240, B1 260-330, B2 340-420, C1 400-480 kelime. Yanlışlar okunuşu yakın.
 - B1 ölçüleri: L1 48-65 · L3 kayıt 400-480, soru 9-20, şık 6-13 · L5 55-72, şık 7-14 · R4 kişi 42-56, metin 75-98 · R5 yarı 215-265, cümle 8-18 kelime.
