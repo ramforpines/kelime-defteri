@@ -92,8 +92,8 @@ def apply(X):
     r3['q']+=R3N;r3.update(nm=nm('Okuma',3,'52–58'),ins='Metni oku ve her soru için doğru seçeneği işaretle.')
     X['sec']={'L':{'min':35,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45,'parts':[r1,r2,r3,S1,S2,G1,G2]},'S':X['sec']['S']}
     X['v']=2
-    img=[['🏖️','Resim 1: Güneşli bir günde kumsalda iki çocuk kumdan kale yapıyor.','pet/sp-beach','A girl and a boy are making a sandcastle on a sunny beach. There is a boat on the sea.'],
-         ['⛄','Resim 2: Karlı dağlarda iki kişi kardan adamın yanında.','pet/sp-snow','Two people are standing next to a snowman in the snowy mountains.']]
+    img=[['🏖️','Resim 1: Güneşli bir günde kumsalda iki çocuk kumdan kale yapıyor.','pet/sp-beach.jpg','A girl and a boy are making a sandcastle on a sunny beach. There is a boat on the sea.'],
+         ['⛄','Resim 2: Karlı dağlarda iki kişi kardan adamın yanında.','pet/sp-snow.jpg','Two people are standing next to a snowman in the snowy mountains.']]
     speaking(X,'a2x',
      "Hello, my name is Elif and I'm fifteen years old. I'm from Turkey and I live in Bursa with my family. There are four people in my family: my mother, my father, my little brother and me. My mother is a nurse and my father works in a bank. I'm a student and my favourite subject is English, because I like learning new words. In my free time I like playing basketball and listening to music. At the weekend I usually meet my friends, and we go to the park or watch a film. I also help my mother in the kitchen sometimes. In the future I want to be a doctor, because I like helping people.",
      img,"Look at the two pictures. Say what you can see. Then say which place you would like to visit, and why.",

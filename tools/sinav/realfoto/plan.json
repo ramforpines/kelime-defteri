@@ -498,5 +498,357 @@
   "prompt": "Create an image: people of different ages painting a colourful abstract mural together on a street wall, realistic photograph, natural light, landscape 3:2, no text, no logos, no watermark",
   "day": 7,
   "done": false
+ },
+ {
+  "id": "sp-beach",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a girl and a boy are making a sandcastle on a sunny beach with a boat on the sea",
+  "day": 0,
+  "done": true
+ },
+ {
+  "id": "sp-snow",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two people are standing next to a snowman in the snowy mountains",
+  "day": 0,
+  "done": true
+ },
+ {
+  "id": "g3-p2-run",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man runs through a park early in the morning as the sun comes up",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g3-p2-night",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young woman studies at a desk by lamp light, with the moon outside the window",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g4-s2-city",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man stands on a small balcony of a tall block of flats in a busy city with cars and a bus below",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g4-s2-village",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works in the garden of a small house in a village with hills and trees behind it",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g5-s2-lab",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two students are doing an experiment in a laboratory. There are glass tubes and a microscope on the table",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g5-s2-park",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person is outdoors, looking at plants and insects with a magnifying glass",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g6-p2-classroom",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a teacher stands by a board in a classroom and several students sit at their desks",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g6-p2-online",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person sits alone at a desk at home and follows a lesson on a laptop",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g7-p2-plant",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a group of volunteers plant young trees together in a field",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g7-p2-watch",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young man sits alone beside a lake and watches birds through binoculars",
+  "day": 8,
+  "done": false
+ },
+ {
+  "id": "g8-p2-home",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a woman works alone on a laptop at a table at home, with a cat next to her",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g8-p2-office",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: three colleagues sit around a table in an office in front of a large chart",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g3-p3-run",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a person runs along a path in a park",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g3-p3-read",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a person reads a book in an armchair",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g3-p3-cook",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a person in an apron cooks in a kitchen",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g3-p3-game",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two people play a board game at a table",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g3-p3-garden",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a person waters plants in a garden",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g4-s3-trees",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a person plants a young tree beside a street",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g4-s3-playground",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a playground with a slide and a swing",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g4-s3-racks",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: bicycles are parked in racks on a pavement",
+  "day": 9,
+  "done": false
+ },
+ {
+  "id": "g4-s3-market",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a market stall with a striped roof sells fruit and vegetables",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g4-s3-books",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a small box on a post holds books that people can share",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g5-s3-planetarium",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: people sit under a dome and look at stars and planets",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g5-s3-show",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a scientist does a colourful experiment in front of an audience",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g5-s3-walk",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two people walk among trees and look at nature",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g5-s3-talk",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a scientist gives a talk next to a screen while students listen",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g5-s3-invent",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: students build machines at a table, and there is a prize cup",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g6-p3-library",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: tall shelves full of books with a reading table",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g6-p3-computers",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a row of computers on a long desk",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g6-p3-garden",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: vegetables growing in raised beds with a watering can",
+  "day": 10,
+  "done": false
+ },
+ {
+  "id": "g6-p3-sport",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: balls, a tennis racket and a basketball hoop",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g6-p3-art",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: an easel with a painting, paints and brushes",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g7-p3-bins",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: three coloured recycling bins stand in a row",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g7-p3-bikes",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: bicycles are parked in a rack outside a school",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g7-p3-garden",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: vegetables grow in wooden boxes in a school garden",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g7-p3-birds",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a wooden bird box hangs on a tree with a small bird beside it",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g7-p3-swap",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: clothes hang on a rail at a clothes swap",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g8-p3-fair",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: two visitors talk to a person at a stand at a jobs fair",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g8-p3-course",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a teacher stands next to a student who is learning on a computer",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g8-p3-factory",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: young people in safety helmets visit a factory with a machine",
+  "day": 11,
+  "done": false
+ },
+ {
+  "id": "g8-p3-shop",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a young person serves a customer at a shop counter",
+  "day": 12,
+  "done": false
+ },
+ {
+  "id": "g8-p3-video",
+  "dir": "pet",
+  "w": 640,
+  "prompt": "Create an image: a realistic photograph in 3:2 landscape format, natural lighting, no text, no logos, no watermark: a large screen shows a video with a play button and a person speaking",
+  "day": 12,
+  "done": false
  }
 ]
