@@ -248,8 +248,13 @@ if errs:
     print('\n'.join('HATA: '+e for e in errs));sys.exit(1)
 AD=os.path.join(ROOT,'audio','sx');os.makedirs(AD,exist_ok=True)
 if '--no-audio' not in sys.argv:
-    k=None;todo=[]
+    k=None;todo=[];import sesler as S2
+    SINAV={X['id']+'-'+i:(X['id'],i,p['k']) for X in exams for p in X['sec']['L']['parts'] for i in ([p['id']] if p.get('sc') else [q['id'] for q in p['q'] if q.get('sc')])}
     for name,sc in audio:
+        if name in SINAV:   # sınav kayıtları: sesler.py (hocanın temposu, çoğunluk Amerikan)
+            P=S2.plan(*SINAV[name],sc);sig=S2.imza(sc,P);mp3=os.path.join(AD,name+'.mp3');sg=mp3+'.sig'
+            if not(os.path.exists(mp3) and os.path.exists(sg) and open(sg).read()==sig):todo.append((name,sc,mp3,sg,sig))
+            continue
         sc=diversify(name,sc)
         sig=hashlib.sha1(json.dumps([sc,'n2'],ensure_ascii=False).encode()).hexdigest()[:16]
         mp3=os.path.join(AD,name+'.mp3');sg=mp3+'.sig'
@@ -258,6 +263,8 @@ if '--no-audio' not in sys.argv:
     for name,sc,mp3,sg,sig in todo:
         if k is None:
             sys.path.insert(0,os.path.join(HERE,'..','tts'));import natural as N;k=1
+        if name in SINAV:
+            S2.uret(*SINAV[name],sc,mp3);open(sg,'w').write(sig);print('ses:',name,flush=True);continue
         N.dialog(sc,{x:vlang(x) for x in VOICE},0.92 if name[:2] in('a2','b1') or name[1:3] in('a2','b1') else 0.98,name,mp3)
         open(sg,'w').write(sig);print('ses:',name,flush=True)
     keep=set(n+'.mp3' for n in names)|set(n+'.mp3.sig' for n in names)
