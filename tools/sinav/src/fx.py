@@ -101,13 +101,13 @@ def build(X):
         out5.append(dict(k='R5',ti='Reading Part 5',ty='gap',title=X['R5']['title'],nm='Okuma Part 5 (%d. bölüm) · Soru %d–%d'%(n+1,c,c+2),ins='Metindeki boşluklara uyan cümleleri seç. Bir cümle fazladır.',
           p=v['p'],opts=[['ABCD'[i],t] for i,t in enumerate(S2)],a=L,tg=[['coherence']]*3,e=[g[1] for g in v['gaps']]));c+=3
     if not X.get('S'):   # yeniden yazılan eski sınav: konuşma bölümünü build.py eskisinden alır
-        return {'id':eid,'t':X['t'],'v':2,'sec':{'L':{'min':35 if lv=='A2' else 40,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45 if lv in('A2','B1') else 60,'parts':[r1,r2,r3]+out4+out5}}}
+        return {'id':eid,'t':X['t'],'v':2,'sec':{'L':{'min':{'A2':35,'B1':40}.get(lv,50),'parts':[l1,l2,l3,l4,l5]},'R':{'min':45 if lv in('A2','B1') else 60,'parts':[r1,r2,r3]+out4+out5}}}
     S=X['S'];need(len(S['pics'])==2 and len(S['gq'])==3,eid+' S: 2 resim, 3 yol gösteren soru')
     pre=s.rstrip('-')
     sp=[{'id':pre+'-f1','p':1,'t':'Part 1 · Kendini tanıtma (6 puan)','ins':'Hazırlık süresi yok. Yaklaşık 2 dakika kendini tanıt.','prep':0,'q':[["Introduce yourself. Say where you are from, what you do, what you like doing in your free time and what your plans are for the future.",120,['my name is','I come from','in my free time','in the future','because'],S['intro']]]},
      {'id':pre+'-f2','p':2,'t':'Part 2 · İki resim: anlat, seç, gerekçelendir (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş.','prep':60,'img':[['🖼️','Resim %d: '%(i+1)+x[1],'pet/'+img(x[0]),x[2]] for i,x in enumerate(S['pics'])],'q':[[S['pic_q'],120,['in the first picture','whereas','both','I would choose','because'],S['pic_model']]]},
      {'id':pre+'-f3','p':3,'t':'Part 3 · Görüş bildirme (12 puan)','ins':'1 dakika hazırlan, sonra yaklaşık 2 dakika konuş. Görüşünü neden ve örneklerle destekle. Takılırsan alttaki üç soru yol gösterir; hepsini cevaplaman gerekmez.','prep':60,'gq':S['gq'],'q':[[S['op_q'],120,['in my opinion','for example','on the other hand','that is why','to sum up'],S['op_model']]]}]
-    return {'id':eid,'t':X['t'],'v':2,'sec':{'L':{'min':35 if lv=='A2' else 40,'parts':[l1,l2,l3,l4,l5]},'R':{'min':45 if lv in('A2','B1') else 60,'parts':[r1,r2,r3]+out4+out5},'S':{'min':8,'parts':sp}}}
+    return {'id':eid,'t':X['t'],'v':2,'sec':{'L':{'min':{'A2':35,'B1':40}.get(lv,50),'parts':[l1,l2,l3,l4,l5]},'R':{'min':45 if lv in('A2','B1') else 60,'parts':[r1,r2,r3]+out4+out5},'S':{'min':8,'parts':sp}}}
 def plain(E):
     """cevapsız düz metin (kör okuma) ve ayrı anahtar"""
     o=[];key=[]
