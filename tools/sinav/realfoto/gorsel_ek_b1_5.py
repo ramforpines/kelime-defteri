@@ -1,10 +1,11 @@
 _B='the same middle-aged man sitting in a barber chair in front of a round mirror, a barber with scissors standing next to him, '
 _C='a medium-sized dog standing next to a chair in a living room, '
 _D='a football pitch with two players and one goal, '
-_E='a teenage boy with a fishing rod standing on a wooden pier, a few simple waves, '
 _F='a man and a woman in a street with the same large wooden table, '
 _G='a garden with one big tree and two small flowers, an old man standing next to the tree, '
 _H='a woman in a simple room with a desk and one plant, '
+_yeni_e='a wooden pier by the sea with one bench and nobody there, on the bench '
+_olagan=', simple everyday scene, realistic everyday sizes'
 EK={
 'xb15-n1a-lake':None,'xb15-n1a-harbour':None,'xb15-n1a-hill':None,
 'xb15-n1b-none':_B+'the man has a completely smooth face with no beard and no moustache',
@@ -13,12 +14,9 @@ EK={
 'xb15-n1c-shirt':_C+'wearing a striped football shirt that covers its body and the top of its legs',
 'xb15-n1c-collar':_C+'wearing a very large cone-shaped plastic collar around its head',
 'xb15-n1c-bandage':_C+'with a thick white bandage around one front leg',
-'xb15-n1d-fox':_D+'a fox with a big bushy tail running across the grass, the players running after it',
-'xb15-n1d-goal':_D+'the goal lying flat on its side on the ground with its net, the players looking at it',
-'xb15-n1d-rain':_D+'very heavy rain falling from a dark cloud, large puddles on the grass',
-'xb15-n1e-umbrella':_E+'an open umbrella hanging from the fishing line',
-'xb15-n1e-fish':_E+'a very big fish hanging from the fishing line',
-'xb15-n1e-boot':_E+'an old tall boot hanging from the fishing line',
+'xb15-n1d-dogpitch':_D+'an ordinary medium-sized dog running across the grass, the players running after it, simple everyday scene, realistic everyday sizes',
+'xb15-n1d-goaldown':_D+'the goal fallen over and lying on the ground, the players standing beside it, simple everyday scene, realistic everyday sizes',
+'xb15-n1d-heavyrain':_D+'heavy rain falling, a few puddles on the grass, the players wet, simple everyday scene, realistic everyday sizes',
 'xb15-n1f-cart':_F+'the table standing on a flat two-wheeled market cart which they are pushing',
 'xb15-n1f-car':_F+'the table tied upside down on the roof of a small car, the couple standing next to it',
 'xb15-n1f-carry':_F+'the couple walking and carrying the table between them, one at each end',
@@ -28,4 +26,7 @@ EK={
 'xb15-n1h-ball':_H+'sitting on a very large round exercise ball at the desk',
 'xb15-n1h-floor':_H+'lying on her back on the floor with her lower legs resting on a chair',
 'xb15-n1h-bar':_H+'hanging by both hands from a bar fixed across the top of a doorway',
+'xb15-n1e-jacket':_yeni_e+'a jacket left lying over the back'+_olagan,
+'xb15-n1e-phone':_yeni_e+'a mobile phone left lying on the seat'+_olagan,
+'xb15-n1e-rod':_yeni_e+'a fishing rod left leaning against the seat'+_olagan,
 }

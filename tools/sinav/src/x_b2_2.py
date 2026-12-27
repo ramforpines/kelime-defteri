@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 # B2 Sınav 2 · ana tema: İnsan davranışı
-# Odak kelimeleri (core.js, B2; 96):
-#   dull proportion accurate actual advance aggressive amaze anticipate anxious approach arise associate
-#   assume attempt bargain bitter bound brief capable cell circumstance comfort committee concentration
-#   concern confidence criticism curious decline defend delay delight dig display excite excuse
-#   firm forecast frequent gradual handle harm hesitate instance lively overall overcome patience
-#   pause permanent preparation realistic rely remark reserve rush settle shade silence slight
-#   slip stretch strike sum surround swear tear trace trial unite whereas yawn
-#   overlap modest psychology combat choir sociology exotic exhaust worthwhile overlook compose arrogant
-#   miserable delete differ dread elder quarrel being workplace nowadays miracle parachute terrified
+# Odak kelimeleri (core.js, B2; 98):
+#   reputation accurate actual aggressive amaze anticipate anxious approach associate assume
+#   attempt bargain bitter bound brief capable cell comfort committee concentration confidence
+#   cope dare decline delay delight deny dozen exception excite excuse firm forecast gradual
+#   harm hesitate impatient instance lane lively loan minimum obtain origin overall overcome
+#   patience pause pile realistic relief rely remark reserve ridiculous rival settle shade
+#   shelter silence slight slip split spoil squeeze steady steep stretch strike trace unite
+#   volume whoever overlap psychology combat summit tutor exotic corridor exhaust worthwhile
+#   puzzle candle cite overlook miserable astonish differ dread elder fool lower quarrel being
+#   miracle parachute raft
 def q(sc,qu,right,wrong,tg,e,**kw):
     d=dict(q=qu,right=right,wrong=wrong,tg=[tg],e=e,**kw)
     if sc:d['sc']=sc
@@ -33,8 +34,8 @@ l1('f',[('F',"People often remember the wallets we left at bus stops, and yes, t
    "What happened in the researcher's latest study?",('A person stood looking up at a building.','lookup'),[('A wallet was left at a bus stop.','wallet'),('A person dropped some papers.','papers')],'detail','Cüzdan geçen yılki çalışma, kağıt düşürme yalnızca fikirdi: "For this study, all we did was ask one person to stop ... and stare up".'),
 l1('g',[('M',"I hardly recognised your desk. What happened to all those piles of paper, and the three mugs?"),('F',"I know. I read that a tidy desk helps you think, so I cleared away everything but the laptop and a plant."),('M',"And does it help?"),('F',"I lasted a week. It was like working in a hotel. The papers are gone for good, but my family photos are back, and so is the second screen.")],
    "What does the woman's desk look like now?",('two screens and some photos','photos'),[('only a laptop and a plant','empty'),('covered with papers and mugs','messy')],'inference','Boş masaya yalnızca bir hafta dayanmış; kağıtlar gitmiş, fotoğraflar ve ikinci ekran dönmüş: "my family photos are back".'),
-l1('h',[('F',"Everyone expected the weather to ruin the wedding, and the tent did shake a bit, but it held. The band were late, and the drummer had left half his drums at home, which my aunt still complains about. But if you ask what people actually laughed at, it's the moment when we all turned round for the photograph and there was the dog, with both front feet on the table, finishing the cake.")],
-   'What did the wedding guests find funny?',('the dog eating the cake','dog'),[('the tent falling down','tent'),('the drummer without his drums','drum')],'inference','Çadır ayakta kalmış, davulcuya teyzesi kızmış; gülünen an köpeğin pastayı bitirmesi: "what people actually laughed at".'),
+l1('h',[('F',"Everyone said nice things about the food, and so they should, considering what it cost, but I doubt anybody will remember it next year. The band were good, too, once they'd turned the volume down. What people keep ringing me about, though, is something my brother put together. Mum and Dad in their school uniforms, our old blue car, all of us on the beach in nineteen ninety-four. Half the room was laughing, the other half crying.")],
+   'What did the wedding guests like best?',('a show of old family photos', 'slides'),[('the music played by the band', 'band'), ('the food that was served', 'food')],'inference','Yemek ve müzik beğenilmiş ama herkesin aradığı şey kardeşinin hazırladığı eski aile fotoğrafları: "Mum and Dad in their school uniforms".'),
 ],
 'L2':[
 q([('F',"Honestly, I don't know why I bother offering my seat any more. This morning I stood up for an elderly man on the bus, and he looked at me as though I'd insulted him. He said he was perfectly capable of standing, thank you. I spent the rest of the journey not knowing where to look.")],
@@ -133,7 +134,7 @@ dict(right='open',wrong=['able','ready','likely'],tg=['collocation'],e='Ardında
 ]),
 'R3':dict(title='My year of saying yes',p=[
 'The rule was simple. For twelve months, if somebody invited me to do something that was legal, affordable and not obviously dangerous, I would say yes. I was thirty-four, I worked from home, and I had become extremely skilled at excuses. When a friend remarked, without any unkindness, that she had stopped asking me to things because she already knew the answer, I could not get the sentence out of my head.',
-'People imagine that such a year is full of parachute jumps and midnight flights to exotic places. Mine began with a neighbour asking me to help him sort eight hundred jam jars. Much of what followed was equally unglamorous: a committee about dog litter, a cousin\'s amateur opera, five a.m. at a bird reserve in freezing fog. I had expected to feel brave. Mostly I felt mildly inconvenienced, and then, somewhere around the second hour, surprisingly content.',
+'People imagine that such a year is full of parachute jumps and midnight flights to exotic places. Mine began with a neighbour asking me to help him sort eighty jam jars. Much of what followed was equally unglamorous: a committee about dog litter, a cousin\'s amateur opera, five a.m. at a bird reserve in freezing fog. I had expected to feel brave. Mostly I felt mildly inconvenienced, and then, somewhere around the second hour, surprisingly content.',
 'What I had not anticipated was how much I had relied on my own predictions. I used to decline things because I knew I would hate them. Yet my forecasts turned out to be hopeless. The evening of folk dancing that I dreaded was one of the happiest of the year, while a weekend by the sea with old university friends, which I had looked forward to, left me miserable. I am not saying that my judgement is worthless, only that it had been passing sentence on things it had never examined.',
 'The experiment also had an ugly side. By June I was exhausted. I agreed to look after a colleague\'s rabbit on the same day that I had promised to help my father move house, and I let them both down. Saying yes to everyone, it turns out, is a fine way of being unreliable. There was also a man at a networking event who understood my rule rather too well and kept inventing favours. I added an amendment: I could refuse anyone who was using the yes against me.',
 'When the year ended, friends asked whether I would carry on. I will not. I have gone back to saying no, and I enjoy it enormously. The difference is that I now pause first and ask myself whether I am refusing the thing or merely refusing the effort of putting on my shoes. The second is nearly always a bad reason. The friend who had stopped asking has started again. Last week she invited me to a talk on the history of drains. I hesitated for a long moment, and then I went to find my coat.'],

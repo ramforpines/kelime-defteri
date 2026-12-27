@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 # B1 Sınav 3
-# Odak kelimeleri (core.js, B1; 71):
-#   used found set though within private worth tried trust staff pressure damage planning waste agent
-#   apart proud stick shoot emergency plenty proper path planned giant tiny hang admit tight calm hidden
-#   hardly battery breath chest appointment hunt improvement practical sudden string entrance silly pan
-#   fitness remind flood ruin throat alarm peaceful breathe pie gentle shy hurry drum freeze advise
-#   statue halfway retire collar sore receipt bark wardrobe glove daytime aloud canoe
+# Odak kelimeleri (core.js, B1; 70):
+#   used found set though within private worth tried trust staff pressure damage planning waste
+#   agent apart proud stick shoot emergency plenty proper path planned tiny hang admit tight calm
+#   hidden hardly battery breath chest appointment hunt improvement practical sudden string entrance
+#   silly pan fitness remind flood ruin throat alarm peaceful breathe pie gentle shy hurry freeze
+#   advise statue halfway retire collar sore receipt bark wardrobe glove daytime aloud canoe baker
 def q(sc,qu,right,wrong,tg,e,**kw):
     d=dict(q=qu,right=right,wrong=wrong,tg=[tg],e=e,**kw)
     if sc:d['sc']=sc
@@ -26,12 +26,12 @@ l1('d',[('F2',"Did you find your keys in the end?"),('M2',"I emptied every coat 
    'Where were the keys?',('in the fridge','fridge'),[('behind the sofa','sofa'),('in a coat pocket','coat')],'inference','Cepler boş, koltuğun arkasından yalnızca kalem ve bisküvi çıkmış; anahtarlar sütün yanındaymış: "there they were, next to the milk".'),
 l1('e',[('F',"What on earth happened in here? Did you burn the pie?"),('M3',"The pie's perfect, Mum. It came out ten minutes ago. And I watched the milk, so it didn't boil over like last week."),('F',"So why are you holding the mop?"),('M3',"I picked up the big bowl of soup, and my hands were wet. Most of it's still under the table.")],
    'What happened in the kitchen today?',('Some soup fell on the floor.','soup'),[('The pie burned in the oven.','pie'),('The milk boiled over.','milk')],'inference','Turta kusursuz, süt geçen hafta taşmış; bugün çorba kasesi ıslak elinden kaymış: "Most of it\'s still under the table".'),
-l1('f',[('F3',"There was an empty stone in the middle of our square for years. The mayor wanted his own grandfather on it, sitting on a horse. An artist offered us a giant fish, because we're a fishing town, but it cost far too much. Then people remembered Rosa, who sold bread on that corner for fifty years. And there she is now, with her basket.")],
-   'Which statue is in the square now?',('a woman with a basket','woman'),[('a man on a horse','horse'),('a very big fish','fish')],'detail','Atlı adam belediye başkanının isteği, balık çok pahalı; sonunda ekmekçi Rosa seçilmiş: "there she is now, with her basket".'),
+l1('f',[('F3',"There was an empty stone in the middle of our square for years. The mayor wanted his own grandfather on it, sitting on a horse. Other people asked for a fisherman, but there's already one down at the harbour. Then somebody remembered Rosa the baker, who sold bread there for fifty years. And there she is now, with her basket.")],
+   'Which statue is in the square now?',('a woman with a basket','bread'),[('a man on a horse','rider'),('a fisherman','fisherman')],'detail','Atlı adam belediye başkanının isteği, balıkçı heykeli limanda zaten var; sonunda ekmekçi Rosa seçilmiş: "there she is now, with her basket".'),
 l1('g',[('F',"Did you sleep well, sir? The road's quite busy."),('M2',"Not one car after ten. And your birds are lovely, but they don't start until five. I opened my window because it was warm, and then I found the pond in your garden. There must be thirty of them in there, all small and green, and they all wanted to talk to me!")],
    'What kept the man awake?',('some frogs','frogs'),[('the traffic','traffic'),('some birds','birds')],'inference','Yoldan araba geçmemiş, kuşlar beşte başlıyor; ses bahçedeki göletten geliyor: "There must be thirty of them in there".'),
-l1('h',[('M3',"Is your grandmother still learning to drive?"),('F3',"She passed her test in May, and then she got bored. So she joined a knitting group, but she says they only talked about their knees. Now there's a drum kit in her bedroom, and a young man comes to teach her twice a week. The neighbours have been very patient, but I think they miss the knitting.")],
-   'What is the grandmother learning to do now?',('play the drums','drums'),[('drive a car','drive'),('knit clothes','knit')],'detail','Sürücü sınavını mayısta geçmiş, örgü grubundan sıkılmış: "Now there\'s a drum kit in her bedroom".'),
+l1('h',[('M3',"Is your grandmother still learning to drive?"),('F3',"She passed her test in May, and then she got bored. So she joined a knitting group, but she says they only talked about their knees. Now a young man comes to the house twice a week. She practises every morning, and we know her two songs by heart! She says that the black keys are the hardest.")],
+   'What is the grandmother learning to do now?',('play the piano','piano'),[('drive a car','driving'),('knit clothes','knitting')],'inference','Sürücü sınavını mayısta geçmiş, örgü grubundan sıkılmış; şimdi iki şarkı çalıyor: "the black keys are the hardest".'),
 ],
 'L2':[
 q([('M',"So, what did you think of the flat?"),('F',"The kitchen's lovely, and it's cheaper than the last one we saw. But did you hear the lorries?"),('M',"We could keep the windows closed."),('F',"In August? No. I'd rather pay a bit more and sleep at night. Let's ring the agent and see what else she's got.")],
@@ -52,12 +52,12 @@ q([('F',"My daughter gave me a watch that counts my steps. At first I walked rou
   'What does the woman say about the watch?','It was making her behave in a silly way.',['It helped her to enjoy looking at the trees.','It stopped counting before ten thousand steps.'],'attitude','Gece yarısı mutfakta dolanmasına yol açmış: "It was crazy". Ağaçlara saati bıraktıktan sonra bakıyor.'),
 ],
 'L3':dict(sc=[
-('M',"My guest this morning is Nuria Campos, who has been a firefighter for eleven years. Nuria, why did you choose this job?"),
+('M',"My guest this morning is Nuria Campos, who has been a firefighter for twelve years. Nuria, why did you choose this job?"),
 ('F',"My uncle was a firefighter, so people think he talked me into it. In fact, he told me not to do it! And yes, as a child I waved at every fire engine that passed. But I was already a student when our town was flooded, and I watched a small team carry my neighbours out of their homes, one by one. They were so calm. The next day I asked for a form."),
 ('M',"Was the training hard?"),
 ('F',"I'd been a swimmer, so I was used to being tired, and running with heavy equipment was fine. I'd expected to be afraid on the high ladder, but I wasn't. What I really hated was wearing the mask in a dark room. All you can hear is your own breath. It took me months to feel comfortable."),
 ('M',"What's a normal day like?"),
-('F',"People imagine that we fight fires from morning to night, but some weeks there isn't a single one. We do go to road accidents, and there's the famous cat in the tree, which I've seen twice in eleven years! Most of our hours, though, go on checking things: our engines, our ladders, the alarms in schools and shops."),
+('F',"People imagine that we fight fires from morning to night, but some weeks there isn't a single one. We do go to road accidents, and there's the famous cat in the tree, which I've seen twice in twelve years! Most of our hours, though, go on checking things: our engines, our ladders, the alarms in schools and shops."),
 ('M',"Which call do you still think about?"),
 ('F',"There was a fire at a paint factory that was in all the newspapers. But the one that stays with me is much smaller. An old man had left a pan on the cooker. The kitchen was black, but he wasn't hurt. He was shaking, though, so I sat on the stairs with him, and we talked about his garden for an hour. Nobody had taught me that part of the job."),
 ('M',"Has it been difficult to be a woman in the team?"),
@@ -154,7 +154,7 @@ texts=[
 ('Hillside Dog School',"Leave your dog with us for two weeks and take home a different animal! Our trainers work with each dog for three hours a day, and it will soon walk politely beside you, come when you call and stop pulling. There is plenty of space to run, and we send you photos and a short film every weekend. The dogs sleep together in one large, warm room, and most of them love it. Owners cannot visit during the course. We can also collect your dog from your home if you live in town.")]),
 dict(ins='Açık havada spor yapmak isteyen üç kişi ya da grubun her birine en uygun grubu bul. Bir grup fazladır.',people=[
 ('Olga and Ruth: These two friends stopped working last year and now have their mornings free. They would like to move more, but Ruth has a bad knee and must keep to flat ground. They do not want to feel like the oldest people in the group, and they love a chat afterwards.','Lakeside Walkers','Sabah, dümdüz yol, çoğu altmış yaş üstü ve sonrasında kahve: {X}. Wheels Together öğleden sonra ve yokuşlu.'),
-('The Mensah family: Kofi and Abena want to try a new sport together with their sons, who are eight and eleven. They are all good swimmers. They can only come at weekends, and the boys have a football match at two every Saturday and Sunday. They do not want to buy any equipment.','River Paddlers','Hafta sonu sabahı, yedi yaşından büyük çocuklara açık, malzeme veriliyor: {X}. Wheels Together\'da kendi bisikletin gerekiyor.'),
+('The Mensah family: Kofi and Abena want to try a new sport together with their sons, who are eight and ten. They are all good swimmers. They can only come at weekends, and the boys have a football match at two every Saturday and Sunday. They do not want to buy any equipment.','River Paddlers','Hafta sonu sabahı, yedi yaşından büyük çocuklara açık, malzeme veriliyor: {X}. Wheels Together\'da kendi bisikletin gerekiyor.'),
 ('Kenji: Kenji has just moved to the town and does not know anybody yet. He finishes work at six. He wants to improve his fitness, so he is looking for something hard, not a gentle walk with a chat. He would also like to have a race to prepare for.','Hill Runners','Akşam 7\'de, zor antrenman ve kasımda yarış: {X}. Wheels Together "not a race" diyor.')],
 texts=[
 ('Lakeside Walkers',"Put on some comfortable shoes and join us every Tuesday and Friday at half past nine. We follow the path around the lake, which is five kilometres long and completely flat, and there are benches if you need a rest. Nobody is left behind. Most of our members are over sixty, and some are over eighty, so you will never feel too old or too slow. When we get back, we have coffee and cake at the boat house, and that often takes longer than the walk! There is nothing to pay."),
@@ -163,8 +163,8 @@ texts=[
 ('Wheels Together',"This friendly cycling group is open to everyone from nine to ninety. We go out on Wednesday evenings and on Saturday afternoons, and we usually do about twenty kilometres. There are a few hills, but we wait for each other at the top. Remember, it is a ride and not a race! Halfway round we always stop at a café for a drink and a long talk. You need your own bike and a helmet. It is a lovely way to meet people if you are new in town.")])],
 'R5':dict(title='The market that wakes up after dark',parts=[
 dict(p=[
-"At four in the afternoon, Canal Street looks like any other street behind a railway station. There are a few parked cars, a closed bank and a cat that is sleeping on a wall. (1) ______ By five the cars have gone, and by six you can hardly see the ground. There are long tables, coloured lights and boxes of fruit, and a man is trying to hang two hundred pairs of socks on one piece of string.",
-"The night market began eleven years ago. The summers had become so hot that people did not want to go shopping in the daytime. One evening a farmer called Rosa put a lamp on her table and stayed until late, because she did not want to take her tomatoes home again. (2) ______ Within a month there were thirty tables, and the town decided to close the street to traffic every Friday night.",
+"At four in the afternoon, Canal Street looks like any other street behind a railway station. There are a few parked cars, a closed bank and a cat that is sleeping on a wall. (1) ______ By five the cars have gone, and by six you can hardly see the ground. There are long tables, coloured lights and boxes of fruit, and a man is hanging pairs of socks on a long piece of string.",
+"The night market began nine years ago. The summers had become so hot that people did not want to go shopping in the daytime. One evening a farmer called Rosa put a lamp on her table and stayed until late, because she did not want to take her tomatoes home again. (2) ______ Within a month there were thirty tables, and the town decided to close the street to traffic every Friday night.",
 "Not everybody was pleased at first. The people who lived above the shops could not sleep, and the owner of the supermarket was afraid that he would lose his customers. (3) ______ The music now stops at eleven, and the supermarket has a table of its own, where it sells ice and cold drinks. The owner says that Friday has become his best day of the week."],
 gaps=[
 ("Then the first small vans arrive, and everything begins to change.",'Sessiz sokaktan kalabalığa geçiş; "By five the cars have gone" değişimin devamı.'),
@@ -174,7 +174,7 @@ extra="For the same reason, the station is now closed to passengers at weekends.
 dict(p=[
 "What brings people back every week, though, is the food. The smell reaches you before the lights do: hot bread, onions, corn, chocolate. Some visitors have dinner at home first, and they are always sorry. (1) ______ You can have soup at the first table, fish at the fourth and something sweet at the end, and there will still be enough money in your pocket for the bus.",
 "But there is one corner that sells nothing to eat. A retired teacher called Mr Osei sits there under a very bright lamp and repairs umbrellas. He asks for very little money, and he never hurries. (2) ______ They sit around him on plastic chairs, hold things for him and tell him their news. He says that he has repaired about three thousand umbrellas and has heard twice as many stories.",
-"Around midnight the lights begin to go out, one after another. For many regular visitors this is the best moment of all, because the sellers do not want to carry heavy boxes back to their vans. (3) ______ I once went home with nine melons, and I was very proud of myself until I remembered that I live on the fourth floor. By one o'clock the street is clean and peaceful again, and the cat is back on its wall."],
+"Around midnight the lights begin to go out, one after another. For many regular visitors this is the best moment of all, because the sellers do not want to carry heavy boxes back to their vans. (3) ______ I once went home with three melons, and I was very proud of myself until I remembered that I live on the fourth floor. By one o'clock the street is clean and peaceful again, and the cat is back on its wall."],
 gaps=[
 ("It is much better to arrive hungry and to buy a little at a time.",'Evde yiyip gelenler pişman; "a little at a time" ardından gelen çorba, balık, tatlı sırasıyla açılıyor.'),
 ("His customers, however, do not seem to mind the wait at all.",'"never hurries" ile bağlanıyor; sonraki "They sit around him" bu müşteriler.'),

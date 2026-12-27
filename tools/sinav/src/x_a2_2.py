@@ -143,7 +143,7 @@ R1=[
   'It is Monday and you are cold at an outside table. What can you do?','get a blanket for nothing',['pay £2 to use a heater','take a blanket from the door'],['detail','inference'],
   "Isıtıcı yalnızca cuma; battaniye ücretsiz ve garsondan isteniyor."),
  t(3,'pool','OUTDOOR POOL\nOpen June to September, 9 am to 7 pm\nUnder 10s must come with an adult.\nWe close when there is a storm.',
-  'Who can swim here on a sunny morning in July?','a boy of eight with his mum',['a boy of eight with a friend','a man who comes at 8 am'],['inference','must-have-to-should'],
+  'Who can swim here on a sunny morning in July?','a boy of eight with his mum',['a boy of eight with his sister','a man who comes at 8 am'],['inference','must-have-to-should'],
   "10 yaş altı yetişkinle gelmeli ve havuz saat 9'da açılıyor."),
  t(4,'stand','SKI LIFT\nOpen 9 am to 3.30 pm\nClosed in strong wind\nNo tickets here. Buy them at the hotel.',
   'It is a calm day at 2 pm. What must a skier without a ticket do first?','go to the hotel to get one',['pay a worker next to the lift','wait until the next morning'],['detail','must-have-to-should'],

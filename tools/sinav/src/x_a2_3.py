@@ -120,7 +120,7 @@ q(None,'Ben wants to take this train with his dog one Sunday in May. What is tru
  'In 1858, an American, Hymen Lipman, put a pencil and a rubber (8) ______. Now people could write and correct mistakes with one thing. The pencil is cheap and simple, but it is still (9) ______ all over the world.'],
  gaps=[
  dict(right='found',wrong=['looked','knew','felt'],tg=['collocation'],e="Yer altında bir madde bulmak: \"found a strange black material\". \"looked\" nesne için \"at\" ister."),
- dict(right='mark',wrong=['draw','write','sign'],tg=['vocab'],e="Koyunları işaretlemek: \"mark their sheep\". \"draw\" koyunun resmini çizmek olur, anlam vermez."),
+ dict(right='mark',wrong=['show','write','sign'],tg=['vocab'],e="Koyunları işaretlemek: \"mark their sheep\". \"draw\" koyunun resmini çizmek olur, anlam vermez."),
  dict(right='call',wrong=['say','tell','speak'],tg=['collocation'],e="\"call + nesne + ad\" kalıbı: \"call the middle of a pencil the lead\"."),
  dict(right='For',wrong=['Because','From','By'],tg=['collocation'],e="Kalıp: \"For this reason\"."),
  dict(right='idea',wrong=['mind','advice','opinion'],tg=['collocation'],e="\"had a new idea\": yeni bir fikri vardı; arkasından yöntem anlatılıyor."),
