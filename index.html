@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.221.1';
+const APP_VERSION = '4.221.2';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1143,7 +1143,8 @@ function mergeStates(a,b){
   Object.keys(ot.days||{}).forEach(k=>{const x=m.days[k],y=ot.days[k],nt=q=>q?(q.p||0)+(q.adj||0):0;
     if(!x){m.tp=Math.max(0,(m.tp||0)+nt(y));m.days[k]=y;return}
     let z;
-    if(x.ev||y.ev)z=mergeDay(x,y);else if((y.a|0)>(x.a|0))z=y;else return;
+    /* 21 günden eski gün: olay kaydı cihazlardan birinde silinmiş olabilir; olayları yeniden toplamak günü iki kez sayardı, büyük olan alınır */
+    if((x.ev&&y.ev)||((x.ev||y.ev)&&k>=addDays(today(),-EV_DAYS-1)))z=mergeDay(x,y);else if((y.a|0)>(x.a|0))z=y;else return;
     m.tp=Math.max(0,(m.tp||0)+nt(z)-nt(x));m.days[k]=z});   // gün başka cihazdan alınırsa/birleşirse farkı toplam puana da yansıt   // gün başka cihazdan alınırsa farkı toplam puana da yansıt
   devMig(m);devMig(ot);m.lvd=deepMax(m.lvd,ot.lvd);if(m.std||ot.std)m.std=deepMax(m.std||{},ot.std||{});devSync(m);   // seviye ve tür istatistiği: cihaz dilimleri birleşir, toplam yeniden hesaplanır
   m.dl=Object.assign({},ot.dl||{},m.dl||{});Object.keys(ot.dl||{}).forEach(k=>{const x=m.dl[k],y=ot.dl[k];if(x&&y){x.s=x.s||y.s;x.p=x.p||y.p;x.rf=x.rf||y.rf}});
@@ -1227,7 +1228,7 @@ setInterval(()=>{if(!document.hidden&&UI.tab==='today')loadStats()},JIT(90000));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){appPing();loadStats()}});
 let POOLN=null;
 /* soru sayısı: tüm sözlüğün soru türlerini cihazda saymak 10+ sn sürüyor; sürüm hazırlanırken sayılıp buraya yazılır (POOL_Q) */
-const POOL_Q=70764;
+const POOL_Q=93271;
 function poolCount(){
   if(!POOLN){POOLN={w:W.length,q:POOL_Q}}
   return POOLN;
@@ -1243,7 +1244,7 @@ function statsCard(){
   return`<div class="card stack" style="margin-top:12px"><b>Uygulama genelinde</b><div class="small muted">Tüm kullanıcıların toplamı. Kendi rakamların Ben → İstatistik'te.</div>
   <div class="kpis">${k(s.online,'şu an çevrimiçi')}${k(s.dau,'bugün giren kullanıcı')}${k(s.users,'kayıtlı kullanıcı')}</div>
   <div class="kpis">${k(s.solved_today,'bugün çözülen soru')}${k(s.solved_total,'şimdiye kadar çözülen soru')}${k(acc,'% doğru cevap oranı')}</div>
-  <div class="kpis">${k(s.learned_today,'bugün öğrenilen kelime')}${k(s.learned_total,'toplam öğrenilen kelime')}${k(s.best_streak,'en uzun seri (gün)')}</div>
+  <div class="kpis">${k(s.learned_today,'bugün öğrenilen kelime')}${k(s.learned_total,'toplam öğrenilen kelime')}${k(s.best_streak,'süren en uzun seri (gün)')}</div>
   <div class="kpis">${k(s.duels_today,'bugün oynanan düello')}${k(s.duels_total,'şimdiye kadar düello')}${k(s.msgs_today,'bugün sohbet mesajı')}</div>
   <div class="kpis">${k(poolCount().q,'uygulamadaki soru (kelime testleri)')}${k(poolCount().w,'uygulamadaki kelime')}</div>
   ${s.leader?`<div class="small">🏆 Günün lideri: <b>${esc(s.leader.name)}</b> · ${nf(Math.round(s.leader.pts))} puan</div>`:''}
@@ -1278,15 +1279,17 @@ function adminStatsCard(){
   const k=(v,l)=>`<div class="kpi"><b>${nf(Math.round((+v||0)*10)/10)}</b><span>${l}</span></div>`;
   const ser=s.series||[],mx=f=>Math.max(1,...ser.map(x=>x[f]||0));
   const spark=(f,l)=>{const m=mx(f);return`<div class="stack" style="gap:2px"><span class="small muted">${l} (son 14 gün)</span><div style="display:flex;align-items:flex-end;gap:3px;height:42px">${ser.map(x=>`<span title="${x.d}: ${x[f]}" style="flex:1;background:var(--accent);opacity:.85;border-radius:2px 2px 0 0;height:${Math.max(2,Math.round((x[f]||0)/m*100))}%"></span>`).join('')}</div></div>`};
+  /* günlük aktif: o gün soru çözenler. Eski 'active' yalnız SON girilen günü sayıyordu, geçmiş günleri eksik gösterir; çizilmez */
+  const sv=(A.solved||[]).slice(-14),sm=Math.max(1,...sv.map(x=>+x.u||0)),sSol=sv.length&&sv[0].u!=null?`<div class="stack" style="gap:2px"><span class="small muted">Soru çözen kullanıcı (son 14 gün)</span><div style="display:flex;align-items:flex-end;gap:3px;height:42px">${sv.map(x=>`<span title="${x.d}: ${x.u}" style="flex:1;background:var(--accent);opacity:.85;border-radius:2px 2px 0 0;height:${Math.max(2,Math.round((+x.u||0)/sm*100))}%"></span>`).join('')}</div></div>`:'';
   return`<div class="card stack">${head}
-  <div class="kpis">${k(s.online,'çevrimiçi (2 dk)')}${k(s.online15,'son 15 dk')}${k(s.dau,'bugün aktif')}</div>
-  <div class="kpis">${k(s.wau,'7 gün aktif')}${k(s.mau,'30 gün aktif')}${k(s.total,'toplam hesap')}</div>
+  <div class="kpis">${k(s.online,'çevrimiçi (2 dk)')}${k(s.online15,'son 15 dk')}${k(s.dau,'bugün giren')}</div>
+  <div class="kpis">${k(s.wau,'son 7 günde giren')}${k(s.mau,'son 30 günde giren')}${k(s.total,'toplam hesap')}</div>
   <div class="kpis">${k(s.pending,'onay bekleyen')}${k(s.new_today,'bugün kayıt')}${k(s.new_7d,'7 günde kayıt')}</div>
   <div class="kpis">${k(s.never,'hiç çalışmayan')}${k(s.fb_open,'yeni geri bildirim')}${k(s.avg_points,'ort. puan')}</div>
   <div class="kpis">${k(s.duels_done,'biten düello')}${k(s.duels_active,'süren düello')}${k(s.duel_queue,'kuyrukta')}</div>
   <div class="kpis">${k(s.msgs_total,'genel mesaj')}${k(s.dms_total,'özel mesaj')}${k(s.dms_today,'bugün özel')}</div>
   ${solvedChart()}
-  ${spark('active','Aktif kullanıcı')}${spark('joined','Yeni kayıt')}${spark('duels','Düello')}${spark('msgs','Genel sohbet mesajı')}
+  ${sSol}${spark('joined','Yeni kayıt')}${spark('duels','Düello')}${spark('msgs','Genel sohbet mesajı')}
   ${(s.top_today||[]).length?`<div class="stack" style="gap:2px"><span class="small muted">Bugünün ilk 5'i</span>${s.top_today.map((x,i)=>`<div class="small">${i+1}. <b>${esc(x.name)}</b>${x.un?` <span class="muted">@${esc(x.un)}</span>`:''} · ${nf(Math.round(x.pts))} puan · ${x.cor}/${x.ans} doğru</div>`).join('')}</div>`:''}</div>`;
 }
 async function refreshBoard(){
@@ -1894,8 +1897,8 @@ function vFlags(){
 function vHelp(){
   const sec=(t,b,open)=>`<details class="card small" ${open?'open':''}><summary style="cursor:pointer;font-weight:700;font-size:1rem">${t}</summary><div class="stack" style="margin-top:10px;line-height:1.5">${b}</div></details>`;
   const li=a=>'<ul style="margin:0;padding-left:20px">'+a.map(x=>'<li style="margin-bottom:4px">'+x+'</li>').join('')+'</ul>';
-  const oc={};let on=0;try{gcoreBase().forEach(k=>{const w=BYWORD.get(k);if(w){const l=w.level==='A2'?'B1':w.level;oc[l]=(oc[l]||0)+1;on++}})}catch(e){}
-  const ocTxt=['B1','B2','C1','C2'].filter(l=>oc[l]).map(l=>l+'\'den '+nf(Math.round(oc[l]/10)*10)).join(', ');
+  const oc={};let on=0;try{gcoreBase().forEach(k=>{const w=BYWORD.get(k);if(w){const l=w.level;oc[l]=(oc[l]||0)+1;on++}})}catch(e){}
+  const ocTxt=['A1','A2','B1','B2','C1','C2'].filter(l=>oc[l]).map(l=>l+'\'den '+nf(Math.round(oc[l]/10)*10)).join(', ');
   return`<div class="card stack"><div class="muted small">Uygulamanın tüm bölümleri ve kuralları burada. Başlıklara dokunarak aç.</div></div>
   ${sec('🧭 Menüler',li([
     '<b>Bugün</b>: günün hedefi, "Bugünün testini başlat" ve testin nereden geldiği, 🎯 Odak kartı, günün 3 kelimesi, seviye tespiti hatırlatması, bu haftaki sıran, dünün ve geçen haftanın lideri. Puan kesintisi riskin varsa "Bugün bitmeden" uyarısı ve son 14 gündeki cezaların listesi de burada.',
@@ -1908,12 +1911,12 @@ function vHelp(){
     'Bugün sekmesinde günün hedefini ve "Bugünün testini başlat" düğmesini görürsün. Her gün birkaç test çözmen yeter.',
     'Çalışma → <b>Test</b>: soru sayısını (10–40), seviyeyi (A1–C2, birden fazla seçilebilir) ve kelime türünü (birden fazla seçilebilir) seçip istediğin zaman test çözersin.',
     'Çalışma → <b>Sözlük</b>: '+nf(Math.floor(W.length/1000)*1000)+'\'den fazla kayıt; <b>Kelimeler</b> ve <b>İfadeler</b> (phrasal verb, deyim, kolokasyon) diye iki sekme. Kelimeye dokunarak açarsın.',
-    '<b>🎯 Odak modu</b>: '+nf(Math.floor(W.length/1000)*1000)+'\'den fazla kayıt yerine en sık kullanılan '+nf(Math.floor(on/100)*100)+'+ kelime ve ifadelik listeyle çalış; listeyi kendine göre düzenleyebilirsin. Yeni hesaplarda açık başlar; Bugün sayfasındaki Odak kartından açıp kapatırsın.',
+    '<b>🎯 Odak modu</b>: '+nf(Math.floor(W.length/1000)*1000)+'\'den fazla kayıt yerine İngilizce hocalarının belirttiği kaynaklardaki '+nf(on)+' kelimelik listeyle çalış; listeyi kendine göre düzenleyebilirsin. Yeni hesaplarda açık başlar; Bugün sayfasındaki Odak kartından açıp kapatırsın.',
     'İlk girişte yönetici onayı gerekebilir. Onaylanınca sıralamaya girer, sohbete ve düelloya katılırsın.',
     'Seviyeni bilmiyorsan Çalışma → Sınav → <b>Seviye tespiti</b> ile başla; sonuçta hangi konulara çalışman gerektiği de çıkar.',
     'İlerlemen hesabına kaydedilir. Başka cihazda aynı kullanıcı adı ve şifreyle girince kaldığın yerden devam edersin.']),true)}
   ${sec('🎯 Odak modu',li([
-    '<b>Ne işe yarar</b>: sözlükteki her şeyi değil, en çok işine yarayacak kelime ve ifadeleri öğrenmen için seçilmiş bir liste: yaklaşık '+ocTxt+'. En sık kullanılan kelimelerden ve günlük dilde çok geçen ifadelerden (phrasal verb, kalıp) oluşur; Türkçesiyle neredeyse aynı olan kelimeler listeye alınmaz.',
+    '<b>Ne işe yarar</b>: sözlükteki her şeyi değil, İngilizce hocalarının belirttiği kaynaklarda geçen '+nf(on)+' kelimeyi öğrenmen için hazırlanmış liste. Seviyelere göre yaklaşık: '+ocTxt+'.',
     '<b>Açmak / kapatmak</b>: Bugün sayfasındaki 🎯 Odak modu kartından, ya da Sözlük ve Test ekranındaki "Tüm sözlük / 🎯 Odak" seçiminden. Ayar her yerde ortaktır ve hesabına kaydedilir. Yeni hesaplarda açık başlar.',
     '<b>Açıkken</b>: Bugünün testindeki ve Test sekmesindeki yeni kelimeler yalnız bu listeden, karışık gelir. Tekrar, Yanlış defteri ve düello değişmez; sözlükte her şey aranabilir.',
     '<b>Listeyi sen düzenle</b>: liste senindir; istemediğin kelimeyi çıkar, öğrenmek istediğini ekle. Sözlükte kelimeyi açınca "🎯 Odağa ekle" ya da "🎯 Odakta · çıkar" düğmesi vardır; Sözlük\'teki "➕ Odak dışı" filtresi listede olmayanları gösterir. Bu değişiklik yalnız seni etkiler ve hesabına kaydedilir.',
@@ -1973,8 +1976,8 @@ function vHelp(){
     '<b>Doğru cevap</b> = seviye katsayısı × soru türü katsayısı. Seviye katsayıları: '+LEVELS.map(l=>l+' × '+COEF[l]).join(', ')+'. Örnek cümle, yakın/karşıt anlam gibi türlerin katsayısı biraz daha yüksektir.',
     '<b>Bonuslar</b>: yeni kelimeyi öğrenmek +2 × seviye katsayısı, tekrar listesinden kelime çıkarmak +1 × seviye katsayısı, günlük hedefi tamamlamak +10, üstüne seri gün sayısı kadar ek bonus (en fazla +10; yani 10\u201320 puan).',
     '<b>Günlük soru puanı sınırı</b>: Sorulardan, bonuslardan ve tekrar listesinden bir günde en fazla '+QCAP+' puan kazanırsın. Düello puanları bu sınıra girmez.',
-    '<b>Yanlış cevap cezası</b>: Altın (1000 puan), Platin ve Zümrüt liglerinde yanlış cevap, doğru cevap puanının dörtte birini düşürür. Elmas ve üstünde doğru bilseydin alacağın puanın tamamını düşürür; doğruluğun %50\'nin altına düşerse puanın azalır. Günlük puan sıfırın altına inmez.',
-    '<b>Günlük hedef</b>: Ayarlar\'dan seçtiğin doğru cevap sayısıdır (20, 30, 50, 80 ya da 100); asgari hedefin altına inemez. Tamamlayınca 10–20 puan bonus alırsın (10 + seri gün sayısı, en fazla +10).',
+    '<b>Yanlış cevap cezası</b>: Altın (1000 puan), Platin ve Zümrüt liglerinde yanlış cevap, doğru cevap puanının dörtte birini düşürür. Elmas ve üstünde doğru bilseydin alacağın puanın tamamını düşürür; doğruluğun %50\'nin altına düşerse puanın azalır. Yanlış cevaplar günlük puanını sıfırın altına indirmez.',
+    '<b>Günlük hedef</b>: liginin günlük asgari hedefiyle aynıdır, ayrıca seçilmez. Tamamlayınca 10–20 puan bonus alırsın (10 + seri gün sayısı, en fazla +10).',
     '<b>Günlük asgari hedef</b> ligine göre belirlenir: Zümrüt\'ün altında günde 20, Zümrüt\'te 35, Elmas ve üstünde 50 doğru (lig, dereceli galibiyet şartı dahil gerçek ligindir). Tutturduğun her gün serini (🔥) bir artırır. Tutturmadığın her gün toplam puanından <b>%5 kesilir</b>. Bugün ekranı gün bitmeden ne kadar kaybedeceğini önceden gösterir.',
     '<b>İzin günü</b>: haftada 1 gün (Elmas ve üstünde 2 gün) asgari hedefi tutturamasan da puan kesilmez, seri bozulmaz. Otomatik kullanılır; kalan hakkını Bugün ekranında görürsün. Hafta Pazartesi başlar. Aynı hak, zorunlu dereceli maç cezası için de geçerlidir.',
     '<b>Günün kelimeleri</b>: Odak listesinden günde 3 kelime (B1, B2 ve C1\'den birer tane, 24 saat aynı kalır). Bunların soruları testlerde her 10 soruda 1 tane çıkar (30 soruluk bugünün testinde 3). Bugünün testinde her zaman; kendi kurduğun testte kelimeler seçtiğin seviye ve türe uyuyorsa.',
@@ -1992,7 +1995,7 @@ function vHelp(){
     '<b>Flamalar</b>: dünün birincisi ertesi gün boyunca altın defne dallı flama, geçen haftanın birincisi yeni hafta boyunca yoncalı altın flama taşır (ikisi de varsa yan yana görünür). Ayrıca yönetici bazı kullanıcılara özel flama verir. Flamalar profil satırında ve kartında görünür; üzerine gelince ne olduğu yazar.',
     '<b>Ödül bildirimi</b>: yeni rozet, çerçeve, avatar, flama ya da dereceli düello ödülü kazandığın anda ekranın ortasında bir kart açılır: ödülün ne olduğu, neden kazandığın ve ne kadar süre geçerli olduğu yazar. Test ya da düello sürerken kart bekler, bitince açılır. Her ödül bir kez gösterilir.']))}
   ${sec('📊 İstatistik',li([
-    'Ben → <b>İstatistik</b>: günlük ve haftalık özetin, son 14 gün grafiğin ve seviyelere göre ilerlemen (Kelimeler / İfadeler / Hepsi ayrı ayrı).',
+    'Ben → <b>İstatistik</b>: bugünkü, bu haftaki ve toplam puanın, son 14 gün grafiğin ve seviyelere göre ilerlemen (Kelimeler / İfadeler / Hepsi ayrı ayrı).',
     '<b>Çalışma planı önerisi</b>: en zayıf olduğun 3 soru türünü (en az 15 cevap verdiğin türlerden), tekrar bekleyen kelime sayısını ve günlük hedefinle son 14 günün ortalamasını gösterir.',
     '<b>🎯 Odak listesi</b>: listeden seviye seviye ne kadarını öğrendiğin ve son 14 günün hızıyla kalanın yaklaşık kaç gün süreceği.',
     '<b>Soru türlerine göre başarı</b>: 7 grup (Anlam, Eş/zıt anlam, Cümlede kullanım, Dilbilgisi, Karıştırılanlar, Kalıplar, Gramer); gruba dokununca alt türler açılır. Renk: yeşil %80+, sarı %60–79, kırmızı %60 altı.',
@@ -5261,10 +5264,10 @@ function vStatsMore(){
   const pos=pk.map(k=>stBar(P[k][0],P[k][1],esc(TYPE_TR[k]||k))).join('');
   // Odak ilerlemesi ve tempo
   coreInit();const cl={},ct={};CORESET.forEach(x=>{const w=BYWORD.get(x);if(!w)return;const l=w.level;ct[l]=(ct[l]||0)+1;if(S.learned[x])cl[l]=(cl[l]||0)+1});   // kullanıcının eklediği kelimeler kendi seviyesinde sayılır
-  let n14=0;for(let i=0;i<14;i++){const d=S.days[addDays(today(),-i)];if(d)n14+=d.n|0}
+  const d14=addDays(today(),-13);let n14=0;CORESET.forEach(x=>{const L=S.learned[x];if(L&&L.d>=d14)n14++});   // yalnız Odak listesindekiler
   const cs=coreStat(),left=cs.t-cs.n,pace=n14/14,eta=pace>0?Math.ceil(left/pace):0;
   const core=`<div class="card stack"><h2>🎯 Odak listesi</h2>${LEVELS.filter(l=>ct[l]).map(l=>{const t=ct[l],n=cl[l]||0,p=n/t*100;return`<div class="lvrow"><span class="lv lv-${l}">${l}</span><div><div class="bar"><i style="width:${p.toFixed(1)}%;background:var(--l-${l})"></i></div></div><span class="num">${nf(n)}/${nf(t)}</span></div>`}).join('')}
-    <div class="small muted">Son 14 günde ${nf(n14)} kelime öğrendin (günde ~${nf(Math.round(pace*10)/10)}). ${pace>0?`Bu hızla Odak listesinin kalan ${nf(left)} kaydı yaklaşık <b>${nf(eta)} gün</b> sürer.`:'Tempo hesaplamak için birkaç gün çalışman gerekiyor.'}</div></div>`;
+    <div class="small muted">Son 14 günde Odak listesinden ${nf(n14)} kelime öğrendin (günde ~${nf(Math.round(pace*10)/10)}). ${pace>0?`Bu hızla Odak listesinin kalan ${nf(left)} kelimesi yaklaşık <b>${nf(eta)} gün</b> sürer.`:'Hız hesaplamak için Odak listesinden kelime öğrenmen gerekiyor.'}</div></div>`;
   // plan
   const wk=stWeak(),due=dueWrong(false).length,wl=(S.wlog||[]).length,g=goalEff();
   const tips=[];
@@ -5658,7 +5661,7 @@ function vRank(){
       <div class="row">${LEVELS.map(l=>`<span class="lv lv-${l}">${l} × ${COEF[l]}</span>`).join('')}</div>
       <div class="muted">Soru türü: Türkçe ve Tür 1; Tanım, V2/V3 ve Edat 1,1; Örnek, Atasözü, Eksik kelime, Ek, İfade ve 2./3. anlam 1,15; Yakın ve karşıt anlam 1,2.</div>
       <div><b>Bonuslar:</b> yeni kelimeyi öğrenmek +2 × seviye katsayısı, tekrar listesinden bir kelimeyi çıkarmak +1 × seviye katsayısı, günlük hedefi tamamlamak +10, üstüne seri gün sayısı kadar ek bonus (en fazla +10; yani 10\u201320 puan).</div>
-      <div><b>Altın (1000 puan), Platin ve Zümrüt liglerinde</b> yanlış cevap, doğru cevap puanının dörtte biri kadar puan düşürür. <b>Elmas ve üstü liglerde</b> yanlış cevap, doğru bilseydin alacağın puanın tamamını (seviye × soru türü katsayısı) düşürür. Günlük puan sıfırın altına inmez.</div>
+      <div><b>Altın (1000 puan), Platin ve Zümrüt liglerinde</b> yanlış cevap, doğru cevap puanının dörtte biri kadar puan düşürür. <b>Elmas ve üstü liglerde</b> yanlış cevap, doğru bilseydin alacağın puanın tamamını (seviye × soru türü katsayısı) düşürür. Yanlış cevaplar günlük puanını sıfırın altına indirmez.</div>
       <div><b>Günlük sınır:</b> Sorulardan ve bonuslardan bir günde en fazla ${QCAP} puan kazanılır. Düello puanları sınırsız eklenir.</div>
       <div><b>Günlük asgari hedef:</b> Zümrüt'ün altındaki liglerde 20 doğru, Zümrüt ligindeyken 35, Elmas ve üstünde 50 doğru (gerçek ligine göre; dereceli galibiyet şartı dahil). Tutturmayan her gün için toplam puanından, hangi ligde olursan ol, %5 kesilir.</div></div></details>
     ${CLOUD.lbErr?'<div class="card small muted">Tablo şu an okunamıyor. Biraz sonra yeniden dene.</div>':''}`;
