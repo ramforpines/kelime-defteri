@@ -4,6 +4,11 @@ import sesler as S
 R=os.path.join(S._H,'..','..');AD=os.path.join(R,'audio','sx')
 s=open(os.path.join(R,'sinav.js'),encoding='utf8').read();i=s.index('window.SINAV=')+13;d,_=json.JSONDecoder().raw_decode(s[i:])
 L=[(e['id'],x['id'],p['k'],x['sc']) for e in d['exams'] for p in e['sec']['L']['parts'] for x in ([p] if p.get('sc') else p['q']) if x.get('sc')]
+for lv,pr in d['prac'].items():
+    for x in pr['L']:
+        for y in ([x] if x.get('sc') else x['q']):
+            if y.get('sc'):
+                (e,i,k),sc=S.calisma('p'+lv.lower()+'-'+y['id'],y['sc']);L.append((e,i,k,sc))
 def eksik(z):
     e,i,k,sc=z;f=f'{AD}/{e}-{i}.mp3';return not(os.path.exists(f) and os.path.exists(f+'.sig') and open(f+'.sig').read()==S.imza(sc,S.plan(e,i,k,sc)))
 if len(sys.argv)<3:

@@ -7,6 +7,14 @@ AMER={'f':['af_heart','af_bella','af_heart','af_sarah'],'m':['am_michael','am_fe
 BRIT={'f':['bf_emma','bf_emma','bf_isabella'],'m':['bm_george','bm_george','bm_fable']}
 HIZ=json.load(open(os.path.join(_H,'ses_hiz.json')))   # aynı metinde ses başına kelime/dk (hız .91)
 SEV={'a2':.95,'b1':1,'b2':1,'c1':1.02}
+# çalışma kayıtlarında aynı etiketle yazılmış ama farklı kişi olan satırlar: {kayıt:{satır no:yeni etiket}}
+KISI={'a2l14a':{9:'F4'},'b1l7a':{7:'F4',9:'M4'},'b1l7b':{7:'M4',9:'F4'},'b1l10a':{7:'F4'},'b2l3':{8:'F4'},'b2l10':{8:'F4'},'c1l4':{8:'F4'},
+ 'b2l9a':{7:'F4'},'b2l9b':{7:'M4'},'c1l7a':{5:'M4'},'c1l12a':{7:'M4'},'c1l12b':{5:'F4',7:'M4'}}
+BESLI=('b2l3','b2l10','c1l4')
+def calisma(name,sc):
+    """'pb1-b1l7a' -> (eid,pid,k), kişileri ayrılmış metin"""
+    eid,pid=name.split('-',1);K=KISI.get(pid,{})
+    return (eid,pid,'L5' if pid in BESLI else 'L'),[[K.get(i,sp),t] for i,(sp,t) in enumerate(sc)]
 def cins(sp):return 'f' if 'F' in sp else 'm'
 def plan(eid,pid,k,sc):
     """-> (konuşmacı:(ses,dil), konuşmacı:hız, satır arası, cümle arası)"""
@@ -24,7 +32,7 @@ def plan(eid,pid,k,sc):
             if c not in kul:break
         if c in kul:sys.exit('ses yetmedi: %s-%s'%(eid,pid))
         kul.add(c);V[l]=(c,'en-us' if c[0]=='a' else 'en-gb')
-        H[l]=round(max(.78,min(1.02,.91*200/HIZ[c]*SEV[eid[:2]]*(.93 if k=='L5' else 1))),3)
+        H[l]=round(max(.78,min(1.02,.91*200/HIZ[c]*SEV[eid[-2:] if eid[0]=='p' else eid[:2]]*(.93 if k=='L5' else 1))),3)
     return V,H,((1.25,1.6) if k=='L5' else (.75,1.0)),(.45,.62)
 def imza(sc,P):return hashlib.sha1(json.dumps([sc,P,SURUM],ensure_ascii=False).encode()).hexdigest()[:16]
 def uret(eid,pid,k,sc,mp3):
