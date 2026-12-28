@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.221.2';
+const APP_VERSION = '4.222.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -702,18 +702,7 @@ const winsReq=i=>({4:20,5:50,6:100,7:200,8:200,9:200})[i]||0;   // lig için ger
 const winsCap=w=>w>=200?9:w>=100?6:w>=50?5:w>=20?4:3;
 async function loadWins(){
   if(!sb||!CLOUD.uid)return;
-  try{const r=await sb.rpc('duel_wins');if(!r.error&&Array.isArray(r.data)){const m={};r.data.forEach(x=>{m[x.user_id]=x.w|0});CLOUD.rw=m;CLOUD.rwOk=true;CLOUD.rwv=(CLOUD.rwv||0)+1;capFix()}}catch(e){}
-}
-// tek seferlik düzeltme (4.152.6): galibiyetler yüklenmeden ya da cihaz birleştirmesiyle lig tavanını aşan puan tavana çekilir.
-// Yalnızca aşan kısım son 21 gündeki düello kazançlarıyla açıklanabiliyorsa uygulanır (kural öncesinden tavan üstünde olanlar etkilenmez).
-function capFix(){
-  try{if(S.cf2||!CLOUD.uid||!CLOUD.rwOk||!CLOUD.pulled)return;   // buluttaki durum birleştikten ve galibiyetler yüklendikten sonra bakılır
-    const c=ptsCeil();if(c===Infinity)return;
-    const ex=Math.round(((S.tp||0)-c)*10)/10;if(!(ex>0))return;
-    let g=0;Object.keys(S.days||{}).forEach(k=>{const ev=(S.days[k]||{}).ev||{};Object.keys(ev).forEach(x=>{const e=ev[x];if(/^(dr|dp)\|/.test(x)&&e&&(e.t==='p'||e.t==='n')&&+e.pts>0)g+=+e.pts})});
-    S.cf2=1;if(ex>g){save();return}
-    const dy=dayStat();S.tp=c;dy.adj=Math.round(((dy.adj||0)-ex)*10)/10;evAdd(dy,'cap|fix',{t:'a',pts:-ex});save();pushNow();
-    toast('Puanın lig tavanına ('+nf(c)+') düzeltildi: tavanı aşan '+nf(ex)+' puan bir hata nedeniyle eklenmişti.',6000);render()}catch(e){}
+  try{const r=await sb.rpc('duel_wins');if(!r.error&&Array.isArray(r.data)){const m={};r.data.forEach(x=>{m[x.user_id]=x.w|0});CLOUD.rw=m;CLOUD.rwOk=true;CLOUD.rwv=(CLOUD.rwv||0)+1}}catch(e){}
 }
 function leagueMap(){
   const own=ownPts(),key=(CLOUD.rwv||0)+'|'+(CLOUD.lb&&CLOUD.lb.length)+'|'+own+'|'+(CLOUD.lbReady?1:0)+'|'+(CLOUD.lb&&CLOUD.lb[0]&&CLOUD.lb[0].updated_at);
@@ -925,32 +914,13 @@ let CUR_EV=null;   // o an puanı yazılan cevabın olay kaydı (cihazlar arası
 const EV_DAYS=21;
 function evKey(d,pre){let n=1;const ev=d.ev||(d.ev={});while(ev[pre+'|'+n])n++;return pre+'|'+n}
 function evAdd(d,key,rec){(d.ev||(d.ev={}))[key]=rec;return rec}
-function ptsCeil(){   // lig şartı (dereceli galibiyet) sağlanmadıysa, geçilemeyen ligin tavan puanı geçilemez
-  if(!CLOUD.uid)return Infinity;
-  let w;if(CLOUD.rwOk){w=(CLOUD.rw||{})[CLOUD.uid]|0;if(S.rwc!==w)S.rwc=w}else if(S.rwc!=null)w=S.rwc|0;else return Infinity;   // galibiyetler henüz yüklenmediyse son bilinen sayı
-  const c=winsCap(w);if(c>=9)return Infinity;
-  const nx=LEAGUES[c+2];return nx?nx.min-1:Infinity;
-}
-function capGain(v){   // v>0 ise tavana göre kısılmış kazanç
-  if(!(v>0))return v;
-  const c=ptsCeil();if(c===Infinity)return v;
-  const room=Math.max(0,c-(S.tp||0));
-  if(v>room){capNote(c);return room}
-  return v;
-}
-let CAPN=0;
-function capNote(c){
-  const now=Date.now();if(now-CAPN<60000)return;CAPN=now;
-  const w=(CLOUD.rw||{})[CLOUD.uid]|0,cl=winsCap(w),need=winsReq(cl+1);
-  setTimeout(()=>toast('Puanın '+nf(c)+' ile sınırlı: '+(LEAGUES[cl+1]||{n:'sonraki lig'}).n+' için '+need+' dereceli düello galibiyeti gerekiyor (şu an '+w+').'),400);
-}
 function addPts(delta,kind){
   const d=dayStat(),cur=d.p||0;
   if(d.q==null)d.q=cur;
   const q1=Math.min(QCAP,Math.max(0,d.q+delta));
   if(delta>0&&q1<d.q+delta&&!d.qc){d.qc=1;setTimeout(()=>toast('Günlük soru puanı sınırına ('+QCAP+') ulaştın. Düello puanları sınırsız eklenmeye devam eder.'),400)}
   const np=Math.max(0,cur+(q1-d.q));let eff=np-cur;
-  d.q=q1;d.p=np;const tp0=S.tp||0;if(eff>0)eff=capGain(eff);const tp1=Math.max(0,tp0+eff);S.tp=tp1;if(tp1-tp0!==np-cur)d.p=Math.max(0,d.p+(tp1-tp0-(np-cur)));eff=tp1-tp0;   // toplam sıfırda kırpılırsa günlük puan da aynı kadar kırpılır
+  d.q=q1;d.p=np;const tp0=S.tp||0;const tp1=Math.max(0,tp0+eff);S.tp=tp1;if(tp1-tp0!==np-cur)d.p=Math.max(0,d.p+(tp1-tp0-(np-cur)));eff=tp1-tp0;   // toplam sıfırda kırpılırsa günlük puan da aynı kadar kırpılır
   const q=UI.quiz;if(q&&q.pts)q.pts[kind]=(q.pts[kind]||0)+eff;
   if(CUR_EV)CUR_EV.pts=Math.round(((CUR_EV.pts||0)+eff)*1000)/1000;
   return eff;
@@ -1164,7 +1134,6 @@ function mergeStates(a,b){
   {const a2=ot.seen||{},b2=m.seen||{},sn={};['ann','pop','fb'].forEach(k=>{const v=(a2[k]||'')>(b2[k]||'')?a2[k]:b2[k];if(v)sn[k]=v});
    const ch=Object.assign({},a2.chat||{});Object.keys(b2.chat||{}).forEach(k=>{if((ch[k]||0)<b2.chat[k])ch[k]=b2.chat[k]});if(Object.keys(ch).length)sn.chat=ch;m.seen=sn}   // okundu işaretleri: büyük olan kazanır
   {const x=Object.assign({},ot.exa||{});Object.keys(m.exa||{}).forEach(k=>{x[k]=(x[k]|0)|(m.exa[k]|0)});m.exa=x}   // hangi örnek cümleler soruldu: birleşir
-  {const c=ptsCeil(),hi=Math.max(a.tp||0,b.tp||0,c);if(c!==Infinity&&(m.tp||0)>hi)m.tp=hi}   // birleştirme lig tavanını aşamaz
   m.upd=Date.now();
   return m;
 }
@@ -1188,7 +1157,7 @@ async function pullState(){
   if(changed){S=m;S.upd=Date.now();persistLocal()}
   CLOUD.pulled=true;CLOUD.pullDay=today();try{if(fixFalsePen()>0){S.upd=Date.now();persistLocal();schedulePush()}}catch(e){}
   CLOUD.known=stAns(S);CLOUD.pulled=true;
-  seenMigrate();capFix();
+  seenMigrate();
   if(stSig(S)!==stSig(normState(cl))||(S.rs||0)>(cl.rs||0))schedulePush();   // bulutta olmayan yerel ilerleme varsa yukarı gönder
   return changed;
 }
@@ -1446,7 +1415,7 @@ const PL_AD={from:'2026-12-03',to:'2026-12-09'};   // Seviye tespiti afişi: 1 h
 ADS.unshift({id:'pl-duyuru',name:'Seviye tespiti',once:true,cls:'oda',due:()=>{const t=today();return PL_ON()&&t>=PL_AD.from&&t<=PL_AD.to},
   html:()=>`<img src="img/ann/pl-4184.jpg" alt="Yeni: Seviye tespiti, Sınav bölümünde. A1'den C2'ye İngilizcede tam olarak nerede olduğunu öğren. 12 bölüm: kelime, gramer, okuma, dinleme, dikte, yazma. Yazını yapay zekâ değerlendirir; sonucuna göre çalışma planı, gelişim grafiği ve seviye sıralaması. Yaklaşık 75 dakika; ara verip sonra devam edebilirsin, 21 günde bir yeniden ölçebilirsin." style="display:block;width:100%;height:auto"><button class="adgo" type="button" data-adgo="pl">🧭 Seviyeni ölç</button>`});
 /* İngilizce Final afişi (kadife kırmızı): final dönemi boyunca her girişte */
-const FIN_AD={from:'2026-12-21',to:'2026-12-31'};
+const FIN_AD={from:'2026-12-21',to:'2026-12-27'};   // yerini yeni sınavlar afişi aldı
 ADS.unshift({id:'fin-duyuru',name:'İngilizce Final',once:true,cls:'fina',due:()=>{const t=today();return t>=FIN_AD.from&&t<=FIN_AD.to},
   html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(y,size,fill,txt,w=800,extra='')=>`<text x="180" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
     row=(y,ic,a,b,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="34" y="${y}" width="292" height="56" rx="14" fill="#2a0610" stroke="#d6aa5a" stroke-opacity=".55"/><text x="64" y="${y+37}" text-anchor="middle" font-size="24">${ic}</text><text x="92" y="${y+25}" font-family="${F}" font-weight="800" font-size="15" fill="#ffe08a">${a}</text><text x="92" y="${y+43}" font-family="${F}" font-size="11.5" fill="#e6c46a">${b}</text></g>`,
@@ -1462,7 +1431,23 @@ ${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalar�
 <g class="ad-in" style="--d:1.3s">${T(428,11.5,'#e6c46a','🔒 Açmak için: bugünün testi + günlük hedef + bildirimler',600)}</g>
 ${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
 </svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
+/* Yeni sınavlar + puan sınırının kalkması afişi: 1 hafta her girişte */
+const YS_AD={from:'2026-12-28',to:'2027-01-03'};
+ADS.unshift({id:'ys-duyuru',name:'Yeni sınavlar',once:true,cls:'ysn',due:()=>{const t=today();return t>=YS_AD.from&&t<=YS_AD.to},
+  html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(x,y,size,fill,txt,w=800,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
+    lv=(x,l,c,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="${x}" y="150" width="92" height="92" rx="16" fill="#0a2b33" stroke="${c}" stroke-width="2"/>${T(x+46,194,34,c,l)}${T(x+46,214,12.5,'#eafff7','Sınav 4')}${T(x+46,231,12.5,'#eafff7','Sınav 5')}</g>`,
+    st=(x,y,r,d)=>`<path class="ad-tw" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff3c4"/>`;
+    return`<svg viewBox="0 0 360 440" role="img" aria-label="6 yeni deneme sınavı: A2, B2 ve C1 Sınav 4 ve 5. Her birinde 35 dinleme, 35 okuma sorusu ve 30 puanlık konuşma. Lig puan sınırı kalktı: dereceli galibiyetin yetmese de puanın artmaya devam eder, lig atlamak için galibiyet şartı aynı.">
+<defs><linearGradient id="ysBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b64"/><stop offset=".55" stop-color="#0b4450"/><stop offset="1" stop-color="#08222e"/></linearGradient></defs>
+<rect width="360" height="440" fill="url(#ysBg)"/>
+<g class="ad-in" style="--d:.05s">${T(180,46,13,'#8ff0d2','DUYURU',800,'letter-spacing="6"')}${T(180,92,42,'#ffffff','6 yeni sınav')}${T(180,120,13.5,'#c9f5e8','Yeni konular, yeni sorular, yeni kayıtlar',600)}</g>
+${lv(30,'A2','#7be3a8',.3)}${lv(134,'B2','#ffd166',.45)}${lv(238,'C1','#ff9f8a',.6)}
+<g class="ad-in" style="--d:.8s">${T(180,268,13.5,'#eafff7','35 dinleme + 35 okuma + 30 puan konuşma',700)}</g>
+<g class="ad-in" style="--d:1.05s"><rect x="24" y="290" width="312" height="124" rx="18" fill="#ffd166"/>${T(180,322,21,'#08222e','🚀 Lig puan sınırı kalktı')}${T(180,348,13.5,'#1d3a42','Dereceli galibiyetin yetmese de',600)}${T(180,367,13.5,'#1d3a42','toplam puanın artmaya devam ediyor.',600)}${T(180,396,12.5,'#5a4310','Lig atlamak için galibiyet şartı aynı.',700)}</g>
+${st(44,60,9,0)}${st(318,52,8,.6)}${st(330,112,6,1.1)}${st(30,118,5,1.5)}
+</svg><button class="adgo" type="button" data-adgo="sinav">📝 Sınavlara git</button>`}});
 function adCss(){return`
+#adov .adb.ysn{overflow:auto;border-color:#8ff0d2;background:#08222e}#adov .adb.ysn .adt{display:none}#adov .adb.ysn svg{max-height:none}#adov .adb.ysn .adgo{background:#8ff0d2;color:#08222e}#adov .adb.ysn .adc{background:#0b4450;color:#eafff7}
 #adov .adb.fina{overflow:auto;border-color:#d6aa5a;background:#2c050f}#adov .adb.fina .adt{display:none}#adov .adb.fina svg{max-height:none}#adov .adb.fina .adgo{background:linear-gradient(#ffe08a,#d6aa5a);color:#3a0814}#adov .adb.fina .adc{background:#3a0814;color:#f3d27a}
 #adov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.62);backdrop-filter:blur(3px);animation:adfade .25s ease both}
 #adov .adb{position:relative;width:min(92vw,400px);max-height:92vh;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #ffe29a;background:#fff;animation:adbox .45s cubic-bezier(.2,1.3,.4,1) both}
@@ -1499,7 +1484,7 @@ function adShow(){
   if(!document.getElementById('adcss')){const s=document.createElement('style');s.id='adcss';s.textContent=adCss();document.head.appendChild(s)}
   const o=document.createElement('div');o.id='adov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reklam: '+a.name);
   o.innerHTML=`<div class="adb${a.once?' rka':''}${a.cls?' '+a.cls:''}"><span class="adt">${a.once?'Duyuru':'Reklam'}</span><button class="adx" aria-label="Kapat" type="button">×</button>${a.svg?a.svg():a.html()}<button class="adc" type="button">Kapat ve devam et</button></div>`;
-  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
+  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go&&go.dataset.adgo==='sinav'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.sxe=null;UI.sxres=false;UI.spk=null;UI.sxm='x';setTab('pet');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
   document.addEventListener('keydown',adKey);
   document.body.appendChild(o);
 }
@@ -1982,7 +1967,7 @@ function vHelp(){
     '<b>İzin günü</b>: haftada 1 gün (Elmas ve üstünde 2 gün) asgari hedefi tutturamasan da puan kesilmez, seri bozulmaz. Otomatik kullanılır; kalan hakkını Bugün ekranında görürsün. Hafta Pazartesi başlar. Aynı hak, zorunlu dereceli maç cezası için de geçerlidir.',
     '<b>Günün kelimeleri</b>: Odak listesinden günde 3 kelime (B1, B2 ve C1\'den birer tane, 24 saat aynı kalır). Bunların soruları testlerde her 10 soruda 1 tane çıkar (30 soruluk bugünün testinde 3). Bugünün testinde her zaman; kendi kurduğun testte kelimeler seçtiğin seviye ve türe uyuyorsa.',
     '<b>Soru seviyeleri</b>: ligine göre karışık gelir. Yeni başlayanda B1 ve B2 ağırlıklıdır; ligin yükseldikçe C1 ve C2 payı artar, A1 ve A2 azalır.',
-    '<b>Lig puan tavanı</b>: Dereceli galibiyet şartını sağlamadığın için geçemediğin bir ligin puanını aşamazsın, puanın tavanda durur. Dereceli galibiyet sayına göre tavan: 20\'den az → 3.499, 20–49 → 5.999, 50–99 → 9.999, 100–199 → 15.999, 200 ve üstü → sınır yok. Zaten tavanın üstündeysen puanın azaltılmaz.',
+    '<b>Puan sınırı yok</b>: dereceli galibiyet şartını sağlamasan da toplam puanın artmaya devam eder. Lig atlamak için galibiyet şartı aynen geçerlidir: puanın yetse bile gereken galibiyete ulaşınca geçersin.',
     'Ayrıntılı hesap için Sıralamalar sekmesindeki "Puan nasıl hesaplanır?" kutusuna bak.']))}
   ${sec('🏆 Ligler ve sıralama',li([
     '<b>Ligler</b> toplam puana göre belirlenir: '+LEAGUES.map(l=>'<b>'+l.n+'</b> ('+l.rng+')').join(', ')+'. Büyükustalık ve Şampiyonluk için sıralamadaki yer de aranır.',
@@ -2051,7 +2036,7 @@ function vHelp(){
     'Kullanıcı adı ve görünen ad uygunsuz olmamalı; diğer kullanıcılara saygılı ol.',
     'Yönetici kuralları ihlal eden hesapları sıralamadan çıkarabilir, kısıtlayabilir ya da silebilir.']))}
   ${sec('❓ Sık sorulanlar',li([
-    '<b>Puanım neden artmıyor?</b> Sorulardan, bonuslardan ve tekrar listesinden günde en fazla '+QCAP+' puan kazanılır; sınıra ulaştıysan yarın devam edersin (düello kazancı bundan bağımsızdır). Dereceli galibiyet şartını sağlamadığın için sonraki lige geçemiyorsan puanın o ligin tavanında (ör. 3.499) durur.',
+    '<b>Puanım neden artmıyor?</b> Sorulardan, bonuslardan ve tekrar listesinden günde en fazla '+QCAP+' puan kazanılır; sınıra ulaştıysan yarın devam edersin (düello kazancı bundan bağımsızdır). Dereceli galibiyet şartı yalnız lig atlamayı etkiler, puanının artmasını durdurmaz.',
     '<b>Puanım neden düştü?</b> Yüksek liglerde yanlış cevap, günlük asgari hedefi tutturmadığın günler (%5 kesinti), zorunlu dereceli maçı oynamamak, düelloda bahis/risk ve hile cezaları puan düşürür. Bugün ekranında kesintileri görürsün.',
     '<b>Dereceli düello neden kapalı?</b> Yalnızca belirli saatlerde açıktır (Düello bölümüne bak); Düello ekranında sonraki pencereye geri sayım görünür. Klasik düello her zaman açıktır.',
     '<b>Bakım ekranı çıktı.</b> Sayfayı açık bırak; bakım bitince uygulama kendiliğinden yenilenir, ilerlemen kaybolmaz.',
@@ -5542,7 +5527,7 @@ function profileForm(full){
 function leagueCard(){
   const cur=myLeague(),p=ownPts(),L=LEAGUES[cur];
   let prog='';
-  if(cur<=6){const a=L.min,b=LEAGUES[cur+1].min,pc=Math.max(0,Math.min(100,(p-a)/(b-a)*100));prog=`<div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div><div class="small muted">${nf(p)} puan · ${LEAGUES[cur+1].n} için ${nf(Math.ceil(b-p))} puan kaldı</div>`}
+  if(cur<=6){const a=L.min,b=LEAGUES[cur+1].min,pc=Math.max(0,Math.min(100,(p-a)/(b-a)*100));prog=`<div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div><div class="small muted">${nf(p)} puan${p<b?` · ${LEAGUES[cur+1].n} için ${nf(Math.ceil(b-p))} puan kaldı`:''}</div>`}
   else{prog=`<div class="small muted">${nf(p)} puan · ${cur===9?'Şampiyonluk':cur===8?'Büyükustalık':'Ustalık'} ligindesin. ${cur<9?'Üst lig için sıranı yükseltmen ya da '+nf(Math.ceil((cur===8?LG_SAMP:LG_BUYUK)-p))+' puan daha toplaman gerekir.':''}</div>`}
   {const pre=(lgMemo&&lgMemo.pre&&lgMemo.pre[CLOUD.uid])|0,w=(CLOUD.rw||{})[CLOUD.uid]|0;if(CLOUD.rwOk&&pre>cur){if(CLOUD.uid&&DSTAT[CLOUD.uid]===undefined)setTimeout(()=>duelStat(CLOUD.uid),0);const nx=Math.min(pre,cur+1),need=winsReq(nx);prog+=`<div class="small" style="margin-top:4px">Puanın <b>${LEAGUES[pre].n}</b> için yeterli. ${LEAGUES[nx].n} ligine geçmek için <b>${need} dereceli düello galibiyeti</b> gerekiyor: ${w}/${need}.${rwNote(w)}</div>`}}
   const rq=reqFor();prog+=`<div class="small muted" style="margin-top:4px">Günlük asgari hedefin: ${rq.n} doğru. Tutturmazsan gün başına toplam puanının %${Math.round(rq.r*100)}'i kesilir; haftada ${restQuota()} izin günün var.${rqReq()?` Bu ligde günde ${rqReq()} dereceli düello maçı da oynaman gerekir; oynamadığın her maç için riskinin yarısı kesilir (izin günü hakkı burada da geçerli).`:''}${cur>=6?' Bu ligde yanlış cevap, doğru cevabın puanı kadar puan düşürür.':cur>=3?' Bu ligde yanlış cevaplar puan düşürür.':''}</div>`;
@@ -5641,7 +5626,7 @@ function vRank(){
     if(per==='ranked'&&!drkLocked()){body=rankedBoardHtml('all')}else{
     const rows=rankData().map(r=>Object.assign(r,{x:r[per]}));
     const lgm=per==='all'?leagueMap():null,lgOf=r=>lgm?(lgm[r.id]|0):0;   // tüm zamanlar: önce (şartlar dahil) lig, sonra puan
-    const ranked=rows.filter(r=>r.x.p!==0||r.x.n>0).sort((a,b)=>lgOf(b)-lgOf(a)||b.x.p-a.x.p||b.x.n-a.x.n);   // soru çözen herkes görünür (lig tavanı yüzünden 0 puan alan da); 0 puanlılar soru sayısına göre sıralanır
+    const ranked=rows.filter(r=>r.x.p!==0||r.x.n>0).sort((a,b)=>lgOf(b)-lgOf(a)||b.x.p-a.x.p||b.x.n-a.x.n);   // soru çözen herkes görünür (0 puan alan da); 0 puanlılar soru sayısına göre sıralanır
     ranked.forEach((r,i)=>{const q=ranked[i-1];r.rank=(i>0&&q.x.p===r.x.p&&lgOf(q)===lgOf(r)&&(r.x.p!==0||q.x.n===r.x.n))?q.rank:i+1});
     const acc=r=>r.x.n?Math.round(r.x.c/r.x.n*100):0;
     const wt=weekTop();
@@ -6018,7 +6003,7 @@ function duelApply(rows){
           if(!e.p){e.p=1;e.s=1;
             if(pen&&d.pen_rf){e.rf=1}
             else{
-              if(m>0){if(dy.q==null)dy.q=dy.p||0;const g=capGain(m);S.tp=(S.tp||0)+g;dy.p=(dy.p||0)+m;evAdd(dy,'dr|'+d.id,{t:'p',pts:m})}   // toplam puan tavana kısılır, günlük puan kazanılan tutarın tamamını yazar
+              if(m>0){if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+m;dy.p=(dy.p||0)+m;evAdd(dy,'dr|'+d.id,{t:'p',pts:m})}
               else{S.tp=Math.max(0,(S.tp||0)+m);dy.adj=(dy.adj||0)+m;evAdd(dy,'dr|'+d.id,{t:'a',pts:m})}
               delete DSTAT[CLOUD.uid];loadWins().then(()=>render());
               ch=true;msg=m>0?'Rakibin kural ihlali yaptı, maç iptal: +'+nf(r1(m))+' puan':'Kural ihlali cezası: −'+nf(r1(Math.abs(m)))+' puan'}}
@@ -6029,7 +6014,7 @@ function duelApply(rows){
       if(d.status==='done'&&!e.p){
         const mine=d.p1===CLOUD.uid?d.dl1:d.dl2;
         if(mine!=null){e.p=1;e.s=1;const v=Math.round(+mine*10)/10,dy=dyOf(d);
-          if(v>0){if(dy.q==null)dy.q=dy.p||0;const g=capGain(v);S.tp=(S.tp||0)+g;dy.p=(dy.p||0)+v;evAdd(dy,'dr|'+d.id,{t:'p',pts:v})}   // toplam puan tavana kısılır, günlük puan kazanılan tutarın tamamını yazar
+          if(v>0){if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+v;dy.p=(dy.p||0)+v;evAdd(dy,'dr|'+d.id,{t:'p',pts:v})}
           else if(v<0){S.tp=Math.max(0,(S.tp||0)+v);dy.adj=(dy.adj||0)+v;evAdd(dy,'dr|'+d.id,{t:'a',pts:v})}
           delete DSTAT[CLOUD.uid];loadWins().then(()=>render());
           ch=true;msg=v===0?'Dereceli düello: berabere, puan değişmedi':'Dereceli düello: '+(v>0?'+':'−')+nf(r1(Math.abs(v)))+' puan'}
@@ -6039,7 +6024,7 @@ function duelApply(rows){
     if(!e.s){e.s=1;const dy=dyOf(d);S.tp=Math.max(0,(S.tp||0)-DSTAKE);dy.adj=(dy.adj||0)-DSTAKE;evAdd(dy,'ds|'+d.id,{t:'a',pts:-DSTAKE});ch=true}
     if(d.status==='done'&&!e.p){
       const mine=d.p1===CLOUD.uid?d.pay1:d.pay2;
-      if(mine!=null){e.p=1;const v0=+mine,v=v0>0?capGain(v0):v0,dy=dyOf(d);if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+v;dy.p=(dy.p||0)+v0;evAdd(dy,'dp|'+d.id,{t:'p',pts:v0});ch=true;msg='Düello: '+(v>=DSTAKE?'+':'')+nf(r1(v-DSTAKE))+' puan (net)'}
+      if(mine!=null){e.p=1;const v=+mine,dy=dyOf(d);if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+v;dy.p=(dy.p||0)+v;evAdd(dy,'dp|'+d.id,{t:'p',pts:v});ch=true;msg='Düello: '+(v>=DSTAKE?'+':'')+nf(r1(v-DSTAKE))+' puan (net)'}
     }
   });
   const ks=Object.keys(S.dl);if(ks.length>300){const keep=new Set((rows||[]).map(x=>x.id));ks.filter(k=>!keep.has(k)).slice(0,ks.length-200).forEach(k=>{delete S.dl[k]})}
