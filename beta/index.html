@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.222.0';
+const APP_VERSION = '4.222.1';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1415,7 +1415,7 @@ const PL_AD={from:'2026-12-03',to:'2026-12-09'};   // Seviye tespiti afişi: 1 h
 ADS.unshift({id:'pl-duyuru',name:'Seviye tespiti',once:true,cls:'oda',due:()=>{const t=today();return PL_ON()&&t>=PL_AD.from&&t<=PL_AD.to},
   html:()=>`<img src="img/ann/pl-4184.jpg" alt="Yeni: Seviye tespiti, Sınav bölümünde. A1'den C2'ye İngilizcede tam olarak nerede olduğunu öğren. 12 bölüm: kelime, gramer, okuma, dinleme, dikte, yazma. Yazını yapay zekâ değerlendirir; sonucuna göre çalışma planı, gelişim grafiği ve seviye sıralaması. Yaklaşık 75 dakika; ara verip sonra devam edebilirsin, 21 günde bir yeniden ölçebilirsin." style="display:block;width:100%;height:auto"><button class="adgo" type="button" data-adgo="pl">🧭 Seviyeni ölç</button>`});
 /* İngilizce Final afişi (kadife kırmızı): final dönemi boyunca her girişte */
-const FIN_AD={from:'2026-12-21',to:'2026-12-31'};
+const FIN_AD={from:'2026-12-21',to:'2026-12-27'};   // yerini yeni sınavlar afişi aldı
 ADS.unshift({id:'fin-duyuru',name:'İngilizce Final',once:true,cls:'fina',due:()=>{const t=today();return t>=FIN_AD.from&&t<=FIN_AD.to},
   html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(y,size,fill,txt,w=800,extra='')=>`<text x="180" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
     row=(y,ic,a,b,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="34" y="${y}" width="292" height="56" rx="14" fill="#2a0610" stroke="#d6aa5a" stroke-opacity=".55"/><text x="64" y="${y+37}" text-anchor="middle" font-size="24">${ic}</text><text x="92" y="${y+25}" font-family="${F}" font-weight="800" font-size="15" fill="#ffe08a">${a}</text><text x="92" y="${y+43}" font-family="${F}" font-size="11.5" fill="#e6c46a">${b}</text></g>`,
@@ -1431,7 +1431,23 @@ ${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalar�
 <g class="ad-in" style="--d:1.3s">${T(428,11.5,'#e6c46a','🔒 Açmak için: bugünün testi + günlük hedef + bildirimler',600)}</g>
 ${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
 </svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
+/* Yeni sınavlar + puan sınırının kalkması afişi: 1 hafta her girişte */
+const YS_AD={from:'2026-12-28',to:'2027-01-03'};
+ADS.unshift({id:'ys-duyuru',name:'Yeni sınavlar',once:true,cls:'ysn',due:()=>{const t=today();return t>=YS_AD.from&&t<=YS_AD.to},
+  html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(x,y,size,fill,txt,w=800,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
+    lv=(x,l,c,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="${x}" y="150" width="92" height="92" rx="16" fill="#0a2b33" stroke="${c}" stroke-width="2"/>${T(x+46,194,34,c,l)}${T(x+46,214,12.5,'#eafff7','Sınav 4')}${T(x+46,231,12.5,'#eafff7','Sınav 5')}</g>`,
+    st=(x,y,r,d)=>`<path class="ad-tw" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff3c4"/>`;
+    return`<svg viewBox="0 0 360 440" role="img" aria-label="6 yeni deneme sınavı: A2, B2 ve C1 Sınav 4 ve 5. Her birinde 35 dinleme, 35 okuma sorusu ve 30 puanlık konuşma. Lig puan sınırı kalktı: dereceli galibiyetin yetmese de puanın artmaya devam eder, lig atlamak için galibiyet şartı aynı.">
+<defs><linearGradient id="ysBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b64"/><stop offset=".55" stop-color="#0b4450"/><stop offset="1" stop-color="#08222e"/></linearGradient></defs>
+<rect width="360" height="440" fill="url(#ysBg)"/>
+<g class="ad-in" style="--d:.05s">${T(180,46,13,'#8ff0d2','DUYURU',800,'letter-spacing="6"')}${T(180,92,42,'#ffffff','6 yeni sınav')}${T(180,120,13.5,'#c9f5e8','Yeni konular, yeni sorular, yeni kayıtlar',600)}</g>
+${lv(30,'A2','#7be3a8',.3)}${lv(134,'B2','#ffd166',.45)}${lv(238,'C1','#ff9f8a',.6)}
+<g class="ad-in" style="--d:.8s">${T(180,268,13.5,'#eafff7','35 dinleme + 35 okuma + 30 puan konuşma',700)}</g>
+<g class="ad-in" style="--d:1.05s"><rect x="24" y="290" width="312" height="124" rx="18" fill="#ffd166"/>${T(180,322,21,'#08222e','🚀 Lig puan sınırı kalktı')}${T(180,348,13.5,'#1d3a42','Dereceli galibiyetin yetmese de',600)}${T(180,367,13.5,'#1d3a42','toplam puanın artmaya devam ediyor.',600)}${T(180,396,12.5,'#5a4310','Lig atlamak için galibiyet şartı aynı.',700)}</g>
+${st(44,60,9,0)}${st(318,52,8,.6)}${st(330,112,6,1.1)}${st(30,118,5,1.5)}
+</svg><button class="adgo" type="button" data-adgo="sinav">📝 Sınavlara git</button>`}});
 function adCss(){return`
+#adov .adb.ysn{overflow:auto;border-color:#8ff0d2;background:#08222e}#adov .adb.ysn .adt{display:none}#adov .adb.ysn svg{max-height:none}#adov .adb.ysn .adgo{background:#8ff0d2;color:#08222e}#adov .adb.ysn .adc{background:#0b4450;color:#eafff7}
 #adov .adb.fina{overflow:auto;border-color:#d6aa5a;background:#2c050f}#adov .adb.fina .adt{display:none}#adov .adb.fina svg{max-height:none}#adov .adb.fina .adgo{background:linear-gradient(#ffe08a,#d6aa5a);color:#3a0814}#adov .adb.fina .adc{background:#3a0814;color:#f3d27a}
 #adov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.62);backdrop-filter:blur(3px);animation:adfade .25s ease both}
 #adov .adb{position:relative;width:min(92vw,400px);max-height:92vh;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #ffe29a;background:#fff;animation:adbox .45s cubic-bezier(.2,1.3,.4,1) both}
@@ -1468,7 +1484,7 @@ function adShow(){
   if(!document.getElementById('adcss')){const s=document.createElement('style');s.id='adcss';s.textContent=adCss();document.head.appendChild(s)}
   const o=document.createElement('div');o.id='adov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reklam: '+a.name);
   o.innerHTML=`<div class="adb${a.once?' rka':''}${a.cls?' '+a.cls:''}"><span class="adt">${a.once?'Duyuru':'Reklam'}</span><button class="adx" aria-label="Kapat" type="button">×</button>${a.svg?a.svg():a.html()}<button class="adc" type="button">Kapat ve devam et</button></div>`;
-  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
+  o.addEventListener('click',e=>{const go=e.target.closest('[data-adgo]');if(go&&go.dataset.adgo==='fin'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.spk=null;UI.finu='';setTab('fin');window.scrollTo(0,0);return}if(go&&go.dataset.adgo==='sinav'){adClose();UI.card=null;UI.quiz=null;UI.sq=null;UI.sxe=null;UI.sxres=false;UI.spk=null;UI.sxm='x';setTab('pet');window.scrollTo(0,0);return}if(go){adClose();UI.card=null;UI.quiz=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);return}if(e.target===o||e.target.closest('.adx,.adc'))adClose()});
   document.addEventListener('keydown',adKey);
   document.body.appendChild(o);
 }
