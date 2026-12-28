@@ -103,3 +103,7 @@ import fmt_b1_5
 fmt_b1_5.apply(next(x for x in EXAMS if x['id']=='b1-5'))
 for _n in (6,7,8):
     __import__("fmt_b1_%d"%_n).apply(next(x for x in EXAMS if x["id"]=="b1-%d"%_n))
+import os as _os,importlib.util as _iu,fx as _fx   # Sınav 9 ve sonrası: doğrudan final formatında (src/fx.py)
+for _n in range(9,20):
+    _f=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'x_b1_%d.py'%_n)
+    if _os.path.exists(_f):_s=_iu.spec_from_file_location('x_b1_%d'%_n,_f);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);_fx.ekle(EXAMS,_m.X,_n)
