@@ -30,6 +30,9 @@ Konular sürekli değişir: aynı çerçeve (teknoloji, bilim, arılar, oyun tas
 
 **KONUŞMA FOTOĞRAFLARINDA TEK NET DEĞİŞKEN (kullanıcı, 30.12.2026: "değişkenler net olsun, onun üzerine yorum yapılacak sonuçta"):** iki fotoğraf arasında yalnızca sorunun karşılaştırdığı şey değişir; kişi, yaş, kıyafet, kadraj ve (konu yer değilse) ortam AYNI kalır. Kötü: parkta kitap okuyan yaşlı adam / trende tablet kullanan genç kadın (yaş, yer, kişi, araç hepsi farklı). İyi: aynı kadın, aynı koltuk, birinde basılı kitap, ötekinde tablet. Yöntem: ilk fotoğrafı üret, ikincisini onu `imageReferences` ile vererek "aynı kişi, aynı kadraj, yalnızca X değişsin" diye üret. `pic_model` de bu farkın üstüne kurulur.
 
+**İLK KEZ GÖREN GÖZ (kullanıcı, 30.12.2026: "daha önce düşünmemiş biri neler düşünecek diye bakman da lazım"):** yazan kişi "istediğim çıktı mı" diye bakar, saçmalığı görmez. Bu yüzden her yeni sınav ve fotoğraf, NE AMAÇLANDIĞI SÖYLENMEDEN ayrı bir ajana verilir: soruları anahtarsız çözer, tuhaf, mantıksız, doğal olmayan her şeyi yazar. Fotoğraflarda sorulacaklar: boş yer varken ayakta duran var mı, insanlar baktıkları şeye dönük mü, nesneler mümkün mü, örnek cevaptaki her cümle fotoğrafta gerçekten görünüyor mu. Düzeltmeden sonra ikinci bir taze göz bakar. Fotoğraf isteminde "candid, unposed, nobody looks at the camera" yaz; alkol ve marka olmasın.
+Konuşma Part 2 çiftleri `src/konusma2.py`'de (bütün sınavlara build.py uygular).
+
 ## YENİ DÜZEN (duzen:2) · bundan sonraki HER sınav böyle yazılır (örnek: x_b2_2.py)
 Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 - `X`'e `'duzen':2` koy.

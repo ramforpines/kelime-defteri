@@ -158,6 +158,11 @@ for lv in LV:
         _yok=[v for q in _N['sec']['L']['parts'][0]['q'] for v in q['im'].values() if not os.path.exists(os.path.join(ROOT,'img','pet',v+('' if v.endswith(('.jpg','.png')) else '.svg')))]
         if _yok:print('BEKLİYOR %s: %d çizim eksik, eski sürüm kullanıldı'%(_X['id'],len(_yok)));continue
         _N['sec']['S']=_X['sec']['S'];m.EXAMS[_i]=_N
+    import konusma2 as _k2
+    for _X in m.EXAMS:
+        if _X['id'] not in _k2.K:continue
+        _q,_a,_b,_mo=_k2.K[_X['id']];_p=next(p for p in _X['sec']['S']['parts'] if p['p']==2);_n='pet/x'+_X['id'].replace('-','')+'-s-%d.jpg'
+        _p['img']=[['🖼️','Resim %d: %s'%(k,c[0]),_n%k,c[1]] for k,c in((1,_a),(2,_b))];_o=_p['q'][0];_p['q']=[[_q or _o[0],_o[1],_o[2],_mo]]
     for X in m.EXAMS:
         X.setdefault('lv',lv);X.setdefault('name',NAME[lv]);P=X['id']
         for sk in(('R','L','S') if X.get('v')==2 else ('R','L','W','S')):
