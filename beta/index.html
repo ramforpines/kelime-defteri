@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-eb5860842e.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-3332d005ab.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-747c590036.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-b0557cd7d5.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.224.0';
+const APP_VERSION = '4.225.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -4241,16 +4241,17 @@ function sxPracStart(lv,id){const P=window.SINAV.prac[lv],p=(P.R||[]).concat(P.L
 const sxAns=()=>{const Q=UI.sq;return Q.mode==='x'?sxRec(Q.id).state.sec[Q.sk].ans:Q.ans};
 const sxUsed=(Q,A,i,v)=>Q.items[i].ug?Q.items.findIndex((x,j)=>j!==i&&x.ug===Q.items[i].ug&&A[j]===v):-1;
 function sxAnswer(v){const Q=UI.sq;if(!Q||Q.done)return;const A=sxAns(),it=Q.items[Q.i];
-  if(it.ug){if(A[Q.i]===v){A[Q.i]=null;if(Q.mode==='x')sxSave(Q.id);render();return}   // aynı seçeneğe yeniden dokunmak seçimi kaldırır
+  if(it.ug){if(A[Q.i]===v){A[Q.i]=null;if(Q.mode==='x')sxSave(Q.id);sxDraftSave(Q);render();return}   // aynı seçeneğe yeniden dokunmak seçimi kaldırır
     const o=sxUsed(Q,A,Q.i,v);if(o>=0){toast((Q.mode==='f'?'Already used in question ':'Bu seçenek şu soruda kullanıldı: ')+(o+1));return}}
   A[Q.i]=v;
-  const prev=Q.i;Q.i=Math.min(Q.items.length,Q.i+1);if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}
+  const prev=Q.i;Q.i=Math.min(Q.items.length,Q.i+1);if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}sxDraftSave(Q);
   const nx=Q.items[Q.i],keep=nx&&nx.k===it.k&&(it.pass||it.au)&&nx.n>1;render();window.scrollTo(0,keep?window.scrollY:0)}
-function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}render();window.scrollTo(0,0)}
+function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}sxDraftSave(Q);render();window.scrollTo(0,0)}
 function sxSubmit(auto){const Q=UI.sq;if(!Q)return;sxAudioStop();
   if(Q.mode==='x'){const r=sxRec(Q.id),s=r.state.sec[Q.sk];s.done=true;s.i=Q.items.length;sxSave(Q.id,true);clearInterval(SXT);SXT=null;const id=Q.id;UI.sq=null;UI.sxe=id;sxCheckFinish(id);render();window.scrollTo(0,0);return}
   Q.done=true;const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length;sxpMig();
   if(Q.mode==='f'){const F=S.fin||(S.fin={}),o=F[Q.id];F[Q.id]={c,n:Q.items.length,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save()}
+  else if(Q.set){let a=0;Q.res=Q.parts.map(([id,n,no,t])=>{const cc=Q.items.slice(a,a+n).filter((it,i)=>sxOk(it,Q.ans[a+i])).length;a+=n;if(!sxBest(id))S.sxp[id]={c:cc,n,d:today(),u:Date.now()};return[no,t,cc,n]});try{localStorage.removeItem(sxDrK(...Q.set))}catch(e){}save()}
   else{const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save()}
   render();window.scrollTo(0,0)}
 function sxGrid(Q,A){return`<div class="row" style="flex-wrap:wrap;gap:4px">${Q.items.map((it,i)=>{const has=A[i]!=null&&A[i]!=='';return`<button class="chip" style="min-width:34px;padding:4px 6px;${i===Q.i?'outline:2px solid var(--accent);':''}${has?'background:rgba(46,158,91,.15)':''}" data-act="sx-go" data-v="${i}">${i+1}</button>`}).join('')}</div>`}
@@ -4302,7 +4303,7 @@ function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,
     return`<div class="top"><h1>Results</h1></div><div class="stack" lang="en"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · ${Q.key.startsWith('sec|')?c+' of '+n+' points (listening + reading = 70, speaking = 30)':Math.round(c/n*100)+'%'}</div></div>
   ${W.length?`<div class="card stack"><h3 style="margin:0">Your mistakes (${W.length})</h3>${W.map(([it,a,i])=>`<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${i+1}.</b> ${esc(it.q)}</summary><div style="margin-top:6px">Your answer: <span style="color:#e5484d">${a==null||a===''?'(blank)':esc(sxUa(it,a))}</span><br>Correct answer: <b>${esc(sxCa(it))}</b></div><div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc||it.pass?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">${it.sc?'Transcript':'Text'}</summary><div style="white-space:pre-line;margin-top:4px">${esc(it.sc||it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:'<div class="card">All answers are correct.</div>'}
   <div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Try again</button><button class="btn" data-act="sx-home">Back</button></div></div>`}
-  return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.items[0].nm)} · çalışma. Puan vermez, sıralamayı etkilemez.</div></div>
+  return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.set?Q.title:Q.items[0].nm+' · çalışma')}. Puan vermez, sıralamayı etkilemez.</div>${Q.res?Q.res.map(([no,t,a,n])=>`<div class="row small" style="justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px"><span><b>Part ${no}</b> <span class="muted" lang="en">${esc(t)}</span></span><b>${a}/${n}</b></div>`).join(''):''}</div>
   ${sxAnalysis(Q.items,Q.ans)}<div class="row"><button class="btn primary" data-act="sx-home">Çalışmaya dön</button></div></div>`}
 
 /* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
@@ -5019,21 +5020,42 @@ function vSx(){
       ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?sxSecs(X.v).filter(k=>r.state.sec[k].done).length:0;
         const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+o.txt+(o.full?' · '+esc(sxLevel(lv,o)):''):r?'Devam ediyor · '+nd+'/'+sxSecs(X.v).length+' bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
     <button class="btn block" data-act="sx-board">🏆 Sınav sıralamaları</button></div>`}
-  const lv=UI.sxl||'B1',k=UI.sxk||'R',P=SN.prac[lv]||{},L=P[k]||[];
+  const lv=UI.sxl||'B1',P=SN.prac[lv]||{},Z=sxSets(lv);if(!window.FINAL)finLoad();
+  const card=(R0,i)=>`<div class="card stack"><h3 style="margin:0">Çalışma ${i+1}</h3>${['L','R'].map(k=>Z[k][i]?sxSetBtn(lv,k,i,Z[k][i]):'').join('')}${sxSetSp(i)}</div>`;
+  const ek=[['R','📖 Kısa okuma alıştırmaları'],['L','🎧 Kısa dinleme alıştırmaları'],['W','✍️ Yazma'],['S','🎤 Kısa konuşma soruları']].map(([k,h])=>[k,h,k==='R'||k==='L'?Z['x'+k]:P[k]||[]]).filter(x=>x[2].length);
   return`<div class="top"><h1>Çalışma</h1></div><div class="stack">${seg}
   <div class="seg">${SX_LV.filter(x=>SN.prac[x]).map(x=>`<button class="chip" aria-pressed="${x===lv}" data-act="sx-l" data-v="${x}">${x}</button>`).join('')}</div>
-  <div class="seg">${['R','L','W','S'].map(x=>`<button class="chip" aria-pressed="${x===k}" data-act="sx-k" data-v="${x}">${SX_IC[x]} ${esc(sxSkName(lv,x))}</button>`).join('')}</div>
-  <div class="card small muted">${k==='R'||k==='L'?'Sınavdaki bölüm türlerinden örnekler. Süre yok; sonunda açıklamalar ve çalışman gereken konular çıkar. Çözdüğün bölüm sonucuyla listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden çözebilirsin.':k==='W'?'Yazarken kelime sayısı, maddeler, bağlaçlar ve yapılar canlı kontrol edilir. Bitirince öz değerlendirme ve örnek cevap açılır. Tamamladığın bölüm listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden yazabilirsin.':'Soru sesli okunur, sen İngilizce konuşursun; konuşman yazıya dökülür, süre, kelime sayısı ve kalıplar gösterilir, sonra örnek cevapla karşılaştırırsın. Son soruyu bitirdiğin bölüm listenin sonuna iner, 15 gün sonra sıfırlanabilir.'}</div>
-  ${k==='S'?(window.FINAL?`<div class="card small">Hocanın konuşma sınavıyla aynı: <b>3 bölüm, 30 puan</b>. Part 1 kendini tanıt, Part 2 iki resmi anlat ve seç, Part 3 görüşünü savun (altındaki üç soru yol gösterir). Süre, hazırlık, kılavuz ve örnek cevaplar sınavdaki gibi; yapay zekâ <b>görev başarısı ve akıcılık, telaffuz, kelime, dilbilgisi</b> ölçütleriyle puanlar. Bu bölüm tüm seviyelerde aynıdır.</div>${spParts()}<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3><div class="small muted" style="margin:0 2px">${esc(lv)} seviyesine özel kısa soru çalışmaları.</div>`:(finLoad(),'<div class="card"><div class="muted">Konuşma görevleri yükleniyor…</div></div>')):''}
-  ${(k==='R'||k==='L')&&L.length?`<div class="seg" style="flex-wrap:wrap">${[[-1,'Hepsi'],[1,'Part 1'],[2,'Part 2'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[0,'Ek']].filter(([n])=>n<0||L.some(x=>sxTP(lv,k,x,L)===n)).map(([n,l])=>`<button class="chip" aria-pressed="${(UI.sxp??-1)===n}" data-act="sx-p" data-v="${n}">${l}</button>`).join('')}</div>`:''}
-  ${L.length?L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>!sxDone(k,x)).concat(L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);const pn=`<span class="badge" lang="en" style="margin-right:6px">${sxPN(k,sxTP(lv,k,x,L))}</span>`;
-      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${pn}${esc(x.t)}</b></button>`;
-      const ri=sxResetIn(x.id),full=b[0]===b[1];
-      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${pn}${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
-    const dr=sxDoneRec(x.id);
-    if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ok" style="flex:0 0 auto" lang="tr">✓ Tamamlandı</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${dr.u===1?'Tamamlandı':'Tamamlandı · '+esc(fmt(dr.d))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
-    return`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}).join(''):'<div class="empty card">Bu seviye için çalışma yakında.</div>'}</div>`;
+  <div class="card small muted">Sınavla aynı düzen: dinleme, okuma ve konuşma baştan sona tek parça. Süre yok, puan sıralamaya yazılmaz. İstediğin yerde çıkabilirsin, cevapların bu cihazda saklanır. Bitirdiğin çalışmayı 15 gün sonra yeniden çözebilirsin.</div>
+  ${Z.R.map(card).join('')}
+  ${ek.length?`<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3>${ek.map(([k,h,L])=>`<details class="card" data-phd="sxek-${k}" ${(UI.phOpen||{})['sxek-'+k]?'open':''}><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><b>${h}</b><span class="small muted">${L.filter(x=>sxDone(k,x)).length}/${L.length}</span></summary><div class="stack" style="margin-top:10px">${L.filter(x=>!sxDone(k,x)).concat(L.filter(x=>sxDone(k,x))).map(x=>sxEkBtn(lv,k,x)).join('')}</div></details>`).join('')}`:''}</div>`;
 }
+/* Çalışma setleri: her set sınavdaki gibi Part 1–5; bölüm sonuçları parça parça S.sxp'de durur, eski çözülenler sayılır */
+const SXSET={};
+function sxSets(lv){if(SXSET[lv])return SXSET[lv];const P=window.SINAV.prac[lv]||{},o={};
+  ['L','R'].forEach(k=>{const L=P[k]||[],B=[1,2,3,4,5].map(n=>L.filter(x=>sxTP(lv,k,x,L)===n)),m=Math.min(...B.map(b=>b.length));
+    o[k]=Array.from({length:m},(_,i)=>B.map(b=>b[i]));const in1=new Set(o[k].flat().map(x=>x.id));o['x'+k]=L.filter(x=>!in1.has(x.id))});
+  return SXSET[lv]=o}
+const sxPLen=p=>sxItems(p,'x').length,sxDrK=(lv,k,i)=>'kd-sxd:'+(CLOUD.uid||'-')+':'+lv+k+i;
+function sxDraft(lv,k,i){try{return JSON.parse(localStorage.getItem(sxDrK(lv,k,i))||'null')}catch(e){return null}}
+function sxDraftSave(Q){if(!Q||!Q.set||Q.done)return;const[lv,k,i]=Q.set;try{localStorage.setItem(sxDrK(lv,k,i),JSON.stringify({ids:Q.parts.map(x=>x[0]),ans:Q.ans,i:Q.i}))}catch(e){}}
+function sxSetSt(ps){const d=ps.map(p=>sxBest(p.id)),f=d.filter(Boolean);return{d,done:f.length,c:f.reduce((a,b)=>a+b[0],0),n:f.reduce((a,b)=>a+b[1],0),ri:Math.max(0,...ps.map(p=>sxResetIn(p.id)||0))}}
+function sxSetBtn(lv,k,i,ps){const st=sxSetSt(ps),tot=ps.reduce((a,p)=>a+sxPLen(p),0),v=lv+'|'+k+'|'+i,nm=k==='L'?'🎧 Dinleme':'📖 Okuma',full=st.done===ps.length;
+  if(full){const o=st.c/st.n;return`<div class="btn block" style="text-align:left;cursor:default"><div class="row" style="justify-content:space-between;gap:8px"><b>${nm}</b><span class="badge ${o===1?'ok':o>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${st.c}/${st.n}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted">${st.ri>0?st.ri+' gün sonra yeniden çözebilirsin':'Yeniden çözebilirsin'}</span>${st.ri>0?'':`<button class="btn" data-act="sx-setreset" data-v="${v}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto">↺ Sıfırla</button>`}</div></div>`}
+  const dr=sxDraft(lv,k,i),a=dr?(dr.ans||[]).filter(x=>x!=null&&x!=='').length:0;
+  return`<button class="btn block" style="text-align:left" data-act="sx-set" data-v="${v}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${nm}</b><div class="small muted">Part 1–5 · ${tot} soru${st.done?` · ${st.done} bölümü çözdün, kalan ${ps.length-st.done} bölüm açılır`:''}</div></span>${a?`<span class="badge warn" style="flex:0 0 auto">Devam et · ${a} cevap</span>`:st.done?`<span class="badge" style="flex:0 0 auto">${st.c}/${st.n}</span>`:''}</div></button>`}
+function sxSetSp(i){const F=window.FINAL;if(!F)return'';const S2=F.speaking.parts;if(i>=S2[1].tasks.length)return'';
+  const T=S2.map(p=>p.tasks[i%p.tasks.length]),R=T.map(t=>(S.fin||{})['sp-'+t.id]),done=R.filter(Boolean).length,c=R.reduce((a,r)=>a+(r?r.c:0),0);
+  return`<button class="btn block" style="text-align:left" data-act="sp-exam" data-v="${esc(T.map(t=>t.id).join(','))}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>🎤 Konuşma</b><div class="small muted">Part 1–3 · 30 puan</div></span>${done?`<span class="badge" style="flex:0 0 auto">${pn1(c)}/30${done<3?' · '+done+'/3 bölüm':''}</span>`:''}</div></button>`}
+function sxSetStart(lv,k,i){const ps=sxSets(lv)[k][i];if(!ps)return;const rest=ps.map((p,n)=>[p,n+1]).filter(([p])=>!sxBest(p.id));if(!rest.length)return;
+  const parts=[],items=rest.flatMap(([p,n])=>{const it=sxItems(p,'p'+lv.toLowerCase());parts.push([p.id,it.length,n,p.t]);it.forEach(x=>{x.nm=(k==='L'?'Dinleme':'Okuma')+' Part '+n});return it});
+  const dr=sxDraft(lv,k,i),ok=dr&&JSON.stringify(dr.ids)===JSON.stringify(parts.map(x=>x[0]));
+  UI.sq={mode:'p',id:null,set:[lv,k,i],parts,title:'Çalışma '+(i+1)+' · '+SX_SK[k],lv,sk:k,items,i:ok?Math.min(dr.i||0,items.length):0,ans:ok?dr.ans||[]:[]};render();window.scrollTo(0,0)}
+function sxSetReset(lv,k,i){const ps=sxSets(lv)[k][i];if(!ps||sxSetSt(ps).ri>0)return;sxpMig();ps.forEach(p=>{S.sxp[p.id]={x:Date.now(),u:Date.now()}});try{localStorage.removeItem(sxDrK(lv,k,i))}catch(e){}save();render()}
+function sxEkBtn(lv,k,x){
+  const dr=sxDoneRec(x.id),b=(k==='R'||k==='L')&&sxBest(x.id);
+  if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ${b&&b[0]/b[1]<.6?'bad':b&&b[0]<b[1]?'warn':'ok'}" style="flex:0 0 auto" lang="tr">✓ ${b?b[0]+'/'+b[1]:'Tamamlandı'}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${ri>0?ri+' gün sonra sıfırlanabilir':'Yeniden çözebilirsin'}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
+  return k==='R'||k==='L'?`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`
+    :`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}
 /* sınav sıralama tablosu */
 async function sxBoardLoad(id){UI.sxbId=id;UI.sxb=null;UI.sxbErr=false;UI.sxbLd=true;if(!sb||!CLOUD.uid){UI.sxbLd=false;UI.sxbErr=true;render();return}render();
   try{const r=await sb.rpc('exam_board',{p_exam:id});if(r.error)throw r.error;if(UI.sxbId===id){UI.sxbLd=false;UI.sxb=r.data||[];render()}}catch(e){if(UI.sxbId===id){UI.sxbLd=false;UI.sxbErr=true;render()}}}
@@ -6885,7 +6907,6 @@ document.addEventListener('click',async e=>{
     case'phr-next':UI.phq.i++;render();window.scrollTo(0,0);break;
     case'phr-qx':UI.phq=null;render();window.scrollTo(0,0);break;
     case'phr-open':ttsStop();psStop();UI.ps=null;UI.tab='phr';UI.phg=g('data-v');UI.phq=null;UI.phl='all';lastStudy='phr';render();window.scrollTo(0,0);break;
-    case'sx-p':UI.sxp=+g('data-v');render();break;
     case'sx-m':UI.sxm=g('data-v');render();break;
     case'pl-start':plStart();break;
     case'pl-go':plGo();break;
@@ -6916,8 +6937,9 @@ document.addEventListener('click',async e=>{
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
     case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
-    case'sx-l':UI.sxp=-1;UI.sxl=g('data-v');render();break;
-    case'sx-k':UI.sxp=-1;UI.sxk=g('data-v');render();break;
+    case'sx-l':UI.sxl=g('data-v');render();break;
+    case'sx-set':{const[lv,k,i]=g('data-v').split('|');sxSetStart(lv,k,+i);break}
+    case'sx-setreset':{const[lv,k,i]=g('data-v').split('|');sxSetReset(lv,k,+i);toast('Sıfırlandı, tekrar çözebilirsin.');break}
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
     case'fin-go':finGo(g('data-v'));break;
     case'sp-open':spOpen([g('data-v')]);break;
@@ -6947,7 +6969,7 @@ document.addEventListener('click',async e=>{
     case'sx-go':sxGo(+g('data-v'));break;
     case'sx-play':sxPlay(g('data-v'));break;
     case'sx-submit':if(UI.sq&&UI.sq.mode==='x'&&!confirm('Bölüm teslim edilsin mi? Sonra değiştiremezsin.'))break;sxSubmit();break;
-    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
+    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.set){sxDraftSave(UI.sq);if(UI.sq.ans.some(x=>x!=null))toast('Kaldığın yer kaydedildi.');UI.sq=null}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
     case'sxw-ch':{const r=sxRec(UI.sxw);r.state.sec.W.ch=g('data-v')||null;sxSave(UI.sxw);render();break}
     case'sxw-pause':{const id=UI.sxw;sxSave(id,true);UI.sxw=null;UI.sxe=id;UI.sxres=false;render();window.scrollTo(0,0);break}
     case'sxw-submit':{const r=sxRec(UI.sxw),X=sxExam(UI.sxw),T=sxWTasks(X),miss=T.filter(t=>sxWc(r.state.sec.W.t[t.choice?r.state.sec.W.ch:t.id])<10).length;if(!confirm((miss?miss+' görev boş ya da çok kısa. ':'')+'Yazma bölümü teslim edilsin mi? Sonra değiştiremezsin.'))break;sxWSubmit();break}
