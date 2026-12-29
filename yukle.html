@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kelime Defteri'ni yükle</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="description" content="Telefonuna, tabletine ya da bilgisayarına ücretsiz kur.">
+<meta property="og:title" content="Kelime Defteri'ni yükle">
+<meta property="og:description" content="Telefonuna, tabletine ya da bilgisayarına ücretsiz kur.">
+<meta property="og:image" content="https://ramforpines.github.io/kelime-defteri/icon-512.png">
+<meta name="theme-color" content="#2b4eff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kelime Defteri">
+<style>
+:root{color-scheme:light dark;--bg:#f2f4f9;--card:#fff;--tx:#141b34;--mu:#566080;--ln:#d9deeb;--ac:#2b4eff;--acs:#e8ecff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1322;--card:#191f33;--tx:#eef1fb;--mu:#a7b0cc;--ln:#323a56;--ac:#5a76ff;--acs:#252e55}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:calc(32px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px))}
+header{text-align:center;margin-bottom:24px}
+header img{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 14px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}
+p{margin:0}.mu{color:var(--mu);font-size:15px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:14px}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.p{background:#2b4eff;border-color:#2b4eff;color:#fff}.btn+.mu,.mu+.btn{margin-top:12px}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--ln)}
+li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
+li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acs);color:var(--ac);font-weight:700;font-size:15px;display:grid;place-items:center}
+@media(prefers-color-scheme:dark){li::before{color:#c3cdff}}
+li svg{grid-column:2;width:100%;max-width:290px;height:auto;margin-top:8px;display:block}
+.o{fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:var(--acs)}.b{fill:var(--bg);stroke:var(--ln)}.t{fill:var(--tx);font-size:14px;font-family:inherit}.tm{fill:var(--mu);font-size:13px;font-family:inherit}
+details{border-top:1px solid var(--ln);padding:4px 0}details:last-child{border-bottom:1px solid var(--ln)}
+summary{padding:12px 0;font-weight:600;cursor:pointer}details ol{padding:4px 0 14px}
+.oth{margin-top:26px}
+</style>
+</head>
+<body><main>
+<header><img src="icon-192.png" alt=""><h1>Kelime Defteri'ni yükle</h1><p class="mu">Ücretsiz, birkaç saniyede kurulur.</p></header>
+<section id="in" class="card" hidden aria-live="polite"><h2 id="inh">Uygulama kuruldu</h2><p class="mu" id="inp">Kelime Defteri simgesine dokunarak aç.</p></section>
+<section id="one" class="card" hidden><button class="btn p" id="go">Uygulamayı yükle</button><p class="mu">Çıkan pencerede <b>Yükle</b>'yi seç.</p></section>
+<section id="wv" class="card" hidden><h2>Önce tarayıcıda aç</h2><p class="mu">Bu sayfa başka bir uygulamanın içinde açık, buradan yüklenemez. Bağlantıyı kopyala, <b id="wvb">Chrome</b>'a yapıştır.</p><button class="btn p" id="cp">Bağlantıyı kopyala</button></section>
+<section id="man" class="card" hidden><h2 id="mh"></h2><div id="ms"></div></section>
+<a class="btn" id="web" href="./">Yüklemeden tarayıcıda aç</a>
+<section class="oth"><h2>Diğer cihazlar</h2><div id="ot"></div></section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},ua=navigator.userAgent;
+var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+var mac=!ios&&/Macintosh/.test(ua),saf=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
+var ff=/Firefox/.test(ua),wv=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|BytedanceWebview|Twitter/i.test(ua)||(and&&/; wv\)/.test(ua));
+var SH='<path class="a" d="M-7 -3h-4v14h22v-14h-4M0 5v-17M-5 -7l5-5 5 5"/>',PL='<rect class="a" x="-9" y="-9" width="18" height="18" rx="4"/><path class="a" d="M0 -4.5v9M-4.5 0h9"/>';
+var row=function(ic,t){return '<svg viewBox="0 0 290 52" aria-hidden="true"><rect class="b" x="1" y="1" width="288" height="50" rx="12"/><text class="t" x="16" y="31">'+t+'</text><g transform="translate(262 26)">'+ic+'</g></svg>'};
+var bar='<svg viewBox="0 0 290 60" aria-hidden="true"><rect class="b" x="1" y="1" width="288" height="58" rx="14"/><path class="o" d="M30 22l-8 8 8 8M70 22l8 8-8 8"/><circle class="f" cx="145" cy="30" r="22"/><g transform="translate(145 31)">'+SH+'</g><path class="o" d="M202 21h16v18h-16zM258 20h12v20h-12zM262 16h12v20"/></svg>';
+var add='<svg viewBox="0 0 290 60" aria-hidden="true"><rect class="b" x="1" y="1" width="288" height="58" rx="14"/><text class="tm" x="16" y="35">Vazgeç</text><text class="tm" x="145" y="35" text-anchor="middle">Ana Ekrana Ekle</text><rect class="f" x="226" y="14" width="52" height="32" rx="10"/><text x="252" y="35" text-anchor="middle" style="fill:var(--ac);font-weight:700;font-size:15px">Ekle</text></svg>';
+var dots='<path class="a" stroke-width="5" d="M0 -8v.01M0 0v.01M0 8v.01" style="stroke-width:5"/>';
+var li=function(t,s){return '<li><div>'+t+'</div>'+(s||'')+'</li>'};
+var G={
+ ios:['iPhone ve iPad','<ol>'+li('Bu sayfayı <b>Safari</b>\'de aç ve <b>Paylaş</b> düğmesine dokun. Görünmüyorsa önce <b>⋯</b> düğmesine dokun.',bar)+li('Listeyi aşağı kaydır, <b>Ana Ekrana Ekle</b>\'yi seç.',row(PL,'Ana Ekrana Ekle'))+li('Sağ üstteki <b>Ekle</b>\'ye dokun. Simge ana ekranına gelir.',add)+'</ol>'],
+ and:['Android telefon ve tablet','<ol>'+li('Bu sayfayı <b>Chrome</b>\'da aç, sağ üstteki <b>⋮</b> menüsüne dokun.',row(dots,'Chrome menüsü'))+li('<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>\'yi seç.',row(PL,'Ana ekrana ekle'))+li('Çıkan pencerede <b>Yükle</b>\'ye dokun.')+'</ol>'],
+ pc:['Windows ve Mac','<ol>'+li('Bu sayfayı <b>Chrome</b> ya da <b>Edge</b>\'de aç.')+li('Adres çubuğunun sağındaki <b>yükle</b> simgesine tıkla.',row('<path class="a" d="M-10 -8h20v13h-20zM-4 10h8M0 -5v7M-3 -1l3 3 3-3"/>','Adres çubuğu'))+li('<b>Yükle</b>\'yi seç. Uygulama kendi penceresinde açılır.')+'</ol>'],
+ ms:['Mac, Safari','<ol>'+li('Üst menüden <b>Dosya</b>\'yı aç.')+li('<b>Dock\'a Ekle</b>\'yi seç, sonra <b>Ekle</b>\'ye tıkla.')+'</ol>']};
+var me=ios?'ios':and?'and':(mac&&saf)?'ms':'pc';
+Object.keys(G).forEach(function(k){if(k===me)return;$('ot').insertAdjacentHTML('beforeend','<details><summary>'+G[k][0]+'</summary>'+G[k][1]+'</details>')});
+$('mh').textContent=me==='ios'?'3 adımda kur':'Nasıl kurulur?';$('ms').innerHTML=G[me][1];
+var ev=null,done=false;
+function show(){['one','wv','man','in'].forEach(function(i){$(i).hidden=true});
+ if(done){$('in').hidden=false;return}
+ if(wv){$('wvb').textContent=ios?'Safari':'Chrome';$('wv').hidden=false;return}
+ $(ev?'one':'man').hidden=false}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show()});
+window.addEventListener('appinstalled',function(){done=true;ev=null;show()});
+$('go').onclick=function(){if(!ev)return;var e=ev;ev=null;e.prompt();e.userChoice.then(function(r){if(r.outcome!=='accepted')show();else{done=true;$('inh').textContent='Uygulama kuruluyor';show()}})};
+$('cp').onclick=function(){var b=this,u=location.href.split(/[?#]/)[0],ok=function(){b.textContent='Kopyalandı'},no=function(){window.prompt('Bağlantıyı kopyala:',u)};
+ try{navigator.clipboard.writeText(u).then(ok,no)}catch(e){no()}};
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){done=true;$('inh').textContent='Uygulama zaten kurulu';$('inp').textContent='Şu an uygulamanın içindesin.';$('web').textContent='Uygulamaya dön'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if(done||wv||ios||ff||me==='ms')show();else setTimeout(function(){if(!ev)show()},1200);
+})();
+</script></body></html>
