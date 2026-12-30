@@ -78,3 +78,5 @@ Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 2. /tmp/fx_<sv>_<n>.txt dosyasını anahtara bakmadan baştan sona çöz, sonra .key ile karşılaştır; uyuşmayan ve iki cevaplı soruyu düzelt, yeniden çalıştır.
 3. Yalnızca kendi dosyalarını yaz (x_<sv>_<n>.py, gen_x_<sv><n>.py, img/pet/x<sv><n>-*). build.py çalıştırma, ses üretme, git komutu kullanma, başka dosyaya dokunma; geçici dosyalar repo dışında. Diğer beş sınavı paralel ajanlar yazıyor.
 Rapor (kısa, Türkçe): bölüm konuları, Odak kelime sayısı, çözümde düzelttiklerin, emin olmadığın bilgiler, bilinen eksikler.
+
+**SORUYU AYRI SES OKUR (30.12.2026):** L1 ve L2'de kaydın sonundaki soru `N` etiketiyle, konuşmacılardan farklı bir sesle okunur (fx.py + sesler.py). Tabela metni değişince o tabelanın sorusunu yeniden çöz: bir bilgiyi yumuşatmak yanlış şıkkı doğru yapabilir.

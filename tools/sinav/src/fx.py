@@ -37,7 +37,7 @@ def mcq(eid,part,L,k,base=None):
         # saat ve fiyat gibi sayısal şıklar küçükten büyüğe sıralanır
         o,a=put(q,at,P);r=dict(q=q['q'],o=o,a=a,tg=q['tg'],e=q['e'])
         if base:r['id']=base+'abcdefgh'[i]
-        if q.get('sc'):r['sc']=[tuple(x) for x in q['sc']]+([(q['sc'][0][0],q['q'])] if q['q'].endswith('?') and part in('L1','L2') else [])
+        if q.get('sc'):r['sc']=[tuple(x) for x in q['sc']]+([('N',q['q'])] if q['q'].endswith('?') and part in('L1','L2') else [])
         if q.get('x'):r['x']=q['x'];r['xs']=q.get('xs','sign')
         if q.get('xi'):r['xi']=q['xi']
         if q.get('im'):need(set(q['im'])==set(o),P+': im anahtarları şıklarla aynı olmalı');r['im']={k:img(v) for k,v in q['im'].items()}

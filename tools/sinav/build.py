@@ -17,7 +17,7 @@ import os,sys,json,glob,hashlib,re,subprocess,tempfile,importlib.util
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
 sys.path.insert(0,HERE)
 TTS=os.environ.get('KD_TTS','/tmp/claude-0/tts')
-VOICE={'M':'bm_george','F':'bf_emma','M2':'bm_lewis','F2':'bf_isabella',
+VOICE={'N':'af_heart','M':'bm_george','F':'bf_emma','M2':'bm_lewis','F2':'bf_isabella',
  # farklı aksanlar (Sınav 2 ve sonrası): (ses, telaffuz dili)
  'F3':'bf_lily','M3':'bm_daniel','AF':('af_heart','en-us'),'AM':('am_michael','en-us'),
  'IF':'hf_alpha','IM':'hm_omega','SM':'em_alex','SF':'ef_dora','FF':'ff_siwis','IT':'im_nicola'}
@@ -186,6 +186,10 @@ for lv in LV:
         if os.path.exists(ff):
             spf=importlib.util.spec_from_file_location('fill'+fn_[:-3],ff);mf_=importlib.util.module_from_spec(spf);spf.loader.exec_module(mf_)
             for sk,L in mf_.FILL.get(lv,{}).items():pr.setdefault(sk,[]).extend(L)
+    import setler   # Çalışma setleri (src/set_<sv>_<n>.py)
+    for sk,L in setler.yukle(lv).items():pr.setdefault(sk,[]).extend(L)
+    for x in pr.get('L',[]):
+        if x['id']=='b1l3d':x['tp']=0   # beşinci tek Part 4 parçası: setlerin sırası kaymasın, ek alıştırmada kalır
     try:
         import importlib;_of=importlib.import_module('opt_fix') if True else None
     except Exception:_of=None

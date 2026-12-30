@@ -16,11 +16,14 @@ def calisma(name,sc):
     eid,pid=name.split('-',1);K=KISI.get(pid,{})
     return (eid,pid,'L5' if pid in BESLI else 'L'),[[K.get(i,sp),t] for i,(sp,t) in enumerate(sc)]
 def cins(sp):return 'f' if 'F' in sp else 'm'
+# 'N' = soruyu okuyan ayrı ses (30.12.2026): konuşmacılardan biri kendi hakkında soru sormasın; kayıtta kullanılmayan bir Amerikan sesi
+def soru_sesi(h,V):
+    kul={v[0] for v in V.values()};P=[c for c in ('af_heart','am_michael','af_bella','am_fenrir') if c not in kul];return P[(h>>40)%len(P)]
 def plan(eid,pid,k,sc):
     """-> (konuşmacı:(ses,dil), konuşmacı:hız, satır arası, cümle arası)"""
     labs=[]
     for sp,t in sc:
-        if not t.startswith('#') and sp not in labs:labs.append(sp)
+        if not t.startswith('#') and sp!='N' and sp not in labs:labs.append(sp)
     n=len(labs);h=int(hashlib.sha1((eid+'-'+pid).encode()).hexdigest(),16)
     nb=(h%4==0) if n==1 else (h%2) if n==2 else 1+(h%3==0 and n>3)   # İngiliz konuşmacı sayısı
     b={labs[(h//16+2*i)%n] for i in range(int(nb))}
@@ -33,6 +36,8 @@ def plan(eid,pid,k,sc):
         if c in kul:sys.exit('ses yetmedi: %s-%s'%(eid,pid))
         kul.add(c);V[l]=(c,'en-us' if c[0]=='a' else 'en-gb')
         H[l]=round(max(.78,min(1.02,.91*200/HIZ[c]*SEV[eid[-2:] if eid[0]=='p' else eid[:2]]*(.93 if k=='L5' else 1))),3)
+    if any(sp=='N' for sp,_ in sc):
+        c=soru_sesi(h,V);V['N']=(c,'en-us');H['N']=round(max(.78,min(1.02,.91*200/HIZ[c]*SEV[eid[-2:] if eid[0]=='p' else eid[:2]])),3)
     return V,H,((1.25,1.6) if k=='L5' else (.75,1.0)),(.45,.62)
 def imza(sc,P):return hashlib.sha1(json.dumps([sc,P,SURUM],ensure_ascii=False).encode()).hexdigest()[:16]
 def uret(eid,pid,k,sc,mp3):
