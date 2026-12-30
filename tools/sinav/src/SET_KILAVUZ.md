@@ -1,5 +1,5 @@
 # Çalışma seti yazma kılavuzu
-Bir dosya = `src/set_<sv>_<n>.py`, içinde `S={...}`. n = uygulamadaki Çalışma numarası. Kurucu `setler.py`; denetim: `python3 set_check.py <sv>_<n>` (tools/sinav içinde). Doğru cevap METNİYLE yazılır, harf yazılmaz.
+Bir dosya = `src/set_<sv>_<n>.py` (yalnız okuma yazılacaksa `src/oku_<sv>_<n>.py`), içinde `S={...}`. n = uygulamadaki Çalışma numarası. Kurucu `setler.py`; denetim: `python3 set_check.py <sv>_<n>` (tools/sinav içinde). Doğru cevap METNİYLE yazılır, harf yazılmaz.
 ```python
 S={'lv':'B1','n':5,
 'L1':dict(t='Kısa İngilizce başlık',q=[ # 5 soru, 3 metin şık. İki kişilik konuşma ya da tek kişilik mesaj/anons. Soru '?' ile biter; soruyu ayrı bir ses okur

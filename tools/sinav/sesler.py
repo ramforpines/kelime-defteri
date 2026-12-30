@@ -14,7 +14,7 @@ BESLI=('b2l3','b2l10','c1l4')
 def calisma(name,sc):
     """'pb1-b1l7a' -> (eid,pid,k), kişileri ayrılmış metin"""
     eid,pid=name.split('-',1);K=KISI.get(pid,{})
-    return (eid,pid,'L5' if pid in BESLI else 'L'),[[K.get(i,sp),t] for i,(sp,t) in enumerate(sc)]
+    return (eid,pid,'L5' if pid in BESLI or re.search(r'c\d+l5$',pid) else 'L'),[[K.get(i,sp),t] for i,(sp,t) in enumerate(sc)]
 def cins(sp):return 'f' if 'F' in sp else 'm'
 # 'N' = soruyu okuyan ayrı ses (30.12.2026): konuşmacılardan biri kendi hakkında soru sormasın; kayıtta kullanılmayan bir Amerikan sesi
 def soru_sesi(h,V):

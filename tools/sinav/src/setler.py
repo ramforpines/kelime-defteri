@@ -44,7 +44,7 @@ def build(X):
     return out
 def yukle(lv):
     D=[]
-    for f in glob.glob(os.path.join(H,'set_%s_*.py'%lv.lower())):
+    for f in glob.glob(os.path.join(H,'set_%s_*.py'%lv.lower()))+glob.glob(os.path.join(H,'oku_%s_*.py'%lv.lower())):   # oku_ = yalnız okuma dosyası
         s=importlib.util.spec_from_file_location('set',f);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);need(m.S['lv']==lv,f);D.append(m.S)
     D.sort(key=lambda x:x['n']);o={'L':[],'R':[]}
     for x in D:
