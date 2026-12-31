@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-bc497f3bd9.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d172768af9.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-3d010cf062.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d172768af9.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.228.0';
+const APP_VERSION = '4.229.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1139,6 +1139,7 @@ function mergeStates(a,b){
   {const q=Object.assign({},ot.exq||{});Object.keys(m.exq||{}).forEach(k=>{q[k]=(q[k]|0)|(m.exq[k]|0)});m.exq=q}
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
+  if(ot.sxg||m.sxg){const x=Object.assign({},ot.sxg||{});Object.keys(m.sxg||{}).forEach(k=>{x[k]=Math.max(x[k]||0,m.sxg[k]||0)});m.sxg=x}   // puanı işlenen sınavlar
   {const x={};[ot.fin||{},m.fin||{}].forEach(o=>Object.keys(o).forEach(k=>{const a=x[k];if(!a)x[k]=o[k];else{const n=(o[k].u||0)>(a.u||0)?o[k]:a;x[k]=Object.assign({},n,{b:Math.max(a.b||0,o[k].b||0)})}}));if(ot.fin||m.fin)m.fin=x}   // İngilizce Final sonuçları
   ['tt','finU'].forEach(k=>{if((ot[k]||'')>(m[k]||''))m[k]=ot[k]});   // bugünün testi çözüldü / İngilizce Final kilidi açıldı
   {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
@@ -1976,7 +1977,8 @@ function vHelp(){
   ${sec('⭐ Puan sistemi',li([
     '<b>Doğru cevap</b> = seviye katsayısı × soru türü katsayısı. Seviye katsayıları: '+LEVELS.map(l=>l+' × '+COEF[l]).join(', ')+'. Örnek cümle, yakın/karşıt anlam gibi türlerin katsayısı biraz daha yüksektir.',
     '<b>Bonuslar</b>: yeni kelimeyi öğrenmek +2 × seviye katsayısı, tekrar listesinden kelime çıkarmak +1 × seviye katsayısı, günlük hedefi tamamlamak +10, üstüne seri gün sayısı kadar ek bonus (en fazla +10; yani 10\u201320 puan).',
-    '<b>Günlük soru puanı sınırı</b>: Sorulardan, bonuslardan ve tekrar listesinden bir günde en fazla '+QCAP+' puan kazanırsın. Düello puanları bu sınıra girmez.',
+    '<b>Günlük soru puanı sınırı</b>: Sorulardan, bonuslardan ve tekrar listesinden bir günde en fazla '+QCAP+' puan kazanırsın. Düello ve sınav puanları bu sınıra girmez.',
+    '<b>Sınav puanı</b>: Sınav bölümündeki bir sınavı bitirip konuşman değerlendirilince, 100 üzerinden notun × seviye katsayısı kadar puan alırsın ('+SX_LV.map(l=>l+' × '+sxCf(l)).join(', ')+'). '+SX_PMIN+'\'ın altındaki not puan getirmez, puan da düşürmez. Her sınav bir kez puan verir; Çalışma setleri puan vermez.',
     '<b>Yanlış cevap cezası</b>: Altın (1000 puan), Platin ve Zümrüt liglerinde yanlış cevap, doğru cevap puanının dörtte birini düşürür. Elmas ve üstünde doğru bilseydin alacağın puanın tamamını düşürür; doğruluğun %50\'nin altına düşerse puanın azalır. Yanlış cevaplar günlük puanını sıfırın altına indirmez.',
     '<b>Günlük hedef</b>: liginin günlük asgari hedefiyle aynıdır, ayrıca seçilmez. Tamamlayınca 10–20 puan bonus alırsın (10 + seri gün sayısı, en fazla +10).',
     '<b>Günlük asgari hedef</b> ligine göre belirlenir: Zümrüt\'ün altında günde 20, Zümrüt\'te 35, Elmas ve üstünde 50 doğru (lig, dereceli galibiyet şartı dahil gerçek ligindir). Tutturduğun her gün serini (🔥) bir artırır. Tutturmadığın her gün toplam puanından <b>%5 kesilir</b>. Bugün ekranı gün bitmeden ne kadar kaybedeceğini önceden gösterir.',
@@ -4182,8 +4184,30 @@ async function sxSync(force){
     sxPersist();UI.sxSynced=true;UI.sxErr=false;
     setTimeout(()=>{const R2=sxRecs();Object.keys(R2).forEach(id=>{const r=R2[id];if(r.status==='done'&&!(r.result&&r.result.ai)&&!(UI.aiTry||{})[id]&&!UI.aiBusy)sxAi(id)})},1500)}
   catch(e){UI.sxErr=true;UI.sxSynced=true;setTimeout(()=>{UI.sxSynced=false},30000)}   // hata: 30 sn sonra yeniden dene (döngüye girmesin)
-  SX_SYNC=false;if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render();
+  SX_SYNC=false;sxPtsSync();if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render();
 }
+/* sınavdan lig puanı: not × seviye katsayısı. Hesabı sunucu yapar (supabase-sinav-puan.sql), burada yalnızca bir kez işlenir; günlük soru puanı sınırına girmez */
+const SX_CF={A2:1,B1:1.5,B2:2,C1:2.5},SX_PMIN=40,sxCf=lv=>String(SX_CF[lv]).replace('.',',');
+let SX_PB=false;
+async function sxPtsSync(n){
+  if(!sb||!CLOUD.uid||SX_PB)return;
+  if(!CLOUD.pulled){if((n|0)<10)setTimeout(()=>sxPtsSync((n|0)+1),3000);return}   // önce bulut: başka cihazda işlenmiş olabilir
+  SX_PB=true;const uid=CLOUD.uid;
+  try{const x=await sb.rpc('exam_points_claim');
+    if(!x.error&&uid===CLOUD.uid&&CLOUD.pulled){
+      UI.sxpt={uid};const g=S.sxg||(S.sxg={}),msg=[];let ch=false;
+      (x.data||[]).forEach(p=>{UI.sxpt[p.exam_id]=p;const ms=Date.parse(p.granted_at),d=+p.pts-(g[p.exam_id]||0),key='sx|'+p.exam_id;
+        if(!ms||S.rs&&ms<=S.rs||!(d>0))return;
+        const k=localDay(ms),dy=dayStat(k>today()?today():k);g[p.exam_id]=+p.pts;ch=true;
+        if((dy.ev||{})[key])return;
+        if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+d;dy.p=(dy.p||0)+d;evAdd(dy,key,{t:'p',pts:d});msg.push(d)});
+      if(ch)save();
+      if(msg.length)toast('Sınavdan +'+nf(msg.reduce((a,b)=>a+b,0))+' lig puanı kazandın.',4000);
+      if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render()}
+  }catch(e){}finally{SX_PB=false}
+}
+function sxPtsLine(X,o){const p=(UI.sxpt||{}).uid===CLOUD.uid&&UI.sxpt[X.id];
+  return`<div class="small">⭐ Lig puanı: ${!o.full?'konuşma değerlendirilince yazılır.':!p?'hesaplanıyor…':+p.pts>0?`<b>+${nf(+p.pts)}</b> <span class="muted">(${pn1(+p.note)} × ${sxCf(X.lv)})</span>`:`yok <span class="muted">(${SX_PMIN} ve üstü not gerekir)</span>`}</div>`}
 async function sxPushFinish(id){const r=sxRec(id);if(!r||!sb||!CLOUD.uid)return;try{const x=await sb.rpc('exam_finish',{p_exam:id,p_state:r.state,p_result:r.result});if(!x.error||/done/.test(x.error.message||'')){r.pend=0;r.sv=1;sxPersist();if(r.result&&r.result.ai)sb.rpc('exam_ai',{p_exam:id,p_ai:r.result.ai})}}catch(e){}}
 function sxResult(X,st){
   const res={at:today(),v:X.v||0},tg={};
@@ -4526,6 +4550,7 @@ function vSxRes(X,r){
   <div class="card stack"><div class="row" style="gap:14px;align-items:baseline"><div><div class="small muted">${o.full?'Genel puan':'Şimdilik dinleme ve okuma'}</div><div class="score" style="font-size:2.6rem">${o.txt}</div></div>${o.full?`<span class="badge" style="font-size:1rem">${esc(sxLevel(lv,o))}</span>`:''}</div>
    ${o.full?'':`<div class="small" style="color:#b35a00">${WS} değerlendirmesi tamamlanınca 100 üzerinden genel puanın ve seviyen çıkar.</div>`}
    <div class="row" style="flex-wrap:wrap;gap:12px">${sxSecs(X.v).map(box).join('')}</div>
+   ${sxPtsLine(X,o)}
    <div class="small muted">Puanlama yıl sonu sınavındaki gibi: dinleme 35, okuma 35, konuşma 30, toplam 100. Seviye uygulamanın tahminidir: 70 ve üstü ${lv}, 90 ve üstü ${SX_UP[lv]}, 40–69 ${SX_DN[lv]}.</div></div>
   <div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">🤖 ${WS} değerlendirmesi</h3></div>
    ${ai?`<div class="small muted">${ai.none?WS+' boş bırakıldığı için 0 puan aldı.':'İngilizce hocalarımızın konuşma ölçütlerine göre otomatik değerlendirildi.'}</div>`:(()=>{const er=(UI.aiErr||{})[X.id];
@@ -4555,7 +4580,7 @@ async function sxAi(id0){
   if(err==='short'){res={w:body.w.map(()=>null),s:null,none:1};err=null}   // yazma ve konuşma boş: 0 puan
   if(err)aiErrLog('x',err,(UI.aiDet||{})[id]);
   if(err)UI.aiErr[id]=err;
-  else{delete UI.aiErr[id];r.result=r.result||{};r.result.ai=res;sxPersist();try{await sb.rpc('exam_ai',{p_exam:id,p_ai:res})}catch(e){}}
+  else{delete UI.aiErr[id];r.result=r.result||{};r.result.ai=res;sxPersist();try{await sb.rpc('exam_ai',{p_exam:id,p_ai:res})}catch(e){}sxPtsSync()}
   render();
 }
 /* ===== Seviye tespit sınavı (beta): uyarlanabilir sınav. Her sorunun bir zorluk değeri (b) var; kişinin yeri (θ) Rasch/3PL modeliyle,
@@ -5015,7 +5040,7 @@ function vSx(){
   if(m==='t'&&PL_ON())return vPlHome(seg);
   if(m==='x'){const R=sxRecs();
     return`<div class="top"><h1>Sınavlar</h1></div><div class="stack">${seg}
-    <div class="card small">Yıl sonunda gireceğimiz sınavın formatında; format İngilizce hocalarımızın belirlediği gibi: <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, 100 üzerinden genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Aynı seviyenin sonraki sınavları ise bir öncekini bitirince hemen açılır. Konuşma yapay zekâ ile değerlendirilir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
+    <div class="card small">Yıl sonunda gireceğimiz sınavın formatında; format İngilizce hocalarımızın belirlediği gibi: <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, 100 üzerinden genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Aynı seviyenin sonraki sınavları ise bir öncekini bitirince hemen açılır. Konuşma yapay zekâ ile değerlendirilir.<br>⭐ <b>Lig puanı</b>: ${SX_PMIN} ve üstü notta not × katsayı (${SX_LV.map(l=>l+' '+sxCf(l)).join(', ')}).${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
     ${SX_LV.map(lv=>{const L=SN.exams.filter(x=>x.lv===lv);if(!L.length)return'';return`<div class="card stack"><div class="row" style="justify-content:space-between"><b>${esc(SX_NM[lv])}</b><span class="badge">${L.length} sınav</span></div>
       ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?sxSecs(X.v).filter(k=>r.state.sec[k].done).length:0;
         const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+o.txt+(o.full?' · '+esc(sxLevel(lv,o)):''):r?'Devam ediyor · '+nd+'/'+sxSecs(X.v).length+' bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
