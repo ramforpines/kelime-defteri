@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.231.0';
+const APP_VERSION = '4.232.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1449,7 +1449,7 @@ ${row(346,'🎤','Konuşma sınavı · 30 puan','Yapay zekâ puanlar ve hatalar�
 ${st(46,64,9,0)}${st(312,52,7,.6)}${st(326,150,6,1.1)}${st(36,150,5,1.5)}
 </svg><button class="adgo" type="button" data-adgo="fin">📕 Çalışmaya başla</button>`}});
 /* Yeni sınavlar + puan sınırının kalkması afişi: 1 hafta her girişte */
-const YS_AD={from:'2026-12-28',to:'2027-01-03'};
+const YS_AD={from:'2026-12-28',to:'2026-12-30'};   // yerini B1 sınavları + lig puanı afişi aldı
 ADS.unshift({id:'ys-duyuru',name:'Yeni sınavlar',once:true,cls:'ysn',due:()=>{const t=today();return t>=YS_AD.from&&t<=YS_AD.to},
   html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(x,y,size,fill,txt,w=800,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
     lv=(x,l,c,d)=>`<g class="ad-in" style="--d:${d}s"><rect x="${x}" y="150" width="92" height="92" rx="16" fill="#0a2b33" stroke="${c}" stroke-width="2"/>${T(x+46,194,34,c,l)}${T(x+46,214,12.5,'#eafff7','Sınav 4')}${T(x+46,231,12.5,'#eafff7','Sınav 5')}</g>`,
@@ -1463,8 +1463,24 @@ ${lv(30,'A2','#7be3a8',.3)}${lv(134,'B2','#ffd166',.45)}${lv(238,'C1','#ff9f8a',
 <g class="ad-in" style="--d:1.05s"><rect x="24" y="290" width="312" height="124" rx="18" fill="#ffd166"/>${T(180,322,21,'#08222e','🚀 Lig puan sınırı kalktı')}${T(180,348,13.5,'#1d3a42','Dereceli galibiyetin yetmese de',600)}${T(180,367,13.5,'#1d3a42','toplam puanın artmaya devam ediyor.',600)}${T(180,396,12.5,'#5a4310','Lig atlamak için galibiyet şartı aynı.',700)}</g>
 ${st(44,60,9,0)}${st(318,52,8,.6)}${st(330,112,6,1.1)}${st(30,118,5,1.5)}
 </svg><button class="adgo" type="button" data-adgo="sinav">📝 Sınavlara git</button>`}});
+/* B1 Sınav 11-20 + sınavlardan lig puanı afişi: 1 hafta her girişte */
+const SP_AD={from:'2026-12-31',to:'2027-01-06'};
+ADS.unshift({id:'sp-duyuru',name:'Sınavlardan lig puanı',once:true,cls:'ysn spn',due:()=>{const t=today();return t>=SP_AD.from&&t<=SP_AD.to},
+  html:()=>{const F="'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",T=(x,y,size,fill,txt,w=800,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${F}" font-weight="${w}" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`,
+    kt=(x,l,c)=>`<rect x="${x}" y="284" width="68" height="54" rx="12" fill="#fff" fill-opacity=".62"/>${T(x+34,305,14,'#5a4310',l,700)}${T(x+34,328,20,'#1b1f4b','× '+c)}`,
+    ok=(y,txt)=>`<g transform="translate(34 ${y-15})"><circle cx="10" cy="10" r="10" fill="#8fd3ff"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#141a44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="64" y="${y}" font-family="${F}" font-weight="700" font-size="14" fill="#eaf4ff">${txt}</text>`,
+    st=(x,y,r,d)=>`<path class="ad-tw" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff3c4"/>`;
+    return`<svg viewBox="0 0 360 440" role="img" aria-label="10 yeni B1 sınavı: Sınav 11 ile 20 arası. Sınavlar artık lig puanı kazandırıyor: notun çarpı katsayı; A2 1, B1 1,5, B2 2, C1 2,5. 40 ve üstü not gerekir. Her seviyenin ilk çözülmemiş sınavı açık. Konuşma değerlendirmesi sınırsız.">
+<defs><linearGradient id="spBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a45c4"/><stop offset=".55" stop-color="#232a7c"/><stop offset="1" stop-color="#141a44"/></linearGradient></defs>
+<rect width="360" height="440" fill="url(#spBg)"/>
+<g class="ad-in" style="--d:.05s">${T(180,46,13,'#a9d8ff','DUYURU',800,'letter-spacing="6"')}${T(180,96,38,'#ffffff','10 yeni B1 sınavı')}${T(180,126,14.5,'#d5e6ff','Sınav 11 – 20 · dinleme, okuma, konuşma',600)}</g>
+<g class="ad-in" style="--d:.4s"><rect x="20" y="152" width="320" height="200" rx="18" fill="#ffd166"/>${T(180,186,19.5,'#1b1f4b','⭐ Sınavlar puan kazandırıyor')}${T(180,211,14,'#3b3a55','40 ve üstü notlar lig puanı getirir.',600)}
+${T(180,246,19,'#1b1f4b','Lig puanı = notun × katsayı')}${T(180,268,12.5,'#5a4310','Örnek: B1 sınavından 80 aldın → +120 puan',700)}${kt(34,'A2','1')}${kt(108,'B1','1,5')}${kt(182,'B2','2')}${kt(256,'C1','2,5')}</g>
+<g class="ad-in" style="--d:.8s">${ok(384,'Her seviyenin ilk sınavı açık')}${ok(414,'Konuşma değerlendirmesi sınırsız')}</g>
+${st(40,58,8,0)}${st(322,50,8,.6)}${st(336,128,5,1.1)}${st(24,132,5,1.5)}
+</svg><button class="adgo" type="button" data-adgo="sinav">📝 Sınavlara git</button>`}});
 function adCss(){return`
-#adov .adb.ysn{overflow:auto;border-color:#8ff0d2;background:#08222e}#adov .adb.ysn .adt{display:none}#adov .adb.ysn svg{max-height:none}#adov .adb.ysn .adgo{background:#8ff0d2;color:#08222e}#adov .adb.ysn .adc{background:#0b4450;color:#eafff7}
+#adov .adb.ysn{overflow:auto;border-color:#8ff0d2;background:#08222e}#adov .adb.ysn .adt{display:none}#adov .adb.ysn svg{max-height:none}#adov .adb.ysn .adgo{background:#8ff0d2;color:#08222e}#adov .adb.ysn .adc{background:#0b4450;color:#eafff7}#adov .adb.spn{border-color:#a9d8ff;background:#141a44}#adov .adb.spn .adgo{background:#ffd166;color:#1b1f4b}#adov .adb.spn .adc{background:#232a7c;color:#eaf4ff}
 #adov .adb.fina{overflow:auto;border-color:#d6aa5a;background:#2c050f}#adov .adb.fina .adt{display:none}#adov .adb.fina svg{max-height:none}#adov .adb.fina .adgo{background:linear-gradient(#ffe08a,#d6aa5a);color:#3a0814}#adov .adb.fina .adc{background:#3a0814;color:#f3d27a}
 #adov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.62);backdrop-filter:blur(3px);animation:adfade .25s ease both}
 #adov .adb{position:relative;width:min(92vw,400px);max-height:92vh;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #ffe29a;background:#fff;animation:adbox .45s cubic-bezier(.2,1.3,.4,1) both}
