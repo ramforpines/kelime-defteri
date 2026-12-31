@@ -80,3 +80,7 @@ Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 Rapor (kısa, Türkçe): bölüm konuları, Odak kelime sayısı, çözümde düzelttiklerin, emin olmadığın bilgiler, bilinen eksikler.
 
 **SORUYU AYRI SES OKUR (30.12.2026):** L1 ve L2'de kaydın sonundaki soru `N` etiketiyle, konuşmacılardan farklı bir sesle okunur (fx.py + sesler.py). Tabela metni değişince o tabelanın sorusunu yeniden çöz: bir bilgiyi yumuşatmak yanlış şıkkı doğru yapabilir.
+
+## Yeni sınav yayına girmeden
+- `python3 build.py` çıktısındaki sınav sayısını ve `grep -c '"b1-20"' sinav.js` gibi her yeni kimliği tek tek kontrol et (dosyanın yazılmış olması uygulamaya girdiği anlamına gelmez).
+- Lig puanı sunucuda hesaplanır: sınav eklenince ya da bir cevap değişince `node tools/sinav/anahtar.js` çıktısını Supabase'de çalıştır (supabase-sinav-puan.sql). Anahtarı olmayan sınav puan vermez.
