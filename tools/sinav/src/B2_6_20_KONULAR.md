@@ -1,4 +1,4 @@
-# B2 Sınav 6-20 konu planı (TASLAK, kullanıcı onayı bekleniyor · 31.12.2026)
+# B2 Sınav 6-20 konu planı (kullanıcı onayı 31.12.2026)
 Sıra: L3 röportaj / L4 konuşma / L5 beş kişi / R2 / R3 / R4a, R4b / R5 / Konuşma Part 2 (tek değişken) / Part 3 görüş sorusu. [H] = havacılık
 - **6:** [H] hava trafik kontrolörü / iyi sunum yapmak / iş görüşmesi / işleri neden erteleriz / babamın taksisi / paylaşımlı ofis, fotoğraf kursu / küçük şehirde yaşamak / dizüstüyle çalışmak: evde, ofiste / büyük şehir mi küçük şehir mi
 - **7:** beslenme uzmanı / [H] uçuş simülatörü merkezi tanıtımı / unutulmayan öğretmen / müzik dinleyerek çalışmak / mahalle korosu / dil okulu, sırt çantasıyla gezi / evden çalışmak / ders çalışmak: tek başına, grupla (aynı kütüphane masası) / evden çalışmak herkese uygun mu
