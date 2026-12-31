@@ -507,7 +507,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 <script src="d/exam-f2a953ad23.js"></script>
 <script src="d/mock-7f97eb403e.js"></script>
 <script src="d/supabase-7c13da89ef.js"></script>
-<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-3d65f30af8.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-3332d005ab.js"};</script>
+<script>window.ASSET={"phrases.js": "d/phrases-dc97c15890.js", "sinav.js": "d/sinav-3d010cf062.js", "grammar.js": "d/grammar-6382947497.js", "pl-bank.js": "d/pl-bank-edb8390bb6.js", "final.js": "d/final-d172768af9.js"};</script>
 <!--/ASSETS-->
 <script>
 const DATA=window.WORDS||[];
@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.223.0';
+const APP_VERSION = '4.229.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -702,10 +702,21 @@ const winsReq=i=>({4:20,5:50,6:100,7:200,8:200,9:200})[i]||0;   // lig için ger
 const winsCap=w=>w>=200?9:w>=100?6:w>=50?5:w>=20?4:3;
 async function loadWins(){
   if(!sb||!CLOUD.uid)return;
-  try{const r=await sb.rpc('duel_wins');if(!r.error&&Array.isArray(r.data)){const m={};r.data.forEach(x=>{m[x.user_id]=x.w|0});CLOUD.rw=m;CLOUD.rwOk=true;CLOUD.rwv=(CLOUD.rwv||0)+1}}catch(e){}
+  try{const r=await sb.rpc('duel_wins');if(!r.error&&Array.isArray(r.data)){const m={};r.data.forEach(x=>{m[x.user_id]=x.w|0});CLOUD.rw=m;CLOUD.rwOk=true;CLOUD.rwv=(CLOUD.rwv||0)+1;winsReady()}}catch(e){}
 }
+/* gerçek lig ancak galibiyetler yüklenince bellidir: bekletilen günlük kesintiler o zaman işlenir, yanlış lige göre kesilenler geri verilir */
+function winsReady(){
+  try{const w=(CLOUD.rw||{})[CLOUD.uid]|0;let ch=S.rwc!==w;S.rwc=w;
+    if(CLOUD.pulled){const bk=fixFalsePen();if(bk>0){ch=true;setTimeout(()=>toast('Yanlış lige göre kesilen '+nf(r1(bk))+' puan geri verildi.',5000),1200)}
+      if(applyDecay()>0)ch=true;rqApply()}
+    if(ch){S.upd=Date.now();persistLocal();schedulePush()}}catch(e){}
+}
+function winsWait(){   // galibiyetler henüz yoksa iste (en çok 15 sn'de bir); true = bekle
+  if(CLOUD.rwOk)return false;
+  if(sb&&navigator.onLine&&Date.now()-(CLOUD.rwTry||0)>15000){CLOUD.rwTry=Date.now();setTimeout(()=>{if(!CLOUD.rwOk)loadWins()},1500)}
+  return true}
 function leagueMap(){
-  const own=ownPts(),key=(CLOUD.rwv||0)+'|'+(CLOUD.lb&&CLOUD.lb.length)+'|'+own+'|'+(CLOUD.lbReady?1:0)+'|'+(CLOUD.lb&&CLOUD.lb[0]&&CLOUD.lb[0].updated_at);
+  const own=ownPts(),key=(CLOUD.rwv||0)+'|'+(S.rwc|0)+'|'+(CLOUD.lb&&CLOUD.lb.length)+'|'+own+'|'+(CLOUD.lbReady?1:0)+'|'+(CLOUD.lb&&CLOUD.lb[0]&&CLOUD.lb[0].updated_at);
   if(lgMemo&&lgMemo.key===key&&lgMemo.lb===CLOUD.lb)return lgMemo.m;
   const rows=CLOUD.lb.filter(r=>r.name&&r.id!==CLOUD.uid).map(r=>({id:r.id,p:+r.ap||0}));
   if(CLOUD.uid)rows.push({id:CLOUD.uid,p:own});
@@ -717,6 +728,7 @@ function leagueMap(){
     if(r.p>=LG_USTA){k=r.p>=LG_SAMP?9:r.p>=LG_BUYUK?8:7;if(CLOUD.lbReady){const rt=r.rk<=10?9:r.rk<=30?8:7;if(rt>k)k=rt}}   // puan barajı ve sıra: hangisi daha yüksek ligse o
     pre[r.id]=k;
     if(CLOUD.rwOk)k=Math.min(k,winsCap((CLOUD.rw||{})[r.id]|0));   // lig şartı: dereceli düello galibiyeti
+    else if(r.id===CLOUD.uid&&S.rwc!=null)k=Math.min(k,winsCap(S.rwc|0));   // henüz yüklenmediyse son bilinen sayı
     m[r.id]=k;
   });
   lgMemo={key,lb:CLOUD.lb,m,pre};return m;
@@ -824,6 +836,7 @@ function evalAwards(){
 function save(){
   S.upd=Date.now();
   applyDecay();
+  if(CLOUD.rwOk||S.rwc!=null){const y=S.days[today()];if(y)y.g=reqFor().n}
   const nw=evalAwards();
   if(nw.length)setTimeout(()=>{try{rwCheck();rwPump()}catch(e){}},500);
   const ks=Object.keys(S.days);
@@ -847,8 +860,9 @@ const weekStartOf=d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.
 const restQuota=()=>myLeague()>=6?2:1;
 const dayC=d=>(S.days[d]&&S.days[d].c)||0;
 const firstDay=()=>{const k=Object.keys(S.days).sort();return k.length?k[0]:today()};
-function missedBefore(d,n){let c=0,e=weekStartOf(d);const f=firstDay();if(e<f)e=f;while(e<d){if(dayC(e)<n)c++;e=addDays(e,1)}return c}
-const isRest=(d,n)=>dayC(d)<n&&d>=firstDay()&&missedBefore(d,n)<restQuota();
+const needOf=(d,n)=>(S.days[d]&&S.days[d].g)||n;   // her gün, o günkü hedefiyle değerlendirilir (sonradan lig atlamak geçmiş günleri bozmaz)
+function missedBefore(d,n){let c=0,e=weekStartOf(d);const f=firstDay();if(e<f)e=f;while(e<d){if(dayC(e)<needOf(e,n))c++;e=addDays(e,1)}return c}
+const isRest=(d,n)=>dayC(d)<needOf(d,n)&&d>=firstDay()&&missedBefore(d,n)<restQuota();
 /* öğrenilen kelimelerin tekrarı: 15 gün sonra ilk kez, sonra her 30 günde bir */
 const LRN_FIRST=15,LRN_EVERY=30;
 function lrnDue(e){if(!e||!e.d)return null;return e.n?addDays(e.lr||e.d,LRN_EVERY):addDays(e.d,LRN_FIRST)}
@@ -932,7 +946,8 @@ const cloudWait=()=>!!(CLOUD.uid&&CLOUD.approved!==false&&!CLOUD.pulled);
 function fixFalsePen(){
   if(!S.pen||!S.pen.length)return 0;let back=0;
   S.pen=S.pen.filter(x=>{
-    const need=x.need|0;
+    let need=x.need|0;
+    if(need>GOAL_MIN&&CLOUD.rwOk){const cp=winsCap((CLOUD.rw||{})[CLOUD.uid]|0);need=Math.min(need,cp>=6?50:cp>=5?35:GOAL_MIN)}   // galibiyeti yetmeyen birine üst ligin hedefi uygulanmış olamaz
     if(!need||dayC(x.d)<need)return true;
     back+=+x.amt||0;
     Object.keys(S.days).forEach(k=>{const ev=S.days[k].ev;if(ev&&ev['pn|'+x.d])delete ev['pn|'+x.d]});
@@ -949,11 +964,12 @@ function applyDecay(){
   if(d<t&&(!CLOUD.uid||CLOUD.pullDay!==t)){
     if(CLOUD.uid&&CLOUD.approved!==false&&navigator.onLine&&!CLOUD.pulling&&Date.now()-(CLOUD.pullTry||0)>30000){CLOUD.pullTry=Date.now();setTimeout(()=>{try{syncPull(true)}catch(e){}},0)}
     return 0}
+  if(d<t&&winsWait())return 0;   // lig (galibiyet şartı) belli olmadan kesinti yok
   const lim=addDays(t,-60);if(d<lim)d=lim;
   let total=0,n=0,rn=0;
   while(d<t){
-    const q=reqFor(),did=(S.days[d]&&S.days[d].c)||0;
-    if(did<q.n&&(S.tp||0)>0){if(isRest(d,q.n)){rn++}else{const cut=S.tp*q.r;S.tp-=cut;total+=cut;n++;evAdd(dayStat(),'pn|'+d,{t:'n',pts:-cut});(S.pen||(S.pen=[])).push({d,amt:r1(cut),need:q.n,did});if(S.pen.length>10)S.pen.shift()}}
+    const q=reqFor(),did=(S.days[d]&&S.days[d].c)||0,nd=needOf(d,q.n);
+    if(did<nd&&(S.tp||0)>0){if(isRest(d,q.n)){rn++}else{const cut=S.tp*q.r;S.tp-=cut;total+=cut;n++;evAdd(dayStat(),'pn|'+d,{t:'n',pts:-cut});(S.pen||(S.pen=[])).push({d,amt:r1(cut),need:nd,did});if(S.pen.length>10)S.pen.shift()}}
     d=addDays(d,1);
   }
   S.pc=addDays(t,-1);
@@ -968,7 +984,7 @@ const rqReq=()=>{const g=myLeague();return g>=6?3:g>=5?1:0};
 const RQ={today:null,busy:false};
 const localDay=ms=>new Date(ms).toLocaleDateString('sv-SE');
 async function rqApply(){
-  if(RQ.busy||!sb||!CLOUD.uid||CLOUD.approved===false||cloudWait())return;
+  if(RQ.busy||!sb||!CLOUD.uid||CLOUD.approved===false||cloudWait()||winsWait())return;
   RQ.busy=true;
   try{
     const t=today(),y=addDays(t,-1);
@@ -984,7 +1000,7 @@ async function rqApply(){
       const need=rqReq();let m=Math.max(0,need-(cnt[d]||0));
       if(m>0){   // izin günü: haftalık izin hakkı (asgari hedef izniyle ortak) varsa ceza yok
         const gn=reqFor().n;let used=0,e=weekStartOf(d);const f=firstDay();if(e<f)e=f;
-        while(e<d){if(dayC(e)<gn||(S.rqr||{})[e])used++;e=addDays(e,1)}
+        while(e<d){if(dayC(e)<needOf(e,gn)||(S.rqr||{})[e])used++;e=addDays(e,1)}
         if(used<restQuota()){(S.rqr||(S.rqr={}))[d]=1;rn++;m=0}
       }
       for(let i=0;i<m&&(S.tp||0)>0;i++){const cut=dRisk(S.tp)/2;if(!(cut>0))break;S.tp-=cut;total+=cut;miss++;evAdd(dayStat(),'rq|'+d+'|'+i,{t:'n',pts:-cut});(S.rpen||(S.rpen=[])).push({d,amt:r1(cut)});if(S.rpen.length>10)S.rpen.shift()}
@@ -1123,6 +1139,7 @@ function mergeStates(a,b){
   {const q=Object.assign({},ot.exq||{});Object.keys(m.exq||{}).forEach(k=>{q[k]=(q[k]|0)|(m.exq[k]|0)});m.exq=q}
   {const fv={};[ot.fov||{},m.fov||{}].forEach(o=>Object.keys(o).forEach(k=>{if(fv[k]==null||Math.abs(o[k])>Math.abs(fv[k]))fv[k]=o[k]}));m.fov=fv}   // odak listesi ekle/çıkar: yeni olan kazanır
   {const x={};[ot.sxp||{},m.sxp||{}].forEach(o=>Object.keys(o).forEach(k=>{if(!x[k]||(o[k].u||0)>(x[k].u||0))x[k]=o[k]}));if(ot.sxp||m.sxp)m.sxp=x}   // çalışma sonuçları/sıfırlama: yeni olan kazanır
+  if(ot.sxg||m.sxg){const x=Object.assign({},ot.sxg||{});Object.keys(m.sxg||{}).forEach(k=>{x[k]=Math.max(x[k]||0,m.sxg[k]||0)});m.sxg=x}   // puanı işlenen sınavlar
   {const x={};[ot.fin||{},m.fin||{}].forEach(o=>Object.keys(o).forEach(k=>{const a=x[k];if(!a)x[k]=o[k];else{const n=(o[k].u||0)>(a.u||0)?o[k]:a;x[k]=Object.assign({},n,{b:Math.max(a.b||0,o[k].b||0)})}}));if(ot.fin||m.fin)m.fin=x}   // İngilizce Final sonuçları
   ['tt','finU'].forEach(k=>{if((ot[k]||'')>(m[k]||''))m[k]=ot[k]});   // bugünün testi çözüldü / İngilizce Final kilidi açıldı
   {const a=(m.set||{}).focusU||0,b=(ot.set||{}).focusU||0;if(m.set&&b>a){m.set.focus=!!ot.set.focus;m.set.focusU=b}}   // Odak açık/kapalı: en son seçim kazanır
@@ -1960,7 +1977,8 @@ function vHelp(){
   ${sec('⭐ Puan sistemi',li([
     '<b>Doğru cevap</b> = seviye katsayısı × soru türü katsayısı. Seviye katsayıları: '+LEVELS.map(l=>l+' × '+COEF[l]).join(', ')+'. Örnek cümle, yakın/karşıt anlam gibi türlerin katsayısı biraz daha yüksektir.',
     '<b>Bonuslar</b>: yeni kelimeyi öğrenmek +2 × seviye katsayısı, tekrar listesinden kelime çıkarmak +1 × seviye katsayısı, günlük hedefi tamamlamak +10, üstüne seri gün sayısı kadar ek bonus (en fazla +10; yani 10\u201320 puan).',
-    '<b>Günlük soru puanı sınırı</b>: Sorulardan, bonuslardan ve tekrar listesinden bir günde en fazla '+QCAP+' puan kazanırsın. Düello puanları bu sınıra girmez.',
+    '<b>Günlük soru puanı sınırı</b>: Sorulardan, bonuslardan ve tekrar listesinden bir günde en fazla '+QCAP+' puan kazanırsın. Düello ve sınav puanları bu sınıra girmez.',
+    '<b>Sınav puanı</b>: Sınav bölümündeki bir sınavı bitirip konuşman değerlendirilince, 100 üzerinden notun × seviye katsayısı kadar puan alırsın ('+SX_LV.map(l=>l+' × '+sxCf(l)).join(', ')+'). '+SX_PMIN+'\'ın altındaki not puan getirmez, puan da düşürmez. Her sınav bir kez puan verir; Çalışma setleri puan vermez.',
     '<b>Yanlış cevap cezası</b>: Altın (1000 puan), Platin ve Zümrüt liglerinde yanlış cevap, doğru cevap puanının dörtte birini düşürür. Elmas ve üstünde doğru bilseydin alacağın puanın tamamını düşürür; doğruluğun %50\'nin altına düşerse puanın azalır. Yanlış cevaplar günlük puanını sıfırın altına indirmez.',
     '<b>Günlük hedef</b>: liginin günlük asgari hedefiyle aynıdır, ayrıca seçilmez. Tamamlayınca 10–20 puan bonus alırsın (10 + seri gün sayısı, en fazla +10).',
     '<b>Günlük asgari hedef</b> ligine göre belirlenir: Zümrüt\'ün altında günde 20, Zümrüt\'te 35, Elmas ve üstünde 50 doğru (lig, dereceli galibiyet şartı dahil gerçek ligindir). Tutturduğun her gün serini (🔥) bir artırır. Tutturmadığın her gün toplam puanından <b>%5 kesilir</b>. Bugün ekranı gün bitmeden ne kadar kaybedeceğini önceden gösterir.',
@@ -3276,7 +3294,7 @@ function streak(){
   const n=reqFor().n,f=firstDay(),t=today();let d=t,k=0,g=0;
   while(g++<800){
     if(d<f)break;
-    if(dayC(d)>=n)k++;
+    if(dayC(d)>=needOf(d,n))k++;
     else if(d===t){}
     else if(isRest(d,n)){}
     else break;
@@ -4089,7 +4107,7 @@ const SX_LV=['A2','B1','B2','C1'],SX_NM={A2:'A2',B1:'B1',B2:'B2',C1:'C1'};
 const SX_UP={A2:'B1',B1:'B2',B2:'C1',C1:'C2'},SX_DN={A2:'A1',B1:'A2',B2:'B1',C1:'B2'};
 const SX_SK={R:'Okuma',L:'Dinleme',W:'Yazma',S:'Konuşma'},SX_IC={R:'📖',L:'🎧',W:'✍️',S:'🎤'};
 const sxSkName=(lv,k)=>k==='R'&&(lv==='B2'||lv==='C1')?'Okuma ve dil kullanımı':SX_SK[k];
-const SX_VO={M:'Erkek',F:'Kadın',M2:'Erkek 2',F2:'Kadın 2',F3:'Kadın 3'};
+const SX_VO={M:'Erkek',F:'Kadın',M2:'Erkek 2',F2:'Kadın 2',F3:'Kadın 3',M3:'Erkek 3',N:'Soru'};
 let SX_LOADING=false;
 function sxLoad(){if(window.SINAV||SX_LOADING)return;SX_LOADING=true;const s=document.createElement('script');s.src=(window.ASSET&&window.ASSET['sinav.js'])||('sinav.js?v='+APP_VERSION);s.onload=()=>{SX_LOADING=false;if(UI.tab==='pet'||UI.tab==='rank'||UI.me==='adm')render()};s.onerror=()=>{SX_LOADING=false;toast('Sınav dosyası yüklenemedi. İnternetini kontrol et.',4000)};document.head.appendChild(s)}
 const sxAud=n=>(n.startsWith('fin-')?'audio/fin/':'audio/sx/')+n+'.mp3';
@@ -4166,8 +4184,30 @@ async function sxSync(force){
     sxPersist();UI.sxSynced=true;UI.sxErr=false;
     setTimeout(()=>{const R2=sxRecs();Object.keys(R2).forEach(id=>{const r=R2[id];if(r.status==='done'&&!(r.result&&r.result.ai)&&!(UI.aiTry||{})[id]&&!UI.aiBusy)sxAi(id)})},1500)}
   catch(e){UI.sxErr=true;UI.sxSynced=true;setTimeout(()=>{UI.sxSynced=false},30000)}   // hata: 30 sn sonra yeniden dene (döngüye girmesin)
-  SX_SYNC=false;if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render();
+  SX_SYNC=false;sxPtsSync();if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render();
 }
+/* sınavdan lig puanı: not × seviye katsayısı. Hesabı sunucu yapar (supabase-sinav-puan.sql), burada yalnızca bir kez işlenir; günlük soru puanı sınırına girmez */
+const SX_CF={A2:1,B1:1.5,B2:2,C1:2.5},SX_PMIN=40,sxCf=lv=>String(SX_CF[lv]).replace('.',',');
+let SX_PB=false;
+async function sxPtsSync(n){
+  if(!sb||!CLOUD.uid||SX_PB)return;
+  if(!CLOUD.pulled){if((n|0)<10)setTimeout(()=>sxPtsSync((n|0)+1),3000);return}   // önce bulut: başka cihazda işlenmiş olabilir
+  SX_PB=true;const uid=CLOUD.uid;
+  try{const x=await sb.rpc('exam_points_claim');
+    if(!x.error&&uid===CLOUD.uid&&CLOUD.pulled){
+      UI.sxpt={uid};const g=S.sxg||(S.sxg={}),msg=[];let ch=false;
+      (x.data||[]).forEach(p=>{UI.sxpt[p.exam_id]=p;const ms=Date.parse(p.granted_at),d=+p.pts-(g[p.exam_id]||0),key='sx|'+p.exam_id;
+        if(!ms||S.rs&&ms<=S.rs||!(d>0))return;
+        const k=localDay(ms),dy=dayStat(k>today()?today():k);g[p.exam_id]=+p.pts;ch=true;
+        if((dy.ev||{})[key])return;
+        if(dy.q==null)dy.q=dy.p||0;S.tp=(S.tp||0)+d;dy.p=(dy.p||0)+d;evAdd(dy,key,{t:'p',pts:d});msg.push(d)});
+      if(ch)save();
+      if(msg.length)toast('Sınavdan +'+nf(msg.reduce((a,b)=>a+b,0))+' lig puanı kazandın.',4000);
+      if(UI.tab==='pet'&&!UI.sq&&!(UI.ps&&UI.ps.st==='rec')&&!UI.sxw)render()}
+  }catch(e){}finally{SX_PB=false}
+}
+function sxPtsLine(X,o){const p=(UI.sxpt||{}).uid===CLOUD.uid&&UI.sxpt[X.id];
+  return`<div class="small">⭐ Lig puanı: ${!o.full?'konuşma değerlendirilince yazılır.':!p?'hesaplanıyor…':+p.pts>0?`<b>+${nf(+p.pts)}</b> <span class="muted">(${pn1(+p.note)} × ${sxCf(X.lv)})</span>`:`yok <span class="muted">(${SX_PMIN} ve üstü not gerekir)</span>`}</div>`}
 async function sxPushFinish(id){const r=sxRec(id);if(!r||!sb||!CLOUD.uid)return;try{const x=await sb.rpc('exam_finish',{p_exam:id,p_state:r.state,p_result:r.result});if(!x.error||/done/.test(x.error.message||'')){r.pend=0;r.sv=1;sxPersist();if(r.result&&r.result.ai)sb.rpc('exam_ai',{p_exam:id,p_ai:r.result.ai})}}catch(e){}}
 function sxResult(X,st){
   const res={at:today(),v:X.v||0},tg={};
@@ -4225,16 +4265,17 @@ function sxPracStart(lv,id){const P=window.SINAV.prac[lv],p=(P.R||[]).concat(P.L
 const sxAns=()=>{const Q=UI.sq;return Q.mode==='x'?sxRec(Q.id).state.sec[Q.sk].ans:Q.ans};
 const sxUsed=(Q,A,i,v)=>Q.items[i].ug?Q.items.findIndex((x,j)=>j!==i&&x.ug===Q.items[i].ug&&A[j]===v):-1;
 function sxAnswer(v){const Q=UI.sq;if(!Q||Q.done)return;const A=sxAns(),it=Q.items[Q.i];
-  if(it.ug){if(A[Q.i]===v){A[Q.i]=null;if(Q.mode==='x')sxSave(Q.id);render();return}   // aynı seçeneğe yeniden dokunmak seçimi kaldırır
+  if(it.ug){if(A[Q.i]===v){A[Q.i]=null;if(Q.mode==='x')sxSave(Q.id);sxDraftSave(Q);render();return}   // aynı seçeneğe yeniden dokunmak seçimi kaldırır
     const o=sxUsed(Q,A,Q.i,v);if(o>=0){toast((Q.mode==='f'?'Already used in question ':'Bu seçenek şu soruda kullanıldı: ')+(o+1));return}}
   A[Q.i]=v;
-  const prev=Q.i;Q.i=Math.min(Q.items.length,Q.i+1);if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}
+  const prev=Q.i;Q.i=Math.min(Q.items.length,Q.i+1);if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}sxDraftSave(Q);
   const nx=Q.items[Q.i],keep=nx&&nx.k===it.k&&(it.pass||it.au)&&nx.n>1;render();window.scrollTo(0,keep?window.scrollY:0)}
-function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}render();window.scrollTo(0,0)}
+function sxGo(i){const Q=UI.sq;Q.i=Math.max(0,Math.min(Q.items.length,i));if(Q.mode==='x'){sxRec(Q.id).state.sec[Q.sk].i=Q.i;sxSave(Q.id)}sxDraftSave(Q);render();window.scrollTo(0,0)}
 function sxSubmit(auto){const Q=UI.sq;if(!Q)return;sxAudioStop();
   if(Q.mode==='x'){const r=sxRec(Q.id),s=r.state.sec[Q.sk];s.done=true;s.i=Q.items.length;sxSave(Q.id,true);clearInterval(SXT);SXT=null;const id=Q.id;UI.sq=null;UI.sxe=id;sxCheckFinish(id);render();window.scrollTo(0,0);return}
   Q.done=true;const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length;sxpMig();
   if(Q.mode==='f'){const F=S.fin||(S.fin={}),o=F[Q.id];F[Q.id]={c,n:Q.items.length,b:Math.max(c,o&&o.b||0),d:today(),u:Date.now()};save()}
+  else if(Q.set){let a=0;Q.res=Q.parts.map(([id,n,no,t])=>{const cc=Q.items.slice(a,a+n).filter((it,i)=>sxOk(it,Q.ans[a+i])).length;a+=n;if(!sxBest(id))S.sxp[id]={c:cc,n,d:today(),u:Date.now()};return[no,t,cc,n]});try{localStorage.removeItem(sxDrK(...Q.set))}catch(e){}save()}
   else{const o=sxBest(Q.id);if(!o)S.sxp[Q.id]={c,n:Q.items.length,d:today(),u:Date.now()};save()}
   render();window.scrollTo(0,0)}
 function sxGrid(Q,A){return`<div class="row" style="flex-wrap:wrap;gap:4px">${Q.items.map((it,i)=>{const has=A[i]!=null&&A[i]!=='';return`<button class="chip" style="min-width:34px;padding:4px 6px;${i===Q.i?'outline:2px solid var(--accent);':''}${has?'background:rgba(46,158,91,.15)':''}" data-act="sx-go" data-v="${i}">${i+1}</button>`}).join('')}</div>`}
@@ -4286,7 +4327,7 @@ function vSxPracRep(Q){const c=Q.items.filter((it,i)=>sxOk(it,Q.ans[i])).length,
     return`<div class="top"><h1>Results</h1></div><div class="stack" lang="en"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.title)} · ${Q.key.startsWith('sec|')?c+' of '+n+' points (listening + reading = 70, speaking = 30)':Math.round(c/n*100)+'%'}</div></div>
   ${W.length?`<div class="card stack"><h3 style="margin:0">Your mistakes (${W.length})</h3>${W.map(([it,a,i])=>`<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${i+1}.</b> ${esc(it.q)}</summary><div style="margin-top:6px">Your answer: <span style="color:#e5484d">${a==null||a===''?'(blank)':esc(sxUa(it,a))}</span><br>Correct answer: <b>${esc(sxCa(it))}</b></div><div class="muted" style="margin-top:4px">${esc(it.e||'')}</div>${it.sc||it.pass?`<details style="margin-top:4px"><summary style="cursor:pointer" class="muted">${it.sc?'Transcript':'Text'}</summary><div style="white-space:pre-line;margin-top:4px">${esc(it.sc||it.pass.join('\n'))}</div></details>`:''}</details>`).join('')}</div>`:'<div class="card">All answers are correct.</div>'}
   <div class="row" style="gap:8px"><button class="btn primary" data-act="fin-go" data-v="${esc(Q.key)}">Try again</button><button class="btn" data-act="sx-home">Back</button></div></div>`}
-  return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.items[0].nm)} · çalışma. Puan vermez, sıralamayı etkilemez.</div></div>
+  return`<div class="top"><h1>Sonuç</h1></div><div class="stack"><div class="card stack"><div class="score" style="font-size:2.2rem">${c}/${n}</div><div class="small muted">${esc(Q.set?Q.title:Q.items[0].nm+' · çalışma')}. Puan vermez, sıralamayı etkilemez.</div>${Q.res?Q.res.map(([no,t,a,n])=>`<div class="row small" style="justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px"><span><b>Part ${no}</b> <span class="muted" lang="en">${esc(t)}</span></span><b>${a}/${n}</b></div>`).join(''):''}</div>
   ${sxAnalysis(Q.items,Q.ans)}<div class="row"><button class="btn primary" data-act="sx-home">Çalışmaya dön</button></div></div>`}
 
 /* --- İngilizce Final (final.js): üniteler, sınav bölümleri, denemeler --- */
@@ -4509,6 +4550,7 @@ function vSxRes(X,r){
   <div class="card stack"><div class="row" style="gap:14px;align-items:baseline"><div><div class="small muted">${o.full?'Genel puan':'Şimdilik dinleme ve okuma'}</div><div class="score" style="font-size:2.6rem">${o.txt}</div></div>${o.full?`<span class="badge" style="font-size:1rem">${esc(sxLevel(lv,o))}</span>`:''}</div>
    ${o.full?'':`<div class="small" style="color:#b35a00">${WS} değerlendirmesi tamamlanınca 100 üzerinden genel puanın ve seviyen çıkar.</div>`}
    <div class="row" style="flex-wrap:wrap;gap:12px">${sxSecs(X.v).map(box).join('')}</div>
+   ${sxPtsLine(X,o)}
    <div class="small muted">Puanlama yıl sonu sınavındaki gibi: dinleme 35, okuma 35, konuşma 30, toplam 100. Seviye uygulamanın tahminidir: 70 ve üstü ${lv}, 90 ve üstü ${SX_UP[lv]}, 40–69 ${SX_DN[lv]}.</div></div>
   <div class="card stack"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">🤖 ${WS} değerlendirmesi</h3></div>
    ${ai?`<div class="small muted">${ai.none?WS+' boş bırakıldığı için 0 puan aldı.':'İngilizce hocalarımızın konuşma ölçütlerine göre otomatik değerlendirildi.'}</div>`:(()=>{const er=(UI.aiErr||{})[X.id];
@@ -4538,7 +4580,7 @@ async function sxAi(id0){
   if(err==='short'){res={w:body.w.map(()=>null),s:null,none:1};err=null}   // yazma ve konuşma boş: 0 puan
   if(err)aiErrLog('x',err,(UI.aiDet||{})[id]);
   if(err)UI.aiErr[id]=err;
-  else{delete UI.aiErr[id];r.result=r.result||{};r.result.ai=res;sxPersist();try{await sb.rpc('exam_ai',{p_exam:id,p_ai:res})}catch(e){}}
+  else{delete UI.aiErr[id];r.result=r.result||{};r.result.ai=res;sxPersist();try{await sb.rpc('exam_ai',{p_exam:id,p_ai:res})}catch(e){}sxPtsSync()}
   render();
 }
 /* ===== Seviye tespit sınavı (beta): uyarlanabilir sınav. Her sorunun bir zorluk değeri (b) var; kişinin yeri (θ) Rasch/3PL modeliyle,
@@ -4998,26 +5040,47 @@ function vSx(){
   if(m==='t'&&PL_ON())return vPlHome(seg);
   if(m==='x'){const R=sxRecs();
     return`<div class="top"><h1>Sınavlar</h1></div><div class="stack">${seg}
-    <div class="card small">Yıl sonunda gireceğimiz sınavın formatında; format İngilizce hocalarımızın belirlediği gibi: <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, 100 üzerinden genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Aynı seviyenin sonraki sınavları ise bir öncekini bitirince hemen açılır. Konuşma yapay zekâ ile değerlendirilir.${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
+    <div class="card small">Yıl sonunda gireceğimiz sınavın formatında; format İngilizce hocalarımızın belirlediği gibi: <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b>. Her sınav <b>bir kez</b> çözülür; sonunda bölüm puanların, 100 üzerinden genel puanın, seviyen ve çalışman gereken konular çıkar. Sınav 1'ler sırayla açılır (A2 → B1 → B2 → C1): bir seviyeyi bitirince sonraki seviye takip eden pazartesi açılır. Aynı seviyenin sonraki sınavları ise bir öncekini bitirince hemen açılır. Konuşma yapay zekâ ile değerlendirilir.<br>⭐ <b>Lig puanı</b>: ${SX_PMIN} ve üstü notta not × katsayı (${SX_LV.map(l=>l+' '+sxCf(l)).join(', ')}).${UI.sxErr?'<div style="color:#b35a00;margin-top:6px">Sunucuyla eşitlenemedi; ilerlemen bu cihazda saklanıyor.</div>':''}</div>
     ${SX_LV.map(lv=>{const L=SN.exams.filter(x=>x.lv===lv);if(!L.length)return'';return`<div class="card stack"><div class="row" style="justify-content:space-between"><b>${esc(SX_NM[lv])}</b><span class="badge">${L.length} sınav</span></div>
       ${L.map(X=>{const r=R[X.id],o=r&&r.status==='done'?sxScores(X,r):null,nd=r?sxSecs(X.v).filter(k=>r.state.sec[k].done).length:0;
         const lk=!r&&sxLock(X);return`<button class="btn block" style="text-align:left${lk?';opacity:.65':''}" data-act="sx-open" data-v="${X.id}"><div class="row" style="justify-content:space-between"><b>${lk?'🔒 ':''}${esc(X.t)}</b><span class="small ${o?'':'muted'}">${o?'Bitti · '+o.txt+(o.full?' · '+esc(sxLevel(lv,o)):''):r?'Devam ediyor · '+nd+'/'+sxSecs(X.v).length+' bölüm':lk?(lk.k==='lv'?'Kilitli':'Pazartesi açılır'):'Başlamadın'}</span></div></button>`}).join('')}</div>`}).join('')}
     <button class="btn block" data-act="sx-board">🏆 Sınav sıralamaları</button></div>`}
-  const lv=UI.sxl||'B1',k=UI.sxk||'R',P=SN.prac[lv]||{},L=P[k]||[];
+  const lv=UI.sxl||'B1',P=SN.prac[lv]||{},Z=sxSets(lv);if(!window.FINAL)finLoad();
+  const card=(R0,i)=>`<div class="card stack"><h3 style="margin:0">Çalışma ${i+1}</h3>${['L','R'].map(k=>Z[k][i]?sxSetBtn(lv,k,i,Z[k][i]):'').join('')}${sxSetSp(i)}</div>`;
+  const ek=[['R','📖 Kısa okuma alıştırmaları'],['L','🎧 Kısa dinleme alıştırmaları'],['W','✍️ Yazma'],['S','🎤 Kısa konuşma soruları']].map(([k,h])=>[k,h,k==='R'||k==='L'?Z['x'+k]:P[k]||[]]).filter(x=>x[2].length);
   return`<div class="top"><h1>Çalışma</h1></div><div class="stack">${seg}
   <div class="seg">${SX_LV.filter(x=>SN.prac[x]).map(x=>`<button class="chip" aria-pressed="${x===lv}" data-act="sx-l" data-v="${x}">${x}</button>`).join('')}</div>
-  <div class="seg">${['R','L','W','S'].map(x=>`<button class="chip" aria-pressed="${x===k}" data-act="sx-k" data-v="${x}">${SX_IC[x]} ${esc(sxSkName(lv,x))}</button>`).join('')}</div>
-  <div class="card small muted">${k==='R'||k==='L'?'Sınavdaki bölüm türlerinden örnekler. Süre yok; sonunda açıklamalar ve çalışman gereken konular çıkar. Çözdüğün bölüm sonucuyla listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden çözebilirsin.':k==='W'?'Yazarken kelime sayısı, maddeler, bağlaçlar ve yapılar canlı kontrol edilir. Bitirince öz değerlendirme ve örnek cevap açılır. Tamamladığın bölüm listenin sonuna iner, 15 gün sonra sıfırlayıp yeniden yazabilirsin.':'Soru sesli okunur, sen İngilizce konuşursun; konuşman yazıya dökülür, süre, kelime sayısı ve kalıplar gösterilir, sonra örnek cevapla karşılaştırırsın. Son soruyu bitirdiğin bölüm listenin sonuna iner, 15 gün sonra sıfırlanabilir.'}</div>
-  ${k==='S'?(window.FINAL?`<div class="card small">Hocanın konuşma sınavıyla aynı: <b>3 bölüm, 30 puan</b>. Part 1 kendini tanıt, Part 2 iki resmi anlat ve seç, Part 3 görüşünü savun (altındaki üç soru yol gösterir). Süre, hazırlık, kılavuz ve örnek cevaplar sınavdaki gibi; yapay zekâ <b>görev başarısı ve akıcılık, telaffuz, kelime, dilbilgisi</b> ölçütleriyle puanlar. Bu bölüm tüm seviyelerde aynıdır.</div>${spParts()}<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3><div class="small muted" style="margin:0 2px">${esc(lv)} seviyesine özel kısa soru çalışmaları.</div>`:(finLoad(),'<div class="card"><div class="muted">Konuşma görevleri yükleniyor…</div></div>')):''}
-  ${(k==='R'||k==='L')&&L.length?`<div class="seg" style="flex-wrap:wrap">${[[-1,'Hepsi'],[1,'Part 1'],[2,'Part 2'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[0,'Ek']].filter(([n])=>n<0||L.some(x=>sxTP(lv,k,x,L)===n)).map(([n,l])=>`<button class="chip" aria-pressed="${(UI.sxp??-1)===n}" data-act="sx-p" data-v="${n}">${l}</button>`).join('')}</div>`:''}
-  ${L.length?L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>!sxDone(k,x)).concat(L.filter(x=>(k!=='R'&&k!=='L')||(UI.sxp??-1)<0||sxTP(lv,k,x,L)===UI.sxp).filter(x=>sxDone(k,x))).map(x=>{if(k==='R'||k==='L'){const b=sxBest(x.id);const pn=`<span class="badge" lang="en" style="margin-right:6px">${sxPN(k,sxTP(lv,k,x,L))}</span>`;
-      if(!b)return`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${pn}${esc(x.t)}</b></button>`;
-      const ri=sxResetIn(x.id),full=b[0]===b[1];
-      return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${pn}${esc(x.t)}</b><span class="badge ${full?'ok':b[0]/b[1]>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${b[0]}/${b[1]}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">Çözüldü · ${esc(fmt(b[2]))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
-    const dr=sxDoneRec(x.id);
-    if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ok" style="flex:0 0 auto" lang="tr">✓ Tamamlandı</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${dr.u===1?'Tamamlandı':'Tamamlandı · '+esc(fmt(dr.d))}${ri>0?' · '+ri+' gün sonra sıfırlanabilir':''}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
-    return`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}).join(''):'<div class="empty card">Bu seviye için çalışma yakında.</div>'}</div>`;
+  <div class="card small muted">Sınavla aynı düzen: dinleme, okuma ve konuşma baştan sona tek parça. Süre yok, puan sıralamaya yazılmaz. İstediğin yerde çıkabilirsin, cevapların bu cihazda saklanır. Bitirdiğin çalışmayı 15 gün sonra yeniden çözebilirsin.</div>
+  ${Z.R.map(card).join('')}
+  ${ek.length?`<h3 style="margin:8px 2px 0">Ek alıştırmalar</h3>${ek.map(([k,h,L])=>`<details class="card" data-phd="sxek-${k}" ${(UI.phOpen||{})['sxek-'+k]?'open':''}><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><b>${h}</b><span class="small muted">${L.filter(x=>sxDone(k,x)).length}/${L.length}</span></summary><div class="stack" style="margin-top:10px">${L.filter(x=>!sxDone(k,x)).concat(L.filter(x=>sxDone(k,x))).map(x=>sxEkBtn(lv,k,x)).join('')}</div></details>`).join('')}`:''}</div>`;
 }
+/* Çalışma setleri: her set sınavdaki gibi Part 1–5; bölüm sonuçları parça parça S.sxp'de durur, eski çözülenler sayılır */
+const SXSET={};
+function sxSets(lv){if(SXSET[lv])return SXSET[lv];const P=window.SINAV.prac[lv]||{},o={};
+  ['L','R'].forEach(k=>{const L=P[k]||[],B=[1,2,3,4,5].map(n=>L.filter(x=>sxTP(lv,k,x,L)===n)),m=Math.min(...B.map(b=>b.length));
+    o[k]=Array.from({length:m},(_,i)=>B.map(b=>b[i]));const in1=new Set(o[k].flat().map(x=>x.id));o['x'+k]=L.filter(x=>!in1.has(x.id))});
+  return SXSET[lv]=o}
+const sxPLen=p=>sxItems(p,'x').length,sxDrK=(lv,k,i)=>'kd-sxd:'+(CLOUD.uid||'-')+':'+lv+k+i;
+function sxDraft(lv,k,i){try{return JSON.parse(localStorage.getItem(sxDrK(lv,k,i))||'null')}catch(e){return null}}
+function sxDraftSave(Q){if(!Q||!Q.set||Q.done)return;const[lv,k,i]=Q.set;try{localStorage.setItem(sxDrK(lv,k,i),JSON.stringify({ids:Q.parts.map(x=>x[0]),ans:Q.ans,i:Q.i}))}catch(e){}}
+function sxSetSt(ps){const d=ps.map(p=>sxBest(p.id)),f=d.filter(Boolean);return{d,done:f.length,c:f.reduce((a,b)=>a+b[0],0),n:f.reduce((a,b)=>a+b[1],0),ri:Math.max(0,...ps.map(p=>sxResetIn(p.id)||0))}}
+function sxSetBtn(lv,k,i,ps){const st=sxSetSt(ps),tot=ps.reduce((a,p)=>a+sxPLen(p),0),v=lv+'|'+k+'|'+i,nm=k==='L'?'🎧 Dinleme':'📖 Okuma',full=st.done===ps.length;
+  if(full){const o=st.c/st.n;return`<div class="btn block" style="text-align:left;cursor:default"><div class="row" style="justify-content:space-between;gap:8px"><b>${nm}</b><span class="badge ${o===1?'ok':o>=.6?'warn':'bad'}" style="flex:0 0 auto">✓ ${st.c}/${st.n}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted">${st.ri>0?st.ri+' gün sonra yeniden çözebilirsin':'Yeniden çözebilirsin'}</span>${st.ri>0?'':`<button class="btn" data-act="sx-setreset" data-v="${v}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto">↺ Sıfırla</button>`}</div></div>`}
+  const dr=sxDraft(lv,k,i),a=dr?(dr.ans||[]).filter(x=>x!=null&&x!=='').length:0;
+  return`<button class="btn block" style="text-align:left" data-act="sx-set" data-v="${v}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${nm}</b><div class="small muted">Part 1–5 · ${tot} soru${st.done?` · ${st.done} bölümü çözdün, kalan ${ps.length-st.done} bölüm açılır`:''}</div></span>${a?`<span class="badge warn" style="flex:0 0 auto">Devam et · ${a} cevap</span>`:st.done?`<span class="badge" style="flex:0 0 auto">${st.c}/${st.n}</span>`:''}</div></button>`}
+function sxSetSp(i){const F=window.FINAL;if(!F)return'';const S2=F.speaking.parts;if(i>=S2[1].tasks.length)return'';
+  const T=S2.map(p=>p.tasks[i%p.tasks.length]),R=T.map(t=>(S.fin||{})['sp-'+t.id]),done=R.filter(Boolean).length,c=R.reduce((a,r)=>a+(r?r.c:0),0);
+  return`<button class="btn block" style="text-align:left" data-act="sp-exam" data-v="${esc(T.map(t=>t.id).join(','))}"><div class="row" style="justify-content:space-between;gap:8px"><span><b>🎤 Konuşma</b><div class="small muted">Part 1–3 · 30 puan</div></span>${done?`<span class="badge" style="flex:0 0 auto">${pn1(c)}/30${done<3?' · '+done+'/3 bölüm':''}</span>`:''}</div></button>`}
+function sxSetStart(lv,k,i){const ps=sxSets(lv)[k][i];if(!ps)return;const rest=ps.map((p,n)=>[p,n+1]).filter(([p])=>!sxBest(p.id));if(!rest.length)return;
+  const parts=[],items=rest.flatMap(([p,n])=>{const it=sxItems(p,'p'+lv.toLowerCase());parts.push([p.id,it.length,n,p.t]);it.forEach(x=>{x.nm=(k==='L'?'Dinleme':'Okuma')+' Part '+n});return it});
+  const dr=sxDraft(lv,k,i),ok=dr&&JSON.stringify(dr.ids)===JSON.stringify(parts.map(x=>x[0]));
+  UI.sq={mode:'p',id:null,set:[lv,k,i],parts,title:'Çalışma '+(i+1)+' · '+SX_SK[k],lv,sk:k,items,i:ok?Math.min(dr.i||0,items.length):0,ans:ok?dr.ans||[]:[]};render();window.scrollTo(0,0)}
+function sxSetReset(lv,k,i){const ps=sxSets(lv)[k][i];if(!ps||sxSetSt(ps).ri>0)return;sxpMig();ps.forEach(p=>{S.sxp[p.id]={x:Date.now(),u:Date.now()}});try{localStorage.removeItem(sxDrK(lv,k,i))}catch(e){}save();render()}
+function sxEkBtn(lv,k,x){
+  const dr=sxDoneRec(x.id),b=(k==='R'||k==='L')&&sxBest(x.id);
+  if(dr){const ri=sxResetIn(x.id);return`<div class="btn block" style="text-align:left;cursor:default;opacity:.85" lang="en"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${esc(x.t)}</b><span class="badge ${b&&b[0]/b[1]<.6?'bad':b&&b[0]<b[1]?'warn':'ok'}" style="flex:0 0 auto" lang="tr">✓ ${b?b[0]+'/'+b[1]:'Tamamlandı'}</span></div><div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><span class="small muted" lang="tr">${ri>0?ri+' gün sonra sıfırlanabilir':'Yeniden çözebilirsin'}</span>${ri>0?'':`<button class="btn" data-act="sx-reset" data-v="${esc(x.id)}" style="min-height:32px;padding:3px 12px;font-size:.82rem;flex:0 0 auto" lang="tr">↺ Sıfırla</button>`}</div></div>`}
+  return k==='R'||k==='L'?`<button class="btn block" style="text-align:left" data-act="sx-prac" data-v="${lv}|${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`
+    :`<button class="btn block" style="text-align:left" data-act="${k==='W'?'pw-open':'ps-open'}" data-v="${esc(x.id)}" lang="en"><b>${esc(x.t)}</b></button>`}
 /* sınav sıralama tablosu */
 async function sxBoardLoad(id){UI.sxbId=id;UI.sxb=null;UI.sxbErr=false;UI.sxbLd=true;if(!sb||!CLOUD.uid){UI.sxbLd=false;UI.sxbErr=true;render();return}render();
   try{const r=await sb.rpc('exam_board',{p_exam:id});if(r.error)throw r.error;if(UI.sxbId===id){UI.sxbLd=false;UI.sxb=r.data||[];render()}}catch(e){if(UI.sxbId===id){UI.sxbLd=false;UI.sxbErr=true;render()}}}
@@ -6869,7 +6932,6 @@ document.addEventListener('click',async e=>{
     case'phr-next':UI.phq.i++;render();window.scrollTo(0,0);break;
     case'phr-qx':UI.phq=null;render();window.scrollTo(0,0);break;
     case'phr-open':ttsStop();psStop();UI.ps=null;UI.tab='phr';UI.phg=g('data-v');UI.phq=null;UI.phl='all';lastStudy='phr';render();window.scrollTo(0,0);break;
-    case'sx-p':UI.sxp=+g('data-v');render();break;
     case'sx-m':UI.sxm=g('data-v');render();break;
     case'pl-start':plStart();break;
     case'pl-go':plGo();break;
@@ -6900,8 +6962,9 @@ document.addEventListener('click',async e=>{
     case'pl-open':UI.tab='pet';UI.plr=g('data-v');UI.pl=0;UI.plp=0;render();window.scrollTo(0,0);break;
     case'pl-home':UI.card=null;UI.tab='pet';UI.sxm='t';UI.plr=null;UI.pl=0;render();window.scrollTo(0,0);break;
     case'pl-study':{const v=g('data-v');UI.plr=null;UI.plp=0;UI.pl=0;if(v.startsWith('gram:')){UI.tab='gram';UI.gm=v.slice(5);lastStudy='gram'}else if(v==='prac'){UI.tab='pet';UI.sxm='p'}else{UI.tab=v;if(v==='quiz')UI.qmode='solo'}render();window.scrollTo(0,0);break}
-    case'sx-l':UI.sxp=-1;UI.sxl=g('data-v');render();break;
-    case'sx-k':UI.sxp=-1;UI.sxk=g('data-v');render();break;
+    case'sx-l':UI.sxl=g('data-v');render();break;
+    case'sx-set':{const[lv,k,i]=g('data-v').split('|');sxSetStart(lv,k,+i);break}
+    case'sx-setreset':{const[lv,k,i]=g('data-v').split('|');sxSetReset(lv,k,+i);toast('Sıfırlandı, tekrar çözebilirsin.');break}
     case'sx-open':UI.sxe=g('data-v');UI.sxres=true;sxRec(UI.sxe);render();window.scrollTo(0,0);break;
     case'fin-go':finGo(g('data-v'));break;
     case'sp-open':spOpen([g('data-v')]);break;
@@ -6931,7 +6994,7 @@ document.addEventListener('click',async e=>{
     case'sx-go':sxGo(+g('data-v'));break;
     case'sx-play':sxPlay(g('data-v'));break;
     case'sx-submit':if(UI.sq&&UI.sq.mode==='x'&&!confirm('Bölüm teslim edilsin mi? Sonra değiştiremezsin.'))break;sxSubmit();break;
-    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
+    case'sx-quit':sxAudioStop();if(UI.sq&&UI.sq.mode==='x'){sxSave(UI.sq.id,true);const id=UI.sq.id;UI.sq=null;UI.sxe=id;UI.sxres=false}else if(UI.sq&&UI.sq.set){sxDraftSave(UI.sq);if(UI.sq.ans.some(x=>x!=null))toast('Kaldığın yer kaydedildi.');UI.sq=null}else if(UI.sq&&UI.sq.ans.some(x=>x!=null)&&!confirm(UI.sq.mode==='f'?'Quit? Your answers will be lost.':'Çıkılsın mı? Cevapların kaybolur.'))break;else UI.sq=null;render();window.scrollTo(0,0);break;
     case'sxw-ch':{const r=sxRec(UI.sxw);r.state.sec.W.ch=g('data-v')||null;sxSave(UI.sxw);render();break}
     case'sxw-pause':{const id=UI.sxw;sxSave(id,true);UI.sxw=null;UI.sxe=id;UI.sxres=false;render();window.scrollTo(0,0);break}
     case'sxw-submit':{const r=sxRec(UI.sxw),X=sxExam(UI.sxw),T=sxWTasks(X),miss=T.filter(t=>sxWc(r.state.sec.W.t[t.choice?r.state.sec.W.ch:t.id])<10).length;if(!confirm((miss?miss+' görev boş ya da çok kısa. ':'')+'Yazma bölümü teslim edilsin mi? Sonra değiştiremezsin.'))break;sxWSubmit();break}

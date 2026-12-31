@@ -1,7 +1,7 @@
 """python3 dilim3.py <dosya eki> <satır,satır,satır ya da -> ; her satır 'a|b|c' id üçlüsü"""
 import glob,sys
 from PIL import Image
-D='/tmp/claude-tool-results/3f4f3509-0876-51ac-a699-67242f45ff19/';O='/home/claude/kelime-defteri/img/pet/'
+D='/tmp/claude-tool-results/a6cd3ee2-43c1-5f2d-9334-1da59a4fbbc9/';O='/home/claude/kelime-defteri/img/pet/'
 def oluk(ink,c,r):
     # c çevresinde en az mürekkepli en geniş aralığın ortası
     L=range(max(0,c-r),min(len(ink),c+r));m=min(ink[i] for i in L);best=(0,c);s=None

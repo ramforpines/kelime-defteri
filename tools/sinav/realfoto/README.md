@@ -13,3 +13,5 @@ Titles: sx görsellerinde tools/sinav/src/titles.py anahtarı da <id>.jpg olmal�
 
 ## Dinleme çizimleri: Canva yolu (24 Aralık 2026)
 Gemini limiti dolunca Canva bağlantısı kullanılır, tarz aynı çıkar: `generate-image` ile kare sayfada 3x3 çizim (satır = bir soru, istem örnekleri `duzen2_istem.json`), sonra "DAHeol8dIeM" tasarımında `update_fill` (kaydetmeden) 600 piksellik görüntüyü verir, `dilim3.py <dosya eki> 'a|b|c' 'd|e|f' 'g|h|i'` keser. Her sayfaya bakılır; zayıf çıkan çizim yeniden istenir. Eski sınavın yerine yazılan `src/x_<sv>_<n>.py`, çizimleri tamamlanınca build.py'de kendiliğinden devreye girer.
+
+**Fotoğraflar tam boy (30 Aralık 2026):** Konuşma çiftinde ilk foto `generate-image`, ikincisi `imageReferences` ile aynı kişiyle üretilir. "DAHeol8dIeM" tasarımına geçici 1620x1080 sayfalar eklenip fotoğraflar konur, kaydedilir, `export-design` png `as_single_image` width 960 ile tek dosya alınır; adres sandbox'tan `curl` ile iniyor. Eşit parçaya bölünüp `img/pet/sp-<id>-1/2.jpg` olur, sonra geçici sayfalar silinir.

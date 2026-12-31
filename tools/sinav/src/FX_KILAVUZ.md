@@ -26,6 +26,13 @@ Sesler: M F M2 F2 M3 F3 (çeşitlenir); AF/AM Amerikan, IF/IM/SF/SM/FF/IT başka
 ## Konu çeşitliliği (24 Aralık 2026, kullanıcı kuralı)
 Konular sürekli değişir: aynı çerçeve (teknoloji, bilim, arılar, oyun tasarımı, şehir bahçesi ...) sınavlar arasında tekrar etmez ve bir sınavın bölümleri de tek temaya bağlanmaz; L3, L4, L5, R2, R3, R4 (iki küme), R5 birbirinden farklı alanlardan olur. Röportaj konuğu her sınavda bambaşka bir çevreden: sporcu, tırmanışçı, kimyager, esnaf, öğrenci, müzisyen, pilot, balıkçı, aşçı, itfaiyeci ... (kullanıcının örnekleri); aynı meslek ikinci kez kullanılmaz. L5 konuşmacıları ve R4 kişileri de aynı çeşitlilikte. Yeni sınavdan önce `sinav.js`'deki bütün başlıkları listele, konu planını kullanıcıya onaylat.
 
+**KONULAR GENEL OLACAK (kullanıcı, 29.12.2026: "konuları seçerken çok spesifik seçmeye başladın, biraz daha genel konular olmasına özen göster"):** başlıklar herkesin hayatında olan genel konular olsun: spor, sağlık, uyku, yemek, müzik, arkadaşlık, tatil, okul, iş, dil öğrenmek, telefon, çevre, alışveriş, ev, ulaşım. Tek bir nesnenin tarihi, nadir meslek ya da tuhaf olay (alışveriş arabasının icadı, ağaç cerrahı, papağan bakmak) ANA KONU olmaz. Çeşitlilik konunun içindeki kişi, olay ve sorudan gelir. Bu kural yukarıdaki sıra dışı meslek örneklerinin önüne geçer.
+
+**KONUŞMA FOTOĞRAFLARINDA TEK NET DEĞİŞKEN (kullanıcı, 30.12.2026: "değişkenler net olsun, onun üzerine yorum yapılacak sonuçta"):** iki fotoğraf arasında yalnızca sorunun karşılaştırdığı şey değişir; kişi, yaş, kıyafet, kadraj ve (konu yer değilse) ortam AYNI kalır. Kötü: parkta kitap okuyan yaşlı adam / trende tablet kullanan genç kadın (yaş, yer, kişi, araç hepsi farklı). İyi: aynı kadın, aynı koltuk, birinde basılı kitap, ötekinde tablet. Yöntem: ilk fotoğrafı üret, ikincisini onu `imageReferences` ile vererek "aynı kişi, aynı kadraj, yalnızca X değişsin" diye üret. `pic_model` de bu farkın üstüne kurulur.
+
+**İLK KEZ GÖREN GÖZ (kullanıcı, 30.12.2026: "daha önce düşünmemiş biri neler düşünecek diye bakman da lazım"):** yazan kişi "istediğim çıktı mı" diye bakar, saçmalığı görmez. Bu yüzden her yeni sınav ve fotoğraf, NE AMAÇLANDIĞI SÖYLENMEDEN ayrı bir ajana verilir: soruları anahtarsız çözer, tuhaf, mantıksız, doğal olmayan her şeyi yazar. Fotoğraflarda sorulacaklar: boş yer varken ayakta duran var mı, insanlar baktıkları şeye dönük mü, nesneler mümkün mü, örnek cevaptaki her cümle fotoğrafta gerçekten görünüyor mu. Düzeltmeden sonra ikinci bir taze göz bakar. Fotoğraf isteminde "candid, unposed, nobody looks at the camera" yaz; alkol ve marka olmasın.
+Konuşma Part 2 çiftleri `src/konusma2.py`'de (bütün sınavlara build.py uygular).
+
 ## YENİ DÜZEN (duzen:2) · bundan sonraki HER sınav böyle yazılır (örnek: x_b2_2.py)
 Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 - `X`'e `'duzen':2` koy.
@@ -71,3 +78,9 @@ Ajana verilecek tam talimat: `src/DUZEN2_TALIMAT.md`.
 2. /tmp/fx_<sv>_<n>.txt dosyasını anahtara bakmadan baştan sona çöz, sonra .key ile karşılaştır; uyuşmayan ve iki cevaplı soruyu düzelt, yeniden çalıştır.
 3. Yalnızca kendi dosyalarını yaz (x_<sv>_<n>.py, gen_x_<sv><n>.py, img/pet/x<sv><n>-*). build.py çalıştırma, ses üretme, git komutu kullanma, başka dosyaya dokunma; geçici dosyalar repo dışında. Diğer beş sınavı paralel ajanlar yazıyor.
 Rapor (kısa, Türkçe): bölüm konuları, Odak kelime sayısı, çözümde düzelttiklerin, emin olmadığın bilgiler, bilinen eksikler.
+
+**SORUYU AYRI SES OKUR (30.12.2026):** L1 ve L2'de kaydın sonundaki soru `N` etiketiyle, konuşmacılardan farklı bir sesle okunur (fx.py + sesler.py). Tabela metni değişince o tabelanın sorusunu yeniden çöz: bir bilgiyi yumuşatmak yanlış şıkkı doğru yapabilir.
+
+## Yeni sınav yayına girmeden
+- `python3 build.py` çıktısındaki sınav sayısını ve `grep -c '"b1-20"' sinav.js` gibi her yeni kimliği tek tek kontrol et (dosyanın yazılmış olması uygulamaya girdiği anlamına gelmez).
+- Lig puanı sunucuda hesaplanır: sınav eklenince ya da bir cevap değişince `node tools/sinav/anahtar.js` çıktısını Supabase'de çalıştır (supabase-sinav-puan.sql). Anahtarı olmayan sınav puan vermez.

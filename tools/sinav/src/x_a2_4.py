@@ -31,15 +31,15 @@ l1('b',[('F2',"Did you take your little brother on the big wheel at the fair?"),
    'What did the brothers go on at the fair?',('the wooden horses','horses'),[('the big wheel','wheel'),('the small cars','cars')],'detail','Dönme dolap rüzgar yüzünden kapalı, arabalar büyük çocuklar için: "So we rode the wooden horses".'),
 l1('c',[('M',"My aunt has a new flat, and I'd like to take her some roses."),('F',"They'll be dead in a week. What about this little lemon tree?"),('M',"She's never at home, so she'll forget to water it."),('F',"Then take this cactus. It hardly needs any water!"),('M',"Perfect!")],
    'What is the man going to give his aunt?',('a cactus','cactus'),[('some roses','roses'),('a lemon tree','lemon')],'detail','Güller bir haftada solar, limon ağacını sulamayı unutur; kaktüse "Perfect!" diyor.'),
-l1('d',[('M',"Did you go bowling with your grandmother again on Saturday?"),('F2',"We wanted to, but it was raining hard, so we stayed at home. We couldn't find her cards. Then she took out the eggs and the chocolate, and we used her old recipe. It was delicious!")],
-   'What did the girl do with her grandmother on Saturday?',('She made a cake.','cake'),[('She played cards.','cards'),('She went bowling.','bowling')],'inference','Yağmur yüzünden bowlinge gidememişler, kartları da bulamamışlar; yumurta ve çikolatayla tarif yapmışlar: "we used her old recipe".'),
+l1('d',[('M',"Did you go bowling with your grandmother again on Saturday?"),('F2',"We wanted to, but it was raining hard, so we stayed at home. We couldn't find her cards. Then she took out the eggs and the chocolate, and we used her old cake recipe. It was delicious!")],
+   'What did the girl do with her grandmother on Saturday?',('She made a cake.','cake'),[('She played cards.','cards'),('She went bowling.','bowling')],'inference','Yağmur yüzünden bowlinge gidememişler, kartları da bulamamışlar; yumurta ve çikolatayla tarif yapmışlar: "we used her old cake recipe".'),
 l1('e',[('M3',"Did you ask the woman upstairs about the noise?"),('F',"Yes. I thought that she was moving her furniture, but she's hardly got any! She jumps with a rope too, but only in the park. She's learning to dance, and she has to practise every evening.")],
    'What is the woman upstairs doing?',('She is dancing.','dancing'),[('She is moving furniture.','moving'),('She is jumping with a rope.','jumping')],'detail','Neredeyse hiç eşyası yok, ipi de yalnızca parkta atlıyor: "She\'s learning to dance".'),
 l1('f',[('F3',"Excuse me, have you still got the star balloon? My son saw it yesterday."),('M',"Sorry, I sold it an hour ago. This big fish is nice."),('F3',"He's already got a fish at home. Oh, look, he's pointing at the elephant. We'll take that one, please.")],
    'Which balloon does the boy get?',('the elephant','elephant'),[('the star','star'),('the fish','fish')],'detail','Yıldız satılmış, balıktan evde var: "he\'s pointing at the elephant. We\'ll take that one".'),
 l1('g',[('F',"How was your first day at the gym?"),('M',"It was good. I wanted to lift some weights, but there was no teacher to help me. There was always someone on the exercise bike. So I ran on the machine by the window for half an hour.")],
    'What did the man do at the gym?',('He used the running machine.','running'),[('He used the exercise bike.','cycling'),('He lifted some weights.','lifting')],'detail','Ağırlık için yardım edecek öğretmen yoktu, bisiklet hep doluydu: "I ran on the machine by the window".'),
-l1('h',[('F',"Hello, I sent a letter here this morning, and I think I left something."),('M2',"Is it this umbrella?"),('F',"No, I didn't bring one. And I've got my bag. It's my daughter's toy bear."),('M2',"Ah, the bear! He's sitting on my desk. He's been a great help today.")],
+l1('h',[('F',"Hello, I sent a letter here this morning, and I think I left something."),('F2',"Is it this umbrella?"),('F',"No, I didn't bring one. And I've got my bag. It's my daughter's toy bear."),('F2',"Ah, the bear! He's sitting on my desk. He's been a great help today.")],
    'What did the woman leave at the post office?',('a toy bear','bear'),[('an umbrella','umbrella'),('a bag','bag')],'detail','Şemsiye getirmemiş, çantası yanında: "It\'s my daughter\'s toy bear".'),
 ],
 'L2':[
@@ -86,7 +86,7 @@ q(None,'What is Kenan going to do this summer?','give lessons to children near h
 ]),
 'L4':dict(title='The first day of a pizza course',sc=[('F2',
 "Good evening, and welcome to our pizza course! I'm Carla, and I'll be your teacher. We have five lessons, one every evening from Monday to Friday. Before we begin, please look on your chairs. There's a clean apron there for each of you. Now, a word about clothes. Long trousers are best. Please don't wear shorts in the kitchen, because hot oil can hurt your legs. "
-"Our oven is over there. It's very old and very hot. It needs forty minutes to get ready, so I turn it on before you come. Please don't touch the door. "
+"Our oven is over there. It's very old and very hot. It needs forty minutes to get ready, so on baking days I turn it on before you come. Please don't touch the door. "
 "I'm sorry, but tonight we aren't going to eat any pizza! We're going to make the bread part, and that needs time. It'll stay in the fridge until tomorrow. Then we'll put tomatoes and cheese on it. The cheese comes from a farm near here, and it's wonderful. The pizza will be in the oven for only three minutes, so don't walk away! "
 "The course costs eighty pounds, and you can pay me after the lesson. If there's any food that you can't eat, please tell me tonight. And here's some good news. When the course is finished, we'll have a party on Sunday. You can bring your family, and you'll cook for them! "
 "All right, are you ready? Then let's go and wash our hands, and we can start.")],
@@ -94,7 +94,7 @@ notes=[
 ('There is an apron for each student on the ___.',['chairs'],'"please look on your chairs".',['stairs','shelves']),
 ('Students must not wear ___ in the kitchen.',['shorts'],'"Please don\'t wear shorts in the kitchen".',['shirts','shoes']),
 ('The oven needs ___ minutes to get hot.',['forty'],'"It needs forty minutes to get ready".',['fourteen','thirty']),
-('The ___ comes from a farm near the school.',['cheese'],'"The cheese comes from a farm near here".',['bread','flour']),
+('The ___ comes from a farm near here.',['cheese'],'"The cheese comes from a farm near here".',['bread','flour']),
 ('The price of the course is ___ pounds.',['eighty'],'"The course costs eighty pounds".',['eighteen','ninety']),
 ('There is a party for families on ___.',['Sunday'],'"we\'ll have a party on Sunday".',['Monday','Saturday']),
 ('Before they start, the students wash their ___.',['hands'],'"let\'s go and wash our hands".',['pans','plants']),
@@ -155,7 +155,7 @@ q(None,'Ece has only four pounds. How can she buy some of these flowers?','by co
 'R4':[
  dict(ins='Üç kişi ya da grubun her biri için en uygun doğum günü yerini bul. Bir yer fazladır.',people=[
   ('The Yalman family: Their son will be six in January, and he wants to invite twenty friends. The children need a place where they can run and play inside. The parents do not want to make any food.','Jungle Room','Kapalı ve sıcak salon, 25 kişilik yer, yemeği aşçı yapıyor: {X}. Rocket Park açık havada ve ocakta kapalı.'),
-  ('Bora and his friends: Bora will be sixteen, and six of them want to do a sport together. They are free only in the evening. Nobody can pay more than ten pounds, and Bora\'s sister is making a cake.','Strike Club','Akşam açık, bilet £8 ve kendi pastanı getirebiliyorsun: {X}. Rocket Park 17.00\'de kapanıyor.'),
+  ('Bora and his friends: Bora will be sixteen, and he and five friends want to do a sport together. They are free only in the evening. Nobody can pay more than ten pounds, and Bora\'s sister is making a cake.','Strike Club','Akşam açık, bilet £8 ve kendi pastanı getirebiliyorsun: {X}. Rocket Park 17.00\'de kapanıyor.'),
   ('Mrs Alves: She will be eighty, and ten people from her family are coming. They want to eat lunch and talk in a quiet place. She cannot climb stairs, and she loves looking at the water.','Lake House','Müzik yok, giriş katı, göl manzarası ve öğle yemeği: {X}. Strike Club gürültülü ve yalnızca akşam açık.')],
   texts=[
   ('Jungle Room','Children from three to nine can climb, jump and play in our big warm hall. There is space for twenty-five guests. Our cook makes pizza and a birthday cake, so please do not bring your own food. Parents can sit down and have a coffee. Parties are on Saturdays and Sundays from eleven to two. The price is £12 for each child.'),
@@ -177,10 +177,10 @@ q(None,'Ece has only four pounds. How can she buy some of these flowers?','by co
   gaps=[("Everybody looked up and saw two big yellow eyes.",'Ses "above their heads" geliyor, o yüzden yukarı bakıyorlar; ardından "They belonged to an owl" bu gözleri gösterir.'),
         ("They did what he asked, and nobody said a word.",'"he" Mr Bakker\'dır; sonraki "however, they all started to talk" bu sessizlikle karşıtlık kurar.'),
         ("There was a hole in a small window near the roof.",'"How did it get in?" sorusunun cevabı; sonraki "broke it" bu pencereyi gösterir.')],
-  extra="It was the most expensive bird in the whole shop."),
+  extra="It was the smallest bird in the whole town."),
  dict(p=["Greta arrived at two o'clock with long gloves and a big box. She climbed up to the roof and looked at the owl for a long time. (1) ______ \"Owls sleep in the day and fly at night,\" she explained. \"So we'll just wait.\" That evening, Mr Bakker opened the big doors of the hall and turned off all the lights. (2) ______ They sat there with a cup of tea and watched the doors. At ten past seven, something flew over their heads without a sound. The next day the children were happy, but also a little sad. They made a wooden box for the owl and put it in the tallest tree behind the school. (3) ______ Then, one morning in April, a girl called Ilse heard a soft noise in the tree. She looked up. There were two big yellow eyes in the box, and next to them, four small ones!"],
   gaps=[("Luckily, it was not hurt, only very tired.",'"it" Greta\'nın baktığı baykuştur; ardından beklemenin yeterli olduğunu söylüyor.'),
-        ("Then he and Greta went to his car.",'"he" Mr Bakker\'dır; sonraki "They sat there" arabayı gösterir.'),
+        ("Then he and Greta sat down on the wall outside.",'"he" Mr Bakker\'dır; sonraki "They sat there" duvarı gösterir.'),
         ("All winter, this little house stayed empty.",'"this little house" ağaçtaki kutudur; "Then, one morning in April" kıştan sonrasını anlatır.')],
   extra="She did not want to pay for the food, however.")]),
 'S':dict(intro="Hello, my name is Umut and I come from Mersin, a warm city by the sea in the south of Turkey. I am twenty years old, and I am studying to be a cook. I live with my parents and my little sister. On Saturdays, I go shopping with my father, because he knows how to choose good fruit and fish. In my free time, I like swimming and playing basketball with my friends. I also watch cooking programmes in English, and I learn a lot of new words from them. In the future, I want to open a small restaurant near the beach. I would like to cook my grandmother's food for people from different countries.",
