@@ -10,3 +10,9 @@ begin
     raise exception 'locked';
   end if;
 end $$;
+
+-- 4.231.0: sınav ve Çalışma değerlendirmelerinde günlük hak yok (999 = sınırsız). Seviye tespitinin 21 günde 2 kuralı pet_eval_take içinde aynen durur.
+create or replace function public.pet_eval_left()
+returns integer language sql stable security definer set search_path = 'public' as $$
+  select case when auth.uid() is null then 0 else 999 end;
+$$;

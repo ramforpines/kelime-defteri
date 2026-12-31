@@ -612,7 +612,7 @@ const nf=n=>n.toLocaleString('tr-TR');
 
 /* ---------- durum ---------- */
 const KEY='kelime-defteri-v2';
-const APP_VERSION = '4.230.0';
+const APP_VERSION = '4.231.0';
 const EXTR=window.EXTR||{};
 function exH(t){let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)+'.'+t.length}
 function exMore(w){return w.exs&&w.exs.length?'<dt>Diğer örnekler</dt><dd>'+w.exs.map(t=>{const v=EXTR[exH(t)];return '<i>'+esc(t)+'</i>'+(v?'<br><span class="extr">('+esc(v)+')</span>':'')}).join('<br>')+'</dd>':''}
@@ -1943,7 +1943,7 @@ function vHelp(){
   ${sec('🗣 Kalıplar ve Sınav',li([
     '<b>Kalıplar</b> (Gramer menüsünde): günlük ve akademik ifade kalıpları, '+(window.PHRASES?window.PHRASES.length+' grup halinde':'gruplar halinde')+' (selamlaşma, fikir belirtme, öneri, rica, telefon ve e-posta, phrasal verb, deyim, kolokasyon vb.). Kalıba dokununca Türkçesi ve örnek cümlesi açılır; ▶ ile sesli duyabilir, ☆ ile kaydedebilirsin. Her grubun sonundaki sorular kalıbı diyalogda ve boşlukta kullanmanı ister. Kaydettiğin kalıplar Kaydedilenler\'de görünür; kalıp soruları Bugünün testinde de çıkar.',
     '<b>Sınav</b>: yıl sonunda gireceğimiz sınavın formatında (İngilizce hocalarımızın belirlediği gibi) A2, B1, B2 ve C1 sınavları; her sınavda <b>dinleme (35 soru), okuma (35 soru) ve konuşma (30 puan)</b> bölümleri vardır. Bölümler sürelidir; istediğin sırada ve farklı zamanlarda çözebilirsin, teslim ettiğin bölüm değiştirilemez. Dinlemede her kayıt en fazla 2 kez çalınır. Konuşma bölümü mikrofon ve konuşma tanıyan bir tarayıcı ister.',
-    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. İstediğin seviyeden başlayabilirsin: her seviyenin çözmediğin ilk sınavı açıktır, onu bitirince sıradaki hemen açılır. Üç bölüm de bitince bölüm puanların, 100 üzerinden genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Konuşma, sınavı bitirince yapay zekâ ile değerlendirilir (27 Aralık 2026 sonuna kadar günde 3, sonrasında günde 1 değerlendirme hakkı; hak dolarsa ertesi gün sonuç sayfasını açınca otomatik değerlendirilir).',
+    '<b>Sınav kuralları</b>: her sınav <b>bir kez</b> çözülür. İstediğin seviyeden başlayabilirsin: her seviyenin çözmediğin ilk sınavı açıktır, onu bitirince sıradaki hemen açılır. Üç bölüm de bitince bölüm puanların, 100 üzerinden genel puanın, seviyen, cevap açıklamaları ve çalışman gereken konular görünür. Konuşma, sınavı bitirince yapay zekâ ile değerlendirilir; günlük değerlendirme sınırı yoktur.',
     '<b>Sınav → Çalışma</b>: sınavdaki bölüm türlerinden süresiz alıştırmalar (okuma, dinleme, yazma, konuşma); sınav sonucunu etkilemez. Yazmada kelime sayısı, maddeler ve bağlaçlar canlı kontrol edilir, bitirince öz değerlendirme ve örnek cevap açılır; konuşmada konuşman yazıya dökülür ve örnek cevapla karşılaştırırsın. Çalışmalarda yapay zekâ değerlendirmesi yoktur.',
     '<b>Çalışmada tamamlanan bölüm</b>: listenin sonuna iner, sonucu yanında yazar ("✓ 5/5" ya da "✓ Tamamlandı"). <b>15 gün sonra</b> "↺ Sıfırla" ile yeniden çözebilirsin.',
     '<b>Sınav sıralamaları</b>: Sınav ekranındaki düğmeden ya da Sıralamalar → 📝 Sınavlar sekmesinden görürsün.']))}
@@ -4549,7 +4549,7 @@ function vSxRes(X,r){
    ${ai?`<div class="small muted">${ai.none?WS+' boş bırakıldığı için 0 puan aldı.':'İngilizce hocalarımızın konuşma ölçütlerine göre otomatik değerlendirildi.'}</div>`:(()=>{const er=(UI.aiErr||{})[X.id];
      if(!UI.aiBusy&&!er&&!(UI.aiTry||{})[X.id])setTimeout(()=>sxAi(X.id),50);
      return UI.aiBusy||!er?`<div class="small"><b>⏳ ${WS} cevapların değerlendiriliyor…</b> <span class="muted">(30–60 saniye sürebilir; bu sayfadan çıkabilirsin, sonuç kaydedilir.)</span></div>`
-     :er==='limit'?`<div class="small" style="color:#b35a00">Bugünkü değerlendirme hakkın kullanılmış. Yarın bu sayfayı açtığında otomatik değerlendirilecek.</div>`
+     :er==='limit'?`<div class="small" style="color:#b35a00">Şu an değerlendirilemedi. Bu sayfayı yeniden açtığında otomatik değerlendirilecek.</div>`
      :`<div class="small" style="color:#b35a00">${esc(AI_ERR[er]||AI_ERR.ai)}</div>${(CLOUD.admin||CLOUD.beta)&&(UI.aiDet||{})[X.id]?`<div class="small muted" style="word-break:break-all">Ayrıntı (yönetici): ${esc(UI.aiDet[X.id])}</div>`:''}<button class="btn block" data-act="sx-ai">Tekrar dene</button>`})()}</div>
   ${sxAnalysis(items,ans)}
   ${WT.length?`<div class="card stack"><h3 style="margin:0">✍️ Yazma</h3>`:''}${WT.map((w,i)=>{const t=st.sec.W.t[w.id]||'',a=ai&&ai.w&&ai.w[i];return`<details class="small" style="border-top:1px solid var(--line);padding:6px 0" ${i===0?'open':''}><summary style="cursor:pointer"><b>${esc(w.t)}</b> <span class="muted">· ${sxWc(t)} kelime${a&&a.scores?' · '+['content','communicative','organisation','language'].reduce((x,k)=>x+(+a.scores[k]||0),0)+'/20':''}</span></summary>
@@ -5163,7 +5163,7 @@ async function psAi(){
   catch(e){err='net'}
   UI.aiBusy=false;if(UI.ps!==P)return;if(err){UI.aiErr['ps']=err;aiErrLog('ps',err,'');render();return}
   P.ai=res;P.aiT=tr;render()}
-const aiBox=(res,kind,act,busy,err,ok)=>res?`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3>${aiHtml(res,kind)}</div>`:`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3><div class="small muted">Sınavlardakiyle aynı değerlendirme: puan, düzeltmeler ve geliştirilmiş hâli. Hak, sınavlarla ortak.${UI.aiLeft!=null?' Kalan: <b>'+UI.aiLeft+'</b>':''}</div><button class="btn primary block" data-act="${act}" ${busy||!ok?'disabled':''}>${busy?'Puanlanıyor…':'Yapay zekâyla puanla'}</button>${err?`<div class="small" style="color:#b35a00">${esc(AI_ERR[err]||AI_ERR.ai)}</div>`:''}</div>`;
+const aiBox=(res,kind,act,busy,err,ok)=>res?`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3>${aiHtml(res,kind)}</div>`:`<div class="card stack"><h3 style="margin:0">Yapay zekâ puanı</h3><div class="small muted">Sınavlardakiyle aynı değerlendirme: puan, düzeltmeler ve geliştirilmiş hâli. İstediğin kadar kullanabilirsin.</div><button class="btn primary block" data-act="${act}" ${busy||!ok?'disabled':''}>${busy?'Puanlanıyor…':'Yapay zekâyla puanla'}</button>${err?`<div class="small" style="color:#b35a00">${esc(AI_ERR[err]||AI_ERR.ai)}</div>`:''}</div>`;
 function vPetW(){
   const P=UI.pw,T=sxWTask(P.id);if(!T){UI.pw=null;return vSx()}
   const d=(S.pw||{})[T.id]||{},txt=d.t||'';
@@ -5236,7 +5236,7 @@ function vPetS(){
   <div class="row">${P.st==='done'&&P.qi+1<T.q.length?`<button class="btn primary" data-act="ps-next">Sonraki soru</button>`:''}<button class="btn" data-act="ps-back">Çalışmaya dön</button></div></div>`;
 }
 /* yapay zekâ: yapay zekâ değerlendirmesi (Supabase Edge Function: pet-eval) */
-const AI_ERR={limit:'Bugünkü değerlendirme hakkın bitti. Yarın yenilenir.',setup:'Yapay zekâ değerlendirmesi henüz kurulmadı (yönetici ayarı eksik).',auth:'Oturum doğrulanamadı. Çıkış yapıp tekrar giriş yap.',short:'Değerlendirme için en az birkaç cümle yaz ya da söyle.',ai:'Değerlendirme şu an yapılamadı, hakkın geri verildi. Biraz sonra tekrar dene.',db:'Sunucu kurulumu eksik (SQL).',net:'Bağlantı hatası. İnternetini kontrol edip tekrar dene.'};
+const AI_ERR={limit:'Şu an değerlendirilemedi. Biraz sonra tekrar dene.',setup:'Yapay zekâ değerlendirmesi henüz kurulmadı (yönetici ayarı eksik).',auth:'Oturum doğrulanamadı. Çıkış yapıp tekrar giriş yap.',short:'Değerlendirme için en az birkaç cümle yaz ya da söyle.',ai:'Değerlendirme şu an yapılamadı. Biraz sonra tekrar dene.',db:'Sunucu kurulumu eksik (SQL).',net:'Bağlantı hatası. İnternetini kontrol edip tekrar dene.'};
 async function aiLeft(){try{const r=await sb.rpc('pet_eval_left');if(!r.error&&typeof r.data==='number'){UI.aiLeft=r.data;const el=document.getElementById('aileft');if(el)el.textContent=r.data}}catch(e){}}
 function aiHtml(res,kind){
   if(!res)return'';const fp=kind==='s'&&(res.parts||[]).length?res.parts:null,sc=fp&&fp.length===1?fp[0]:res.scores||{},keys=fp?SP_CR:kind==='w'?[['content','İçerik'],['communicative','İletişim'],['organisation','Düzen'],['language','Dil']]:[['grammar_vocab','Dilbilgisi ve kelime'],['discourse','Konuşma düzeni']];
